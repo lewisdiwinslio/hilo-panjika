@@ -40,6 +40,13 @@ assert.deepEqual(r4.e.map(e => e.k), ["note", "fest", "vais", "note"]);
 assert.match(r4.e[2].t, /~ Disappearance$/);
 assert.match(r4.e[3].t, /check visibility for Hilo/);
 
+const r5 = parseRow("2 May 2027 Sunday", ["Dvādaśī 11:02, K, Sunrise-Set 05:52-18:46", "+Break fast soon after 10:30 HST (UTC -10)"]);
+assert.deepEqual(r5.e, [{ k: "brk", t: "after 10:30" }]);
+const r6 = parseRow("17 Jul 2027 Saturday", ["Pūrṇimā 10:00, G, Sunrise-Set 05:58-19:16",
+  "+Fast from sak, green leafy vegetables, for one month", "+See introduction for other Vrata fast items and observances",
+  "+[*above additional break fast time(s) given in respect to Sri Kṛṣṇa's birth star, Rohinī (more info click here) ]"]);
+assert.deepEqual(r6.e.map(e => e.k), ["fest", "note"]);
+
 assert.equal(parseRow("DATE", ["Tithi (ends)"]), null);
 assert.ok(checkDays([r1]).length > 0);
 console.log("parse tests passed");

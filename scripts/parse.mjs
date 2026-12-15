@@ -26,6 +26,12 @@ export function parseEvent(raw) {
   if (m) return { k: "fast", t: m[1].trim() };
   m = t.match(/^Break fast\s+(\d{1,2}:\d{2})\s*-\s*(\d{1,2}:\d{2})/i);
   if (m) return { k: "brk", t: `${m[1]}-${m[2]}` };
+  m = t.match(/^Break fast\s+(?:soon\s+)?after\s+(\d{1,2}:\d{2})/i);
+  if (m) return { k: "brk", t: `after ${m[1]}` };
+  if (/additional break fast time/i.test(t)) return { k: "note", t: "Other break-fast times relate to Śrī Kṛṣṇa's birth star, Rohiṇī (see purebhakti.com)" };
+  if (/^See introduction/i.test(t)) return null;
+  // month-long Cāturmāsya vows are observances, not fast days
+  if (/for one month|for a month/i.test(t)) return { k: "fest", t };
   if (/not suitable for fasting/i.test(t)) return { k: "note", t: "Ekādaśī tithi, not suitable for fasting (fast the following day)" };
   if (/eclipse/i.test(t)) return { k: "note", t: t.replace(/\(\s*Check visibility for your location\s*\)/i, "(check visibility for Hilo)") };
   if (/\bfast\b/i.test(t)) return { k: "xfast", t: t.replace(/\s+-\s+/g, " — ") };

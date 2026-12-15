@@ -125,13 +125,15 @@ const gcal=(title,start,end,details)=>'https://calendar.google.com/calendar/rend
 const fastLink=d=>{
   const f=d.e.find(e=>e.k==='fast');
   const next=ymd(new Date(pd(d.d).getTime()+864e5));
-  const det=(f?'':d.e.find(e=>e.k==='xfast').t+'\n')+(d.parana?`Break fast ${nice(d.parana.d)}, ${d.parana.w} HST.\n`:'')+'Śrī Caitanya Pañjikā, Hilo';
+  const det=(f?'':d.e.find(e=>e.k==='xfast').t+'\n')+(d.parana?`Break fast ${nice(d.parana.d)}, ${winText(d.parana.w)} HST.\n`:'')+'Śrī Caitanya Pañjikā, Hilo';
   return gcal(f?`${f.t} Ekādaśī fast`:fastTitle(d),gdate(d.d),gdate(next),det);
 };
+const winText=w=>w.startsWith('after')?'soon '+w:w;
 const parLink=d=>{
-  const[a,b]=d.parana.w.split('-');
+  let[a,b]=d.parana.w.replace('after ','').split('-');
+  if(!b){const[hh,mm]=a.split(':').map(Number);b=String(hh+1).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
   const t=s=>gdate(d.parana.d)+'T'+s.replace(':','').padStart(4,'0')+'00';
-  return gcal('Break fast (pāraṇa)',t(a),t(b),'Break fast between '+d.parana.w+' HST. Śrī Caitanya Pañjikā, Hilo');
+  return gcal('Break fast (pāraṇa)',t(a),t(b),'Break fast '+(d.parana.w.includes('-')?'between ':'')+winText(d.parana.w)+' HST. Śrī Caitanya Pañjikā, Hilo');
 };
 
 const draw=()=>{
@@ -148,7 +150,7 @@ const draw=()=>{
     <h2>${esc(fastTitle(nf))}</h2>
     <div class="when">${away} · ${esc(nice(nf.d))}</div>
     ${x?`<div style="margin-top:6px">${esc(x.t)}</div>`:''}
-    ${nf.parana?`<div class="par">Break fast ${esc(nice(nf.parana.d))}<br><b>${esc(nf.parana.w)}</b> HST</div>`:''}
+    ${nf.parana?`<div class="par">Break fast ${esc(nice(nf.parana.d))}<br><b>${esc(winText(nf.parana.w))}</b> HST</div>`:''}
     <div class="acts"><a class="btn" href="${esc(fastLink(nf))}">Add fast to Google Calendar</a>${nf.parana?`<a class="btn lt" href="${esc(parLink(nf))}">Add pāraṇa reminder</a>`:''}</div>`;
   }else{
     hero.innerHTML=`<small>Next fast</small><h2>Dates needed</h2><div class="when">${last?`The saved dates end on ${esc(nice(last))}. `:''}Tap Refresh while online to get the newest calendar.</div>`;
@@ -178,7 +180,7 @@ const draw=()=>{
     html+=`<div class="day${isf?' isfast':''}${d.d===today?' istoday':''}">
       <div class="date"><b>${dt.getDate()}</b><span>${WD[dt.getDay()].slice(0,3)}</span></div>
       <div><div class="tithi">${esc(d.t)} · ${d.p==='G'?'Gaura':'Kṛṣṇa'} · sunrise ${esc(d.r)}${d.d===today?' · today':''}</div>
-      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast: ':e.k==='brk'?'Break fast ':''}${esc(e.k==='fast'?e.t+' Ekādaśī':e.t)}${e.k==='brk'?' HST':''}</li>`).join('')}</ul>
+      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast: ':e.k==='brk'?'Break fast ':''}${esc(e.k==='fast'?e.t+' Ekādaśī':e.k==='brk'?winText(e.t):e.t)}${e.k==='brk'?' HST':''}</li>`).join('')}</ul>
       ${isf&&(filter==='all'||filter==='fast')?`<a class="gc" href="${esc(fastLink(d))}">Add to Google Calendar</a>`:''}
       </div></div>`;
   });
