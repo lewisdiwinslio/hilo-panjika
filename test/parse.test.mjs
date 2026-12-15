@@ -47,6 +47,11 @@ const r6 = parseRow("17 Jul 2027 Saturday", ["Pūrṇimā 10:00, G, Sunrise-Set 
   "+[*above additional break fast time(s) given in respect to Sri Kṛṣṇa's birth star, Rohinī (more info click here) ]"]);
 assert.deepEqual(r6.e.map(e => e.k), ["fest", "note"]);
 
+const r7 = parseRow("7 May 2027 Friday", ["Dvitīyā 10:00, G, Sunrise-Set 05:48-18:50",
+  "+Śrī Śrīmad Bhakti Vicāra Yāyāvara Gosvāmī Mahārāja - Appearance", "+Śrī Śrīmad Bhakti Vilāsa Tīrtha Gosvāmī Mahārāja ~ Appearannce"]);
+assert.deepEqual(r7.e.map(e => e.k), ["vais", "vais"]);
+assert.match(r7.e[0].t, /~ Appearance$/);
+
 assert.equal(parseRow("DATE", ["Tithi (ends)"]), null);
 assert.ok(checkDays([r1]).length > 0);
 console.log("parse tests passed");

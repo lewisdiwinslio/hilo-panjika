@@ -35,8 +35,8 @@ export function parseEvent(raw) {
   if (/not suitable for fasting/i.test(t)) return { k: "note", t: "Ekādaśī tithi, not suitable for fasting (fast the following day)" };
   if (/eclipse/i.test(t)) return { k: "note", t: t.replace(/\(\s*Check visibility for your location\s*\)/i, "(check visibility for Hilo)") };
   if (/\bfast\b/i.test(t)) return { k: "xfast", t: t.replace(/\s+-\s+/g, " — ") };
-  if (/~\s*(appearance|disappearance|disppearance)\b|^appearance of |^disappearance of /i.test(t))
-    return { k: "vais", t: t.replace(/disppearance/i, "Disappearance") };
+  if (/[~-]\s*(dis)?(app?earr?ann?ce|ppearance)\b|^appearance of |^disappearance of /i.test(t))
+    return { k: "vais", t: t.replace(/disppearance/i, "Disappearance").replace(/appearannce/i, "Appearance").replace(/ - (Appearance|Disappearance)$/, " ~ $1") };
   return { k: "fest", t };
 }
 
