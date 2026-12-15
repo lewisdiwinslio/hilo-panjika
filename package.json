@@ -1,0 +1,12 @@
+{
+  "name": "hilo-panjika",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node test/parse.test.mjs",
+    "fetch": "node scripts/fetch-calendar.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.49.1"
+  }
+}

@@ -1,0 +1,45 @@
+// node test/parse.test.mjs — checks the parser on rows copied from the Hilo calendar page (15 Dec 2026).
+import assert from "node:assert/strict";
+import { parseRow, checkDays } from "../scripts/parse.mjs";
+
+const r1 = parseRow("4 Dec 2026\nFriday", [
+  "Ekādaśī 08:15, K, Sunrise-Set 06:41-17:41, Citrā 20:17",
+  "+ŚUDDHA EKĀDAŚĪ VRATA: FASTING FOR Utpannā EKĀDAŚĪ",
+  "+Śrīla Narahari Sarakāra Ṭhākura ~ Disappearance",
+]);
+assert.deepEqual(r1, { d: "2026-12-04", t: "Ekādaśī", p: "K", r: "06:41", s: "17:41", e: [
+  { k: "fast", t: "Utpannā" }, { k: "vais", t: "Śrīla Narahari Sarakāra Ṭhākura ~ Disappearance" }] });
+
+const r2 = parseRow("19 Mar 2027\nFriday", [
+  "Dvādaśī 07:48, G, Sunrise-Set 06:25-18:31, Āśleṣā 10:01",
+  "+Trayodaśī up to *05:16",
+  "+Break fast 06:25 - 07:48 HST (UTC -10)",
+  "+Śrī Mādhavendra Purī ~ Disappearance",
+]);
+assert.deepEqual(r2.e, [{ k: "brk", t: "06:25-07:48" }, { k: "vais", t: "Śrī Mādhavendra Purī ~ Disappearance" }]);
+assert.equal(r2.p, "G");
+
+const r3 = parseRow("21 Mar 2027 Sunday", [
+  "Pūrṇimā *00:44, G, Sunrise-Set 06:23-18:32, P.Phalgunī 06:36, Tithi hari-kathā",
+  "+U.Phalgunī nakṣatra up to *05:15",
+  "+Śrī Gaura Pūrṇimā - Appearance of Śrī Kṛṣṇa Caitanya Mahāprabhu - Fast till moonrise, then Ekādaśī preparations only",
+]);
+assert.equal(r3.e.length, 1);
+assert.equal(r3.e[0].k, "xfast");
+
+const r4 = parseRow("19 Dec 2026 Saturday", [
+  "Ekādaśī *04:45, G, Sunrise-Set 06:49-17:46, Aśvinī 23:24, Tithi hari-kathā",
+  "+(not suitable for fasting, see following day)",
+  "+Advent of Śrīmad Bhagavad-gītā ~ Śrī Krishna spoke Gītā to Arjuna",
+  "+Śrī Śrīmad Bhakti Suhṛt Akiñcana Gosvāmī Mahārāja ~ disppearance",
+  "+Daśamī up to *06:40, Tithi hari-kathā",
+  "+Sun enters Sagittarius",
+  "+annular solar eclipse: ( Check visibility for your location ) 02:57:51 [HST (UTC -10), Feb 6] - start of eclipse",
+]);
+assert.deepEqual(r4.e.map(e => e.k), ["note", "fest", "vais", "note"]);
+assert.match(r4.e[2].t, /~ Disappearance$/);
+assert.match(r4.e[3].t, /check visibility for Hilo/);
+
+assert.equal(parseRow("DATE", ["Tithi (ends)"]), null);
+assert.ok(checkDays([r1]).length > 0);
+console.log("parse tests passed");

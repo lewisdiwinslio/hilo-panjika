@@ -1,0 +1,21 @@
+# Hilo Vaiṣṇava Calendar (hilo-panjika)
+
+An offline phone app for the Śrī Caitanya Pañjikā (purebhakti.com) dates for Hilo, Hawaiʻi: the next Ekādaśī with its
+pāraṇa (break-fast) window, today's tithi with sunrise and sunset, and the coming festivals and appearance and
+disappearance days. Each fast has "Add to Google Calendar" links, so the phone's calendar sends the reminders.
+
+GitHub Pages serves it at https://lewisdiwinslio.github.io/hilo-panjika/. In Chrome on Android: ⋮ menu → Add to Home screen.
+
+## How the dates stay current
+- `data/hilo.json` holds the dates. `.github/workflows/update-calendar.yml` runs every Monday (and by hand from the
+  Actions tab): `scripts/fetch-calendar.mjs` opens the purebhakti.com calendar, chooses −10:00 Hawaii, then Hilo, reads
+  the table with `scripts/parse.mjs`, and commits the file only when the dates changed. If the page can't be read or the
+  result looks wrong, the saved dates are kept.
+- The app shows the copy saved on the phone at once, then looks for a newer one. "Refresh dates" checks by hand.
+- `sw.js` lets the app open with no connection; offline it shows the last dates it saved.
+
+## Files
+`index.html` the app · `sw.js` offline · `manifest.webmanifest` + `icons/` home-screen install ·
+`scripts/` the weekly fetch · `test/parse.test.mjs` parser tests (`npm test`).
+
+Planned next: a Gauḍīya Gīti-guccha songbook tab.

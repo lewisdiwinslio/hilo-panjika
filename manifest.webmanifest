@@ -1,0 +1,17 @@
+{
+  "name": "Hilo Vaiṣṇava Calendar",
+  "short_name": "Pañjikā",
+  "description": "Ekādaśī, pāraṇa times and Vaiṣṇava festivals for Hilo, from the Śrī Caitanya Pañjikā.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1d2a6b",
+  "theme_color": "#1d2a6b",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

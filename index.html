@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hilo Vaiṣṇava Calendar</title>
+<meta name="theme-color" content="#1d2a6b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1433);--ink:light-dark(#1a1f3d,#eef0fa);--soft:light-dark(#5b6283,#aab0d0);--deep:#1d2a6b;--deep2:light-dark(#eef1fb,#18205a);--saf:#e8731a;--saf2:light-dark(#fff1e4,#3a2414);--line:light-dark(#e3e6f2,#262e66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.1;margin:0}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+a{color:inherit}
+button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
+:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:22px 0 0}
+.top h1{font-size:clamp(26px,6vw,40px)}
+.top p{margin:6px 0 0;color:#c9cff0;font-size:15px}
+.hero{margin-top:20px;background:var(--saf);color:#1a0e04;border-radius:22px 22px 0 0;padding:22px 20px 24px}
+.hero small{font-size:14px;font-weight:600}
+.hero h2{font-size:clamp(32px,8vw,50px);margin:4px 0 6px}
+.hero .when{font-size:19px;font-weight:600}
+.hero .par{margin-top:14px;background:#fff6ec;border-radius:14px;padding:12px 14px;font-size:16px}
+.hero .par b{font-size:22px;font-family:"Noto Serif",serif}
+.hero .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;padding:0 16px;background:#1a0e04;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.btn.lt{background:transparent;color:#1a0e04;border:2px solid #1a0e04}
+</style>
+<header class="top">
+  <div class="wrap">
+    <h1>Hilo Vaiṣṇava Calendar</h1>
+    <p>Śrī Caitanya Pañjikā · Gaurābda 540–541 · Hilo, Hawaiʻi (HST)</p>
+    <section class="hero" id="hero" aria-live="polite"><small>Next fast</small><h2>Loading…</h2></section>
+  </div>
+</header>
+
+<style>
+.today{background:var(--deep2)}
+.today .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding-block:18px}
+.today div div{font-size:13px;color:var(--soft)}
+.today strong{color:var(--ink);display:block;font-family:"Noto Serif",serif;font-size:22px}
+</style>
+<section class="today" aria-label="Today"><div class="wrap" id="today"></div></section>
+
+<style>
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:12px;border-bottom:1px solid var(--line)}
+.bar #status{font-size:14px;color:var(--soft);flex:1 1 220px}
+.bar #msg{font-size:14px;flex-basis:100%}
+.bar #msg:empty{display:none}
+#refresh{border:2px solid var(--saf);background:transparent;color:var(--ink);padding:0 18px;font-weight:600}
+#refresh:disabled{opacity:.6}
+</style>
+<section class="bar"><div class="wrap"><span id="status">Loading the calendar…</span><button id="refresh" type="button">Refresh dates</button><span id="msg" role="status"></span></div></section>
+
+<style>
+.list{padding:20px 0 40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chips button{border:2px solid var(--deep);background:transparent;color:var(--ink);padding:0 16px;font-size:15px}
+:root[data-theme=dark] .chips button,.chips button{border-color:light-dark(var(--deep),#8f9be0)}
+.chips button[aria-pressed=true]{background:light-dark(var(--deep),#8f9be0);color:light-dark(#fff,#0f1433)}
+.month{font-size:24px;margin:26px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--saf)}
+.day{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.date{text-align:center}
+.date b{display:block;font-family:"Noto Serif",serif;font-size:28px;line-height:1}
+.date span{font-size:13px;color:var(--soft)}
+.tithi{font-size:13px;color:var(--soft)}
+.ev{margin:4px 0 0;padding:0;list-style:none}
+.ev li{margin-top:3px}
+.ev .fast{font-weight:600;color:light-dark(#a8480a,#ffb070)}
+.ev .brk{font-weight:600}
+.ev .note{color:var(--soft);font-size:14px}
+.day.isfast{background:var(--saf2);border-radius:12px;padding-inline:8px;border-bottom-color:transparent}
+.day.istoday .date b{color:var(--saf)}
+.gc{font-size:14px;margin-top:6px;display:inline-block}
+.empty{color:var(--soft);padding:20px 0}
+footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--soft)}
+</style>
+<main class="list">
+  <div class="wrap">
+    <div class="chips" role="group" aria-label="Show">
+      <button id="f-all" data-f="all" aria-pressed="true">Everything</button>
+      <button id="f-fast" data-f="fast" aria-pressed="false">Fasts &amp; pāraṇa</button>
+      <button id="f-fest" data-f="fest" aria-pressed="false">Festivals</button>
+      <button id="f-vais" data-f="vais" aria-pressed="false">Appearance &amp; disappearance</button>
+    </div>
+    <div id="days"></div>
+  </div>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Dates, tithis and break-fast times are from the Śrī Caitanya Pañjikā on <a href="https://www.purebhakti.com/resources/vaisnava-calendar">purebhakti.com</a>, location Hilo, Hawaiʻi (last updated there 1 December 2026). The dates are checked against purebhakti.com every week; Refresh brings the newest copy to this phone, which then works offline. The calendar team asks devotees to check the web version before major events, in case of changes after printing.</p>
+    <p>Pāraṇa: if you fasted completely (even from water), you may break with caraṇāmṛta or fruit; if you took fruit or vegetables, break with grains within the window. Mahā-dvādaśī is observed like Ekādaśī.</p>
+  </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const nice=s=>{const d=pd(s);return `${WD[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`};
+
+let days=[],meta={},filter='all';
+try{filter=localStorage.getItem('hvc-filter')||'all'}catch(e){}
+const isFast=d=>d.e.some(e=>e.k==='fast'||e.k==='xfast');
+const fastTitle=d=>{const f=d.e.find(e=>e.k==='fast');return f?f.t+' Ekādaśī':d.e.find(e=>e.k==='xfast').t.split(/ ~ | — | - /)[0]};
+
+const gdate=s=>s.replace(/-/g,'');
+const gcal=(title,start,end,details)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Pacific/Honolulu&text='+encodeURIComponent(title)+'&dates='+start+'/'+end+'&details='+encodeURIComponent(details);
+const fastLink=d=>{
+  const f=d.e.find(e=>e.k==='fast');
+  const next=ymd(new Date(pd(d.d).getTime()+864e5));
+  const det=(f?'':d.e.find(e=>e.k==='xfast').t+'\n')+(d.parana?`Break fast ${nice(d.parana.d)}, ${d.parana.w} HST.\n`:'')+'Śrī Caitanya Pañjikā, Hilo';
+  return gcal(f?`${f.t} Ekādaśī fast`:fastTitle(d),gdate(d.d),gdate(next),det);
+};
+const parLink=d=>{
+  const[a,b]=d.parana.w.split('-');
+  const t=s=>gdate(d.parana.d)+'T'+s.replace(':','').padStart(4,'0')+'00';
+  return gcal('Break fast (pāraṇa)',t(a),t(b),'Break fast between '+d.parana.w+' HST. Śrī Caitanya Pañjikā, Hilo');
+};
+
+const draw=()=>{
+  const today=ymd(new Date());
+  const last=days.length?days[days.length-1].d:'';
+  // hero: next fast
+  const hero=document.getElementById('hero');
+  const nf=days.find(d=>d.d>=today&&isFast(d));
+  if(nf){
+    const x=nf.e.find(e=>e.k==='xfast');
+    const diff=Math.round((pd(nf.d)-pd(today))/864e5);
+    const away=diff===0?'Today':diff===1?'Tomorrow':`In ${diff} days`;
+    hero.innerHTML=`<small>Next fast</small>
+    <h2>${esc(fastTitle(nf))}</h2>
+    <div class="when">${away} · ${esc(nice(nf.d))}</div>
+    ${x?`<div style="margin-top:6px">${esc(x.t)}</div>`:''}
+    ${nf.parana?`<div class="par">Break fast ${esc(nice(nf.parana.d))}<br><b>${esc(nf.parana.w)}</b> HST</div>`:''}
+    <div class="acts"><a class="btn" href="${esc(fastLink(nf))}">Add fast to Google Calendar</a>${nf.parana?`<a class="btn lt" href="${esc(parLink(nf))}">Add pāraṇa reminder</a>`:''}</div>`;
+  }else{
+    hero.innerHTML=`<small>Next fast</small><h2>Dates needed</h2><div class="when">${last?`The saved dates end on ${esc(nice(last))}. `:''}Tap Refresh while online to get the newest calendar.</div>`;
+  }
+  // today strip
+  const td=days.find(d=>d.d===today);
+  document.getElementById('today').innerHTML=td?
+   `<div><div>Today's tithi</div><strong>${esc(td.t)}</strong></div>
+    <div><div>Pakṣa</div><strong>${td.p==='G'?'Gaura (waxing)':'Kṛṣṇa (waning)'}</strong></div>
+    <div><div>Sunrise</div><strong>${esc(td.r)}</strong></div>
+    <div><div>Sunset</div><strong>${esc(td.s)}</strong></div>`
+   :`<div><div>Today</div><strong>Not in the saved dates</strong></div>`;
+  // status
+  const f=meta.fetched?new Date(meta.fetched):null;
+  document.getElementById('status').textContent=days.length?
+    `Dates through ${nice(last)}${f?` · checked with purebhakti.com ${f.getDate()} ${MON[f.getMonth()].slice(0,3)}`:''}`:'No dates saved yet';
+  // list
+  document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
+  const show=e=>filter==='all'||(filter==='fast'&&['fast','xfast','brk'].includes(e.k))||filter===e.k;
+  let html='',mo='';
+  days.filter(d=>d.d>=today).forEach(d=>{
+    const evs=d.e.filter(e=>e.k==='note'?filter==='all':show(e));
+    if(!evs.length&&(filter!=='all'||d.d!==today))return;
+    const dt=pd(d.d),m=MON[dt.getMonth()]+' '+dt.getFullYear();
+    if(m!==mo){html+=`<h3 class="month">${m}</h3>`;mo=m}
+    const isf=isFast(d);
+    html+=`<div class="day${isf?' isfast':''}${d.d===today?' istoday':''}">
+      <div class="date"><b>${dt.getDate()}</b><span>${WD[dt.getDay()].slice(0,3)}</span></div>
+      <div><div class="tithi">${esc(d.t)} · ${d.p==='G'?'Gaura':'Kṛṣṇa'} · sunrise ${esc(d.r)}${d.d===today?' · today':''}</div>
+      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast: ':e.k==='brk'?'Break fast ':''}${esc(e.k==='fast'?e.t+' Ekādaśī':e.t)}${e.k==='brk'?' HST':''}</li>`).join('')}</ul>
+      ${isf&&(filter==='all'||filter==='fast')?`<a class="gc" href="${esc(fastLink(d))}">Add to Google Calendar</a>`:''}
+      </div></div>`;
+  });
+  document.getElementById('days').innerHTML=html||'<p class="empty">Nothing ahead in the saved dates. Tap Refresh while online.</p>';
+};
+
+// data: the copy saved on this phone first, then the newest copy from the site
+const use=data=>{
+  if(!data||!Array.isArray(data.days)||!data.days.length)return false;
+  meta=data;days=data.days;
+  days.forEach((d,i)=>{if(isFast(d)){const n=days.slice(i+1,i+5).find(x=>x.e.some(e=>e.k==='brk'));if(n)d.parana={d:n.d,w:n.e.find(e=>e.k==='brk').t}}});
+  draw();return true;
+};
+const save=data=>{try{localStorage.setItem('hvc-data',JSON.stringify(data))}catch(e){}};
+const load=async quiet=>{
+  const btn=document.getElementById('refresh'),msg=document.getElementById('msg');
+  btn.disabled=true;if(!quiet)msg.textContent='Checking for new dates…';
+  try{
+    if(!navigator.onLine)throw new Error('offline');
+    const r=await fetch('data/hilo.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)throw new Error(r.status);
+    const data=await r.json();
+    const before=meta.fetched;
+    if(use(data)){save(data);if(!quiet)msg.textContent=data.fetched!==before?'Updated with the newest dates.':'Already up to date.'}
+  }catch(e){if(!quiet||!days.length)msg.textContent=days.length?'Offline — showing the dates saved on this phone.':'Could not load the calendar. Connect to the internet and tap Refresh.'}
+  btn.disabled=false;
+};
+let saved=null;try{saved=JSON.parse(localStorage.getItem('hvc-data')||'null')}catch(e){}
+use(saved);
+load(true);
+document.getElementById('refresh').addEventListener('click',()=>load(false));
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
+  filter=b.dataset.f;try{localStorage.setItem('hvc-filter',filter)}catch(e){}draw();
+}));
+// redraw when the day changes while the app stays open
+let lastDay=ymd(new Date());
+setInterval(()=>{const t=ymd(new Date());if(t!==lastDay){lastDay=t;draw()}},60000);
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
