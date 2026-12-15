@@ -30,6 +30,18 @@ try {
   await page.getByRole("button", { name: /Get Calendar/i }).click();
   await page.getByText(/Current Location:\s*Hilo/i).waitFor({ timeout: 90000 });
 
+  // the page adds months as it is scrolled or as they arrive: scroll to the end until the row count stops growing
+  const count = () => page.locator("table tr td").count();
+  let last = -1, steady = 0;
+  for (let i = 0; i < 120 && steady < 4; i++) {
+    await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+    await page.waitForTimeout(1500);
+    const n = await count();
+    steady = n === last ? steady + 1 : 0;
+    last = n;
+  }
+  console.log(`Table cells after loading: ${last}`);
+
   // 3. rows: a date cell and a cell of paragraphs
   const rows = await page.$$eval("table tr", trs => trs.map(tr => {
     const tds = tr.querySelectorAll("td");
