@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Build the Study tab's books from the Vedabase Original ePubs (vedabase.cc, the original editions of Śrīla
+Prabhupāda's books), fetched by the "Fetch books" action onto the books-src branch.
+
+  git clone --depth 1 -b books-src https://github.com/lewisdiwinslio/hilo-panjika books-src
+  python3 scripts/build-books.py books-src
+
+Writes data/study/<file>.json, one per volume: bg (Bhagavad-gītā As It Is, 1972), sb-1 … sb-10 (Śrīmad-Bhāgavatam,
+by canto), cc-adi, cc-madhya, cc-antya (Śrī Caitanya-caritāmṛta, 1975). Each verse keeps its original-script text
+(Devanāgarī or Bengali), roman text, synonyms, translation and purport. Front matter, and the passages the ePubs
+restore from the German edition (not Śrīla Prabhupāda's English), are left out.
+"""
+import gzip, hashlib, html, json, pathlib, re, sys, zipfile
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+VOLS = [('bg', 'vbo-bg', 'bg', 'Bhagavad-gītā As It Is', 'BG', 'Bhagavad-gītā As It Is (1972 Macmillan edition)')] + \
+       [(f'sb-{n}', f'vbo-sb-{n}', 'sb', f'Śrīmad-Bhāgavatam, Canto {n}', 'SB', 'Śrīmad-Bhāgavatam (original editions)') for n in range(1, 11)] + \
+       [(f'cc-{l}', f'vbo-cc-{l}', 'cc', f'Śrī Caitanya-caritāmṛta, {L}', 'CC', 'Śrī Caitanya-caritāmṛta (1975 edition)')
+        for l, L in [('adi', 'Ādi-līlā'), ('madhya', 'Madhya-līlā'), ('antya', 'Antya-līlā')]]
+
+KEEP = {'em', 'i', 'strong', 'b', 'br'}
+
+
+def clean(h):
+    """Inner HTML of a paragraph: keep only italics, bold and line breaks."""
+    h = re.sub(r'<(/?)(\w+)[^>]*?(/?)>', lambda m: (f'<{m.group(1)}{ {"strong": "b", "em": "i"}.get(m.group(2), m.group(2)) }{"/" if m.group(3) else ""}>'
+                                                    if m.group(2) in KEEP else ''), h)
+    h = h.replace('<br/>', '<br>')
+    h = re.sub(r'\[\[[^|\]]*\|\s*(.*?)\s*\]\]', r'\1', h)     # [[bg/4/9|[Bg. 4.9] ]] → [Bg. 4.9]
+    h = html.unescape(re.sub(r'\s+', ' ', h)).strip()
+    # unescape may bring back < and >: escape them, then restore the kept tags
+    h = h.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+    h = re.sub(r'&lt;(/?)(i|b|br)&gt;', r'<\1\2>', h)
+    return h
+
+
+def text(h):
+    return html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<br\s*/?>', '\n', h))).strip()
+
+
+def script(s):
+    if re.search('[ঀ-৿]', s): return 'bn'
+    if re.search('[ऀ-ॿ]', s): return 'sa'
+    return ''
+
+
+def paras(section):
+    section = re.sub(r'<div class="restituido">.*?</div>', '', section, flags=re.S)
+    section = re.sub(r'<h2 class="section-label">.*?</h2>', '', section)
+    return [c for c in (clean(p) for p in re.findall(r'<p[^>]*>(.*?)</p>', section, flags=re.S)) if c]
+
+
+def section(page, cls):
+    m = re.search(rf'<div class="{cls}">(.*?)</div>\s*(?=<div class=|$)', page, flags=re.S)
+    return m.group(1) if m else ''
+
+
+def parse(epub, book):
+    z = zipfile.ZipFile(epub)
+    files = sorted([n for n in z.namelist() if re.search(r'chapter-\d+\.xhtml$', n)], key=lambda n: int(re.search(r'(\d+)\.xhtml', n).group(1)))
+    names, verses = {}, []
+    for n in files:
+        t = z.read(n).decode('utf-8')
+        h = re.search(r'<h1 class="chapter-heading">(.*?)</h1>', t, flags=re.S)
+        for page in re.findall(r'<section class="verse-page">(.*?)</section>', t, flags=re.S):
+            head = text(re.search(r'<h1 class="verse-heading">(.*?)</h1>', page, flags=re.S).group(1))
+            m = re.fullmatch(r'(?:(adi|madhya|antya)\.)?([\d.]+?)(?:-(\d+))?', head)
+            if not m: continue
+            nums = [int(x) for x in m.group(2).split('.')]
+            if nums[-1] == 0: continue                       # SB 2.1.0 and the like: a chapter's opening, not a verse
+            ch = nums[-2]
+            if ch not in names and h:
+                names[ch] = re.sub(r'^(Chapter \d+:\s*)+', '', text(h.group(1))).strip()
+            qs = re.findall(r'<blockquote class="verse">(.*?)</blockquote>', section(page, 'sanskrit-verse'), flags=re.S)
+            orig = [q for q in qs if script(q)]
+            rom = [q for q in qs if not script(q)]
+            v = {'n': nums}
+            if m.group(3): v['to'] = int(m.group(3))
+            if orig:
+                v['os'] = script(orig[0])
+                v['o'] = [l.strip() for l in text('<br/>'.join(orig)).split('\n') if l.strip()]
+            v['r'] = [l.strip() for l in text('<br/>'.join(rom)).split('\n') if l.strip()]
+            syn = paras(section(page, 'synonyms-section'))
+            if syn: v['s'] = ' '.join(syn)
+            tr = paras(section(page, 'translation-section'))
+            v['t'] = ' '.join(tr)
+            pp = paras(section(page, 'purport-section'))
+            if pp: v['p'] = pp
+            verses.append(v)
+    return names, verses
+
+
+# ---------- citations: where a purport names another verse ----------
+ABBR = [(r'Bg\.?|Bhagavad-gītā|<i>Bhagavad-gītā</i>', 'bg'), (r'SB|<i>SB</i>|Bhāg\.?|<i>Bhāg\.</i>|Śrīmad-Bhāgavatam|<i>Śrīmad-Bhāgavatam</i>', 'sb'),
+        (r'Cc\.?|<i>Cc\.</i>|Caitanya-caritāmṛta|<i>Caitanya-caritāmṛta</i>', 'cc'), (r'Bs\.?|<i>Bs\.</i>|Brahma-saṁhitā,?|<i>Brahma-saṁhitā</i>,?', 'bs'),
+        (r'Īśo\.?|Śrī Īśopaniṣad|<i>Śrī Īśopaniṣad</i>|<i>Īśopaniṣad</i>', 'iso')]
+PARTS = {'bg': 2, 'sb': 3, 'cc': 2, 'bs': 2, 'iso': 1}
+LILA = {'ādi': 'adi', 'madhya': 'madhya', 'antya': 'antya'}
+NUMS = r'\d+(?:\.\d+)*(?:-\d+)?(?:\s*(?:,|and|;)\s*\d+(?:\.\d+)*(?:-\d+)?)*'
+CITE = re.compile(r'[(\[]\s*(?:(' + '|'.join(a for a, _ in ABBR) + r')\s*)?(?:(Ādi|Madhya|Antya)(?:-līlā)?,?\s*)?(' + NUMS + r')\s*[)\]]')
+
+
+def citations(text, here_book, here_lila):
+    """Verse keys (bg-2.47, sb-1.2.6, cc-adi-1.7) named in a purport paragraph."""
+    out = []
+    for m in CITE.finditer(text):
+        ab, lila, nums = m.group(1), m.group(2), m.group(3)
+        book = next((b for a, b in ABBR if ab and re.fullmatch(a, ab)), None) if ab else None
+        if lila and not book: book = 'cc'
+        if not book:
+            book = here_book            # bare numbers: the same book
+            if book == 'cc' and not lila: continue
+        if book == 'cc':
+            lila = LILA[lila.lower()] if lila else (here_lila if not ab else None)
+            if not lila: continue
+        prev = None
+        for num in re.split(r'\s*(?:,|and|;)\s*', nums):
+            ns = num.split('-')[0].split('.')
+            if len(ns) < PARTS[book] and prev and len(ns) == 1: ns = prev[:-1] + ns     # "5.18, 19"
+            if len(ns) != PARTS[book]:
+                if book == 'bs' and len(ns) == 1: ns = ['5'] + ns
+                else: continue
+            prev = ns
+            out.append(f"{book}-{lila + '-' if book == 'cc' else ''}{'.'.join(str(int(x)) for x in ns)}")
+    return out
+
+
+def plain(h):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h))).strip()
+
+
+def main(src):
+    src = pathlib.Path(src)
+    dest = ROOT / 'data/study'; dest.mkdir(exist_ok=True)
+    files, index, cites = [], [], {}
+    for fid, fname, book, title, abbr, edition in VOLS:
+        f = src / f'{fname}.epub'
+        if not f.exists():
+            print('missing', f); continue
+        names, verses = parse(f, book)
+        out = {'id': fid, 'book': book, 'title': title, 'abbr': abbr,
+               'credit': f'{edition}, by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda. © The Bhaktivedanta Book Trust International, '
+                         'used with permission. Text from Vedabase Original (vedabase.cc).',
+               'names': {str(k): v for k, v in sorted(names.items())}, 'verses': verses}
+        p = dest / f'{fid}.json'
+        p.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        nt = sum(1 for v in verses if not v['t'])
+        print(f'{fid}: {len(verses)} verses, {len(names)} chapters, {p.stat().st_size // 1024} KB, {nt} without translation')
+        lila = fid.split('-')[1] if book == 'cc' else ''
+        files.append(stamp(p, {'id': fid, 'book': book, 'title': title, 'count': len(verses), 'chapters': len(names)}))
+        for v in verses:
+            key = f"{book}-{lila + '-' if lila else ''}{'.'.join(map(str, v['n']))}"
+            index.append([len(files) - 1, '.'.join(map(str, v['n'])), v.get('to', 0), ' '.join(v['r']), plain(v['t'])])
+            for t in sorted(set(c for para in v.get('p', []) + [v['t']] for c in citations(para, book, lila))):
+                if t != key: cites.setdefault(t, []).append(key)
+    # the search index: every verse's roman text and translation, and which purports cite which verse
+    idx = {'files': files, 'v': index, 'cites': cites}
+    p = dest / 'index.json'
+    p.write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    print(f'index: {len(index)} verses, {len(cites)} verses cited, {sum(map(len, cites.values()))} citations, {p.stat().st_size // 1024} KB')
+    # the list the app reads first: each file with a version (its content hash, so phones fetch a changed file again)
+    # and its download size
+    lst = {'index': stamp(p, {'id': 'index'}), 'files': files}
+    (dest / 'files.json').write_text(json.dumps(lst, ensure_ascii=False, indent=1), encoding='utf-8')
+
+
+def stamp(p, d):
+    b = p.read_bytes()
+    d['v'] = hashlib.sha1(b).hexdigest()[:8]
+    d['kb'] = round(len(gzip.compress(b, 6)) / 1024)      # GitHub Pages sends it compressed
+    return d
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else 'books-src')

@@ -46,19 +46,25 @@ Text © 2013 Gauḍīya Vedānta Publications, used under the Creative Commons A
 
 ## Study
 
-The Study tab (`study.js`) looks up verses and searches the library together with the songbook.
-- Type a reference (BG 2.47, Gita 18.66, SB 10.31.1, CC Ādi 1.7; Enter opens it) or words. Sanskrit can be typed with or
-  without diacritics or hyphens (karmany evadhikaras te), or in Devanāgarī; English searches the songbook's translations.
-- A verse shows its Devanāgarī (the देव button hides it) and roman text, a link to its translation and purport on
-  Vedabase, the songs that quote or cite it, and verses that share its rarer words. Swipe for the next verse.
-- A reference to a book not yet in the library shows its Vedabase link and the songbook songs that cite it. Source
-  references under the songbook's verses have a "Look up ›" link to the same page.
-- Books are files in `data/study/`, listed in `LIB` at the top of `study.js`. "Save offline" keeps one on the phone
-  (in its own cache, `panjika-study`, which app updates leave alone); change its `v` when the file is rebuilt.
-- `data/study/bg.json`: the Sanskrit of the Bhagavad-gītā, from the public-domain [gita/gita](https://github.com/gita/gita)
-  dataset (Unlicense; its translations are not used), made by `scripts/build-study.py`, which also writes the
-  transliteration and regroups chapter 1 from 1.20 on to the numbering of the Gauḍīya editions (1.21–22, 1.32–35,
-  1.37–38, ending at 1.46). Fonts: Noto Serif Devanagari (SIL Open Font License).
+The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's books together with the songbook.
+- Type a reference (BG 2.47, SB 1.2.6, CC Madhya 22.1, Bs 5.1; Enter opens it) or words. Sanskrit can be typed with or
+  without diacritics or hyphens (karmany evadhikaras te); English words search every translation and the songbook, and
+  the purports of the books saved on the phone.
+- A verse shows its Devanāgarī or Bengali (the देव / বাং button hides it), roman text, synonyms, translation and purport;
+  the purports that cite it and the verses its purport cites; the songs that cite it; verses that share its rarer
+  words; and its page on Vedabase Original. Swipe for the next verse. Browse by book, canto or līlā, and chapter.
+- A reference to a book not in the library (Brahma-saṁhitā, the Bhāgavatam after the Tenth Canto) shows where to read
+  it and the purports that cite it. Source references under the songbook's verses have a "Look up ›" link.
+- The books are the original editions: Bhagavad-gītā As It Is (1972), Śrīmad-Bhāgavatam Cantos 1–10 and Śrī
+  Caitanya-caritāmṛta (1975), © The Bhaktivedanta Book Trust International, used with permission. The "Fetch books"
+  Action downloads the books in `scripts/books.json` (the Vedabase Original ePubs from vedabase.cc, and books from
+  purebhakti.com) onto the unpublished `books-src` branch; `python3 scripts/build-books.py books-src` (after cloning that
+  branch) writes `data/study/`: one file per volume, `index.json` (every verse's roman text and translation, and which
+  purports cite which verse) and `files.json` (the files with their versions and download sizes).
+- Books open online as they're read. "Save offline" (or "Save everything") keeps them on the phone in their own cache,
+  `panjika-study`, which app updates leave alone; the search index is kept once it's been fetched. A rebuilt file gets a
+  new version in `files.json`, so phones fetch it again.
+- Fonts: Noto Serif Devanagari and Noto Serif Bengali (SIL Open Font License).
 
 ## Looks
 

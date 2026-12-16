@@ -1,0 +1,135 @@
+{
+ "index": {
+  "id": "index",
+  "v": "537a7138",
+  "kb": 2511
+ },
+ "files": [
+  {
+   "id": "bg",
+   "book": "bg",
+   "title": "Bhagavad-gītā As It Is",
+   "count": 653,
+   "chapters": 18,
+   "v": "bc4c4c06",
+   "kb": 518
+  },
+  {
+   "id": "sb-1",
+   "book": "sb",
+   "title": "Śrīmad-Bhāgavatam, Canto 1",
+   "count": 779,
+   "chapters": 19,
+   "v": "235396a5",
+   "kb": 696
+  },
+  {
+   "id": "sb-2",
+   "book": "sb",
+   "title": "Śrīmad-Bhāgavatam, Canto 2",
+   "count": 370,
+   "chapters": 10,
+   "v": "a54e7b9c",
+   "kb": 429
+  },
+  {
+   "id": "sb-3",
+   "book": "sb",
+   "title": "Śrīmad-Bhāgavatam, Canto 3",
+   "count": 1388,
+   "chapters": 33,
+   "v": "36d2e138",
+   "kb": 994
+  },
+  {
+   "id": "sb-4",
+   "book": "sb",
+   "title": "Śrīmad-Bhāgavatam, Canto 4",
+   "count": 1387,
+   "chapters": 31,
+   "v": "67ee6a38",
+   "kb": 1094
+  },
+  {
+   "id": "sb-5",
+   "book": "sb",
+   "title": "Śrīmad-Bhāgavatam, Canto 5",
+   "count": 650,
+   "chapters": 26,
+   "v": "5d9f623b",
+   "kb": 601
+  },
+  {
+   "id": "sb-6",
+   "book": "sb",
+   "title": "Śrīmad-Bhāgavatam, Canto 6",
+   "count": 760,
+   "chapters": 19,
+   "v": "0a8bb964",
+   "kb": 506
+  },
+  {
+   "id": "sb-7",
+   "book": "sb",
+   "title": "Śrīmad-Bhāgavatam, Canto 7",
+   "count": 676,
+   "chapters": 15,
+   "v": "075ca60d",
+   "kb": 548
+  },
+  {
+   "id": "sb-8",
+   "book": "sb",
+   "title": "Śrīmad-Bhāgavatam, Canto 8",
+   "count": 848,
+   "chapters": 24,
+   "v": "8a90d11e",
+   "kb": 477
+  },
+  {
+   "id": "sb-9",
+   "book": "sb",
+   "title": "Śrīmad-Bhāgavatam, Canto 9",
+   "count": 846,
+   "chapters": 24,
+   "v": "73ee1ab3",
+   "kb": 428
+  },
+  {
+   "id": "sb-10",
+   "book": "sb",
+   "title": "Śrīmad-Bhāgavatam, Canto 10",
+   "count": 554,
+   "chapters": 13,
+   "v": "d5250c20",
+   "kb": 426
+  },
+  {
+   "id": "cc-adi",
+   "book": "cc",
+   "title": "Śrī Caitanya-caritāmṛta, Ādi-līlā",
+   "count": 2253,
+   "chapters": 17,
+   "v": "3c880291",
+   "kb": 930
+  },
+  {
+   "id": "cc-madhya",
+   "book": "cc",
+   "title": "Śrī Caitanya-caritāmṛta, Madhya-līlā",
+   "count": 5930,
+   "chapters": 25,
+   "v": "257bd050",
+   "kb": 1906
+  },
+  {
+   "id": "cc-antya",
+   "book": "cc",
+   "title": "Śrī Caitanya-caritāmṛta, Antya-līlā",
+   "count": 3176,
+   "chapters": 20,
+   "v": "eab79505",
+   "kb": 849
+  }
+ ]
+}

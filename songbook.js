@@ -140,7 +140,8 @@ function go(h) {
   const cur = location.hash;
   if (cur === h) return route();
   if (isPage(h)) {
-    if (isPage(cur)) history.replaceState(history.state, '', h);
+    if (isPage(cur) && home(cur) === home(h)) history.replaceState(history.state, '', h);
+    else if (isPage(cur)) history.pushState({ under: cur }, '', h);      // a song's verse in Study: Back returns to the song
     else {
       const under = isList(cur) && home(cur) === home(h) ? cur : home(h);
       if (under !== cur) history.pushState(null, '', under);      // from another tab: its list goes underneath
