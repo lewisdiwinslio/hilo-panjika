@@ -307,7 +307,9 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 #sheet .fastbox strong{display:block;font:600 19px var(--serif);color:var(--fastlbl)}
 #sheet .fastbox.brkbox strong{color:var(--brk-ink)}
 #sheet .fastbox .btn{margin:10px 8px 0 0;min-height:40px;font-size:13.5px}
-#sheet b{white-space:nowrap}
+#sheet .fastbox b,#sheet dd{white-space:nowrap}
+#sheet .in{overflow-wrap:anywhere}
+dialog.sheet{overflow-x:hidden}
 </style>
 <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"><div class="in" id="sheet-body"></div></dialog>
 
@@ -454,7 +456,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 #sg-minus,#sg-plus,#sg-save{width:40px;padding:0;display:inline-grid;place-items:center}
 #sg-save[aria-pressed=true] svg{fill-opacity:1}
 .sg-bar{gap:5px}
-.sg{font-size:calc(17px * var(--fs,1));padding-top:10px}
+.sg{font-size:calc(17px * var(--fs,1));padding-top:10px;overflow-wrap:break-word}
+#songs-body,.sb-head{overflow-wrap:break-word}
 .sg-h{padding:10px 0 2px}
 .sg-art{margin:6px 0 16px}
 .sg-art img{display:block;width:100%;object-fit:cover}
