@@ -190,7 +190,8 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 .hero .par{display:flex;align-items:baseline;gap:7px;margin-top:5px;font-size:13px;line-height:1.4;color:var(--brk-ink)}
 .hero .par::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c-brk);flex:none;transform:translateY(-1px)}
 .hero .par b{font-weight:600;white-space:nowrap}
-.hero .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.hero .acts{display:flex;flex-wrap:nowrap;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.hero .acts .btn{flex:1 1 0;min-width:0;justify-content:center;padding:0 6px;font-size:13px;min-height:40px;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;padding:0 16px;background:var(--acc);color:var(--acc-ink);text-decoration:none;font-weight:600;font-size:14px;border:0}
 .btn.lt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
 .hero .btn{min-height:40px;font-size:13.5px;padding:0 14px}
@@ -231,6 +232,7 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 
 <section class="wrap daytop" id="today" aria-label="Today" aria-live="polite"></section>
 <section class="wrap herobox"><div class="hero" id="hero" aria-live="polite"><span class="cap lbl">Next fast</span><h2>Loading…</h2></div></section>
+<section class="wrap" id="soon" aria-label="Next two weeks"></section>
 <section class="wrap" id="periods" aria-label="Vows and festival periods"></section>
 <section class="status"><div class="wrap"><span id="status">Loading the calendar…</span><button id="refresh" type="button">Refresh dates</button><span id="msg" role="status"></span></div></section>
 
@@ -314,6 +316,27 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 #sheet .in{overflow-wrap:anywhere}
 dialog.sheet{overflow-x:hidden}
 
+
+/* ---------- songbook: today and recent ---------- */
+.sb-hl{font:700 11px var(--sans,inherit);letter-spacing:1.4px;text-transform:uppercase;color:var(--label);margin:16px 0 6px}
+.sb-recent{display:flex;flex-wrap:wrap;gap:6px}
+.sb-recent a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:13.5px;max-width:100%;overflow-wrap:anywhere}
+.sb-td{display:block}
+/* ---------- next two weeks ---------- */
+#soon:empty{display:none}
+.soon{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 16px 6px;margin-top:12px}
+.soon h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--label);margin:2px 0 4px}
+.soon h2 span{font-weight:600;letter-spacing:.5px;text-transform:none;font-size:12px;color:var(--soft)}
+.sn{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14.5px;line-height:1.4;overflow-wrap:break-word}
+.sn:first-of-type{border-top:0}
+.sn .sd{font-weight:700;font-size:12.5px;letter-spacing:.4px;color:var(--soft);padding-top:1px}
+.sn.f .sd{color:var(--fastlbl)}
+.sn ul{margin:0;padding:0;list-style:none}
+.sn li{padding-left:14px;position:relative}
+.sn li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--c)}
+.sn li.fast{font-weight:600}
+@media(hover:hover){.sn:hover{background:var(--hl)}}
+:root[data-look=mount] .soon{border-color:var(--gold)}
 /* ---------- vows and periods ---------- */
 #periods:empty{display:none}
 .pers{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin:12px 0 0}
@@ -345,6 +368,11 @@ dialog.sheet{overflow-x:hidden}
 .mnav button:disabled{opacity:.35;cursor:default}
 .mnav .mtoday{width:auto;height:32px;min-height:32px;padding:0 12px;font:600 12.5px var(--sans,inherit);vertical-align:middle;margin-left:6px;color:var(--acc)}
 .nw{white-space:nowrap}
+.ecl-on{font-weight:600;color:var(--acc)}.ecl-off{color:var(--soft)}
+#sheet .eclv{font-size:14.5px;line-height:1.5;margin:6px 0 0;color:var(--ink)}
+#sheet .eclv a{min-height:0;display:inline}
+#sheet .evs li li{padding:3px 0;border:0}
+#sheet .evs li li::before{display:none}
 :root[data-look=mount] .sg h2{font-size:1.55em}
 .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .mwd{font-size:10.5px;font-weight:700;letter-spacing:1px;color:var(--soft);text-align:center;padding:2px 0 4px}
@@ -617,6 +645,39 @@ const niceY=s=>{const d=pd(s);return nice(s)+(d.getFullYear()!==new Date().getFu
 const tx=t=>String(t).replace(/\s*~\s*/g,' · ').replace(/\s*·\s*$/,'');
 const moonrise=d=>window.Moon?Moon.hilo(d.d):{};
 const tillMoon=d=>d.e.some(e=>/moonrise/i.test(e.t));
+// "Fast till noon / dusk / midnight / moonrise" as a clock time in Hilo
+const hm=t=>{const[h,m]=String(t).split(':').map(Number);return h*60+m};
+const fmtMin=x=>{x=((Math.round(x)%1440)+1440)%1440;return ampm(`${Math.floor(x/60)}:${String(x%60).padStart(2,'0')}`)};
+const fastUntil=d=>{
+  const t=L.fold(d.e.filter(e=>e.k==='xfast').map(e=>e.t).join(' '));
+  if(/till moonrise|until moonrise/.test(t)){const m=moonrise(d);return m.rise?{t:m.rise,short:'moonrise '+m.rise,long:`Fast until moonrise in Hilo, <b>${m.rise}</b>`}:null}
+  if(/till noon|until noon/.test(t)&&d.r&&d.s){const x=fmtMin((hm(d.r)+hm(d.s))/2);return{t:x,short:'midday '+x,long:`Fast until noon · midday in Hilo is <b>${x}</b>`}}
+  if(/till dusk|until dusk/.test(t)&&d.s){const x=ampm(d.s);return{t:x,short:'sunset '+x,long:`Fast until dusk · sunset in Hilo is <b>${x}</b>`}}
+  if(/till midnight|until midnight/.test(t)){const n=days[days.indexOf(d)+1];if(d.s&&n&&n.r){const x=fmtMin((hm(d.s)+hm(n.r)+1440)/2);return{t:x,short:'midnight '+x,long:`Fast until midnight · the middle of the night in Hilo is <b>${x}</b>`}}}
+  return null;
+};
+// eclipses: is it seen from Hilo? (purebhakti: penumbral lunar eclipses aren't followed; others only where visible)
+const MO3={Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+const eclCache=new Map();
+const ecl=(d,e)=>{
+  if(!/eclipse/i.test(e.t))return null;
+  const key=d.d+e.t;if(eclCache.has(key))return eclCache.get(key);
+  const ft=L.fold(e.t),solar=/solar/.test(ft),y0=+d.d.slice(0,4),m0=+d.d.slice(5,7)-1;
+  const pts=(e.x||[]).map(x=>{const m=String(x).match(/^([A-Z][a-z]{2}) (\d{1,2}) (\d{1,2}):(\d{2})\s*[—-]+\s*(.*)$/);if(!m||!(m[1] in MO3))return null;
+    const mo=MO3[m[1]],y=mo<m0-6?y0+1:mo>m0+6?y0-1:y0;return{t:new Date(Date.UTC(y,mo,+m[2],+m[3]+10,+m[4])),what:m[5]}}).filter(Boolean);
+  let r;
+  if(!solar&&/penumbral/.test(ft))r={seen:false,short:'penumbral · not observed',long:'Penumbral lunar eclipses are not observed by Gauḍīya Vaiṣṇavas; this one is listed for information only.'};
+  else if(!pts.length||!window.Moon||!Moon.eclipse)r=null;
+  else{
+    let a=pts[0].t,b=pts[pts.length-1].t;
+    if(!solar){const ps=pts.find(p=>/start of (partial|umbral)/i.test(p.what)),pe=[...pts].reverse().find(p=>/end of (partial|umbral)/i.test(p.what));if(ps&&pe){a=ps.t;b=pe.t}}
+    const v=Moon.eclipse(solar?'solar':'lunar',a,b);
+    r=v.seen?{seen:true,short:`seen from Hilo ${v.from}–${v.to}`,long:`Seen from Hilo from about <b>${v.from}</b> to <b>${v.to}</b>${solar&&v.max?`, deepest at ${v.max}`:''}${solar?' (partial)':''}. Observe the eclipse rules during this time.`}
+      :{seen:false,short:'not seen from Hilo',long:solar?'This eclipse is not seen from Hilo: the sun is below the horizon or the moon passes elsewhere. There is no need to observe the eclipse rules here, though it is still an inauspicious time.':'This eclipse is not seen from Hilo: the moon is below the horizon. There is no need to observe the eclipse rules here, though it is still an inauspicious time.'};
+  }
+  eclCache.set(key,r);return r;
+};
+const evText=(d,e)=>{const v=ecl(d,e);return v?esc(tx(e.t.replace(/\s*\(check visibility[^)]*\)/i,'')))+` · <span class="${v.seen?'ecl-on':'ecl-off'}">${esc(v.short)}</span>`:esc(tx(e.t))};
 const ampm=t=>{const m=String(t).match(/^(\d{1,2}):(\d{2})$/);if(!m)return t;let h=+m[1];const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${m[2]} ${ap}`};
 const ampmWin=w=>{const m=w.match(/^(\d{1,2}:\d{2})-(\d{1,2}:\d{2})$/);return m?`${ampm(m[1])} – ${ampm(m[2])}`:w.replace(/(\d{1,2}:\d{2})/g,x=>ampm(x))};
 const SUN='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
@@ -626,7 +687,7 @@ const SET='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fi
 let days=[],meta={},filter='all';
 try{filter=localStorage.getItem('hvc-filter')||'all'}catch(e){}
 const isFast=d=>d.e.some(e=>e.k==='fast'||e.k==='xfast');
-const fastTitle=d=>{const f=d.e.find(e=>e.k==='fast');return f?f.t+' Ekādaśī':d.e.find(e=>e.k==='xfast').t.split(/ ~ | — | - /)[0]};
+const fastTitle=d=>{const f=d.e.find(e=>e.k==='fast');return f?f.t+' Ekādaśī':d.e.find(e=>e.k==='xfast').t.split(/ ~ | — | - |: /)[0]};
 
 const gdate=s=>s.replace(/-/g,'');
 const gcal=(title,start,end,details)=>'https://calendar.google.com/calendar/render?action=TEMPLATE&ctz=Pacific/Honolulu&text='+encodeURIComponent(title)+'&dates='+start+'/'+end+'&details='+encodeURIComponent(details);
@@ -842,12 +903,12 @@ const drawMonth=()=>{
   for(let i=1;i<=n;i++){
     const ds=`${mview}-${String(i).padStart(2,'0')}`,d=byD[ds];
     if(!d){cells+=`<div class="mc x"><span class="n">${i}</span></div>`;continue}
-    const ev=d.e.filter(e=>e.k!=='note'&&show(e)),ks=[...new Set(ev.map(e=>e.k==='xfast'?'fast':e.k))];
+    const ev=d.e.filter(e=>e.k==='note'?filter==='all'&&!!(ecl(d,e)||{}).seen:show(e)),ks=[...new Set(ev.map(e=>e.k==='xfast'?'fast':e.k))];
     const order=['fast','brk','fest','vais'].filter(k=>ks.includes(k));
     const fast=isFast(d)&&show({k:'fast'}),pm=tnum(d.t)===15;
     const words=[order.includes('fast')?'fast day':'',order.includes('brk')?'break fast':'',order.includes('fest')?'festival':'',order.includes('vais')?'appearance or disappearance day':'',pm?(d.p==='G'?'full moon':'new moon'):''].filter(Boolean).join(', ');
     cells+=`<div class="mc${fast?' f':''}${ds===today?' t':''}${ds<today?' past':''}${vowOn(ds)?' vow':''}" data-d="${ds}" role="button" tabindex="0" aria-label="${i} ${MON[m-1]}${words?', '+words:''}">${pm?moonSVG(d,11):''}<span class="n">${i}</span><span class="dots">${order.map(k=>`<i class="${k}"></i>`).join('')}</span></div>`;
-    if(ev.length){const dt=pd(ds);rows.push(`<div class="mrow${ds<today?' past':''}" data-d="${ds}" role="button" tabindex="0"><div class="dw">${WD[dt.getDay()].slice(0,3)}<b>${i}</b></div><ul>${ev.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · '+esc(e.t)+' Ekādaśī':e.k==='brk'?'Break fast <span class="nw">'+esc(winNice(e.t))+'</span>':esc(tx(e.t))}</li>`).join('')}</ul></div>`)}
+    if(ev.length){const dt=pd(ds);rows.push(`<div class="mrow${ds<today?' past':''}" data-d="${ds}" role="button" tabindex="0"><div class="dw">${WD[dt.getDay()].slice(0,3)}<b>${i}</b></div><ul>${ev.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · '+esc(e.t)+' Ekādaśī':e.k==='brk'?'Break fast <span class="nw">'+esc(winNice(e.t))+'</span>':evText(d,e)}</li>`).join('')}</ul></div>`)}
   }
   const mstart=`${mview}-01`,mend=`${mview}-${String(n).padStart(2,'0')}`;
   const pers=PER.filter(x=>(!x.start||x.start<=mend)&&(!x.end||x.end>=mstart));
@@ -868,6 +929,24 @@ const setView=v=>{
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   document.getElementById('days').hidden=v!=='list';document.getElementById('month').hidden=v!=='month';
   if(v==='month')drawMonth();
+};
+// ---- the next two weeks at a glance ----
+const SKIP=/masa begins|sun enters|up to|naksatra/;
+const drawSoon=()=>{
+  const el=document.getElementById('soon'),today=ymd(new Date()),end=addDays(today,13);
+  const rows=[];
+  days.filter(d=>d.d>=today&&d.d<=end).forEach(d=>{
+    const it=[];
+    if(isFast(d)){const u=fastUntil(d);it.push(`<li class="fast">${esc(tx(fastTitle(d)))}${d.e.some(e=>e.k==='fast')?' · fast':''}${u?` <span class="nw">· ${esc(u.short)}</span>`:''}</li>`)}
+    d.e.forEach(e=>{
+      if(e.k==='fest'&&!SKIP.test(L.fold(e.t)))it.push(`<li class="fest">${esc(tx(e.t.split(/ ~ | — /)[0]))}</li>`);
+      if(e.k==='note'&&(ecl(d,e)||{}).seen)it.push(`<li class="fest"><span class="ecl-on">${esc(e.t.split(',')[0])} · ${esc(ecl(d,e).short)}</span></li>`);
+    });
+    if(!it.length)return;
+    const dt=pd(d.d),rel=d.d===today?'Today':d.d===addDays(today,1)?'Tomorrow':WD[dt.getDay()].slice(0,3)+' '+dt.getDate();
+    rows.push(`<div class="sn${isFast(d)?' f':''}" data-d="${d.d}" role="button" tabindex="0" aria-label="${esc(nice(d.d))}, details"><span class="sd">${rel}</span><ul>${it.join('')}</ul></div>`);
+  });
+  el.innerHTML=days.length?`<div class="soon"><h2 class="cap">Next two weeks <span>to ${esc(fmtD(end))}</span></h2>${rows.join('')||'<p class="empty">No fasts or festivals in the next two weeks.</p>'}</div>`:'';
 };
 const draw=()=>{
   paint();
@@ -900,16 +979,17 @@ const draw=()=>{
       <div><div class="cap lbl">Next fast · ${away}</div>
       <h2>${esc(fastTitle(nf))}</h2>
       <div class="when">${esc(nice(nf.d))}</div>
-      ${x?`<div class="xt">${esc(tx(x.t.split(/ — /).slice(1).join(' — ')||x.t))}${tillMoon(nf)&&moonrise(nf).rise?` · moonrise ${esc(moonrise(nf).rise)}`:''}</div>`:''}
+      ${x?`<div class="xt">${esc(tx(x.t.split(/ — /).slice(1).join(' — ')||x.t))}${fastUntil(nf)?` · ${esc(fastUntil(nf).short)}`:''}</div>`:''}
       ${nf.parana?`<div class="par"><span>Break fast ${esc(short(nf.parana.d))}, <b>${esc(winNice(nf.parana.w))}</b></span></div>`:''}</div>
     </div>
-    <div class="acts"><a class="btn" href="${esc(fastLink(nf))}" aria-label="Add the fast to Google Calendar">Add to calendar</a>${nf.parana?`<a class="btn lt" href="${esc(parLink(nf))}" aria-label="Add a pāraṇa reminder to Google Calendar">Pāraṇa reminder</a>`:''}<button type="button" class="btn lt" id="hero-guide">What to eat</button></div>`;
+    <div class="acts"><a class="btn" href="${esc(fastLink(nf))}" aria-label="Add the fast to Google Calendar">Add fast</a>${nf.parana?`<a class="btn lt" href="${esc(parLink(nf))}" aria-label="Add a pāraṇa reminder to Google Calendar">Add pāraṇa</a>`:''}<button type="button" class="btn lt" id="hero-guide">What to eat</button></div>`;
     document.getElementById('hero-guide').addEventListener('click',()=>openGuide());
   }else{
     delete hero.dataset.d;hero.removeAttribute('role');
     hero.innerHTML=`<div class="cap lbl">Next fast</div><h2>Dates needed</h2><div class="xt">${last?`The saved dates end on ${esc(niceY(last))}. `:''}Tap Refresh while online to get the newest calendar.</div>`;
   }
   drawPeriods();
+  drawSoon();
   // status
   const f=meta.fetched?new Date(meta.fetched):null;
   const st=document.getElementById('status');
@@ -930,8 +1010,8 @@ const draw=()=>{
     html+=`<div class="day${isf?' isfast':''}${d.d===today?' istoday':''}" data-d="${d.d}" role="button" tabindex="0" aria-label="${esc(nice(d.d))}, details">
       <div class="date"><span>${WD[dt.getDay()].slice(0,3)}</span><b>${dt.getDate()}</b></div>
       <div><div class="tithi${tnum(d.t)===15?' pm':''}">${moonSVG(d,13)}${esc(d.t)} · ${d.p==='G'?'Gaura':'Kṛṣṇa'}${tnum(d.t)===15?' · '+(d.p==='G'?'full moon':'new moon'):''}${d.d===today?' · today':''}</div>
-      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · ':e.k==='brk'?'Break fast ':''}${e.k==='brk'?`<span class="nw">${esc(winNice(e.t))}</span>`:esc(e.k==='fast'?e.t+' Ekādaśī':tx(e.t))}</li>`).join('')}</ul>
-      ${tillMoon(d)&&moonrise(d).rise?`<div class="more">Moonrise in Hilo ${esc(moonrise(d).rise)}</div>`:''}
+      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · ':e.k==='brk'?'Break fast ':''}${e.k==='brk'?`<span class="nw">${esc(winNice(e.t))}</span>`:e.k==='fast'?esc(e.t+' Ekādaśī'):evText(d,e)}</li>`).join('')}</ul>
+      ${fastUntil(d)?`<div class="more">${fastUntil(d).long.replace(/<\/?b>/g,'')}</div>`:''}
       </div></div>`;
   });
   document.getElementById('days').innerHTML=html||'<p class="empty">Nothing ahead in the saved dates. Tap Refresh while online.</p>';
@@ -943,6 +1023,7 @@ const use=data=>{
   if(!data||!Array.isArray(data.days)||!data.days.length)return false;
   meta=data;days=data.days;
   findPeriods();
+  window.HiloToday=()=>days.find(d=>d.d===ymd(new Date()));
   days.forEach((d,i)=>{if(isFast(d)){const n=days.slice(i+1,i+5).find(x=>x.e.some(e=>e.k==='brk'));if(n)d.parana={d:n.d,w:n.e.find(e=>e.k==='brk').t}}});
   draw();return true;
 };
@@ -987,13 +1068,13 @@ const openDay=(ds,push=true)=>{
     <div><dt>Moonset</dt><dd>${esc(mr.set||'none this day')}</dd></div>
     ${elong(d)!==null?`<div style="grid-column:1/-1;display:flex;align-items:center;gap:10px">${moonSVG(d,30)}<div><dt>Moon</dt><dd>${esc(moonWords(d))}</dd></div></div>`:''}
   </dl>
-  ${isf?`<div class="fastbox"><strong>${esc(tx(fastTitle(d)))}</strong>${tillMoon(d)&&mr.rise?`<div>Fast until moonrise in Hilo, <b>${esc(mr.rise)}</b></div>`:''}
+  ${isf?`<div class="fastbox"><strong>${esc(tx(fastTitle(d)))}</strong>${fastUntil(d)?`<div>${fastUntil(d).long}</div>`:''}
     ${d.parana?`<div>Break fast ${esc(nice(d.parana.d))}, <b>${esc(winNice(d.parana.w))}</b> HST</div>`:''}
     <a class="btn" href="${esc(fastLink(d))}">Add fast to Google Calendar</a>${d.parana?`<a class="btn lt" href="${esc(parLink(d))}">Add pāraṇa reminder</a>`:''}
     <div><button type="button" class="lk" data-guide>What to eat and avoid · how to break the fast</button></div></div>`:''}
   ${brk?`<div class="fastbox brkbox"><strong>Break fast ${esc(winNice(brk.t))} HST</strong>${prevFast?`<div>After ${esc(tx(fastTitle(prevFast)))} on ${esc(nice(prevFast.d))}</div>`:''}
     <div><button type="button" class="lk" data-guide>How to break the fast</button></div></div>`:''}
-  ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li class="${e.k==='xfast'?'fast':e.k}"><div>${esc(tx(e.t))}</div>${e.x?`<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)">${e.x.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${e.u?`<a href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
+  ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li class="${e.k==='xfast'?'fast':e.k}"><div>${evText(d,e)}</div>${(()=>{const v=ecl(d,e);return v?`<p class="eclv">${v.long}</p>${v.seen?`<p class="eclv">During an eclipse devotees don't sleep, eat, drink, bathe or use the bathroom; they stay indoors, don't look at the eclipse, and chant the holy name. <a href="${RULES}">More on purebhakti.com</a></p>`:''}`:''})()}${e.x?`<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)">${e.x.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${e.u?`<a href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
   ${(()=>{const v=PER.filter(x=>inPer(x,d.d));return v.length?`<h3>Vows and periods</h3><div class="pers inl">${v.map(x=>`<button type="button" class="per" data-per="${x.p.key}" data-start="${x.start||''}"><b>${esc(x.p.title)}</b><span class="pl">${esc(perLine(x,d.d))}</span></button>`).join('')}</div>`:''})()}
   ${d.h?`<h3>Readings for this tithi</h3><a class="lk" href="${esc(d.h)}">Tithi hari-kathā on purebhakti.com</a>`:''}
   ${d.e.some(e=>e.u)||d.h?'<p class="more">Readings open on purebhakti.com and need internet.</p>':''}`;
@@ -1026,7 +1107,7 @@ const opener=e=>{
   if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
   e.preventDefault();openDay(el.dataset.d);
 };
-for(const id of ['days','hero','today','month']){const el=document.getElementById(id);el.addEventListener('click',opener);el.addEventListener('keydown',opener)}
+for(const id of ['days','hero','today','month','soon']){const el=document.getElementById(id);el.addEventListener('click',opener);el.addEventListener('keydown',opener)}
 
 // ---- choose the look ----
 const dlg=document.getElementById('lookdlg');

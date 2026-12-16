@@ -189,13 +189,20 @@ function showList() {
     if (!hits) html = '<p class="sb-msg">No songs match that search.</p>';
     html += `<p class="sb-count">${hits} of ${book.songs.length}</p>`;
   } else {
-    html = `<div class="sb-abouts"><a class="sb-about" href="#about-0">About the book · pronunciation</a><a class="sb-about" href="#about-1">How to perform kīrtana</a></div>
+    const rec = store.get('recent', []).filter(id => book.songs[id]).slice(0, 6);
+    html = `<div id="sb-today"></div>${rec.length ? `<h3 class="sb-hl">Recently opened</h3><div class="sb-recent">${rec.map(id => `<a href="#song-${id}">${esc(book.songs[id].title)}</a>`).join('')}</div>` : ''}<div class="sb-abouts"><a class="sb-about" href="#about-0">About the book · pronunciation</a><a class="sb-about" href="#about-1">How to perform kīrtana</a></div>
       <div class="pts">${book.parts.map(partHTML).join('')}</div>`;
   }
   out.innerHTML = tools() + html + credit();
   bindTools();
   out.querySelectorAll('.sb-row').forEach(a => a.addEventListener('click', () => { listScroll = scrollY; fromList = false; }));
   out.querySelectorAll('.pt').forEach(bindPart);
+  // songs for today's festivals and appearance days, from the calendar
+  const td = !q && window.HiloToday && window.HiloToday();
+  if (td) related(td).then(r => {
+    const box = $('sb-today'); if (!box || !r.length) return;
+    box.innerHTML = `<h3 class="sb-hl">For today</h3>${r.slice(0, 5).map(x => `<a class="sb-row sb-td" href="#song-${x.id}"><span class="sb-t">${esc(x.title)}</span><span class="sb-m">${esc(x.why)}</span></a>`).join('')}`;
+  }).catch(() => {});
   requestAnimationFrame(() => scrollTo(0, listScroll));
 }
 // open or close a part; it is redrawn in place
@@ -291,6 +298,7 @@ function showAbout(i) {
 // ---------- one song ----------
 function showSong(s) {
   store.set('lastView', '#song-' + s.id);
+  store.set('recent', [s.id, ...store.get('recent', []).filter(i => i !== s.id)].slice(0, 6));
   views.songs.classList.add('reading');
   const out = $('songs-body');
   const pos = list.indexOf(s.id);

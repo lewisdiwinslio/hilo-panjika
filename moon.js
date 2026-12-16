@@ -67,7 +67,53 @@
   const HILO = { lat: 19.7297, lng: -155.09 };
   const midnight = ymd => { const [y, m, d] = ymd.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, 10)); };
   const fmt = date => { if (!date) return null; const t = new Date(date.valueOf() - 10 * 36e5); let h = t.getUTCHours(); const m = String(t.getUTCMinutes()).padStart(2, '0'); const ap = h >= 12 ? 'pm' : 'am'; h = h % 12 || 12; return `${h}:${m} ${ap}`; };
+  // ---- eclipses seen from Hilo ----
+  // The sun, from Meeus ch. 25 (low accuracy, about 0.01°).
+  const sun = date => {
+    const d = date.valueOf() / DAY - 0.5 + J1970 - J2000, T = d / 36525;
+    const L0 = 280.46646 + 36000.76983 * T, M = RAD * (357.52911 + 35999.05029 * T), e = 0.016708634 - 0.000042037 * T;
+    const C = (1.914602 - 0.004817 * T) * sin(M) + (0.019993 - 0.000101 * T) * sin(2 * M) + 0.000289 * sin(3 * M);
+    const om = RAD * (125.04 - 1934.136 * T), lam = RAD * (L0 + C - 0.00569 - 0.00478 * sin(om)), eps = OBL + RAD * 0.00256 * cos(om);
+    const v = M + RAD * C, R = 1.000001018 * (1 - e * e) / (1 + e * cos(v));
+    return { ra: Math.atan2(cos(eps) * sin(lam), cos(lam)), dec: Math.asin(sin(eps) * sin(lam)), R, gmst: RAD * norm(280.46061837 + 360.98564736629 * d) };
+  };
+  const alt = (ra, dec, gmst, lat, lng) => { const phi = RAD * lat, H = gmst + RAD * lng - ra; return Math.asin(sin(phi) * sin(dec) + cos(phi) * cos(dec) * cos(H)); };
+  // the moon as seen from a place on the earth's surface (Meeus ch. 40)
+  // positions use Terrestrial Time, about 69 s ahead of clock time (ΔT); the earth's turning uses clock time
+  const DT = 69e3, tt = date => new Date(date.valueOf() + DT);
+  const topoMoon = (date, lat, lng) => {
+    const m = { ...moon(tt(date)), gmst: moon(date).gmst }, u = Math.atan(0.99664719 * Math.tan(RAD * lat)), rs = 0.99664719 * sin(u), rc = cos(u);
+    const sp = 6378.14 / m.dist, H = m.gmst + RAD * lng - m.ra;
+    const da = Math.atan2(-rc * sp * sin(H), cos(m.dec) - rc * sp * cos(H));
+    const dec = Math.atan2((sin(m.dec) - rs * sp) * cos(da), cos(m.dec) - rc * sp * cos(H));
+    const h = alt(m.ra + da, dec, m.gmst, lat, lng);
+    return { ra: m.ra + da, dec, sd: Math.asin(1737.4 / m.dist) * (1 + sin(h) * sp), h };
+  };
+  const sep = (a, b) => Math.acos(Math.min(1, sin(a.dec) * sin(b.dec) + cos(a.dec) * cos(b.dec) * cos(a.ra - b.ra)));
+  // Minute by minute between two times: is the sun partly covered by the moon, with the sun up (solar)?
+  // Is the moon above the horizon (lunar)? Gives the first and last such minute, and the deepest cover for a solar eclipse.
+  const solar = (t0, t1, lat, lng) => {
+    let first = null, last = null, best = 0, bestAt = null;
+    for (let t = t0; t <= t1; t += 60000) {
+      const d = new Date(t), S = { ...sun(tt(d)), gmst: sun(d).gmst }, sh = alt(S.ra, S.dec, S.gmst, lat, lng);
+      if (sh < -RAD * 0.833) continue;
+      const M = topoMoon(d, lat, lng), sdS = RAD * 0.26666 / S.R, gap = sdS + M.sd - sep(S, M);
+      if (gap > 0) { first = first || d; last = d; const f = Math.min(1, gap / (2 * sdS)); if (f > best) { best = f; bestAt = d; } }
+    }
+    return { first, last, mag: best, max: bestAt };
+  };
+  const lunar = (t0, t1, lat, lng) => {
+    let first = null, last = null;
+    for (let t = t0; t <= t1; t += 60000) { const d = new Date(t); if (above(d, lat, lng) > 0) { first = first || d; last = d; } }
+    return { first, last };
+  };
+
   window.Moon = {
+    // solar(start, end) / lunar(start, end), Dates → { first, last, … } as seen from Hilo, with times as '5:58 pm'
+    eclipse: (kind, t0, t1) => {
+      const r = kind === 'solar' ? solar(t0.valueOf(), t1.valueOf(), HILO.lat, HILO.lng) : lunar(t0.valueOf(), t1.valueOf(), HILO.lat, HILO.lng);
+      return { seen: !!r.first, from: fmt(r.first), to: fmt(r.last), max: fmt(r.max), mag: r.mag };
+    },
     // { rise: '6:12 pm', set: '5:46 am' } for 'YYYY-MM-DD' in Hilo; either can be null, as the moon doesn't rise or set every calendar day
     hilo: ymd => { const r = times(midnight(ymd), HILO.lat, HILO.lng); return { rise: fmt(r.rise), set: fmt(r.set) }; },
   };
