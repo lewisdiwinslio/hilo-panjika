@@ -12,7 +12,7 @@ Writes discourses.json ([{url, title, year, date, html}]) and rays-*.pdf with ra
 import html, json, os, re, sys, time, urllib.request
 
 BASE = 'https://www.purebhakti.com'
-UA = 'hilo-panjika study app (github.com/lewisdiwinslio/hilo-panjika); used with permission of Gauḍīya Vedānta Publications'
+UA = 'hilo-panjika study app (github.com/lewisdiwinslio/hilo-panjika); used with permission of Gaudiya Vedanta Publications'   # headers are ASCII
 
 
 def fetch(url, binary=False):
