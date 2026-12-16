@@ -1,0 +1,14 @@
+{
+  "_about": "Public-domain (CC0) paintings from the Cleveland Museum of Art open access collection. crop = [left, top, right, bottom] as fractions of the museum's print image, trimming the old mount so the app can draw its own frame.",
+  "paintings": [
+    {"id": "1989.339", "crop": [0.028, 0.038, 0.969, 0.959]},
+    {"id": "1971.80",  "crop": [0.047, 0.029, 0.965, 0.971]},
+    {"id": "2003.154", "crop": [0.01, 0.01, 0.99, 0.99]},
+    {"id": "2013.352", "crop": [0.069, 0.067, 0.931, 0.928]},
+    {"id": "1988.120", "crop": [0.12, 0.081, 0.888, 0.917]},
+    {"id": "2001.45",  "crop": [0.075, 0.051, 0.927, 0.944]},
+    {"id": "1971.301", "crop": [0.011, 0.01, 0.998, 0.991]},
+    {"id": "2018.157", "crop": [0.169, 0.123, 0.833, 0.882]},
+    {"id": "1988.70",  "crop": [0.142, 0.105, 0.849, 0.884]}
+  ]
+}
