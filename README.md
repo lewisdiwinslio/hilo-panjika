@@ -65,3 +65,13 @@ The moon on each day is drawn from its tithi: each tithi is 12° of the moon's j
 `moon.js` works out moonrise and moonset for Hilo on the phone (Meeus lunar theory, SunCalc-style stepping). It matched
 timeanddate.com's Hilo table for March 2027 to the minute. Days whose fast ends at moonrise (Gaura Pūrṇimā) show the time,
 and every day's details show moonrise and moonset.
+
+### Artwork from the book
+`scripts/extract-art.py` (run by `build-songbook.sh`; needs `pip install pymupdf`) takes the book's 19 line drawings and
+the 8 photographs of the guru-varga into `images/book/`. Each drawing is placed with the song it sits beside in the
+book and credited to its artist as on the book's copyright page; the drawings and photographs are used with the
+artists' and owners' permission. The photographs make the reading "Our guru-varga" and also appear on those
+ācāryas' appearance and disappearance days in the calendar.
+
+### Gestures
+Swipe sideways on a song for the next or previous song, and in a day's details for the next or previous day.

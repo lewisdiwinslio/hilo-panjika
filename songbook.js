@@ -19,7 +19,8 @@ const store = {
 const fold = s => plain(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/ĵ/g, 'j').replace(/ŵ/g, 'w').replace(/[’'‘“”]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EASE = 'cubic-bezier(.2,.7,.3,1)';
+// motion: unhurried and smooth (an ease-out curve); everything here moves only transform and opacity
+const EASE = 'cubic-bezier(.22,.61,.36,1)', MOVE = 380, OPEN = 420;
 const pageText = p => p > 0 ? p : 'xxxix';
 // paintings for parts of the book (see window.LOOKS in index.html)
 const artFor = (part, cls = 'sg-art') => {
@@ -107,7 +108,7 @@ const route = async () => {
   const switching = views.songs.hidden === inSongs;
   views.cal.hidden = inSongs; views.songs.hidden = !inSongs;
   // switching tabs: the new page fades in
-  if (switching && !RM()) (inSongs ? views.songs : views.cal).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
+  if (switching && !RM()) (inSongs ? views.songs : views.cal).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
   tabs.forEach(a => a.setAttribute('aria-current', (a.dataset.v === 'songs') === inSongs ? 'page' : 'false'));
   document.title = inSongs ? 'Gīti-guccha · Hilo Pañjikā' : 'Hilo Pañjikā';
   if (!inSongs) { wake(false); stopPartWatch(); return; }
@@ -296,8 +297,9 @@ function showList(typing = false) {
   }).catch(() => {});
   if (!(typing && scrollY === listScroll)) requestAnimationFrame(() => scrollTo(0, listScroll));
 }
-// open or close a part. Only one part is open at a time; the part's list slides open or shut,
-// so it's clear what changed. The tapped heading stays where it was on screen.
+// open or close a part. Only one part is open at a time. Nothing animates height (that redraws the whole list
+// every frame and stutters on a phone): rows fade, and the parts below glide to their new places (FLIP),
+// while the tapped heading stays exactly where it was on screen.
 let partBusy = false;
 function fillPart(sec, k) {
   const tmp = document.createElement('div'); tmp.innerHTML = partHTML(book.parts[k], k);
@@ -311,54 +313,61 @@ function fillPart(sec, k) {
   body.querySelectorAll('.sb-row').forEach(a => a.addEventListener('click', () => { listScroll = scrollY; fromList = false; }));
   return body;
 }
+const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+// run change(), then slide every part heading that was on screen from its old place to its new one
+function glide(change) {
+  const secs = [...document.querySelectorAll('.pts > .pt')].filter(onScreen);
+  const was = new Map(secs.map(s => [s, s.getBoundingClientRect().top]));
+  change();
+  if (RM()) return [];
+  const out = [];
+  for (const [s, y] of was) {
+    const dy = y - s.getBoundingClientRect().top;
+    if (Math.abs(dy) > 1 && Math.abs(dy) < innerHeight * 1.5)
+      out.push(s.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: MOVE, easing: EASE }));
+  }
+  return out;
+}
+const fadeRows = body => RM() || !onScreen(body) ? Promise.resolve()
+  : body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
 function bindPart(sec) {
   if (sec.dataset.bound) return; sec.dataset.bound = '1';
   const btn = sec.querySelector('.pt-h');
-  btn.addEventListener('click', () => {
+  btn.addEventListener('click', async () => {
     if (partBusy) return;
-    const i = +sec.dataset.part, wasOpen = open.has(i);
-    const th = ($('sb-tools') || { offsetHeight: 0 }).offsetHeight;
-    const pinned = wasOpen && sec.getBoundingClientRect().top < th;   // closing from inside a part scrolled under the search bar
-    const before = sec.getBoundingClientRect().top;   // the section's own top (its heading can be stuck under the search bar)
-    const others = wasOpen ? [] : [...open].filter(k => k !== i).map(k => [k, document.querySelector(`.pt[data-part="${k}"]`)]).filter(x => x[1]);
-    wasOpen ? open.delete(i) : (open.clear(), open.add(i));
-    saveOpen();
-    const f = $('sb-fold'); if (f) f.hidden = !open.size;
-    const still = !RM();
-    // keep the tapped heading in place while things above it change size
-    const hold = () => { const top = sec.getBoundingClientRect().top, want = pinned ? th : Math.max(before, th); if (Math.abs(top - want) > 0.5) scrollTo(0, scrollY + top - want); };
-    const shut = (el, k, done) => {
-      const body = el.querySelector('.pt-b'), h = body.offsetHeight;
-      if (!still || !h || pinned) { fillPart(el, k); done && done(); return; }
-      el.classList.remove('open'); el.querySelector('.pt-h').setAttribute('aria-expanded', 'false');
-      const a = body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: Math.min(320, 200 + h / 40), easing: EASE });
-      a.onfinish = () => { fillPart(el, k); done && done(); };
-      return a;
-    };
-    if (wasOpen) {
-      partBusy = true;
-      shut(sec, i, () => { partBusy = false; if (pinned) scrollTo(0, sec.getBoundingClientRect().top + scrollY - th); });
-      return;
-    }
-    // open the tapped part and close the other one at the same time
     partBusy = true;
-    const body = fillPart(sec, i);
-    let anims = [];
-    others.forEach(([k, el]) => { const a = shut(el, k); if (a) anims.push(a); });
-    if (still) {
-        // only the part of the list that fits on screen needs to visibly unfold
-      anims.push(body.animate([{ clipPath: 'inset(0 0 100% 0)', opacity: 0, transform: 'translateY(-6px)' }, { clipPath: 'inset(0 0 0 0)', opacity: 1, transform: 'none' }], { duration: 280, easing: EASE }));
-    }
-    hold();
-    if (!anims.length) { partBusy = false; return; }
-    let raf = 0; const tick = () => { hold(); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
-    Promise.all(anims.map(a => a.finished.catch(() => {}))).then(() => { cancelAnimationFrame(raf); hold(); partBusy = false; });
+    try {
+      const i = +sec.dataset.part, wasOpen = open.has(i);
+      const th = ($('sb-tools') || { offsetHeight: 0 }).offsetHeight;
+      const pinned = wasOpen && sec.getBoundingClientRect().top < th;   // closing from inside a part scrolled under the search bar
+      const before = sec.getBoundingClientRect().top;
+      const keep = () => { const want = pinned ? th : Math.max(before, th), top = sec.getBoundingClientRect().top; if (Math.abs(top - want) > .5) scrollTo(0, scrollY + top - want); };
+      const others = wasOpen ? [] : [...open].filter(k => k !== i).map(k => [k, document.querySelector(`.pt[data-part="${k}"]`)]).filter(x => x[1]);
+      wasOpen ? open.delete(i) : (open.clear(), open.add(i));
+      saveOpen();
+      const f = $('sb-fold'); if (f) f.hidden = !open.size;
+      if (wasOpen) {
+        if (pinned) { fillPart(sec, i); keep(); return; }
+        sec.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');   // the chevron turns while the rows fade
+        await fadeRows(sec.querySelector('.pt-b'));
+        await Promise.all(glide(() => { fillPart(sec, i); keep(); }).map(a => a.finished.catch(() => {})));
+        return;
+      }
+      // the part that was open fades its rows first (if they're on screen), then everything settles together
+      others.forEach(([, el]) => { el.classList.remove('open'); el.querySelector('.pt-h').setAttribute('aria-expanded', 'false'); });
+      sec.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
+      await Promise.all(others.map(([, el]) => fadeRows(el.querySelector('.pt-b'))));
+      let body;
+      const moves = glide(() => { others.forEach(([k, el]) => fillPart(el, k)); body = fillPart(sec, i); keep(); });
+      if (!RM()) moves.push(body.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: OPEN, easing: EASE }));
+      await Promise.all(moves.map(a => a.finished.catch(() => {})));
+    } finally { partBusy = false; }
   });
 }
 
 const IDX = b => `${b.letter ? `<h3 class="ab-letter">${esc(b.letter)}</h3>` : ''}<ul class="ab-idx">${b.idx.map(e => `<li><a href="#song-${e.id}"><span>${verse(e.t)}</span><small>${e.p}</small></a></li>`).join('')}</ul>`;
 const METER = 5;   // the Verse Meter Guide among the readings
-const SHORT = ['About the book', 'Performing kīrtana', 'Upadeśāvalī · Keśava Gosvāmī', 'Upadeśāvalī · Prabhupāda', 'Pronunciation', 'Verse meters', 'Bhaktivinoda’s songs', 'Songs index'];
+const SHORT = ['About the book', 'Performing kīrtana', 'Upadeśāvalī · Keśava Gosvāmī', 'Upadeśāvalī · Prabhupāda', 'Pronunciation', 'Verse meters', 'Bhaktivinoda’s songs', 'Songs index', 'Our guru-varga'];
 // ---------- my kīrtana list ----------
 const shareURL = ids => location.origin + location.pathname + '#list-' + ids.join('-');
 function showMyList() {
@@ -426,7 +435,7 @@ function showAbout(i, anchor) {
       : b.songs ? `<ul class="ab-songs">${b.songs.map(t => { const id = findSong(t); return `<li>${id >= 0 ? `<a href="#song-${id}">${rich(t)}</a>` : rich(t)}</li>`; }).join('')}</ul>`
       : b.lines ? `<p class="ab-lines"${b.id ? ` id="m-${b.id}"` : ''}>${b.lines.map(rich).join('<br>')}</p>`
       : b.cite ? `<p class="ab-cite">— ${rich(b.cite)}</p>`
-      : b.sign ? `<p class="ab-sign">${b.sign.map(rich).join('<br>')}</p>` : b.sep ? '<hr>' : '').join('')}
+      : b.sign ? `<p class="ab-sign">${b.sign.map(rich).join('<br>')}</p>` : b.sep ? '<hr>' : b.img ? `<figure class="ab-photo"><img src="images/book/${b.img}" alt="${esc(b.cap)}" width="${b.pw}" height="${b.ph}" loading="lazy" decoding="async"><figcaption>${esc(b.cap)}${b.credit ? `<small>${esc(b.credit)}</small>` : ''}</figcaption></figure>` : '').join('')}
     </article>
     <nav class="sg-nav">${book.front[i - 1] ? `<a href="#about-${i - 1}"><small>Previous</small>${esc(book.front[i - 1].title)}</a>` : '<a href="#songs"><small>Back to</small>All songs</a>'}
       ${book.front[i + 1] ? `<a class="nx" href="#about-${i + 1}"><small>Next</small>${esc(book.front[i + 1].title)}</a>` : `<a class="nx" href="#songs"><small>Next</small>All songs</a>`}</nav>` + credit();
@@ -437,8 +446,10 @@ function showAbout(i, anchor) {
 }
 
 // ---------- one song ----------
+// a line drawing from the book: the lines are a mask, printed in the look's ink colour
+const drawing = a => `<figure class="bk-art"><div class="bk-m" role="img" aria-label="Line drawing from the book" style="--m:url('images/book/${a.f}');aspect-ratio:${a.w}/${a.h};width:min(100%,${Math.round(a.w * 0.9)}px)"></div>${a.by ? `<figcaption>Drawing by ${esc(a.by)} · used with permission</figcaption>` : ''}</figure>`;
 let lastShown = null;   // the song on screen before this one, to slide Next/Previous the right way
-const enter = (el, dx = 0) => { if (el && !RM()) el.animate([{ opacity: 0, transform: dx ? `translateX(${dx}px)` : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE }); };
+const enter = (el, dx = 0) => { if (el && !RM()) el.animate([{ opacity: 0, transform: dx ? `translateX(${dx}px)` : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: EASE }); };
 function showSong(s) {
   store.set('lastView', '#song-' + s.id);
   store.set('recent', [s.id, ...store.get('recent', []).filter(i => i !== s.id)].slice(0, 6));
@@ -469,7 +480,7 @@ function showSong(s) {
       ${s.meter ? `<p class="sg-meter">Meter: ${s.meter.map(m => `<a href="#about-${METER}-${m.a}">${esc(m.n)}</a>${m.v ? ` (${esc(m.v)})` : ` <span>· ${esc(m.d)}</span>`}`).join('; ')}</p>` : ''}
       <div class="orn" aria-hidden="true">${LOTUS}</div>
       </header>
-      ${s.blocks.map(b => `<section class="sg-b">
+      ${s.blocks.map((b, k) => (s.art || []).filter(a => a.at === k).map(drawing).join('') + `<section class="sg-b">
         ${b.h ? `<h3 class="sg-hd">${rich(b.h)}</h3>` : ''}
         ${b.pre ? b.pre.map(n => `<p class="sg-note sg-pre">${rich(n)}</p>`).join('') : ''}
         ${b.v ? `<div class="sg-v">${b.v.map((l, i) => `<div${l.startsWith('\t') ? ' class="in"' : ''}>${verse(l.replace(/^\t/, ''))}${b.n && i === b.v.length - 1 ? ` <span class="sg-n">(${esc(b.n)})</span>` : ''}</div>`).join('')}</div>` : ''}
@@ -477,6 +488,7 @@ function showSong(s) {
         ${b.tr ? `<p class="sg-tr"${showTr ? '' : ' hidden'}>${rich(b.tr)}</p>` : ''}
         ${b.notes ? b.notes.map(n => `<p class="sg-note">${rich(n)}</p>`).join('') : ''}
       </section>`).join('')}
+    ${(s.art || []).filter(a => a.at >= s.blocks.length).map(drawing).join('')}
     </article>
     <nav class="sg-nav">
       ${prev ? `<a href="#song-${prev.id}"><small>Previous${inList ? ' in my list' : ''}</small>${esc(prev.title)}</a>` : '<span></span>'}
@@ -495,6 +507,7 @@ function showSong(s) {
     if (k >= 0) list.splice(k, 1); else list.push(s.id);
     saveList();
     const on = list.includes(s.id);
+    try { navigator.vibrate && navigator.vibrate(on ? 18 : 10); } catch (e) {}
     const b = $('sg-save');
     b.setAttribute('aria-pressed', on);
     b.setAttribute('aria-label', on ? 'In my list (tap to remove)' : 'Add to my list');
@@ -554,6 +567,13 @@ function related(day) {
     return [...found].map(([id, why]) => ({ id, title: book.songs[id].title, by: book.songs[id].by[0] || '', why }));
   });
 }
+// on a song, swipe sideways for the next or previous song (as the Next and Previous buttons at the bottom)
+if (window.swipe) window.swipe(views.songs, () => /^#song-/.test(location.hash) ? $('songs-body').querySelector('.sg') : null, k => {
+  if (!/^#song-/.test(location.hash)) return false;
+  const a = $('songs-body').querySelector(k > 0 ? '.sg-nav a.nx' : '.sg-nav a:not(.nx)');
+  if (!a || !/^#song-/.test(a.getAttribute('href'))) return false;
+  go(a.getAttribute('href'));
+});
 window.Songbook = { related };
 
 route();
