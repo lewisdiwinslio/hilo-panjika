@@ -227,7 +227,7 @@ function showList() {
     html += `<p class="sb-count">${hits} of ${book.songs.length}</p>`;
   } else {
     const rec = store.get('recent', []).filter(id => book.songs[id]).slice(0, 6);
-    html = `<div id="sb-today"></div>${rec.length ? `<h3 class="sb-hl">Recently opened</h3><div class="sb-recent">${rec.map(id => `<a href="#song-${id}">${esc(book.songs[id].title)}</a>`).join('')}</div>` : ''}<div class="sb-abouts">${book.front.map((f, i) => `<a class="sb-about" href="#about-${i}">${esc(SHORT[i] || f.title)}</a>`).join('')}</div>
+    html = `<div id="sb-today"></div>${rec.length ? `<h3 class="sb-hl">Recently opened</h3><div class="sb-recent">${rec.map(id => `<a href="#song-${id}">${esc(book.songs[id].title)}</a>`).join('')}</div>` : ''}<h3 class="sb-hl">From the book</h3><div class="sb-abouts">${book.front.map((f, i) => `<a class="sb-about" href="#about-${i}">${esc(SHORT[i] || f.title)}</a>`).join('')}</div>
       <div class="pts">${book.parts.map(partHTML).join('')}</div>`;
   }
   out.innerHTML = tools() + html + credit();
@@ -328,6 +328,7 @@ function showAbout(i) {
     <article class="sg ab" style="--fs:${size}"><p class="sg-where">${esc(f.where || 'From the front of the book')}</p><h2>${esc(f.title)}</h2>
     ${f.blocks.map(b => b.idx ? IDX(b) : b.h ? `<h3>${rich(b.h)}</h3>` : b.h3 ? `<h4>${rich(b.h3)}</h4>` : b.p ? `<p>${rich(b.p)}</p>` : b.note ? `<p class="ab-note">${rich(b.note)}</p>`
       : b.songs ? `<ul class="ab-songs">${b.songs.map(t => { const id = findSong(t); return `<li>${id >= 0 ? `<a href="#song-${id}">${rich(t)}</a>` : rich(t)}</li>`; }).join('')}</ul>`
+      : b.lines ? `<p class="ab-lines">${b.lines.map(rich).join('<br>')}</p>`
       : b.cite ? `<p class="ab-cite">— ${rich(b.cite)}</p>`
       : b.sign ? `<p class="ab-sign">${b.sign.map(rich).join('<br>')}</p>` : b.sep ? '<hr>' : '').join('')}
     </article>

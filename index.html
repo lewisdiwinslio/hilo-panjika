@@ -439,6 +439,7 @@ dialog.sheet{overflow-x:hidden}
 .mrow li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--c,var(--c-note))}
 .mrow .fast{font-weight:600}.mrow .brk{color:var(--brk-ink)}
 .mrow.past{opacity:.6}
+.mearlier{display:block;width:100%;margin:10px 0 2px;min-height:40px;border:1px dashed var(--line);background:none;color:var(--soft);font-size:13px;border-radius:12px}
 @media(hover:hover){.mc:not(.x):hover,.mrow:hover{background:var(--hl)}}
 </style>
 <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"><div class="in" id="sheet-body" tabindex="-1"></div></dialog>
@@ -621,6 +622,9 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 .sg-hd::after{content:"";display:block;width:60px;height:1px;background:var(--gold);opacity:.6;margin:8px auto 0}
 .ab h4{font:600 1em/1.3 var(--display);color:var(--label);margin:18px 0 6px}
 .ab .ab-note{font-size:.82em;color:var(--soft)}
+.ab .ab-lines{font-family:var(--serif);font-weight:600;line-height:1.6;margin:8px 0 12px 12px}
+.sb-abouts .sb-about{min-height:36px;padding:0 12px;font-size:13px}
+.sb-abouts{margin-top:4px}
 .ab-songs{margin:4px 0 14px;padding-left:18px;columns:2 150px;column-gap:18px;font-size:.9em}
 .ab-songs li{break-inside:avoid;margin:0 0 5px}
 .ab .ab-letter{margin:18px 0 4px;font:600 1.3em var(--display);color:var(--label);border-bottom:1px solid var(--line)}
@@ -968,10 +972,17 @@ const drawMonth=()=>{
     <div class="mgrid">${cells}</div>
     <div class="mleg" aria-hidden="true"><span><i class="fast"></i>Fast</span><span><i class="brk"></i>Break fast</span><span><i class="fest"></i>Festival</span><span><i class="vais"></i>Appearance · disappearance</span><span><i class="vl"></i>Vow period</span></div>
     ${pers.length?`<div class="pers">${pers.map(x=>`<button type="button" class="per" data-per="${x.p.key}" data-start="${x.start||''}"><b>${esc(x.p.title)}</b><span class="pl">${x.start&&x.end?`${fmtD(x.start)} – ${fmtD(x.end)}`:x.end?'Until '+fmtD(x.end):'From '+fmtD(x.start)}</span></button>`).join('')}</div>`:''}
-    <div class="mlist">${rows.join('')||'<p class="empty">Nothing to show this month with this filter.</p>'}</div>`;
+    <div class="mlist">${(()=>{
+      // in the current month, start the list at today; earlier days stay one tap away
+      const past=rows.filter(r=>r.includes('mrow past')),rest=rows.filter(r=>!r.includes('mrow past'));
+      if(!rows.length)return '<p class="empty">Nothing to show this month with this filter.</p>';
+      if(!past.length||!rest.length||mview!==today.slice(0,7))return rows.join('');
+      return `<button type="button" class="mearlier" id="m-earlier">Show ${past.length} earlier day${past.length>1?'s':''} this month</button><div id="m-past" hidden>${past.join('')}</div>${rest.join('')}`;
+    })()}</div>`;
   const go=k=>{const[yy,mm]=mview.split('-').map(Number),dd=new Date(yy,mm-1+k,1);mview=ymd(dd).slice(0,7);drawMonth()};
   document.getElementById('m-prev').addEventListener('click',()=>go(-1));
   document.getElementById('m-next').addEventListener('click',()=>go(1));
+  const me=document.getElementById('m-earlier');if(me)me.addEventListener('click',()=>{document.getElementById('m-past').hidden=false;me.remove()});
   const mt=document.getElementById('m-today');if(mt)mt.addEventListener('click',()=>{mview=today.slice(0,7);drawMonth()});
   el.querySelectorAll('[data-per]').forEach(b=>b.addEventListener('click',()=>openPeriod(b.dataset.per,b.dataset.start)));
   el.go=go;

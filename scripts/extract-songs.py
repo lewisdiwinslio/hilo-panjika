@@ -56,7 +56,7 @@ def join(spans, italic=False):
     txt = ""
     prev = None
     for s in spans:
-        t = s["t"]
+        t = s["t"].replace("\u00a0", " ")      # the book often sets a no-break space next to italics
         if s.get("c") == GREY and t.strip() == "a":
             txt = txt.rstrip(" ") if prev is not None and s["x0"] - prev["x1"] < 3.5 else txt
             txt += "_a" + (" " if t.endswith(" ") else "")
@@ -64,7 +64,7 @@ def join(spans, italic=False):
             continue
         if italic and "Italic" in s["f"]:
             t = "<i>" + t.strip() + "</i>" + (" " if t.endswith(" ") else "")
-            if s["t"].startswith(" "):
+            if s["t"].replace("\u00a0", " ").startswith(" "):
                 t = " " + t
         if prev is not None and not txt.endswith(" ") and not t.startswith(" ") and s["x0"] - prev["x1"] > 1.6:
             txt += " "
@@ -314,6 +314,8 @@ for s in songs:
     s["title"] = re.sub(r"^[.\s]+", "", re.sub(r"\s+", " ", s["title"])).strip()
     for b in s["blocks"]:
         b["tr"] = para(b["tr"])
+        # a footnote number removed from a line can leave "senses ." — close the gap; and "( I" -> "(I"
+        b["tr"] = re.sub(r"(\S) +([.,;:!?])(?=\s|$|<)", r"\1\2", b["tr"]).replace("( ", "(")
         plain_ = [n for n in b["notes"] if not n.startswith(FOOT)]
         b["notes"] = ([para(plain_)] if plain_ else []) + [re.sub(r"\s+", " ", n[1:]).strip() for n in b["notes"] if n.startswith(FOOT)]
         if b.get("pre"):
