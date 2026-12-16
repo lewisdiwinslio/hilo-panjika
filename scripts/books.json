@@ -48,5 +48,19 @@
   {"id": "vbo-pop", "ext": "epub", "title": "The Path of Perfection, Vedabase Original", "url": "https://vedabase.cc/downloads/pop.epub"},
   {"id": "vbo-poy", "ext": "epub", "title": "The Perfection of Yoga, Vedabase Original", "url": "https://vedabase.cc/downloads/poy.epub"},
   {"id": "vbo-ttp", "ext": "epub", "title": "The Topmost Yoga System, Vedabase Original", "url": "https://vedabase.cc/downloads/ttp.epub"},
-  {"id": "vbo-bbd", "ext": "epub", "title": "Beyond Birth and Death, Vedabase Original", "url": "https://vedabase.cc/downloads/bbd.epub"}
+  {"id": "vbo-bbd", "ext": "epub", "title": "Beyond Birth and Death, Vedabase Original", "url": "https://vedabase.cc/downloads/bbd.epub"},
+  {"id": "scs-gita", "ext": "epub", "title": "Śrīmad Bhagavad-gītā: The Hidden Treasure of the Sweet Absolute (Śrīla B. R. Śrīdhara Mahārāja), Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Srimad_Bhagavad-gita.epub"},
+  {"id": "scs-bd", "ext": "epub", "title": "Bhāgavat Darśan (Śrīla B. S. Govinda Mahārāja), Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Bhagavat_Darshan.epub"},
+  {"id": "scs-bhagavat", "ext": "epub", "title": "The Bhāgavat (Śrīla Bhaktivinoda Ṭhākura), Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/The_Bhagavat.epub"},
+  {"id": "scs-gv", "ext": "epub", "title": "The Golden Volcano of Divine Love (Śrīla B. R. Śrīdhara Mahārāja), Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/The_Golden_Volcano_of_Divi.epub"},
+  {"id": "scs-cmlp", "ext": "epub", "title": "Śrī Chaitanya Mahāprabhu: His Life and Precepts (Śrīla Bhaktivinoda Ṭhākura), Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Sri_Chaitanya_Mahaprabhu_.epub"},
+  {"id": "scs-pj", "ext": "epub", "title": "Śrī Śrī Prapanna-jīvanāmṛtam (Śrīla B. R. Śrīdhara Mahārāja), Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Sri_Sri_Prapanna-jivanamri.epub"},
+  {"id": "scs-pds", "ext": "pdf", "title": "Śrī Śrī Premadhāma-deva-stotram (Śrīla B. R. Śrīdhara Mahārāja), Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/pdfs/Premadhama-deva-stotram.pdf"},
+  {"id": "scs-bs", "ext": "pdf", "title": "Brahma-saṁhitā: Quintessence of Reality the Beautiful (scans), Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/pdfs/BrahmaSamhita-Quintessence_scans.pdf"},
+  {"id": "scs-sar", "ext": "pdf", "title": "Śaraṇāgati (Śrīla Bhaktivinoda Ṭhākura), Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/pdfs/Saranagati-withRunningCorrections-120802.pdf"},
+  {"id": "scs-ndm", "ext": "pdf", "title": "Navadvīpa-dhāma-māhātmya and Navadvīpa-bhāva-taraṅga (Śrīla Bhaktivinoda Ṭhākura), Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/pdfs/NabadwipDhamMahatmya_and_SriNabadadwipBhavaTaranga-Web2015.pdf"},
+  {"id": "scs-search", "ext": "pdf", "title": "The Search for Śrī Kṛṣṇa: Reality the Beautiful, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/pdfs/Search_for_Sri_Krishna.pdf"},
+  {"id": "scs-sgg", "ext": "epub", "title": "Śrī Guru and His Grace, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Sri_Guru_and_His_Grace.epub"},
+  {"id": "scs-sec", "ext": "pdf", "title": "Subjective Evolution of Consciousness, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/pdfs/SubjectiveEvolution-1998.pdf"},
+  {"id": "scs-lsls", "ext": "pdf", "title": "Loving Search for the Lost Servant, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/pdfs/LovingSearchForThe%20LostServant-ColourSoftCover.pdf"}
 ]
