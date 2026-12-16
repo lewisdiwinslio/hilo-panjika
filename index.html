@@ -77,11 +77,16 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 .date b{display:block;font-family:"Noto Serif",serif;font-size:28px;line-height:1}
 .date span{font-size:13px;color:var(--soft)}
 .tithi{font-size:13px;color:var(--soft)}
+:root{--c-fast:#e8731a;--c-brk:light-dark(#2e7d4f,#5fc48a);--c-fest:light-dark(#3557d6,#8fa6ff);--c-vais:light-dark(#b52a64,#f07aac);--c-note:light-dark(#8a8fa8,#8a8fa8)}
 .ev{margin:4px 0 0;padding:0;list-style:none}
-.ev li{margin-top:3px}
+.ev li{margin-top:3px;padding-left:18px;position:relative}
+.ev li::before,.dot{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--c,var(--c-note))}
+.fast{--c:var(--c-fast)}.brk{--c:var(--c-brk)}.fest{--c:var(--c-fest)}.vais{--c:var(--c-vais)}.note{--c:var(--c-note)}
 .ev .fast{font-weight:600;color:light-dark(#a8480a,#ffb070)}
-.ev .brk{font-weight:600}
+.ev .brk{font-weight:600;color:light-dark(#22603c,#7fd8a3)}
 .ev .note{color:var(--soft);font-size:14px}
+.chips .k{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c)}
+.chips .k+.k{margin-left:-4px}
 .day.isfast{background:var(--saf2);border-radius:12px;padding-inline:8px;border-bottom-color:transparent}
 .day.istoday .date b{color:var(--saf)}
 .gc{font-size:14px;margin-top:6px;display:inline-block}
@@ -92,9 +97,9 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
   <div class="wrap">
     <div class="chips" role="group" aria-label="Show">
       <button id="f-all" data-f="all" aria-pressed="true">Everything</button>
-      <button id="f-fast" data-f="fast" aria-pressed="false">Fasts &amp; pāraṇa</button>
-      <button id="f-fest" data-f="fest" aria-pressed="false">Festivals</button>
-      <button id="f-vais" data-f="vais" aria-pressed="false">Appearance &amp; disappearance</button>
+      <button id="f-fast" data-f="fast" aria-pressed="false"><span class="k fast"></span><span class="k brk"></span>Fasts &amp; pāraṇa</button>
+      <button id="f-fest" data-f="fest" aria-pressed="false"><span class="k fest"></span>Festivals</button>
+      <button id="f-vais" data-f="vais" aria-pressed="false"><span class="k vais"></span>Appearance &amp; disappearance</button>
     </div>
     <div id="days"></div>
   </div>
@@ -118,9 +123,10 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
 #sheet dd{margin:0;font-weight:600}
 #sheet h3{font-size:19px;margin:18px 0 8px}
 #sheet .evs{list-style:none;margin:0;padding:0}
-#sheet .evs li{padding:10px 0;border-bottom:1px solid var(--line)}
+#sheet .evs li{padding:10px 0 10px 14px;border-bottom:1px solid var(--line);border-left:4px solid var(--c,var(--c-note));margin-bottom:6px}
 #sheet .evs a,#sheet .lk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:light-dark(#a8480a,#ffb070)}
-#sheet .fastbox{background:var(--saf2);border-radius:14px;padding:14px;margin-top:6px}
+#sheet .fastbox{background:var(--saf2);border-radius:14px;padding:14px;margin-top:6px;border-left:6px solid var(--c-fast)}
+#sheet .fastbox.brkbox{background:light-dark(#eaf6ef,#13301f);border-left-color:var(--c-brk)}
 #sheet .fastbox .btn{margin:8px 8px 0 0}
 #sheet b{white-space:nowrap}
 #sheet .fastbox .btn.lt{color:var(--ink);border-color:var(--ink)}
@@ -264,9 +270,9 @@ const openDay=(ds,push=true)=>{
     ${d.parana?`<div>Break fast ${esc(nice(d.parana.d))}, <b>${esc(winText(d.parana.w))}</b> HST</div>`:''}
     <a class="btn" href="${esc(fastLink(d))}">Add fast to Google Calendar</a>${d.parana?`<a class="btn lt" href="${esc(parLink(d))}">Add pāraṇa reminder</a>`:''}
     <div><a class="lk" href="${RULES}">Ekādaśī and break-fast guidance (purebhakti.com)</a></div></div>`:''}
-  ${brk?`<div class="fastbox"><strong>Break fast ${esc(winText(brk.t))} HST</strong>${prevFast?`<div>After ${esc(fastTitle(prevFast))} on ${esc(nice(prevFast.d))}</div>`:''}
+  ${brk?`<div class="fastbox brkbox"><strong>Break fast ${esc(winText(brk.t))} HST</strong>${prevFast?`<div>After ${esc(fastTitle(prevFast))} on ${esc(nice(prevFast.d))}</div>`:''}
     <div><a class="lk" href="${RULES}">Break-fast guidance (purebhakti.com)</a></div></div>`:''}
-  ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li><div>${esc(e.t)}</div>${e.u?`<a href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
+  ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li class="${e.k==='xfast'?'fast':e.k}"><div>${esc(e.t)}</div>${e.u?`<a href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
   ${d.h?`<h3>Readings for this tithi</h3><a class="lk" href="${esc(d.h)}">Tithi hari-kathā on purebhakti.com</a>`:''}
   ${d.e.some(e=>e.u)||d.h?'<p class="more">Readings open on purebhakti.com and need internet.</p>':''}`;
   document.getElementById('sheet-close').addEventListener('click',()=>closeDay());
