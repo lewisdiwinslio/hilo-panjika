@@ -31,7 +31,7 @@ text size and an English on/off switch. It works offline and keeps the screen aw
   that opens the same list on someone else's phone.
 - Readings from the book: the Introduction and "How to Perform Kīrtana" (`scripts/extract-front.py`); the two Śrī
   Upadeśāvalīs, the Pronunciation Guide, the Verse Meter Guide and the list of Śrīla Bhaktivinoda Ṭhākura's songs
-  and the Songs Index (`scripts/extract-back.py`). Song titles in the guides and every line of the index open their songs.
+  and the Songs Index (`scripts/extract-back.py`). Each song shows its meter from the Verse Meter Guide, linked to that meter. Song titles in the guides and every line of the index open their songs.
 - Footnotes keep their sung lines (for example what to sing after "Bhāi-re! Śarīra Avidyā-jāla").
 - On the calendar, a day's panel lists songs by or about that day's personality, or for the festival.
 

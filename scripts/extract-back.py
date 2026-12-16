@@ -347,7 +347,68 @@ def songs_index(songs):
                 blocks=[dict(p="First lines and refrains of the songs, as listed at the back of the book. Tap a line to open its song.")] +
                        [dict(idx=g["items"], letter=g["letter"]) for g in out if g["items"]])
 
+# ---------- each song's meter, from the Verse Meter Guide ----------
+BENGALI = {"Fourteen syllable line of two divisions (Payār)": ("Payār", "payar", "14 syllables in two divisions"),
+           "Short line of three divisions (Laghu Tripadī)": ("Laghu Tripadī", "laghu-tripadi", "20 syllables in three divisions"),
+           "Long line of three divisions (Dīrgha Tripadī)": ("Dīrgha Tripadī", "dirgha-tripadi", "26 syllables in three divisions")}
+def _key(t):
+    import unicodedata
+    t = unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode()
+    t = re.sub(r"\((?:[^)]*verse[^)]*)\)", "", t, flags=re.I)
+    t = re.sub(r"\b(sri|srila)\b", "", t)
+    t = re.sub(r"[^a-z]", "", t).replace("j", "y").replace("w", "v")
+    return re.sub(r"a(?=[^aeiou]|$)", "", t)
+def find_song(songs, t, sanskrit=False):
+    import difflib
+    k = _key(t)
+    # the guide sometimes names a song by its first line
+    for i, s_ in enumerate(songs):
+        fl = next((b["v"][0] for b in s_["blocks"] if b.get("v")), "")
+        if _key(fl).startswith(k) and len(k) > 10 and not any(_key(x["title"]) == k for x in songs):
+            return i
+    SK = ("Sanskrit Stotras", "Sanskrit Songs", "Addendum")
+    exact = [i for i, s_ in enumerate(songs) if _key(s_["title"]) == k]
+    if len(exact) > 1:      # e.g. Śrī Gurvāṣṭakam: the Sanskrit stotra, or its Bengali rendition
+        pref = [i for i in exact if (songs[i]["part"] in SK) == sanskrit]
+        if pref: return pref[0]
+    keys = [_key(s_["title"] + " " + s_.get("sub", "")) for s_ in songs]
+    tkeys = [_key(s_["title"]) for s_ in songs]
+    for i, x in enumerate(tkeys):
+        if x == k: return i
+    for i, x in enumerate(tkeys):
+        if len(k) > 7 and (x.startswith(k) or k.startswith(x) and len(x) > 7): return i
+    best = max(range(len(songs)), key=lambda i: difflib.SequenceMatcher(None, k, tkeys[i]).ratio())
+    return best if difflib.SequenceMatcher(None, k, tkeys[best]).ratio() > 0.8 else None
+def add_meters(songs):
+    name = anchor = desc = None
+    for s_ in songs:
+        s_.pop("meter", None)
+    missed, fuzzy = [], []
+    for b in meter["blocks"]:
+        if "h3" in b and b["h3"] in BENGALI:
+            name, anchor, desc = BENGALI[b["h3"]]; b["id"] = anchor
+        elif "lines" in b and b["lines"][0].startswith("<b>"):
+            name = re.sub(r"</?b>", "", b["lines"][0]).split(":")[0].strip()
+            anchor = re.sub(r"[^a-z]", "-", __import__("unicodedata").normalize("NFKD", name.lower()).encode("ascii", "ignore").decode()).strip("-")
+            m = re.search(r"lines of (.*?) syllables", prev_h3 or "")
+            desc = f"lines of {m.group(1)} syllables" if m else ""
+            b["id"] = anchor
+        if "h3" in b:
+            prev_h3 = b["h3"]
+        if "songs" in b and name:
+            for t in b["songs"]:
+                if t.startswith(("Most ", "The larger")): continue
+                i = find_song(songs, t, sanskrit=anchor not in ("payar", "laghu-tripadi", "dirgha-tripadi"))
+                if i is not None and _key(songs[i]["title"]) != _key(t): fuzzy.append((t, songs[i]["title"]))
+                if i is None: missed.append(t); continue
+                note = re.search(r"\(([^)]*verse[^)]*)\)", t, re.I)
+                songs[i].setdefault("meter", []).append(dict(n=name, a=anchor, d=desc, v=note.group(1) if note else ""))
+    if missed: print("meter guide titles not matched:", missed)
+    for f_ in fuzzy: print("  meter title", f_[0], "->", f_[1])
+prev_h3 = None
+
 d = json.load(open(OUT))
+add_meters(d["songs"])
 d["front"] = [f for f in d.get("front", []) if f.get("where") != "From the back of the book" and f.get("where") != "Appendix"]
 d["front"] += [up1, up2, pron, meter, bvt, songs_index(d["songs"])]
 json.dump(d, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))

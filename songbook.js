@@ -99,7 +99,7 @@ const route = async () => {
   const h = location.hash;
   const fm = h.match(/^#find-(.+)$/);
   if (fm) { try { await load(); } catch (e) {} const id = findSong(decodeURIComponent(fm[1])); history.replaceState(null, '', id >= 0 ? '#song-' + id : '#songs'); return route(); }
-  const m = h.match(/^#song-(\d+)$/), shared = h.match(/^#list-([\d-]+)$/), about = h.match(/^#about-(\d+)$/);
+  const m = h.match(/^#song-(\d+)$/), shared = h.match(/^#list-([\d-]+)$/), about = h.match(/^#about-(\d+)(?:-([a-z-]+))?$/);
   const inSongs = h === '#songs' || h === '#list' || !!(m || shared || about);
   views.cal.hidden = inSongs; views.songs.hidden = !inSongs;
   tabs.forEach(a => a.setAttribute('aria-current', (a.dataset.v === 'songs') === inSongs ? 'page' : 'false'));
@@ -114,7 +114,7 @@ const route = async () => {
   if (m && book.songs[+m[1]]) { showSong(book.songs[+m[1]]); wake(true); return; }
   wake(false);
   if (shared) return showShared(shared[1].split('-').map(Number).filter(i => book.songs[i]));
-  if (about && book.front && book.front[+about[1]]) return showAbout(+about[1]);
+  if (about && book.front && book.front[+about[1]]) return showAbout(+about[1], about[2]);
   mode = h === '#list' ? 'list' : 'all';
   showList();
 };
@@ -263,6 +263,7 @@ function bindPart(sec) {
 }
 
 const IDX = b => `${b.letter ? `<h3 class="ab-letter">${esc(b.letter)}</h3>` : ''}<ul class="ab-idx">${b.idx.map(e => `<li><a href="#song-${e.id}"><span>${verse(e.t)}</span><small>${e.p}</small></a></li>`).join('')}</ul>`;
+const METER = 5;   // the Verse Meter Guide among the readings
 const SHORT = ['About the book', 'Performing kīrtana', 'Upadeśāvalī · Keśava Gosvāmī', 'Upadeśāvalī · Prabhupāda', 'Pronunciation', 'Verse meters', 'Bhaktivinoda’s songs', 'Songs index'];
 // ---------- my kīrtana list ----------
 const shareURL = ids => location.origin + location.pathname + '#list-' + ids.join('-');
@@ -320,20 +321,22 @@ function showShared(ids) {
 }
 
 // ---------- about the book ----------
-function showAbout(i) {
+function showAbout(i, anchor) {
   views.songs.classList.add('reading');
   store.set('lastView', '#about-' + i);
   const f = book.front[i];
   $('songs-body').innerHTML = `<div class="sg-bar"><a class="sg-back" href="#songs">‹ Songs</a></div>
     <article class="sg ab" style="--fs:${size}"><p class="sg-where">${esc(f.where || 'From the front of the book')}</p><h2>${esc(f.title)}</h2>
-    ${f.blocks.map(b => b.idx ? IDX(b) : b.h ? `<h3>${rich(b.h)}</h3>` : b.h3 ? `<h4>${rich(b.h3)}</h4>` : b.p ? `<p>${rich(b.p)}</p>` : b.note ? `<p class="ab-note">${rich(b.note)}</p>`
+    ${f.blocks.map(b => b.idx ? IDX(b) : b.h ? `<h3>${rich(b.h)}</h3>` : b.h3 ? `<h4${b.id ? ` id="m-${b.id}"` : ''}>${rich(b.h3)}</h4>` : b.p ? `<p>${rich(b.p)}</p>` : b.note ? `<p class="ab-note">${rich(b.note)}</p>`
       : b.songs ? `<ul class="ab-songs">${b.songs.map(t => { const id = findSong(t); return `<li>${id >= 0 ? `<a href="#song-${id}">${rich(t)}</a>` : rich(t)}</li>`; }).join('')}</ul>`
-      : b.lines ? `<p class="ab-lines">${b.lines.map(rich).join('<br>')}</p>`
+      : b.lines ? `<p class="ab-lines"${b.id ? ` id="m-${b.id}"` : ''}>${b.lines.map(rich).join('<br>')}</p>`
       : b.cite ? `<p class="ab-cite">— ${rich(b.cite)}</p>`
       : b.sign ? `<p class="ab-sign">${b.sign.map(rich).join('<br>')}</p>` : b.sep ? '<hr>' : '').join('')}
     </article>
     <nav class="sg-nav">${book.front[i - 1] ? `<a href="#about-${i - 1}"><small>Previous</small>${esc(book.front[i - 1].title)}</a>` : '<a href="#songs"><small>Back to</small>All songs</a>'}
       ${book.front[i + 1] ? `<a class="nx" href="#about-${i + 1}"><small>Next</small>${esc(book.front[i + 1].title)}</a>` : `<a class="nx" href="#songs"><small>Next</small>All songs</a>`}</nav>` + credit();
+  const target = anchor && document.getElementById('m-' + anchor);
+  if (target) { target.classList.add('hl'); requestAnimationFrame(() => target.scrollIntoView({ block: 'start' })); return; }
   scrollTo(0, 0);
 }
 
@@ -365,6 +368,7 @@ function showSong(s) {
       <h2>${esc(s.title)}</h2>
       ${s.sub ? `<p class="sg-subt">${esc(s.sub)}</p>` : ''}
       ${s.by.map(b => `<p class="sg-by">${esc(b)}</p>`).join('')}
+      ${s.meter ? `<p class="sg-meter">Meter: ${s.meter.map(m => `<a href="#about-${METER}-${m.a}">${esc(m.n)}</a>${m.v ? ` (${esc(m.v)})` : ` <span>· ${esc(m.d)}</span>`}`).join('; ')}</p>` : ''}
       <div class="orn" aria-hidden="true">${LOTUS}</div>
       </header>
       ${s.blocks.map(b => `<section class="sg-b">

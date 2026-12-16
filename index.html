@@ -231,6 +231,7 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 </header>
 
 <section class="wrap daytop" id="today" aria-label="Today" aria-live="polite"></section>
+<section class="wrap" id="tsongs" aria-label="Songs for today"></section>
 <div class="wrap" id="cu-h"><h2 class="orn"><span>Coming up</span></h2></div>
 <section class="wrap herobox"><div class="hero" id="hero" aria-live="polite"><span class="cap lbl">Next fast</span><h2>Loading…</h2></div></section>
 <section class="wrap" id="soon" aria-label="Next two weeks"></section>
@@ -361,6 +362,17 @@ dialog.sheet{overflow-x:hidden}
 .sb-recent{display:flex;flex-wrap:wrap;gap:6px}
 .sb-recent a{display:inline-flex;align-items:center;min-height:36px;padding:4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);text-decoration:none;font-size:13.5px;max-width:100%;overflow-wrap:anywhere}
 .sb-td{display:block}
+/* ---------- songs for today ---------- */
+#tsongs:empty{display:none}
+.tsongs{margin-top:16px;padding:12px 16px 6px;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
+.tsongs h2{display:flex;justify-content:space-between;color:var(--label);margin:2px 0 4px}
+.tsongs h2 span{color:var(--soft)}
+.ts{display:block;padding:8px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink);overflow-wrap:break-word}
+.ts:first-of-type{border-top:0}
+.ts b{display:block;font:600 16px/1.3 var(--serif)}
+.ts span{font-size:13px;color:var(--soft)}
+.ts-more{display:block;width:100%;margin:4px 0 8px;min-height:40px;border:0;border-top:1px solid var(--line);background:none;color:var(--acc);font-weight:600;font-size:13.5px;border-radius:0}
+:root[data-look=mount] .tsongs{border-color:var(--gold)}
 /* ---------- next two weeks ---------- */
 #soon:empty{display:none}
 .soon{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 16px 6px;margin-top:12px}
@@ -622,6 +634,9 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 .sg-hd::after{content:"";display:block;width:60px;height:1px;background:var(--gold);opacity:.6;margin:8px auto 0}
 .ab h4{font:600 1em/1.3 var(--display);color:var(--label);margin:18px 0 6px}
 .ab .ab-note{font-size:.82em;color:var(--soft)}
+.sg-meter{font-size:.8em;color:var(--soft);margin:6px 0 0}
+.sg-meter a{color:var(--acc);font-weight:600}
+.ab .hl{background:var(--hl);border-radius:8px;padding:4px 8px;margin-left:-8px;margin-right:-8px;scroll-margin-top:70px}
 .ab .ab-lines{font-family:var(--serif);font-weight:600;line-height:1.6;margin:8px 0 12px 12px}
 .sb-abouts .sb-about{min-height:36px;padding:0 12px;font-size:13px}
 .sb-abouts{margin-top:4px}
@@ -993,6 +1008,17 @@ const setView=v=>{
   document.getElementById('days').hidden=v!=='list';document.getElementById('month').hidden=v!=='month';
   if(v==='month')drawMonth();
 };
+// ---- songs for today's festival, appearance day or fast ----
+const drawTodaySongs=()=>{
+  const el=document.getElementById('tsongs'),td=days.find(d=>d.d===ymd(new Date()));
+  if(!td||!td.e.some(e=>['fest','vais','fast','xfast'].includes(e.k))){el.innerHTML='';return}
+  if(!window.Songbook){addEventListener('load',drawTodaySongs,{once:true});return}
+  Songbook.related(td).then(r=>{
+    if(!r.length){el.innerHTML='';return}
+    el.innerHTML=`<div class="tsongs"><h2 class="cap">Songs for today <span>${r.length}</span></h2>${r.slice(0,4).map(x=>`<a class="ts" href="#song-${x.id}"><b>${esc(x.title)}</b><span>${esc(x.why)}</span></a>`).join('')}${r.length>4?`<button type="button" class="ts-more" data-d="${td.d}">All ${r.length} songs for today</button>`:''}</div>`;
+    const m=el.querySelector('.ts-more');if(m)m.addEventListener('click',()=>openDay(td.d));
+  }).catch(()=>{el.innerHTML=''});
+};
 // ---- the next two weeks at a glance ----
 const SKIP=/masa begins|sun enters|up to|naksatra/;
 const drawSoon=()=>{
@@ -1053,6 +1079,7 @@ const draw=()=>{
   }
   drawPeriods();
   drawSoon();
+  drawTodaySongs();
   // status
   const f=meta.fetched?new Date(meta.fetched):null;
   const st=document.getElementById('status');
