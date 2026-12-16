@@ -1,0 +1,74 @@
+{
+  "note": "The Study library's catalogue: each main text with the books that translate it, comment on it, summarise it or focus on part of it, in the order shown. 'file' is the source in books-src; 'covers' names the portion a book focuses on (a reference the app understands); 'kind' is translation, commentary, summary, focus, lectures or related. Draft for review.",
+  "texts": [
+    {"id": "bg", "title": "Śrīmad Bhagavad-gītā", "by": "Śrīla Vyāsadeva", "books": [
+      {"id": "bg", "file": "vbo-bg", "title": "Bhagavad-gītā As It Is", "by": "Śrīla Prabhupāda", "kind": "translation"},
+      {"id": "gbg", "file": "gvp-bg", "title": "Śrīmad Bhagavad-gītā, with Sārārtha-varṣiṇī", "by": "Śrīla Viśvanātha Cakravartī Ṭhākura · Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "commentary"},
+      {"id": "poy", "file": "vbo-poy", "title": "The Perfection of Yoga", "by": "Śrīla Prabhupāda", "kind": "focus", "covers": ["bg-6"]},
+      {"id": "pop", "file": "vbo-pop", "title": "The Path of Perfection", "by": "Śrīla Prabhupāda", "kind": "focus", "covers": ["bg-6", "bg-8"]},
+      {"id": "bbd", "file": "vbo-bbd", "title": "Beyond Birth and Death", "by": "Śrīla Prabhupāda", "kind": "focus", "covers": ["bg-8", "bg-2"]},
+      {"id": "rv", "file": "vbo-rv", "title": "Rāja-vidyā: The King of Knowledge", "by": "Śrīla Prabhupāda", "kind": "focus", "covers": ["bg-9", "bg-4"]},
+      {"id": "ebg", "file": "gvp-ebg", "title": "Essence of Bhagavad-gītā", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "lectures", "covers": ["bg-18.65"]}
+    ]},
+    {"id": "sb", "title": "Śrīmad-Bhāgavatam", "by": "Śrīla Vyāsadeva", "books": [
+      {"id": "sb", "file": "vbo-sb-1 … vbo-sb-10", "title": "Śrīmad-Bhāgavatam, Cantos 1–10", "by": "Śrīla Prabhupāda", "kind": "translation"},
+      {"id": "kb", "file": "vbo-kb", "title": "Kṛṣṇa, the Supreme Personality of Godhead", "by": "Śrīla Prabhupāda", "kind": "summary", "covers": ["sb-10"]},
+      {"id": "stb", "file": "gvp-stb", "title": "Secret Truths of the Bhāgavatam", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "lectures"},
+      {"id": "tqk", "file": "vbo-tqk", "title": "Teachings of Queen Kuntī", "by": "Śrīla Prabhupāda", "kind": "focus", "covers": ["sb-1.8"]},
+      {"id": "butter", "file": "gvp-butter", "title": "Butter Thief", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "focus", "covers": ["sb-10.9"]},
+      {"id": "lob", "file": "vbo-lob", "title": "Light of the Bhāgavata", "by": "Śrīla Prabhupāda", "kind": "focus", "covers": ["sb-10.20"]},
+      {"id": "venu", "file": "gvp-venu", "title": "Veṇu-gīta", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "focus", "covers": ["sb-10.21"]},
+      {"id": "bhrs", "file": "gvp-bhrs", "title": "Bhakti-rasāyana", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "focus", "covers": ["sb-10"]},
+      {"id": "gopi", "file": "gvp-gopi", "title": "Gopī-gīta", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "focus", "covers": ["sb-10.31", "sb-10.32"]}
+    ]},
+    {"id": "cc", "title": "Śrī Caitanya-caritāmṛta", "by": "Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī", "books": [
+      {"id": "cc", "file": "vbo-cc-adi … vbo-cc-antya", "title": "Śrī Caitanya-caritāmṛta", "by": "Śrīla Prabhupāda", "kind": "translation"},
+      {"id": "tlc", "file": "vbo-tlc", "title": "Teachings of Lord Caitanya", "by": "Śrīla Prabhupāda", "kind": "summary", "covers": ["cc-madhya-19", "cc-madhya-20", "cc-madhya-21", "cc-madhya-22", "cc-madhya-23", "cc-madhya-24", "cc-madhya-25"]},
+      {"id": "rrs", "file": "gvp-rrs", "title": "Rāya Rāmānanda Saṁvāda", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "focus", "covers": ["cc-madhya-8"]},
+      {"id": "sik", "file": "gvp-sik", "title": "Śikṣāṣṭaka, with Sanmodana-bhāṣya", "by": "Śrī Caitanya Mahāprabhu · Śrīla Bhaktivinoda Ṭhākura", "kind": "focus", "covers": ["cc-antya-20"]},
+      {"id": "bhr", "file": "gvp-bhr", "title": "Bhajana-rahasya", "by": "Śrīla Bhaktivinoda Ṭhākura", "kind": "focus", "covers": ["cc-antya-20"]}
+    ]},
+    {"id": "brs", "title": "Śrī Bhakti-rasāmṛta-sindhu", "by": "Śrīla Rūpa Gosvāmī", "books": [
+      {"id": "nod", "file": "vbo-nod", "title": "The Nectar of Devotion", "by": "Śrīla Prabhupāda", "kind": "summary"},
+      {"id": "brsb", "file": "gvp-brsb", "title": "Bhakti-rasāmṛta-sindhu-bindu", "by": "Śrīla Viśvanātha Cakravartī Ṭhākura", "kind": "summary"},
+      {"id": "rvc", "file": "gvp-rvc", "title": "Rāga-vartma-candrikā", "by": "Śrīla Viśvanātha Cakravartī Ṭhākura", "kind": "focus", "covers": ["brs-1.2"]},
+      {"id": "mk", "file": "gvp-mk", "title": "Mādhurya-kādambinī", "by": "Śrīla Viśvanātha Cakravartī Ṭhākura", "kind": "related"}
+    ]},
+    {"id": "upa", "title": "Śrī Upadeśāmṛta", "by": "Śrīla Rūpa Gosvāmī", "books": [
+      {"id": "noi", "file": "vbo-noi", "title": "The Nectar of Instruction", "by": "Śrīla Prabhupāda", "kind": "translation"},
+      {"id": "gupa", "file": "gvp-upa", "title": "Śrī Upadeśāmṛta", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "commentary"},
+      {"id": "eaa", "file": "gvp-eaa", "title": "Essence of All Advice", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "lectures"}
+    ]},
+    {"id": "bs", "title": "Śrī Brahma-saṁhitā", "by": "Lord Brahmā", "books": [
+      {"id": "gbs", "file": "gvp-bs", "title": "Śrī Brahma-saṁhitā", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja (ed.)", "kind": "commentary"}
+    ]},
+    {"id": "uni", "title": "Śrī Ujjvala-nīlamaṇi", "by": "Śrīla Rūpa Gosvāmī", "books": [
+      {"id": "unk", "file": "gvp-unk", "title": "Ujjvala-nīlamaṇi-kiraṇa", "by": "Śrīla Viśvanātha Cakravartī Ṭhākura", "kind": "summary"}
+    ]},
+    {"id": "iso", "title": "Śrī Īśopaniṣad", "by": "", "books": [
+      {"id": "iso", "file": "vbo-iso", "title": "Śrī Īśopaniṣad", "by": "Śrīla Prabhupāda", "kind": "translation"}
+    ]},
+    {"id": "bb", "title": "Śrī Bṛhad-bhāgavatāmṛta", "by": "Śrīla Sanātana Gosvāmī", "books": [
+      {"id": "bb21", "file": "gvp-bb21", "title": "Bṛhad-bhāgavatāmṛta, Canto 2, Volume 1", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "commentary"}
+    ]},
+    {"id": "dam", "title": "Śrī Dāmodarāṣṭakam", "by": "Padma Purāṇa", "books": [
+      {"id": "dam", "file": "gvp-dam", "title": "Śrī Dāmodarāṣṭakam", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "commentary", "related": ["sb-10.9"]}
+    ]},
+    {"id": "mana", "title": "Manaḥ-śikṣā", "by": "Śrīla Raghunātha dāsa Gosvāmī", "books": [
+      {"id": "mana", "file": "gvp-mana", "title": "Manaḥ-śikṣā", "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja", "kind": "commentary"}
+    ]},
+    {"id": "ukv", "title": "Utkalikā-vallarī", "by": "Śrīla Rūpa Gosvāmī", "books": [
+      {"id": "ukv", "file": "gvp-ukv", "title": "Utkalikā-vallarī", "by": "", "kind": "translation"}
+    ]},
+    {"id": "rkgd", "title": "Śrī Rādhā-kṛṣṇa-gaṇoddeśa-dīpikā", "by": "Śrīla Rūpa Gosvāmī", "books": [
+      {"id": "rkgd", "file": "gvp-rkgd", "title": "Rādhā-kṛṣṇa-gaṇoddeśa-dīpikā", "by": "", "kind": "translation"}
+    ]},
+    {"id": "gg", "title": "Śrī Gīta-govinda", "by": "Śrī Jayadeva Gosvāmī", "books": [
+      {"id": "gg", "file": "gvp-gg", "title": "Gīta-govinda", "by": "", "kind": "translation"}
+    ]},
+    {"id": "orig", "title": "Original works", "by": "", "books": [
+      {"id": "jd", "file": "gvp-jd", "title": "Jaiva-dharma", "by": "Śrīla Bhaktivinoda Ṭhākura", "kind": "original"},
+      {"id": "ttp", "file": "vbo-ttp", "title": "The Topmost Yoga System", "by": "Śrīla Prabhupāda", "kind": "original"}
+    ]}
+  ]
+}
