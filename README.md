@@ -96,4 +96,5 @@ artists' and owners' permission. The photographs make the reading "Our guru-varg
 ācāryas' appearance and disappearance days in the calendar.
 
 ### Gestures
-Swipe sideways on a song for the next or previous song, and in a day's details for the next or previous day.
+Swipe sideways on a tab's main page (the calendar, the song list, the Study page) for the next or previous tab;
+on a song, a verse or a day's details, for the next or previous song, verse or day.

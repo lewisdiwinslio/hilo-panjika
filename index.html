@@ -1431,5 +1431,17 @@ if('serviceWorker' in navigator){
 <style>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 <script src="songbook.js"></script>
 <script src="study.js"></script>
+<script>
+// swipe sideways on a tab's main page (the calendar, the song list, the Study page) for the next or previous tab.
+// On a song, a verse or a day's details, a swipe turns to the next one of those instead (songbook.js, study.js).
+{
+const TABS=['cal','songs','study'];
+const top=()=>{const h=location.hash;return !/^#(song-|about-|list-|v-|day-|guide-|period-)/.test(h)&&!document.querySelector('dialog[open]')};
+const cur=()=>TABS.find(v=>{const el=document.getElementById('view-'+v);return el&&!el.hidden});
+for(const v of TABS){const el=document.getElementById('view-'+v);if(!el||!window.swipe)continue;
+  window.swipe(el,()=>top()&&cur()===v?el:null,k=>{if(!top())return false;const i=TABS.indexOf(cur())+k;if(i<0||i>=TABS.length)return false;
+    document.querySelector(`.tabbar a[data-v=${TABS[i]}]`).click()})}
+}
+</script>
 </body>
 </html>
