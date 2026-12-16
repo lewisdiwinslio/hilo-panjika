@@ -33,6 +33,8 @@ const LOTUS = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 40 40
 // ---------- books and references ----------
 const BOOKS = {
   bg: { n: 'Bhagavad-gītā As It Is', short: 'Bhagavad-gītā', a: 'BG', parts: 2, re: /\b(bg|gita|bhagavad gita|bhagavadgita|gitopanisad)\b/ },
+  // Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja's edition, with the Sārārtha-varṣiṇī (references to "BG" open As It Is)
+  gbg: { n: 'Śrīmad Bhagavad-gītā', short: 'Bhagavad-gītā (Sārārtha-varṣiṇī)', a: 'Gītā SV', parts: 2, re: /\b(gbg|sarartha varsini)\b/ },
   sb: { n: 'Śrīmad-Bhāgavatam', short: 'Śrīmad-Bhāgavatam', a: 'SB', parts: 3, re: /\b(sb|bhag|bhagavatam|srimad bhagavatam|srimad bhagavata|bhagavata purana)\b/ },
   cc: { n: 'Śrī Caitanya-caritāmṛta', short: 'Caitanya-caritāmṛta', a: 'CC', parts: 2, re: /\b(cc|caitanya caritamrta|chaitanya charitamrita|caitanya cartamrta)\b/ },
   iso: { n: 'Śrī Īśopaniṣad', short: 'Īśopaniṣad', a: 'Īśo', parts: 1, re: /\b(iso|isopanisad|isopanishad)\b/ },
@@ -46,7 +48,7 @@ function parseRef(text, strict) {
   // like fold, but keeping the dots, colons and dashes between numbers
   const f = String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[–—]/g, '-')
     .replace(/[^a-z0-9.:\- ]+/g, ' ').replace(/([a-z])[.\-]+(?=[a-z\s]|$)/g, '$1 ').replace(/\blila\b/g, ' ').replace(/\s+/g, ' ').trim();
-  let b = Object.keys(BOOKS).find(k => BOOKS[k].re.test(f));
+  let b = ['gbg', ...Object.keys(BOOKS)].find(k => BOOKS[k].re.test(f));
   const nums = [...f.matchAll(/(\d+)(?:\s*[.:]\s*(\d+))?(?:\s*[.:]\s*(\d+))?(?:\s*-\s*(\d+))?/g)];
   if (!nums.length) return null;
   const m = nums[nums.length - 1];
@@ -81,7 +83,7 @@ const refShort = r => `${BOOKS[r.b].a} ${r.lila ? LILA_NAME[r.lila].replace('-l�
 const online = r => `https://vedabase.cc/en/library/${r.b}/${r.lila ? r.lila + '/' : ''}${r.n.slice(0, -1).map(x => x + '/').join('')}${r.n[r.n.length - 1]}${r.to ? '-' + r.to : ''}/`;
 // which file of the library holds this reference, and the verse numbers inside that file
 function fileOf(r) {
-  if (r.b === 'bg') return { id: 'bg', n: r.n };
+  if (r.b === 'bg' || r.b === 'gbg') return { id: r.b, n: r.n };
   if (r.b === 'sb' && r.n.length && r.n[0] <= 10) return { id: 'sb-' + r.n[0], n: r.n };
   if (r.b === 'cc' && r.lila) return { id: 'cc-' + r.lila, n: r.n };
   return null;
@@ -205,7 +207,7 @@ function snippet(t, ws, max = 180) {
   return c.length > max ? c.slice(0, max - 2).replace(/\s+\S*$/, '') + ' …' : c;
 }
 async function search(q) {
-  const out = { bg: [], sb: [], cc: [], purports: [], songs: [] };
+  const out = { bg: [], gbg: [], sb: [], cc: [], purports: [], songs: [] };
   const k = skey(q), ws = words(q), phrase = ' ' + fold(q);
   if (k.length < 3 && ws.join('').length < 3) return out;
   try { await loadIndex(); } catch (e) { out.offline = true; }
@@ -214,12 +216,13 @@ async function search(q) {
     if (!inR && !inT) continue;
     out[v.ref.b].push({ v, text: inT ? snippet(v.tr, ws) : v.rom, sanskrit: !inT, rank: inT && v.tf.includes(phrase) ? 0 : 1 });
   }
-  for (const b of ['bg', 'sb', 'cc']) out[b].sort((x, y) => x.rank - y.rank);
+  for (const b of ['bg', 'gbg', 'sb', 'cc']) out[b].sort((x, y) => x.rank - y.rank);
   // purports: in the books on this phone (saved, or opened today)
   if (ws.length) for (const id of Object.keys(books)) for (const v of books[id].verses) {
-    if (!v.p) continue;
-    const i = v.p.findIndex(p => hasAll(' ' + fold(plainText(p)) + ' ', ws));
-    if (i >= 0) out.purports.push({ v, text: snippet(v.p[i], ws) });
+    const ps = v.p || (v.c ? v.c.flatMap(c => c.p.map(x => typeof x === 'string' ? x : x.q || x.qt)) : null);
+    if (!ps) continue;
+    const i = ps.findIndex(p => hasAll(' ' + fold(plainText(p)) + ' ', ws));
+    if (i >= 0) out.purports.push({ v, text: snippet(ps[i], ws) });
   }
   for (const p of await songPassages()) {
     const inV = k.length >= 4 && p.key.includes(k);
@@ -287,8 +290,8 @@ async function results(typing) {
     const n = showAll === id ? arr.length : 20;
     return arr.slice(0, n).map(row).join('') + (arr.length > n ? `<button type="button" class="st-more" data-all="${id}">Show all ${arr.length}</button>` : '');
   };
-  for (const b of ['bg', 'sb', 'cc']) if (found[b].length)
-    html += `<h3 class="sb-part">${esc(BOOKS[b].n)} <span>${found[b].length}</span></h3>` + cap(found[b], b, x => verseRow(x.v.ref, x.text, x.sanskrit ? '' : ' st-tr'));
+  for (const b of ['bg', 'gbg', 'sb', 'cc']) if (found[b].length)
+    html += `<h3 class="sb-part">${esc(b === 'gbg' ? 'Bhagavad-gītā with Sārārtha-varṣiṇī' : BOOKS[b].n)} <span>${found[b].length}</span></h3>` + cap(found[b], b, x => verseRow(x.v.ref, x.text, x.sanskrit ? '' : ' st-tr'));
   if (found.purports.length) html += `<h3 class="sb-part">In the purports <span>${found.purports.length}</span></h3><p class="st-note">Books saved on this phone, or opened today.</p>` + cap(found.purports, 'pp', x => verseRow(x.v.ref, x.text, ' st-tr'));
   if (found.songs.length) html += `<h3 class="sb-part">Śrī Gauḍīya Gīti-guccha <span>${found.songs.length}</span></h3>` + cap(found.songs, 'songs', songRow);
   if (found.offline) html = `<p class="st-note">The books' search index isn't on this phone yet, so only the songbook was searched. Connect once to search the books.</p>` + html;
@@ -304,7 +307,7 @@ async function homeHTML() {
   try { l = await getList(); } catch (e) {}
   let rows = '', saved = 0, total = 0;
   if (l) {
-    const groups = [['bg', 'Bhagavad-gītā As It Is'], ['sb', 'Śrīmad-Bhāgavatam'], ['cc', 'Śrī Caitanya-caritāmṛta']];
+    const groups = [['bg', 'Bhagavad-gītā As It Is'], ['gbg', 'Bhagavad-gītā with Sārārtha-varṣiṇī'], ['sb', 'Śrīmad-Bhāgavatam'], ['cc', 'Śrī Caitanya-caritāmṛta']];
     const idxSaved = await isSaved(l.index);
     total = l.files.length + 1; saved += idxSaved;
     rows += `<div class="st-lib"><div><b>Search index</b><small>Every verse and translation · ${mb(l.index.kb)}</small></div>
@@ -314,7 +317,7 @@ async function homeHTML() {
       rows += `<h4 class="st-grp">${esc(name)}</h4>`;
       for (const f of fs) {
         const on = await isSaved(f); saved += on;
-        const label = b === 'bg' ? '1972 edition' : f.title.replace(/^.*?, /, '');
+        const label = b === 'bg' ? '1972 edition' : b === 'gbg' ? '4th edition, 2015' : f.title.replace(/^.*?, /, '');
         rows += `<div class="st-lib"><div><b>${esc(label)}</b><small>${f.count} verses · ${mb(f.kb)}</small></div>
           <button type="button" class="st-dl" data-id="${f.id}" aria-pressed="${on}">${on ? 'Saved ✓' : 'Save offline'}</button></div>`;
       }
@@ -323,6 +326,7 @@ async function homeHTML() {
   return `<div class="st-ex" aria-label="Examples">${ex.map(x => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <h3 class="sb-part">Books</h3>
     <a class="sb-row" href="#v-bg"><span class="sb-t">Bhagavad-gītā As It Is</span><span class="sb-f">18 chapters, with synonyms, translations and purports</span><span class="sb-m">Original edition, 1972</span></a>
+    <a class="sb-row" href="#v-gbg"><span class="sb-t">Śrīmad Bhagavad-gītā</span><span class="sb-f">With Śrīla Viśvanātha Cakravartī Ṭhākura's Sārārtha-varṣiṇī and Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja's Prakāśikā-vṛtti</span><span class="sb-m">Gauḍīya Vedānta Publications, 2015</span></a>
     <a class="sb-row" href="#v-sb"><span class="sb-t">Śrīmad-Bhāgavatam</span><span class="sb-f">Cantos 1–10, as Śrīla Prabhupāda left them</span><span class="sb-m">Original editions</span></a>
     <a class="sb-row" href="#v-cc"><span class="sb-t">Śrī Caitanya-caritāmṛta</span><span class="sb-f">Ādi-, Madhya- and Antya-līlā</span><span class="sb-m">Original edition, 1975</span></a>
     <a class="sb-row" href="#songs"><span class="sb-t">Śrī Gauḍīya Gīti-guccha</span><span class="sb-f">Searched together with the books</span><span class="sb-m">In the Songbook tab</span></a>
@@ -370,9 +374,9 @@ async function showBook(b) {
   remember('#v-' + b);
   const l = await getList();
   let rows = '';
-  if (b === 'bg') {
-    const d = await loadFile('bg');
-    rows = Object.entries(d.names).map(([c, n]) => chRow(`#v-bg-${c}`, c, n, d.verses.filter(v => v.n[0] === +c).length + ' verses')).join('');
+  if (b === 'bg' || b === 'gbg') {
+    const d = await loadFile(b);
+    rows = Object.entries(d.names).map(([c, n]) => chRow(`#v-${b}-${c}`, c, n, d.verses.filter(v => v.n[0] === +c).length + ' verses')).join('');
   } else if (b === 'sb') {
     rows = l.files.filter(f => f.book === 'sb').map(f => chRow(`#v-${f.id}`, f.id.slice(3), `Canto ${f.id.slice(3)}`, `${f.chapters} chapters · ${f.count} verses`)).join('');
   } else if (b === 'cc') {
@@ -401,11 +405,11 @@ async function showChapter(r, fid) {
   remember(vhref(r));
   const c = r.n[r.n.length - 1];
   const vs = d.verses.filter(v => v.n.length === r.n.length + 1 && r.n.every((x, i) => v.n[i] === x));
-  const upKey = r.b === 'bg' ? 'bg' : r.b === 'sb' ? `sb-${r.n[0]}` : `cc-${r.lila}`;
-  const upName = r.b === 'bg' ? 'Chapters' : r.b === 'sb' ? `Canto ${r.n[0]}` : LILA_NAME[r.lila];
-  const where = r.b === 'bg' ? 'Bhagavad-gītā' : r.b === 'sb' ? `Śrīmad-Bhāgavatam · Canto ${r.n[0]}` : `Caitanya-caritāmṛta · ${LILA_NAME[r.lila]}`;
+  const upKey = r.b === 'bg' || r.b === 'gbg' ? r.b : r.b === 'sb' ? `sb-${r.n[0]}` : `cc-${r.lila}`;
+  const upName = r.b === 'bg' || r.b === 'gbg' ? 'Chapters' : r.b === 'sb' ? `Canto ${r.n[0]}` : LILA_NAME[r.lila];
+  const where = r.b === 'bg' || r.b === 'gbg' ? 'Bhagavad-gītā' : r.b === 'sb' ? `Śrīmad-Bhāgavatam · Canto ${r.n[0]}` : `Caitanya-caritāmṛta · ${LILA_NAME[r.lila]}`;
   const has = x => d.names[x];
-  const sib = x => r.b === 'sb' ? `#v-sb-${r.n[0]}.${x}` : r.b === 'cc' ? `#v-cc-${r.lila}-${x}` : `#v-bg-${x}`;
+  const sib = x => r.b === 'sb' ? `#v-sb-${r.n[0]}.${x}` : r.b === 'cc' ? `#v-cc-${r.lila}-${x}` : `#v-${r.b}-${x}`;
   body().innerHTML = bar(`#v-${upKey}`, upName) + `<div class="st-page"><p class="sg-where">${esc(where)} · Chapter ${c}</p><h2 class="st-h">${esc(d.names[c] || '')}</h2>
     <div class="orn" aria-hidden="true">${LOTUS}</div>
     ${vs.map(v => `<a class="sb-row" href="${vhref(v.ref)}"><span class="sb-t">${esc(v.n.join('.'))}${v.to ? '–' + v.to : ''}</span><span class="sb-f">${esc(v.r[0] || '')}</span><span class="sb-m st-trm">${esc(snippet(v.t, [], 120))}</span></a>`).join('')}
@@ -440,9 +444,9 @@ async function showVerse(d, v) {
   const r = v.ref;
   remember(vhref(r));
   const prev = d.verses[v.i - 1], next = d.verses[v.i + 1];
-  const chKey = r.b === 'bg' ? `bg-${v.n[0]}` : r.b === 'sb' ? `sb-${v.n[0]}.${v.n[1]}` : `cc-${r.lila}-${v.n[0]}`;
+  const chKey = r.b === 'bg' || r.b === 'gbg' ? `${r.b}-${v.n[0]}` : r.b === 'sb' ? `sb-${v.n[0]}.${v.n[1]}` : `cc-${r.lila}-${v.n[0]}`;
   const ch = v.n[v.n.length - 2];
-  const where = r.b === 'bg' ? `Bhagavad-gītā · Chapter ${ch}` : r.b === 'sb' ? `Śrīmad-Bhāgavatam · Canto ${v.n[0]} · Chapter ${ch}` : `Caitanya-caritāmṛta · ${LILA_NAME[r.lila]} · Chapter ${ch}`;
+  const where = r.b === 'bg' || r.b === 'gbg' ? `Bhagavad-gītā · Chapter ${ch}` : r.b === 'sb' ? `Śrīmad-Bhāgavatam · Canto ${v.n[0]} · Chapter ${ch}` : `Caitanya-caritāmṛta · ${LILA_NAME[r.lila]} · Chapter ${ch}`;
   const last = v.n[v.n.length - 1];
   const sc = (await songCitations())[r.key] || [];
   const book = await SB().load();
@@ -450,6 +454,10 @@ async function showVerse(d, v) {
   const by = (citedBy && citedBy[r.key]) || [], out = (cites && cites[r.key]) || [];
   const rel = related(d, v);
   const font = v.os === 'bn' ? 'bn' : 'sa';
+  // the same verse in the other edition of the Gītā
+  const other = r.b === 'bg' || r.b === 'gbg' ? mkRef(r.b === 'bg' ? 'gbg' : 'bg', '', v.n) : null;
+  // this edition has no Devanāgarī of its own: borrow As It Is's when it's on the phone
+  if (r.b === 'gbg' && !v.o && books.bg) { const w = findIn(books.bg, v.n); if (w && w.n[1] === v.n[1] && (w.to || 0) === (v.to || 0)) { v.o = w.o; v.os = w.os; } }
   body().innerHTML = bar(`#v-${chKey}`, `Chapter ${ch}`,
     (v.o ? `<button type="button" id="st-dev" aria-pressed="${origOn}" aria-label="Show the ${v.os === 'bn' ? 'Bengali' : 'Devanāgarī'}">${v.os === 'bn' ? 'বাং' : 'देव'}</button>` : '') + '<button type="button" id="st-copy">Copy</button>') + `
     <article class="sg st-verse">
@@ -457,15 +465,17 @@ async function showVerse(d, v) {
       <h2>${v.to ? `Texts ${last}–${v.to}` : `Text ${last}`}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
       ${v.o ? `<div class="st-dev st-${font}" lang="${font === 'bn' ? 'bn' : 'sa'}"${origOn ? '' : ' hidden'}>${v.o.map(l => `<div>${esc(l)}</div>`).join('')}</div>` : ''}
       <div class="sg-v st-rom" lang="sa-Latn">${v.r.map(l => `<div>${esc(l)}</div>`).join('')}</div>
-      ${v.s ? `<details class="st-syn"><summary>Synonyms</summary><p>${rich(v.s)}</p></details>` : ''}
+      ${v.s ? `<details class="st-syn"><summary>${r.b === 'gbg' ? 'Word for word' : 'Synonyms'}</summary><p>${rich(v.s)}</p></details>` : ''}
       <h3 class="st-lbl">Translation</h3>
       <p class="st-trans">${rich(v.t)}</p>
       ${v.p ? `<h3 class="st-lbl">Purport</h3><div class="st-pp">${v.p.map(p => `<p>${rich(p)}</p>`).join('')}</div>` : ''}
+      ${(v.c || []).map(c => `<h3 class="st-lbl">${esc(c.h)}</h3><div class="st-pp">${c.p.map(p => typeof p === 'string' ? `<p>${rich(p)}</p>` : p.q ? `<p class="st-q">${rich(p.q)}</p>` : `<p class="st-qt">${rich(p.qt)}</p>`).join('')}</div>`).join('')}
+      ${other ? `<section class="rel st-read"><a class="song" href="${vhref(other)}"><b>${r.b === 'bg' ? 'With Sārārtha-varṣiṇī ›' : 'Bhagavad-gītā As It Is ›'}</b><span>${r.b === 'bg' ? 'Śrīla Viśvanātha Cakravartī Ṭhākura and Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja on this verse' : 'Śrīla Prabhupāda\'s translation and purport of this verse'}</span></a></section>` : ''}
       ${by.length ? `<section class="rel"><h3>Cited in ${by.length > 1 ? by.length + ' purports' : 'a purport'}</h3>${by.slice(0, 12).map(k => refRow(k)).join('')}${by.length > 12 ? `<button type="button" class="st-more" id="st-by">Show all ${by.length}</button>` : ''}</section>` : ''}
       ${out.length ? `<section class="rel"><h3>Verses this purport cites</h3>${out.map(k => refRow(k)).join('')}</section>` : ''}
       ${sc.length ? `<section class="rel"><h3>In the songbook</h3>${sc.map(c => `<a class="song" href="#song-${c.id}"><b>${esc(book.songs[c.id].title)}</b><span>${SB().rich(c.src)}</span></a>`).join('')}</section>` : ''}
       ${rel.length ? `<section class="rel"><h3>Verses with the same words</h3>${rel.map(x => `<a class="song" href="${vhref(x.x.ref)}"><b>${esc(refShort(x.x.ref))}</b><span>${esc(x.x.r[0] || '')}</span></a>`).join('')}</section>` : ''}
-      <section class="rel st-read"><a class="song" href="${online(r)}"><b>On Vedabase Original ↗</b><span>This verse online</span></a></section>
+      ${r.b === 'gbg' ? '' : `<section class="rel st-read"><a class="song" href="${online(r)}"><b>On Vedabase Original ↗</b><span>This verse online</span></a></section>`}
     </article>
     <nav class="sg-nav">${prev ? `<a href="${vhref(prev.ref)}"><small>Previous</small>${esc(refShort(prev.ref))}</a>` : '<span></span>'}${next ? `<a class="nx" href="${vhref(next.ref)}"><small>Next</small>${esc(refShort(next.ref))}</a>` : '<span></span>'}</nav>
     <p class="sb-credit">${esc(d.credit)}</p>`;
@@ -511,7 +521,7 @@ async function route(h) {
   if (!r) { history.replaceState(history.state, '', '#study'); return showHome(); }
   const loadingMsg = () => { out.innerHTML = bar('#study', 'Study') + '<p class="sb-msg">Opening…</p>'; };
   const fail = () => { out.innerHTML = bar('#study', 'Study') + '<p class="sb-msg">This book couldn\'t load. Connect to the internet once, or save it for offline use from the Study page.</p>'; };
-  const P = BOOKS[r.b].parts, inLib = ['bg', 'sb', 'cc'].includes(r.b);
+  const P = BOOKS[r.b].parts, inLib = ['bg', 'gbg', 'sb', 'cc'].includes(r.b);
   try {
     if (!inLib) return showRef(r, false);
     if (!r.n.length && !(r.b === 'cc' && r.lila)) { if (!list) loadingMsg(); await getList(); return showBook(r.b); }

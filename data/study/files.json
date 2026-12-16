@@ -1,8 +1,8 @@
 {
  "index": {
   "id": "index",
-  "v": "537a7138",
-  "kb": 2511
+  "v": "ea9a23dc",
+  "kb": 2596
  },
  "files": [
   {
@@ -130,6 +130,15 @@
    "chapters": 20,
    "v": "eab79505",
    "kb": 849
+  },
+  {
+   "id": "gbg",
+   "book": "gbg",
+   "title": "Śrīmad Bhagavad-gītā",
+   "count": 650,
+   "chapters": 18,
+   "v": "689366ba",
+   "kb": 623
   }
  ]
 }

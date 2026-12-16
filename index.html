@@ -108,7 +108,7 @@ window.LOOKS = {
   --bg:#FBF7EF;--paper:#FFFFFF;--ink:#211A15;--soft:#6B5C4F;--line:#E6DAC3;--acc:#A33A20;--acc-ink:#FFFFFF;--gold:#A9843A;--label:#8E6B26;
   --fastlbl:#A84E14;--brk-ink:#2E6528;--hl:#FBEBD9;--tab:#FFFDF8;--frame:#E2D3B4;--sa:#A89886;
   --c-fast:#E8731A;--c-brk:#3F7A35;--c-fest:#2C5AA0;--c-vais:#B3405E;--c-note:#8A8FA8;
-  --moon-dk:#CFC0A0;--moon-lt:#FFF6DC;--moon-rim:#A08A5E;
+  --moon-dk:#CFC0A0;--moon-lt:#F6DE98;--moon-rim:#A08A5E;
   --serif:"Noto Serif",Georgia,serif;--display:"Noto Serif Display","Noto Serif",Georgia,serif;--sans:"Noto Sans",system-ui,sans-serif}
 :root[data-look=sandhya]{color-scheme:dark;
   --bg:#11142A;--paper:#1A1E3B;--ink:#F2E8D4;--soft:#A9A3BD;--line:#2D3152;--acc:#D9B25F;--acc-ink:#11142A;--gold:#D9B25F;--label:#D9B25F;
@@ -288,6 +288,9 @@ dialog.sheet.closing::backdrop{animation:fade-out .28s ease-in forwards}
 .day{display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
 .date span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.3px;color:var(--soft);text-transform:uppercase}
 .date b{display:block;font:600 18px/1.15 var(--serif)}
+/* each day's moon, under its date (drawn from the tithi) */
+.date .moon{display:block;margin-top:5px}
+.dw .moon{display:block;margin:4px 0 0}
 .tithi{font-size:12.5px;color:var(--soft)}
 .tithi .moon{margin-right:5px}
 .tithi.pm{color:var(--ink);font-weight:600}
@@ -785,6 +788,8 @@ html,body{overscroll-behavior-x:none}
 .st-trans{font:600 1em/1.6 var(--serif);margin:0}
 .st-pp p{font:400 .95em/1.7 var(--serif);margin:0 0 12px}
 .st-trm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-pp .st-q{font:italic .95em/1.65 var(--serif);text-align:center;margin:14px 0 6px;color:var(--ink)}
+.st-pp .st-qt{font-size:.9em;color:var(--soft);margin:0 0 14px;padding-left:14px;border-left:2px solid var(--line)}
 .sg-look{white-space:nowrap;color:var(--acc);font-weight:600;text-decoration:none;margin-left:4px}
 /* ---------- tab bar ---------- */
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:10px;background:var(--tab);border-top:1px solid var(--line);padding:0 20px env(safe-area-inset-bottom)}
@@ -1120,7 +1125,7 @@ const drawMonth=()=>{
     const fast=isFast(d)&&show({k:'fast'}),pm=tnum(d.t)===15;
     const words=[order.includes('fast')?'fast day':'',order.includes('brk')?'break fast':'',order.includes('fest')?'festival':'',order.includes('vais')?'appearance or disappearance day':'',pm?(d.p==='G'?'full moon':'new moon'):''].filter(Boolean).join(', ');
     cells+=`<div class="mc${fast?' f':''}${ds===today?' t':''}${ds<today?' past':''}${vowOn(ds)?' vow':''}" data-d="${ds}" role="button" tabindex="0" aria-label="${i} ${MON[m-1]}${words?', '+words:''}">${pm?moonSVG(d,11):''}<span class="n">${i}</span><span class="dots">${order.map(k=>`<i class="${k}"></i>`).join('')}</span></div>`;
-    if(ev.length){const dt=pd(ds);rows.push(`<div class="mrow${ds<today?' past':''}" data-d="${ds}" role="button" tabindex="0"><div class="dw">${WD[dt.getDay()].slice(0,3)}<b>${i}</b></div><ul>${ev.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · '+esc(e.t)+' Ekādaśī':e.k==='brk'?'Break fast <span class="nw">'+esc(winNice(e.t))+'</span>':evText(d,e)}</li>`).join('')}</ul></div>`)}
+    if(ev.length){const dt=pd(ds);rows.push(`<div class="mrow${ds<today?' past':''}" data-d="${ds}" role="button" tabindex="0"><div class="dw">${WD[dt.getDay()].slice(0,3)}<b>${i}</b>${moonSVG(d,16)}</div><ul>${ev.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · '+esc(e.t)+' Ekādaśī':e.k==='brk'?'Break fast <span class="nw">'+esc(winNice(e.t))+'</span>':evText(d,e)}</li>`).join('')}</ul></div>`)}
   }
   const mstart=`${mview}-01`,mend=`${mview}-${String(n).padStart(2,'0')}`;
   const pers=PER.filter(x=>(!x.start||x.start<=mend)&&(!x.end||x.end>=mstart));
@@ -1249,8 +1254,8 @@ const draw=()=>{
     if(m!==mo){html+=`<h3 class="month">${m}</h3>`;mo=m}
     const isf=isFast(d);
     html+=`<div class="day${isf?' isfast':''}${d.d===today?' istoday':''}" data-d="${d.d}" role="button" tabindex="0" aria-label="${esc(nice(d.d))}, details">
-      <div class="date"><span>${WD[dt.getDay()].slice(0,3)}</span><b>${dt.getDate()}</b></div>
-      <div><div class="tithi${tnum(d.t)===15?' pm':''}">${moonSVG(d,13)}${esc(d.t)} · ${d.p==='G'?'Gaura':'Kṛṣṇa'}${tnum(d.t)===15?' · '+(d.p==='G'?'full moon':'new moon'):''}${d.d===today?' · today':''}</div>
+      <div class="date"><span>${WD[dt.getDay()].slice(0,3)}</span><b>${dt.getDate()}</b>${moonSVG(d,20)}</div>
+      <div><div class="tithi${tnum(d.t)===15?' pm':''}">${esc(d.t)} · ${d.p==='G'?'Gaura':'Kṛṣṇa'}${tnum(d.t)===15?' · '+(d.p==='G'?'full moon':'new moon'):''}${d.d===today?' · today':''}</div>
       <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · ':e.k==='brk'?'Break fast ':''}${e.k==='brk'?`<span class="nw">${esc(winNice(e.t))}</span>`:e.k==='fast'?esc(e.t+' Ekādaśī'):evText(d,e)}</li>`).join('')}</ul>
       ${fastUntil(d)?`<div class="more">${fastUntil(d).long.replace(/<\/?b>/g,'')}</div>`:''}
       </div></div>`;

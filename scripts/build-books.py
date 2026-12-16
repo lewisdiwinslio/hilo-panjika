@@ -100,9 +100,15 @@ NUMS = r'\d+(?:\.\d+)*(?:-\d+)?(?:\s*(?:,|and|;)\s*\d+(?:\.\d+)*(?:-\d+)?)*'
 CITE = re.compile(r'[(\[]\s*(?:(' + '|'.join(a for a, _ in ABBR) + r')\s*)?(?:(Ādi|Madhya|Antya)(?:-līlā)?,?\s*)?(' + NUMS + r')\s*[)\]]')
 
 
+# "Śrīmad-Bhāgavatam (11.3.43)", "<i>Bhagavad-gītā</i> (9.34)": the book's name, then the numbers in brackets
+NAMED = re.compile(r'(?:<i>)?(Śrīmad-Bhāgavatam|Bhagavad-gītā|Gītā|Caitanya-caritāmṛta|Brahma-saṁhitā)(?:</i>)?,?\s*(?:(Ādi|Madhya|Antya)(?:-līlā)?,?\s*)?\((' + NUMS + r')\)')
+NAMED_BOOK = {'Śrīmad-Bhāgavatam': 'Bhāg.', 'Bhagavad-gītā': 'Bg.', 'Gītā': 'Bg.', 'Caitanya-caritāmṛta': 'Cc.', 'Brahma-saṁhitā': 'Bs.'}
+
+
 def citations(text, here_book, here_lila):
     """Verse keys (bg-2.47, sb-1.2.6, cc-adi-1.7) named in a purport paragraph."""
     out = []
+    text = text + ' ' + ' '.join(f"({NAMED_BOOK[m.group(1)]} {m.group(2) + ' ' if m.group(2) else ''}{m.group(3)})" for m in NAMED.finditer(text))
     for m in CITE.finditer(text):
         ab, lila, nums = m.group(1), m.group(2), m.group(3)
         book = next((b for a, b in ABBR if ab and re.fullmatch(a, ab)), None) if ab else None
@@ -153,6 +159,18 @@ def main(src):
             index.append([len(files) - 1, '.'.join(map(str, v['n'])), v.get('to', 0), ' '.join(v['r']), plain(v['t'])])
             for t in sorted(set(c for para in v.get('p', []) + [v['t']] for c in citations(para, book, lila))):
                 if t != key: cites.setdefault(t, []).append(key)
+    # Śrīmad Bhagavad-gītā with Sārārtha-varṣiṇī (scripts/build-gvp-bg.py), if it has been built
+    g = dest / 'gbg.json'
+    if g.exists():
+        d = json.loads(g.read_text(encoding='utf-8'))
+        files.append(stamp(g, {'id': 'gbg', 'book': 'gbg', 'title': d['title'], 'count': len(d['verses']), 'chapters': len(d['names'])}))
+        for v in d['verses']:
+            key = 'gbg-' + '.'.join(map(str, v['n']))
+            index.append([len(files) - 1, '.'.join(map(str, v['n'])), v.get('to', 0), ' '.join(v['r']), plain(v['t'])])
+            paras = [x if isinstance(x, str) else x.get('q') or x.get('qt') or '' for c in v.get('c', []) for x in c['p']]
+            for t in sorted(set(c for para in paras for c in citations(para, 'bg', ''))):
+                if t != 'bg-' + '.'.join(map(str, v['n'])): cites.setdefault(t, []).append(key)
+        print(f"gbg: {len(d['verses'])} verses")
     # the search index: every verse's roman text and translation, and which purports cite which verse
     idx = {'files': files, 'v': index, 'cites': cites}
     p = dest / 'index.json'

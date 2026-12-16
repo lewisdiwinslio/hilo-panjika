@@ -61,6 +61,12 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   purebhakti.com) onto the unpublished `books-src` branch; `python3 scripts/build-books.py books-src` (after cloning that
   branch) writes `data/study/`: one file per volume, `index.json` (every verse's roman text and translation, and which
   purports cite which verse) and `files.json` (the files with their versions and download sizes).
+- Śrīmad Bhagavad-gītā with Śrīla Viśvanātha Cakravartī Ṭhākura's Sārārtha-varṣiṇī (bhāvānuvāda) and Śrīla Bhaktivedānta
+  Nārāyaṇa Gosvāmī Mahārāja's Sārārtha-varṣiṇī Prakāśikā-vṛtti (4th edition, 2015; © Gauḍīya Vedānta Publications,
+  CC BY-ND 4.0, used unchanged and with permission): `data/study/gbg.json`, made from the book's PDF by
+  `python3 scripts/build-gvp-bg.py books-src/gvp-bg.pdf` (run it before `build-books.py`, which adds it to the index).
+  The PDF's Balaram-font text is converted to Unicode; its Devanāgarī is in a legacy font, so the verse shows As It Is's
+  Devanāgarī when that book is on the phone. Each Gītā verse links to the same verse in the other edition.
 - Books open online as they're read. "Save offline" (or "Save everything") keeps them on the phone in their own cache,
   `panjika-study`, which app updates leave alone; the search index is kept once it's been fetched. A rebuilt file gets a
   new version in `files.json`, so phones fetch it again.
