@@ -196,7 +196,9 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 .sb-chips{display:flex;gap:8px;margin-top:8px}
 .sb-chips button,.sg-bar button{border:2px solid light-dark(var(--deep),#8f9be0);background:transparent;color:var(--ink);padding:0 14px;font-size:15px}
 .sb-chips button[aria-pressed=true],.sg-bar button[aria-pressed=true]{background:light-dark(var(--deep),#8f9be0);color:light-dark(#fff,#0f1433)}
-.sb-parts{display:flex;gap:6px;padding:10px 0;white-space:nowrap}
+.sb-parts{display:flex;gap:6px;padding:10px 0;white-space:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sb-parts::-webkit-scrollbar{display:none}
+.sb-parts a{min-height:36px;display:inline-flex;align-items:center}
 .sb-parts a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--deep2);text-decoration:none}
 .sb-part{font-size:22px;margin:24px 0 4px;padding-bottom:6px;border-bottom:3px solid var(--saf);scroll-margin-top:130px}
 .sb-part span{font:600 13px "Noto Sans",sans-serif;color:var(--soft)}
@@ -220,7 +222,9 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 .sg-by{margin:2px 0;color:light-dark(#a8480a,#ffb070);font-weight:600;font-size:.88em}
 .sg-b{padding:14px 0;border-bottom:1px solid var(--line)}
 .sg-v{font-weight:600;font-size:1.08em;line-height:1.5}
-.sg-v .in{padding-left:1.6em}
+.sg-v>div{padding-left:1.1em;text-indent:-1.1em}
+.sg-v .in{padding-left:2.7em}
+.sa{color:light-dark(#9a9db0,#7d84ad);font-weight:500}
 .sg-n{display:inline-block;font-size:.75em;color:var(--soft);margin-left:.3em}
 .sg-src{font-size:.8em;color:var(--soft);margin:6px 0 0}
 .sg-tr{font-family:"Noto Serif",Georgia,serif;margin:8px 0 0;font-size:.95em}

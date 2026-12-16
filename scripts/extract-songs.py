@@ -36,7 +36,7 @@ def lines_of(pno):
             for s in l["spans"]:
                 if s["text"].strip() == "":
                     continue
-                spans.append(dict(t=s["text"], f=s["font"], z=round(s["size"], 1),
+                spans.append(dict(t=s["text"], f=s["font"], z=round(s["size"], 1), c=s["color"],
                                   x0=s["bbox"][0], x1=s["bbox"][2], y=s["bbox"][1], base=s["origin"][1]))
     spans.sort(key=lambda s: (round(s["base"]), s["x0"]))
     out = []
@@ -50,11 +50,17 @@ def lines_of(pno):
     out = [[s for s in l if s["x0"] < 300] for l in out]
     return [l for l in out if l]
 
+GREY = 0x797a7d
 def join(spans, italic=False):
     txt = ""
     prev = None
     for s in spans:
         t = s["t"]
+        if s.get("c") == GREY and t.strip() == "a":
+            txt = txt.rstrip(" ") if prev is not None and s["x0"] - prev["x1"] < 3.5 else txt
+            txt += "_a" + (" " if t.endswith(" ") else "")
+            prev = s
+            continue
         if italic and "Italic" in s["f"]:
             t = "<i>" + t.strip() + "</i>" + (" " if t.endswith(" ") else "")
             if s["t"].startswith(" "):
@@ -75,6 +81,8 @@ def role(line):
         return "skip"                      # page number
     if x > 300:
         return "skip"                      # side tab
+    if re.fullmatch(r"\d{1,2}", text) and z < 8:
+        return "skip"                      # superscript footnote marker
     if any(s["f"] == "Ornament" for s in line):
         return "section"
     if f == "Aver-Bold" and z >= 10.9:
@@ -87,6 +95,12 @@ def role(line):
         return "verse"
     if f == "Calibri-Bold" and z in (8.8, 7.0, 8.4) and re.fullmatch(r"\(\d+\)", text):
         return "num"
+    if f == "Calibri-Bold" and z in (8.8, 8.9):
+        return "verse"                     # a few verses are set a little smaller
+    if f in ("Calibri", "Calibri-Italic") and z == 8.0 or f == "Calibri-BoldItalic" and z == 9.0:
+        return "src"                       # references set in plain Calibri
+    if f == "Calibri-Bold" and z == 9.0:
+        return "head"                      # small heading inside a song, e.g. "Spoken by Lord Brahmā"
     if f.startswith("Calibri-Bold") and 8.3 <= z <= 8.7:
         return "src"
     if f.startswith("Aver") and 9.3 <= z <= 10.1:
@@ -156,13 +170,17 @@ for pno in range(FIRST - 1, LAST):
             continue
         if r == "title":
             text = join(line).strip()
+            group = ""
             if cur is not None and cur.get("from_section") and not cur["blocks"] and not (block["v"] or block["tr"] or block["notes"]):
+                group = cur.get("group", "")
                 songs.pop(); cur = None                # the heading only introduced a titled song
             if cur is not None and not cur["blocks"] and block is not None and not (block["v"] or block["tr"]) and cur["page"] == book_page and not cur["by"]:
                 cur["title"] += " " + text          # title wrapped onto a second line
                 continue
             flush_block()
             cur = dict(title=text, sub="", by=[], page=book_page, section_hdr=cur_section, blocks=[])
+            if group:
+                cur["group"] = group.strip("() ")
             songs.append(cur)
             block = new_block()
             continue
@@ -174,23 +192,34 @@ for pno in range(FIRST - 1, LAST):
             else:
                 block["notes"].append("<b>" + join(line, True).strip() + "</b>")
             continue
+        if r == "head":
+            if block["v"] or block["tr"]:
+                flush_block()
+            block["notes"].append("<b>" + join(line).strip() + "</b>")
+            continue
         if r == "small":
             text = join(line).strip()
-            if not cur["blocks"] and not block["v"] and not block["tr"]:
+            if re.fullmatch(r"\d+", text):
+                continue                       # footnote marker
+            if cur.get("from_section") and not cur["blocks"] and not block["v"]:
+                cur["group"] = (cur.get("group", "") + " " + text).strip()
+            elif not cur["blocks"] and not block["v"] and not block["tr"]:
                 cur["by"].append(text.strip("~ ").strip())
             continue
         if r == "verse":
             if block["tr"] or block["n"] or block["notes"] and block["v"]:
                 flush_block()
             text = join(line).rstrip()
+            # typesetting quirk: a space after ḍ/ṭ/ṇ before the vowel a ("makaraṇḍ a" is printed "makaraṇḍa")
+            text = re.sub(r"([ḍṭṇḓ]|[dtn][\u0323\u032d]) +(_?a)(?=[\s,.;:!?)\-’'—]|$)", r"\1\2", text)
             m = re.search(r"\s*\((\d+)\)\s*$", text)
             if m:
                 text = text[:m.start()]
-            x = line[0]["x0"]
+            x = line[0]["x0"]; x1 = line[-1]["x1"]
             halves = [t for t in re.split(r"\s{3,}", text.strip()) if t]
             for k, part_ in enumerate(halves):
                 # a row printed as two half-lines: first half flush left, second indented
-                block["v"].append((part_, (-1 if len(halves) > 1 else x) if k == 0 else 10**6))
+                block["v"].append((part_, (-1 if len(halves) > 1 else x) if k == 0 else 10**6, (x + x1) / 2 if len(halves) == 1 else None))
             if m:
                 block["n"] = m.group(1)
             # a verse number can sit on the same line
@@ -236,16 +265,19 @@ for s in songs:
         b["notes"] = [para(b["notes"])] if b["notes"] else []
         # verse number may have been glued to the last line
         if b["v"] and not b["n"]:
-            t, x = b["v"][-1]
+            t, x, c = b["v"][-1]
             m = re.search(r"\s*\((\d+)\)\s*$", t)
             if m:
-                b["n"] = m.group(1); b["v"][-1] = (t[:m.start()], x)
+                b["n"] = m.group(1); b["v"][-1] = (t[:m.start()], x, c)
     for b in s["blocks"]:
         if b["v"]:
-            xs = [x for _, x in b["v"] if 0 <= x < 10**6]
+            xs = [x for _, x, _ in b["v"] if 0 <= x < 10**6]
+            cs = [c for _, x, c in b["v"] if c is not None]
             lo = min(xs) if xs else 0
+            # centred verses (same middle, different starts) have no indents
+            centred = len(cs) > 1 and max(cs) - min(cs) < 8 and max(xs) - min(xs) > 8
             # an indented line starts with a tab; the app shows it indented like the book
-            b["v"] = [("\t" if x == 10**6 or (x >= 0 and x - lo > 12) else "") + t for t, x in b["v"]]
+            b["v"] = [("\t" if x == 10**6 or (not centred and x >= 0 and x - lo > 12) else "") + t for t, x, _ in b["v"]]
     s["blocks"] = [{k: v for k, v in b.items() if v} for b in s["blocks"]]
 
 # ---------- match body songs to contents entries ----------

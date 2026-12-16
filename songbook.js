@@ -4,13 +4,16 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // translations keep the book's italics as <i>…</i>; everything else is escaped
-const rich = s => esc(s).replace(/&lt;(\/?)i&gt;/g, '<$1i>');
+const rich = s => esc(s).replace(/&lt;(\/?)([ib])&gt;/g, '<$1$2>');
+// verses mark the silent a (printed grey in the book) as _a
+const verse = s => esc(s).replace(/_a/g, '<span class="sa">a</span>');
+const plain = s => String(s).replace(/_a/g, 'a');
 const store = {
   get(k, d) { try { const v = localStorage.getItem('gg-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem('gg-' + k, JSON.stringify(v)); } catch (e) {} },
 };
 // search ignores diacritics and the book's special letters
-const fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+const fold = s => plain(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/ĵ/g, 'j').replace(/ŵ/g, 'w').replace(/[’'‘“”]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 
 let book = null, loading = null;
@@ -21,8 +24,8 @@ const load = () => loading || (loading = fetch('data/songs.json').then(r => { if
   book = d;
   d.songs.forEach((s, i) => {
     s.id = i;
-    s.first = (s.blocks.find(b => b.v) || { v: [''] }).v[0].replace(/^\t/, '');
-    s.key = fold([s.title, s.sub, s.by.join(' '), s.first].join(' '));
+    s.first = plain((s.blocks.find(b => b.v) || { v: [''] }).v[0].replace(/^\t/, ''));
+    s.key = fold([s.title, s.sub, s.by.join(' '), s.group || '', s.first].join(' '));
     s.all = fold(s.blocks.map(b => (b.v || []).join(' ')).join(' '));
     s.keyJ = s.key.replace(/ /g, ''); s.allJ = s.all.replace(/ /g, '');
   });
@@ -135,12 +138,12 @@ function showSong(s) {
       <button type="button" id="sg-plus" aria-label="Larger text">A+</button>
     </div>
     <article class="sg" style="--fs:${size}">
-      <p class="sg-where">${esc(s.part)}${s.section ? ' › ' + esc(s.section) : ''} · page ${s.page > 0 ? s.page : 'xxxix'}</p>
+      <p class="sg-where">${esc(s.part)}${s.section ? ' › ' + esc(s.section) : ''}${s.group ? ' › ' + esc(s.group.replace(/^\(|\)$/g, '')) : ''} · page ${s.page > 0 ? s.page : 'xxxix'}</p>
       <h2>${esc(s.title)}</h2>
       ${s.sub ? `<p class="sg-subt">${esc(s.sub)}</p>` : ''}
       ${s.by.map(b => `<p class="sg-by">${esc(b)}</p>`).join('')}
       ${s.blocks.map(b => `<section class="sg-b">
-        ${b.v ? `<div class="sg-v">${b.v.map((l, i) => `<div${l.startsWith('\t') ? ' class="in"' : ''}>${esc(l.replace(/^\t/, ''))}${b.n && i === b.v.length - 1 ? ` <span class="sg-n">(${esc(b.n)})</span>` : ''}</div>`).join('')}</div>` : ''}
+        ${b.v ? `<div class="sg-v">${b.v.map((l, i) => `<div${l.startsWith('\t') ? ' class="in"' : ''}>${verse(l.replace(/^\t/, ''))}${b.n && i === b.v.length - 1 ? ` <span class="sg-n">(${esc(b.n)})</span>` : ''}</div>`).join('')}</div>` : ''}
         ${b.src ? `<p class="sg-src">${rich(b.src)}</p>` : ''}
         ${b.tr ? `<p class="sg-tr"${showTr ? '' : ' hidden'}>${rich(b.tr)}</p>` : ''}
         ${b.notes ? b.notes.map(n => `<p class="sg-note">${rich(n)}</p>`).join('') : ''}
@@ -168,7 +171,7 @@ function showSong(s) {
   $('sg-plus').addEventListener('click', () => setSize(0.1));
 }
 
-const credit = () => book ? `<p class="sb-credit">Song texts and translations from <i>Śrī Gauḍīya Gīti-guccha</i>, 7th edition (2016), ${esc(book.meta.copyright)}, used under the
+const credit = () => book ? `<p class="sb-credit">A lighter <span class="sa">a</span> in the verses is silent in Bengali pronunciation, as in the printed book.</p><p class="sb-credit">Song texts and translations from <i>Śrī Gauḍīya Gīti-guccha</i>, 7th edition (2016), ${esc(book.meta.copyright)}, used under the
   <a href="${esc(book.meta.license_url)}">Creative Commons Attribution-NoDerivatives 4.0</a> license and shown unchanged. The book, with its art and layout, is free to download from
   <a href="${esc(book.meta.download)}">purebhakti.com</a>.</p>` : '';
 
