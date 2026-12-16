@@ -29,6 +29,10 @@ def fold(t):
     return re.sub(r'\s+', ' ', re.sub(r'[^a-z0-9 ]', ' ', ''.join(c for c in t if not unicodedata.combining(c)).lower())).strip()
 
 
+def key(t):                          # "sthāyi-bhāva", "Sthāyibhāva": the same entry
+    return fold(t).replace(' ', '')
+
+
 def bold(s):
     return 'Bold' in s['font'] or 'bold' in s['font'] or (s['flags'] & 16)
 
@@ -54,12 +58,15 @@ def entries(path):
                 text = prose.joined(text)
                 if y < 0.07 * H or y > 0.94 * H or re.fullmatch(r'[\divxlc]+|g ?lossary', text, re.I): continue   # running heads, page numbers
                 if len(text) <= 2 and sp[0]['size'] > 11: continue                                    # a letter of the alphabet
-                if bold(sp[0]) and DASH.search(text) and len(DASH.split(text, 1)[0]) < 70:           # a new entry
+                caps = re.match(r"([A-ZĀĪŪṚṢṆŚṬḌṄÑṀḤ'’\-]{3,}(?:[ -][A-ZĀĪŪṚṢṆŚṬḌṄÑṀḤ'’\-]+)*)\s{2,}(\S.*)", text) if bold(sp[0]) else None
+                if caps:                                                                               # "KUMĀRAS  Four sages …"
+                    cur = [caps.group(1).title(), caps.group(2)]; out.append(cur)
+                elif bold(sp[0]) and DASH.search(text) and len(DASH.split(text, 1)[0]) < 70:         # a new entry
                     term, defn = [x.strip() for x in DASH.split(text, 1)]
                     cur = [term.strip(' ,;:'), defn]; out.append(cur)
-                elif bold(sp[0]) and len(sp) > 1 and sp[0]['text'].strip().isupper() and len(sp[0]['text'].strip()) > 2:   # "BADRIKĀŚRAMA  The abode …"
-                    term = prose.dec(sp[0]).strip()
-                    cur = [term.title() if term.isupper() else term, text[len(term):].strip()]; out.append(cur)
+                elif bold(sp[0]) and sp[0]['text'].strip().isupper() and len(sp[0]['text'].strip()) > 2 \
+                        and (m := re.match(r"([A-ZĀĪŪṚṢṆŚṬḌṄÑṀḤ'’\-]+(?:[ -][A-ZĀĪŪṚṢṆŚṬḌṄÑṀḤ'’\-]+)*)\s+(\S.*)", text)):   # "BADRIKĀŚRAMA  The abode …"
+                    cur = [m.group(1).title(), m.group(2)]; out.append(cur)
                 elif cur:
                     cur[1] = cur[1][:-1] + text if cur[1].endswith('-') and not cur[1].endswith(' -') else cur[1] + ' ' + text
     def tidy(x):
@@ -68,23 +75,32 @@ def entries(path):
         x = re.sub(r'\s*-{2,}\s*p+\.?\s*[\d,\s–-]+$', '', x)                      # "---p 80, 135": pages of the book
         x = re.sub(r'\s*\[[\d., a-z–-]+\]\s*$', '', x)                              # "[1.6, 3.2f]": sections of the book
         return x.strip()
-    return [(t, tidy(x)) for t, x in out if t and x and len(fold(t)) > 1]
+    return [(t, tidy(x)) for t, x in out if t and x and len(fold(t)) > 1 and len(t) <= 45 and '?' not in t and not re.match(r'(and|or|the|of) ', t)]
 
 
 def main(src):
     src = pathlib.Path(src)
-    terms = {}                       # folded term → [shown, [[definition, book], …]]
+    terms = {}                       # key (folded, no spaces) → [shown, [[definition, book], …]]
+    alias = {}                       # another name's key → the entry's key
     for name, bid in BOOKS.items():
         f = src / f'{name}.pdf'
         if not f.exists(): continue
         es = entries(f)
         print(f'{bid}: {len(es)} entries')
         for t, x in es:
-            k = fold(re.sub(r'\(.*?\)', '', t))
+            names = [n.strip() for n in re.split(r',\s*(?:or\s+)?|\s+or\s+', re.sub(r'\(.*?\)', '', t)) if n.strip()]   # "Droṇa, Droṇācārya": one entry, two names
+            k = key(names[0]) if names else ''
             if not k: continue
             e = terms.setdefault(k, [t, []])
             if not any(fold(x) == fold(y) for y, _ in e[1]): e[1].append([x, bid])
-    out = {'credit': 'Glossaries of the books of Gauḍīya Vedānta Publications, CC BY-ND 4.0, used with permission.', 'terms': terms}
+            for n in names[1:]:                    # another name of the same thing (Droṇa, Droṇācārya), not two parts of one name
+                if key(n) and key(n) != k and key(n)[:3] == k[:3]: alias.setdefault(key(n), k)
+    # plurals to their singular ("kauravas" → kaurava), and the other names to their entry
+    for k in [k for k in terms if k.endswith('s') and k[:-1] in terms]:
+        for x in terms.pop(k)[1]:
+            if not any(fold(x[0]) == fold(y) for y, _ in terms[k[:-1]][1]): terms[k[:-1]][1].append(x)
+    alias = {a: k for a, k in alias.items() if a not in terms and k in terms}
+    out = {'credit': 'Glossaries of the books of Gauḍīya Vedānta Publications, CC BY-ND 4.0, used with permission.', 'terms': terms, 'alias': alias}
     p = ROOT / 'data/study/glossary.json'
     p.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'glossary: {len(terms)} terms, {p.stat().st_size // 1024} KB')

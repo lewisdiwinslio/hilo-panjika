@@ -639,6 +639,15 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 /* one song */
 .sg-bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
 .sg-back{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;padding-right:8px}
+/* Study's reading bar stays on one row: a long back label shortens, and on a narrow phone Share is an icon */
+#view-study .sg-bar{flex-wrap:nowrap}
+#view-study .sg-back{min-width:0;flex:0 1 auto;overflow:hidden}
+#view-study .sg-back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#view-study .sg-bar button{flex:none}
+#st-share svg{display:none}
+@media (max-width:380px){#st-share svg{display:block}#st-share span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}#st-share{padding:0 10px}#view-study .sg-bar{gap:4px}#view-study .sg-bar button{padding:0 9px}}
+/* a long chapter title, smaller */
+.sg h2.st-long{font-size:1.3em;line-height:1.2}
 .sg-sp{flex:1}
 .sg-bar button{padding:0 10px;font-size:13px;min-height:40px}
 #sg-minus,#sg-plus,#sg-save{width:40px;padding:0;display:inline-grid;place-items:center}

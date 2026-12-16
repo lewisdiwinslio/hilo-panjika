@@ -97,7 +97,9 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
 - Share (in a verse's or chapter's bar): a card image of the verse (its reference, the roman verse, the translation
   and the book's credit, in the look in use) to share or save, the page's link (it opens straight to that verse or
   chapter), or the text. In a chapter, select a passage first and the card is made of it.
-- Glossary: `scripts/build-glossary.py books-src` gathers the glossaries of the GVP books (1,597 terms from 13 books)
+- Glossary: `scripts/build-glossary.py books-src` gathers the glossaries of the GVP books (1,541 terms from 13 books;
+  spellings that differ only by a space or hyphen, plurals and other names of the same thing are one entry, and "see …"
+  inside a definition is a link)
   into `data/study/glossary.json`. In a verse or chapter, a term in italics that's in it is underlined (its first time
   on the page); tapping it shows each book's definition, the chapters named for it and "Find … in the books".
   Searching a term shows its entry first; "Glossary" on the Study page (`#gl`) lists every term A–Z with a filter. (Prabhupāda's purports from vedabase.cc have no italics, so their terms

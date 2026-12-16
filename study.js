@@ -339,15 +339,15 @@ function wireSize() {
   });
 }
 // ---------- the glossary: tap a Sanskrit term (in italics) to see what it means ----------
-let glossP = null, gloss = null;
+let glossP = null, gloss = null, glossAlias = {};
 const getGlossary = () => glossP || (glossP = getList().then(l => l.glossary ? fetchJSON(l.glossary, true) : { terms: {} })
-  .then(d => (gloss = d.terms, d)).catch(e => { glossP = null; throw e; }));
+  .then(d => (gloss = d.terms, glossAlias = d.alias || {}, d)).catch(e => { glossP = null; throw e; }));
 // the entry for a word as the books write it: "jīvas" → jīva, "rasa-" → rasa, "bhakti-latā-bīja" whole or not at all
 function glossKey(w) {
   if (!gloss) return null;
-  const k = fold(w).replace(/^(the|a|an) /, '');
+  const k = fold(w).replace(/^(the|a|an) /, '').replace(/ /g, '');
   if (!k || k.length < 3) return null;
-  for (const c of [k, k.replace(/s$/, ''), k.replace(/es$/, ''), k.replace(/as$/, 'a'), k.replace(/is$/, 'i')]) if (gloss[c]) return c;
+  for (const c of [k, k.replace(/s$/, ''), k.replace(/es$/, ''), k.replace(/as$/, 'a'), k.replace(/is$/, 'i')]) { if (gloss[c]) return c; if (glossAlias[c]) return glossAlias[c]; }
   return null;
 }
 function glossify(root) {
@@ -373,7 +373,7 @@ async function showGlossary() {
   const letters = [...new Set(all.map(x => x.k[0].toUpperCase()))].filter(c => /[A-Z]/.test(c));
   body().innerHTML = bar('#study', 'Study') + `<div class="st-page"><p class="sg-where">Study</p><h2 class="st-h">Glossary</h2><div class="orn" aria-hidden="true">${LOTUS}</div>
     <p class="st-note">${all.length} terms from the glossaries of the Gauḍīya Vedānta Publications books. Tap one for its meanings, the chapters on it, and where the books take it up. In the books, terms like these are underlined: tap them as you read.</p>
-    <input class="st-glq" id="st-glq" type="search" placeholder="Filter: a term or a word of its meaning" aria-label="Filter the glossary" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <input class="st-glq" id="st-glq" type="search" placeholder="Filter by term or meaning" aria-label="Filter the glossary" autocomplete="off" autocapitalize="off" spellcheck="false">
     <div class="st-az">${letters.map(c => `<button type="button" data-l="${c}" aria-pressed="${glLetter === c}">${c}</button>`).join('')}</div>
     <div id="st-gll"></div></div>`;
   const list = $('st-gll'), q = $('st-glq');
@@ -398,6 +398,8 @@ async function showGlossary() {
   draw();
   scrollTo(0, 0); enter(body().querySelector('.st-page'));
 }
+// "see Sakhī", "(see svarūpa-śakti)": a tap away
+const seeLinks = h => h.replace(/\b([Ss]ee(?: also)?) ([^.;:)\]]{2,40}?)(?=[.;:)\]]|$)/g, (m, s, t) => { const k = glossKey(t.replace(/&[^;]+;/g, '')); return k ? `${s} <span class="gl" data-g="${esc(k)}" role="button" tabindex="0">${t}</span>` : m; });
 async function showGloss(k) {
   await getGlossary().catch(() => {});
   const e = gloss && gloss[k]; if (!e) return;
@@ -418,7 +420,7 @@ async function showGloss(k) {
   // where the books take it up: chapters named for it, and a search of every book
   let chs = [];
   try {
-    const t = await getTitles(), w = ' ' + k + ' ';
+    const t = await getTitles(), w = ' ' + fold(e[0].replace(/\(.*?\)|,.*$/g, '')) + ' ';
     for (const [id, ts] of Object.entries(t.prose)) ts.forEach((h, i) => { if (i && (' ' + fold(h) + ' ').includes(w)) chs.push({ h: `#b-${id}-${i}`, t: h.replace(/^\d+\.\s*/, ''), s: ts[0] }); });
     for (const [fid, ns] of Object.entries(t.names)) for (const [c, h] of Object.entries(ns)) if ((' ' + fold(h) + ' ').includes(w)) {
       const key = fid.startsWith('sb-') ? `sb-${fid.slice(3)}.${c}` : `${fid}-${c}`; const r = keyRef(key);
@@ -426,13 +428,14 @@ async function showGloss(k) {
     }
   } catch (x) {}
   pn.innerHTML = `<div class="st-gl-h"><b>${esc(e[0])}</b><button type="button" class="st-gl-x" aria-label="Close">✕</button></div>
-    ${ds.map((d, i) => `<p class="st-gl-d"${i > 1 ? ' hidden' : ''}>${esc(d[0])}<small> — ${esc(title(d[1]))}</small></p>`).join('')}
+    ${ds.map((d, i) => `<p class="st-gl-d"${i > 1 ? ' hidden' : ''}>${seeLinks(esc(d[0]))}<small> — ${esc(title(d[1]))}</small></p>`).join('')}
     ${ds.length > 2 ? `<button type="button" class="st-gl-more">${ds.length - 2} more from other books</button>` : ''}
     ${chs.length ? `<p class="st-gl-l">Chapters on it</p>${chs.slice(0, 6).map(c => `<a class="st-gl-ch" href="${esc(c.h)}"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('')}` : ''}
     <button type="button" class="st-gl-find" data-q="${esc(e[0])}">Find “${esc(e[0])}” in the books ›</button>`;
   pn.hidden = false; pn.scrollTop = 0;
 }
 document.addEventListener('click', ev => { const g = ev.target.closest('.gl'); if (g) { ev.preventDefault(); showGloss(g.dataset.g); } });
+for (const ev of ['hashchange', 'popstate']) addEventListener(ev, () => { const gp = $('st-gl'); if (gp) gp.hidden = true; });   // other tabs too
 document.addEventListener('keydown', ev => { const g = ev.target.closest && ev.target.closest('.gl'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); showGloss(g.dataset.g); } });
 // ---------- sharing: a card image of a verse or a passage, its link, its text ----------
 const pageLink = h => location.origin + location.pathname + h;
@@ -536,7 +539,7 @@ function sharePanel(info) {
     }
   });
 }
-const shareBtn = () => `<button type="button" id="st-share" aria-label="Share: an image, the link or the text">Share</button>`;
+const shareBtn = () => `<button type="button" id="st-share" aria-label="Share: an image, the link or the text"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3"/></svg><span>Share</span></button>`;
 // ---------- backup: everything kept on this phone (saved, notes, places, kīrtana lists, settings) in one file ----------
 const BAK_SKIP = /^(hvc-data|gg-bookver)$/;          // the calendar's dates come back by themselves
 function backupData() {
@@ -642,7 +645,7 @@ addEventListener('scroll', () => {
     store.set('st-last', { h: reading.h, t: reading.t, s: reading.s, f });
   }, 350);
 }, { passive: true });
-const bar = (back, label, extra = '') => `<div class="sg-bar"><a class="sg-back" href="${back}">‹ ${esc(label)}</a><span class="sg-sp"></span>${extra}</div>`;
+const bar = (back, label, extra = '') => `<div class="sg-bar"><a class="sg-back" href="${back}"><span>‹ ${esc(label)}</span></a><span class="sg-sp"></span>${extra}</div>`;
 const vhref = r => `#v-${r.key}`;
 const verseRow = (r, text, cls = '') => `<a class="sb-row" href="${vhref(r)}"><span class="sb-t">${esc(refShort(r))}</span><span class="sb-f${cls}">${esc(text)}</span></a>`;
 function songRow(r) {
@@ -654,7 +657,7 @@ function drawScope() {
   const el = $('st-scope'); if (!el) return;
   el.hidden = !scope;
   el.innerHTML = scope ? `<span>Searching in <b>${esc(scope.label)}</b></span><button type="button" aria-label="Search all the books">All books ✕</button>` : '';
-  const q = $('st-q'); if (q) q.placeholder = scope ? 'Words to search in ' + scope.label : 'A verse (SB 1.2.6) or words to search';
+  const q = $('st-q'); if (q) q.placeholder = scope ? 'Words to search in ' + scope.label : 'Verse (SB 1.2.6) or words';
   const t = $('st-tools'); if (t) document.documentElement.style.setProperty('--tools-h', t.offsetHeight + 'px');
 }
 // a "Search in …" link on a book's pages: opens the Study page searching only there
@@ -664,7 +667,7 @@ async function showHome() {
   const out = body();
   if (!$('st-tools')) {
     out.innerHTML = `<div class="sb-tools" id="st-tools">
-      <input id="st-q" type="search" enterkeyhint="search" placeholder="A verse (SB 1.2.6) or words to search" aria-label="Look up a verse or search" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input id="st-q" type="search" enterkeyhint="search" placeholder="Verse (SB 1.2.6) or words" aria-label="Look up a verse or search" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="st-scope" id="st-scope"></div>
     </div><div id="st-res"></div>`;
     $('st-scope').addEventListener('click', e => { if (e.target.closest('button')) { setScope(null); drawScope(); results(false); $('st-q').focus(); } });
@@ -969,7 +972,7 @@ async function showProseChapter(id, n) {
   const para2 = (x, i) => typeof x !== 'string' && x.h ? `<h4 class="st-sub" id="st-h${i}">${rich(x.h)}</h4>` : para(x);
   body().innerHTML = bar(`#b-${id}`, d.title.length > 26 ? 'Contents' : d.title, markBtn(`${id}-${n}`) + sizeBtn() + shareBtn()) + `
     <article class="sg st-verse st-prose">
-      <header class="sg-h"><p class="sg-where">${esc(d.title)}</p><h2>${esc(c.h)}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
+      <header class="sg-h"><p class="sg-where">${esc(d.title)}</p><h2${c.h.length > 60 ? ' class="st-long"' : ''}>${esc(c.h)}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
       ${ref}${toc}
       <div class="st-pp">${c.p.map(para2).join('')}</div>
     </article>
@@ -1151,6 +1154,7 @@ async function showRef(r, inLib) {
 let homeY = 0;
 async function route(h) {
   const out = body();
+  const gp = $('st-gl'); if (gp) gp.hidden = true;     // a glossary entry closes with the page it was opened on
   if ($('st-tools') && h !== '#study') homeY = scrollY;  // the Study page keeps its place for the way back
   reading = null;                                       // a reading page sets it again
   warm();
@@ -1331,7 +1335,7 @@ async function readingsFor(day) {
   return out;
 }
 window.Study = { readingsFor,  route, refOf: src => { const r = parseRef(String(src).replace(/<[^>]+>/g, ''), false, true); return r ? r.key : null; }, parseRef };
-if (/^#(study|v-|b-)/.test(location.hash)) route(location.hash);
+if (/^#(study|v-|b-|gl)/.test(location.hash)) route(location.hash);
 // a song opened before this file loaded: draw it again, now with its "Look up ›" links (songbook.js redraws on lookchange)
 else if (/^#song-/.test(location.hash)) document.dispatchEvent(new Event('lookchange'));
 }
