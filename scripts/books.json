@@ -63,5 +63,13 @@
   {"id": "scs-sgg", "ext": "epub", "title": "Śrī Guru and His Grace, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Sri_Guru_and_His_Grace.epub"},
   {"id": "scs-sec", "ext": "pdf", "title": "Subjective Evolution of Consciousness, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/pdfs/SubjectiveEvolution-1998.pdf"},
   {"id": "scs-lsls", "ext": "pdf", "title": "Loving Search for the Lost Servant, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/pdfs/LovingSearchForThe%20LostServant-ColourSoftCover.pdf"},
-  {"id": "gd-lsls", "ext": "pdf", "title": "Loving Search for the Lost Servant (2025 PDF), Gaudiya Darshan / Śrī Chaitanya Sāraswat Maṭh", "url": "https://gaudiyadarshan.com/wp-content/uploads/2025/04/LovingSearchForTheLostServant.pdf"}
+  {"id": "gd-lsls", "ext": "pdf", "title": "Loving Search for the Lost Servant (2025 PDF), Gaudiya Darshan / Śrī Chaitanya Sāraswat Maṭh", "url": "https://gaudiyadarshan.com/wp-content/uploads/2025/04/LovingSearchForTheLostServant.pdf"},
+  {"id": "scs-gr", "ext": "epub", "title": "Golden Reflections, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Golden_Reflections.epub"},
+  {"id": "scs-hh", "ext": "epub", "title": "Heart and Halo, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Heart_and_Halo.epub"},
+  {"id": "scs-hc", "ext": "epub", "title": "Home Comfort, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Home_Comfort.epub"},
+  {"id": "scs-if", "ext": "epub", "title": "Inner Fulfilment, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Inner_Fulfillment.epub"},
+  {"id": "scs-nmm", "ext": "epub", "title": "Nectarean Glories of Śrī Nityānanda Prabhu, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Nityananda_Mahimamritam.epub"},
+  {"id": "scs-os", "ext": "epub", "title": "Original Source, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Original_Source.epub"},
+  {"id": "scs-rt", "ext": "epub", "title": "Revealed Truth, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/Revealed_Truth.epub"},
+  {"id": "scs-ds", "ext": "epub", "title": "The Divine Servitor, Śrī Chaitanya Sāraswat Maṭh", "url": "https://scsmath.org/publications/epubs/The_Divine_Servitor.epub"}
 ]
