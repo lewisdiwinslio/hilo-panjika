@@ -802,7 +802,7 @@ const libView = () => { const v = store.get('st-view', 'text'); return LIB_VIEWS
 const LEC_TEXT = id => /^lecbg/.test(id) ? 'bg' : /^lecsb/.test(id) ? 'sb' : /^leccc/.test(id) ? 'cc' : /^lecnod/.test(id) ? 'brs' : /^lecisobs/.test(id) ? 'iso' : null;
 const lecBooks = cat => ((cat.texts.find(t => t.id === 'lec') || {}).books || []);
 const hkBooks = cat => ((cat.texts.find(t => t.id === 'hk') || {}).books || []);
-const SEP_TEXTS = ['lec', 'hk'];                       // talks: listed by teacher and by kind, not as a text
+const SEP_TEXTS = ['lec', 'hk', 'rays'];                       // talks: listed by teacher and by kind, not as a text
 const TEACHERS = [
   ['Śrīla A. C. Bhaktivedānta Swami Prabhupāda', /Prabhupāda/],
   ['Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja', /Nārāyaṇa Gosvāmī/],
@@ -817,6 +817,7 @@ const KINDS = [
   ['study', 'Summaries and studies', b => /^(summary|focus|related)$/.test(b.kind), 'On a text, a chapter or a verse'],
   ['original', 'Original works', b => b.kind === 'original', 'Books in their own right'],
   ['talks', 'Talks in book form', b => b.kind === 'lectures', 'Talks on a text, gathered into books'],
+  ['magazine', 'Rays of the Harmonist', b => b.kind === 'magazine', 'The journal Śrīla Nārāyaṇa Gosvāmī Mahārāja founded, issue by issue'],
 ];
 const sameTitle = (a, b) => { const x = fold(a).replace(/\b(sri|srimad)\b/g, '').trim(), y = fold(b).replace(/\b(sri|srimad)\b/g, '').trim(); return x.includes(y) || y.includes(x); };
 function bookRow(b, textTitle, noBy) {
@@ -828,7 +829,7 @@ const lecRows = bs => bs.map(b => `<a class="sb-row st-bk" href="${bookHref(b.id
 const hkBookRows = bs => bs.map(b => `<a class="sb-row st-bk" href="${bookHref(b.id)}"><span class="sb-t">${esc(b.title.replace(/^Hari-kathā, /, ''))}</span><span class="sb-m">${esc(b.by)}</span></a>`).join('');
 const lecCount = bs => bs.reduce((a, b) => a + (parseInt(b.by) || 0), 0);
 function libHTML(cat, view) {
-  const all = cat.texts.filter(t => !SEP_TEXTS.includes(t.id)).flatMap(t => t.books.map(b => ({ b, t })));
+  const all = cat.texts.filter(t => !['lec', 'hk'].includes(t.id)).flatMap(t => t.books.map(b => ({ b, t })));
   const lec = lecBooks(cat), hk = hkBooks(cat);
   if (view === 'teacher') {
     const used = new Set();

@@ -23,7 +23,7 @@ GARA = str.maketrans({'å': 'ā', 'Å': 'Ā', 'î': 'ī', 'Î': 'Ī', 'ü': 'ū'
                       '†': 'ṭ', 'ˇ': 'Ṭ', '∫': 'ṅ', 'μ': 'ṁ', '∂': 'ḍ', '˙': 'ḥ', '‰': 'Ṛ', 'Í': 'Ṣ', 'ˆ': 'Ī', '\xad': '', '\u200a': ' ', '\u2009': ' ', '\xa0': ' '})
 UNICODE_FONTS = ('AGaramond', 'Trajan', 'Optima', 'Times', 'Arial', 'Helvetica', 'Minion', 'AJenson', 'Cambria', 'Cochin', 'Didot',
                  'Hoefler', 'Georgia', 'Palatino-Roman', 'Calibri', 'Aver', 'BB-AJenson', 'RamaGaramond')
-SKIP_FONTS = ('P22Corinthia', 'ZapfDingbats', 'Wingdings', 'LDecoration', 'HiddenHorzOCR', 'Ornament',      # ornaments
+SKIP_FONTS = ('P22Corinthia', 'ZapfDingbats', 'Wingdings', 'LDecoration', 'HiddenHorzOCR', 'Ornament', 'HoeflerTextOrnaments', 'LAstrologyPi',      # ornaments
               'Devanagari', 'AARitu', 'ABShubh', 'Nadia', 'Bengkeys')  # Devanāgarī or Bengali letters
 # the Godavari fonts of SCS Math's books: "ßrÈ" for Śrī, "GaurÅ⁄ga" for Gaurāṅga
 GODA = str.maketrans({'Å': 'ā', 'å': 'Ā', 'È': 'ī', 'ß': 'Ś', 'Í': 'ś', '›': 'ṣ', '˜': 'ṁ', 'ˆ': 'ṇ', 'Î': 'ḍ', 'Â': 'ṛ', 'Ó': 'ḥ',
@@ -72,7 +72,22 @@ def norm_title(t):
     return ' '.join(str(NUMWORDS.get(w, TENS.get(w, w))) for w in t.split())
 GVP = 'Gauḍīya Vedānta Publications'
 SIKSASTAKA = ['cc-antya-20.12', 'cc-antya-20.16', 'cc-antya-20.21', 'cc-antya-20.29', 'cc-antya-20.32', 'cc-antya-20.36', 'cc-antya-20.39', 'cc-antya-20.47']      # the eight verses in CC Antya 20
+# Rays of the Harmonist, the magazine Śrīla Nārāyaṇa Gosvāmī Mahārāja founded: an issue a book, an article a chapter
+RAYS = 'Gauḍīya Vedānta Publications, from purebhakti.com'
 BOOKS = {
+    'rays10': {'title': 'Rays of the Harmonist, No. 9, Winter 2001: Śrī Gadādhara-tattva', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)', 'pub': RAYS, 'columns': True, 'contents': True,
+               'stop_text': ['available from:', 'centres and contacts']},
+    'rays11': {'title': 'Rays of the Harmonist, No. 10, Summer 2002: Śrī Gaura-janma-līlā', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)', 'pub': RAYS, 'columns': True, 'contents': True,
+               'stop_text': ['available from:', 'centres and contacts']},
+    'rays12': {'title': 'Rays of the Harmonist, No. 11, Kārttika 2002: Vasatu Mano Mama Madana-gopāle', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)', 'pub': RAYS, 'columns': True, 'contents': True,
+               'stop_text': ['available from:', 'centres and contacts']},
+    'rays13': {'title': 'Rays of the Harmonist, No. 12, Gaura-pūrṇimā 2003: Vijayate Śacī-nandanaḥ', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)', 'pub': RAYS, 'columns': True, 'contents': True,
+               'stop_text': ['available from:', 'centres and contacts']},
+    'rays14': {'title': 'Rays of the Harmonist, No. 13, Kārttika 2003: Love', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)', 'pub': RAYS, 'columns': True, 'contents': True,
+               'stop_text': ['available from:', 'centres and contacts']},
+    'rays15': {'title': 'Rays of the Harmonist, No. 14, Kārttika 2004: Govinda Dāmodara Mādhaveti', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)', 'pub': RAYS, 'columns': True, 'contents': True,
+               'stop_text': ['available from:', 'centres and contacts']},
+
     'ebg': {'title': 'Essence of Bhagavad-gītā', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja', 'pub': GVP,
             'start': 'Introduction', 'stop': ['worldwide', 'centres and contacts'], 'stop_text': ['readers are invited to correspond', 'your comments and feedback', 'gvpbookdistribution', 'please visit our websites']},
     'butter': {'title': 'Butter Thief', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja', 'pub': GVP,
@@ -94,6 +109,7 @@ BOOKS = {
 }
 
 SCS = 'Śrī Chaitanya Sāraswat Maṭh'
+
 STOP = ['glossary', 'verse index', 'worldwide', 'centres', 'index of verses', 'bibliography', 'index', 'publications available']
 CAT = {b['id']: b for t in json.loads((ROOT / 'scripts/catalog.json').read_text())['texts'] for b in t['books']}
 for _id, _src, _cfg in [
@@ -172,6 +188,41 @@ def tidy(h):
     return re.sub(r'</([ib])>(\s*)<\1>', r'\2', h)
 
 
+def unbreak(chapters):
+    """A magazine set in narrow columns breaks words at line ends with an ordinary hyphen ("discus-sion"): a pair is
+    joined again where the library's other books use the joined word more often than the hyphenated one."""
+    words = collections.Counter()
+    for f in (ROOT / 'data/study').glob('*.json'):
+        if f.stem.startswith(('rays', 'index', 'files', 'catalog', 'titles', 'glossary')): continue
+        t = f.read_text(encoding='utf-8').lower()
+        words.update(re.findall(r"[a-zāīūṛṝḷṅñṭḍṇśṣṁḥ]+(?:-[a-zāīūṛṝḷṅñṭḍṇśṣṁḥ]+)?", t))
+
+    def fix(m):
+        a, b = m.group(1), m.group(2)
+        one, two = (a + b).lower(), f'{a}-{b}'.lower()
+        return a + b if words[one] > words[two] else m.group(0)
+    rx = re.compile(r'(?<![\w-])([A-Za-zāīūṛṅñṭḍṇśṣṁḥ]+)-([a-zāīūṛṅñṭḍṇśṣṁḥ]+)(?![\w-])')
+    def walk(x):
+        if isinstance(x, str): return rx.sub(fix, x)
+        return {k: walk(v) for k, v in x.items()}
+    for c in chapters: c['p'] = [walk(x) for x in c['p']]
+
+
+def in_columns(pg):
+    """A magazine's page in two columns: what spans the top first, then the left column, then the right. A block across
+    the middle lower down is a pull-quote, repeating the text beside it: it is left out."""
+    W = pg.rect.width; mid = W / 2
+    blocks = [b for b in pg.get_text('dict')['blocks'] if 'lines' in b]
+    cols = [b for b in blocks if b['bbox'][2] <= mid + 25 or b['bbox'][0] >= mid - 25]
+    top_col = min((b['bbox'][1] for b in cols if b['bbox'][3] - b['bbox'][1] > 30), default=1e9)
+    out = []
+    for b in blocks:
+        x0, y0, x1, y1 = b['bbox']
+        if b in cols: out.append(((0 if x1 <= mid + 25 else 1), y0, b))
+        elif y0 < top_col + 5: out.append((-1, y0, b))
+    return [b for _, _, b in sorted(out, key=lambda t: (t[0], t[1]))]
+
+
 def main(bid, pdf):
     cfg = BOOKS[bid]
     d = pymupdf.open(pdf)
@@ -194,13 +245,21 @@ def main(bid, pdf):
             chapters[-1]['p'].append(h if para[0] == 'p' else {para[0]: h})
         para = None
 
-    for pg in d:
+    toc = {}                                           # a magazine: its articles from the contents page
+    if cfg.get('contents'):
+        for n, t, by in json.loads((ROOT / 'scripts/rays.json').read_text(encoding='utf-8'))[bid]:
+            toc.setdefault(n + cfg.get('page_offset', 1), []).append(t + (f' · {by}' if by else ''))
+    for pno, pg in enumerate(d):
         if done: break
         H = pg.rect.height
+        if toc:
+            if pno < min(toc): continue
+            for t in toc.get(pno, []):
+                end_para(); chapters.append({'h': t, 'p': [], 'sub': 1}); started = True; last_y = 0
         lines = []
         pending = None
         # blocks top to bottom: some books store a page's titles after its body text
-        for b in sorted(pg.get_text('dict')['blocks'], key=lambda b: (round(b['bbox'][1] / 3), b['bbox'][0])):
+        for b in (in_columns(pg) if cfg.get('columns') else sorted(pg.get_text('dict')['blocks'], key=lambda b: (round(b['bbox'][1] / 3), b['bbox'][0]))):
             for l in b.get('lines', []):
                 sp = [s for s in l['spans'] if s['text'].strip() and not s['font'].startswith(SKIP_FONTS)]
                 if not sp: continue
@@ -236,13 +295,16 @@ def main(bid, pdf):
         first_on_page = True
         for y, x, z, sp, text, allsp, right, drop in lines:
             if started and any(w in text.lower() for w in cfg.get('stop_text', [])): done = True; break
+            if toc and re.match(r'(continued (on|from) page \d+|rays of the harmonist|r ay s o f t h e)', text, re.I): continue
             if first_on_page and started and para and para[0] == 'p' and z <= body + 0.2 and x - margin <= 6 \
                     and not re.search(r'[.!?:”’"]\s*(</[ib]>)?$', para[1].rstrip()):
                 last_y = y - 1.2 * z                            # a paragraph running on from the page before
             first_on_page = False
             inset = right < rmax - 12                               # stops short of the right margin: an indented block
             italic = all(is_it(s['font']) for s in sp if re.search(r'\w', s['text']))
-            if (z >= cfg.get('title_size', body + 3) and len(text) < 60 and not (len(text) > 28 and right >= rmax - 15)) \
+            if toc and z > body * 1.18 and not drop: continue
+            if toc: pass
+            elif (z >= cfg.get('title_size', body + 3) and len(text) < 60 and not (len(text) > 28 and right >= rmax - 15)) \
                     or (cfg.get('title_re') and re.fullmatch(cfg['title_re'], text)):   # a chapter's title (not a big first line)
                 low = text.lower()
                 if any(w in low for w in cfg.get('stop', [])) and started: done = True; break
@@ -367,6 +429,7 @@ def main(bid, pdf):
             if m:
                 c['ref'] = f'{base}.{m.group(1)}'
                 if m.group(2): c['to'] = int(m.group(2))
+    if cfg.get('contents'): unbreak(chapters)
     out = {'id': bid, 'book': bid, 'kind': 'prose', 'title': cfg['title'],
            'credit': f"{cfg['title']}, by {cfg['by']}. © {cfg['pub']}"
                      + (', CC BY-ND 4.0, used unchanged and with permission.' if cfg['pub'] == GVP else ', used with permission.'),

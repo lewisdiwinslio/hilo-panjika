@@ -179,6 +179,15 @@ purebhakti page, and the verses it quotes (`refs`); `build-books.py` turns those
 verse page lists the talks that quote it. In the library they're under Nārāyaṇa Mahārāja (By teacher) and
 Hari-kathā (By kind), and saved offline with their own button.
 
+## Rays of the Harmonist
+
+Six issues of the journal (Nos. 9–14, 2001–2004), from the PDFs on the `pb-src` branch, converted by
+`build-pdf-prose.py rays<n> rays-<n>.pdf`. Each article comes from the issue's contents page (scripts/rays.json:
+printed page, title, author); the pages are read column by column, pull-quotes and display type are left out, and
+words broken at line ends are joined again where the other books use the joined word. The other issues can't be
+used as they are: Nos. 1–3 and 5 lost their diacritic letters in the PDF, 6 and 7 use an unreadable font
+encoding, and three are scans.
+
 ## Śrīla Prabhupāda's lectures
 
 2,121 lecture transcripts from Vanisource (vanisource.org, part of Vanipedia), used with permission. The

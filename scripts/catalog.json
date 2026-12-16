@@ -613,6 +613,49 @@
      "kind": "original"
     }
    ]
+  },
+  {
+   "id": "rays",
+   "title": "Rays of the Harmonist",
+   "by": "Journal of Śrī Gauḍīya Vedānta Samiti",
+   "books": [
+    {
+     "id": "rays10",
+     "title": "No. 9, Winter 2001: Śrī Gadādhara-tattva",
+     "by": "Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)",
+     "kind": "magazine"
+    },
+    {
+     "id": "rays11",
+     "title": "No. 10, Summer 2002: Śrī Gaura-janma-līlā",
+     "by": "Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)",
+     "kind": "magazine"
+    },
+    {
+     "id": "rays12",
+     "title": "No. 11, Kārttika 2002: Vasatu Mano Mama Madana-gopāle",
+     "by": "Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)",
+     "kind": "magazine"
+    },
+    {
+     "id": "rays13",
+     "title": "No. 12, Gaura-pūrṇimā 2003: Vijayate Śacī-nandanaḥ",
+     "by": "Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)",
+     "kind": "magazine"
+    },
+    {
+     "id": "rays14",
+     "title": "No. 13, Kārttika 2003: Love",
+     "by": "Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)",
+     "kind": "magazine"
+    },
+    {
+     "id": "rays15",
+     "title": "No. 14, Kārttika 2004: Govinda Dāmodara Mādhaveti",
+     "by": "Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja (founder)",
+     "kind": "magazine"
+    }
+   ]
   }
  ]
 }

@@ -1,13 +1,13 @@
 {
  "index": {
   "id": "index",
-  "v": "44b311fc",
-  "kb": 2748
+  "v": "9bb7d088",
+  "kb": 2750
  },
  "titles": {
   "id": "titles",
-  "v": "4646b62c",
-  "kb": 51
+  "v": "1fc59b7a",
+  "kb": 52
  },
  "files": [
   {
@@ -961,6 +961,66 @@
    "chapters": 17,
    "v": "b2854458",
    "kb": 105
+  },
+  {
+   "id": "rays10",
+   "book": "rays10",
+   "kind": "prose",
+   "title": "Rays of the Harmonist, No. 9, Winter 2001: Śrī Gadādhara-tattva",
+   "count": 14,
+   "chapters": 14,
+   "v": "c21f5aa7",
+   "kb": 62
+  },
+  {
+   "id": "rays11",
+   "book": "rays11",
+   "kind": "prose",
+   "title": "Rays of the Harmonist, No. 10, Summer 2002: Śrī Gaura-janma-līlā",
+   "count": 13,
+   "chapters": 13,
+   "v": "dc4af0f7",
+   "kb": 67
+  },
+  {
+   "id": "rays12",
+   "book": "rays12",
+   "kind": "prose",
+   "title": "Rays of the Harmonist, No. 11, Kārttika 2002: Vasatu Mano Mama Madana-gopāle",
+   "count": 14,
+   "chapters": 14,
+   "v": "65d9117c",
+   "kb": 75
+  },
+  {
+   "id": "rays13",
+   "book": "rays13",
+   "kind": "prose",
+   "title": "Rays of the Harmonist, No. 12, Gaura-pūrṇimā 2003: Vijayate Śacī-nandanaḥ",
+   "count": 14,
+   "chapters": 14,
+   "v": "7eb1e033",
+   "kb": 52
+  },
+  {
+   "id": "rays14",
+   "book": "rays14",
+   "kind": "prose",
+   "title": "Rays of the Harmonist, No. 13, Kārttika 2003: Love",
+   "count": 13,
+   "chapters": 13,
+   "v": "557f6268",
+   "kb": 63
+  },
+  {
+   "id": "rays15",
+   "book": "rays15",
+   "kind": "prose",
+   "title": "Rays of the Harmonist, No. 14, Kārttika 2004: Govinda Dāmodara Mādhaveti",
+   "count": 15,
+   "chapters": 15,
+   "v": "fd150ed3",
+   "kb": 65
   },
   {
    "id": "rkgd",
