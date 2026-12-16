@@ -31,17 +31,29 @@ def links(page, pattern):
     return list(dict.fromkeys(html.unescape(m) for m in re.findall(r'href="(' + pattern + r')"', page)))
 
 
+samples, DEST = 0, '.'
+
+
 def article(url):
     page = fetch(url)
     t = re.search(r'<h[12][^>]*itemprop="headline"[^>]*>(.*?)</h[12]>', page, re.S) or re.search(r'<title>(.*?)</title>', page, re.S)
     body = re.search(r'<div[^>]*itemprop="articleBody"[^>]*>(.*?)</div>\s*(?:<ul class="pager|<div class="(?:tags|pager|article-info)|</article>|<dl)', page, re.S) \
         or re.search(r'<div[^>]*itemprop="articleBody"[^>]*>(.*)', page, re.S)
+    if not body:                                          # Joomla 4: <div class="com-content-article__body">, or the whole item page
+        body = re.search(r'<div[^>]*class="[^"]*(?:com-content-article__body|article-body|item-content)[^"]*"[^>]*>(.*?)(?:<ul class="pager|<nav class="pagenavigation|<div class="(?:tags|pager)|</article>)', page, re.S) \
+            or re.search(r'<div[^>]*class="[^"]*item-page[^"]*"[^>]*>(.*?)(?:<ul class="pager|<nav class="pagenavigation|</main>|<footer)', page, re.S)
+    global samples
+    if samples < 3:                                       # a few pages as they come, to check the reading of them
+        samples += 1
+        with open(os.path.join(DEST, f'sample-{samples}.html'), 'w', encoding='utf-8') as f: f.write(page)
     d = re.search(r'<time[^>]*datetime="([^"]+)"', page)
     return {'url': url, 'title': html.unescape(re.sub(r'<[^>]+>', '', t.group(1))).strip() if t else '',
             'date': d.group(1) if d else '', 'html': body.group(1) if body else ''}
 
 
 def main(dest):
+    global DEST
+    DEST = dest
     os.makedirs(dest, exist_ok=True)
     # the discourses: each year's category, every page of it
     top = fetch('/teachers/bhakti-discourses')
@@ -61,7 +73,7 @@ def main(dest):
     out = []
     for a in arts:
         x = article(a); x['year'] = re.search(r'discourses-([\w-]+)/', a).group(1); out.append(x)
-        print(len(out), x['title'][:70], flush=True)
+        print(len(out), len(x['html']), x['title'][:70], flush=True)
     with open(os.path.join(dest, 'discourses.json'), 'w', encoding='utf-8') as f: json.dump(out, f, ensure_ascii=False)
     # Rays of the Harmonist: the issues' files
     rays = []
