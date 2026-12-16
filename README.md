@@ -13,6 +13,8 @@ GitHub Pages serves it at https://lewisdiwinslio.github.io/hilo-panjika/. In Chr
   result looks wrong, the saved dates are kept.
 - The app shows the copy saved on the phone at once, then looks for a newer one. "Refresh dates" checks by hand.
 - `sw.js` lets the app open with no connection; offline it shows the last dates it saved.
+- `scripts/make-ics.mjs` also writes two calendar feeds to subscribe to: `data/hilo-fasts.ics` (fasts and pāraṇa) and `data/hilo-all.ics` (everything).
+- If the dates haven't been checked for 14 days, the app says so.
 
 ## Files
 `index.html` the app · `sw.js` offline · `manifest.webmanifest` + `icons/` home-screen install ·

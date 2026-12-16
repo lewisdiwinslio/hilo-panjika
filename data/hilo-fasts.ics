@@ -1,0 +1,903 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//hilo-panjika//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hilo Ekādaśī & pāraṇa
+X-WR-TIMEZONE:Pacific/Honolulu
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:fast-2026-12-04@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Utpannā Ekādaśī (fast)
+DESCRIPTION:Break fast 2026-12-05\, 06:41-09:22 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2026-12-05@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20261205T164100Z
+DTEND:20261205T192200Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:41-09:22 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2026-12-20@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Mokṣadā Ekādaśī (fast)
+DESCRIPTION:Break fast 2026-12-21\, 06:50-10:29 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2026-12-21@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20261221T165000Z
+DTEND:20261221T202900Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:50-10:29 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-01-02@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Saphala Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-01-03\, 07:09-10:35 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-01-03@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270103T170900Z
+DTEND:20270103T203500Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 07:09-10:35 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-01-18@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Putradā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-01-19\, 06:58-10:40 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-01-19@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270119T165800Z
+DTEND:20270119T204000Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:58-10:40 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-02-01@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Ṣaṭ-tilā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-02-02\, 06:55-10:41 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-02-02@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270202T165500Z
+DTEND:20270202T204100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:55-10:41 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-02-13@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Maha-viṣṇu-avatāra Śrī Advaita Ācārya (fast)
+DESCRIPTION:Maha-viṣṇu-avatāra Śrī Advaita Ācārya ~ Appearance —
+  Fast till noon then Ekādaśī preparations only\nBreak fast 2027-02-14\,
+  06:50-09:12 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-02-14@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270214T165000Z
+DTEND:20270214T191200Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:50-09:12 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-02-16@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Bhaimi Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-02-17\, 07:18-10:39 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-02-17@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270217T171800Z
+DTEND:20270217T203900Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 07:18-10:39 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-02-18@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Nityānanda Trayodaśī (fast)
+DESCRIPTION:Nityānanda Trayodaśī ~ Appearance of Śrī Nityānanda Prabh
+ u — Fast till noon then Ekādaśī preparations only\nBreak fast 2027-02
+ -19\, 06:47-10:38 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-02-19@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270219T164700Z
+DTEND:20270219T203800Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:47-10:38 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-03-03@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:Vijaya Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-03-04\, 06:38-10:34 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-03-04@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270304T163800Z
+DTEND:20270304T203400Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:38-10:34 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-03-06@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Śiva-rātri (fast (fast)
+DESCRIPTION:Śiva-rātri (fast — Ekādaśī preparations only)\nBreak fas
+ t 2027-03-07\, 06:35-10:33 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-03-07@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270307T163500Z
+DTEND:20270307T203300Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:35-10:33 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-03-18@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Āmalakī Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-03-19\, 06:25-07:48 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-03-19@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270319T162500Z
+DTEND:20270319T174800Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:25-07:48 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-03-21@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Śrī Gaura Pūrṇimā (fast)
+DESCRIPTION:Śrī Gaura Pūrṇimā — Appearance of Śrī Kṛṣṇa Cai
+ tanya Mahāprabhu — Fast till moonrise\, then Ekādaśī preparations on
+ ly\nBreak fast 2027-03-22\, 06:23-10:26 HST.\nŚrī Caitanya Pañjikā\, H
+ ilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-03-22@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270322T162300Z
+DTEND:20270322T202600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:23-10:26 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-04-02@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Pāpamocani Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-04-03\, 06:12-10:20 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-04-03@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270403T161200Z
+DTEND:20270403T202000Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:12-10:20 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-04-14@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Rāma-navamī (fast)
+DESCRIPTION:Rāma-navamī ~ Appearance of Lord Śrī Rāmacandra — Fast t
+ ill noon then Ekādaśī preparations only\nBreak fast 2027-04-15\, 06:03-
+ 10:14 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-04-15@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270415T160300Z
+DTEND:20270415T201400Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:03-10:14 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-04-16@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:Kāmadā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-04-17\, 06:01-10:14 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-04-17@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270417T160100Z
+DTEND:20270417T201400Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:01-10:14 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-05-01@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Varūthinī Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-05-02\, soon after 10:30 HST.\nŚrī Caitanya P
+ añjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-05-02@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270502T203000Z
+DTEND:20270502T213000Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast soon after 10:30 HST. Śrī Caitanya Pañjikā\, Hil
+ o
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-05-15@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Mohinī Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-05-16\, 07:31-10:06 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-05-16@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270516T173100Z
+DTEND:20270516T200600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 07:31-10:06 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-05-18@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Nṛsiṃha-caturdaśī (fast)
+DESCRIPTION:Nṛsiṃha-caturdaśī ~ Appearance of Lord Nṛsiṃhadeva 
+ — Fast till dusk then Ekādaśī preparations only\nBreak fast 2027-05-1
+ 9\, 05:43-10:06 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-05-19@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270519T154300Z
+DTEND:20270519T200600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:43-10:06 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-05-31@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:Aparā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-06-01\, 05:41-10:06 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-06-01@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270601T154100Z
+DTEND:20270601T200600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:41-10:06 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-06-14@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:Pāṇḍava Nirjala Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-06-15\, 05:41-10:08 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-06-15@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270615T154100Z
+DTEND:20270615T200800Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:41-10:08 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-06-30@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Yogini Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-07-01\, 05:45-10:11 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-07-01@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270701T154500Z
+DTEND:20270701T201100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:45-10:11 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-07-13@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
+SUMMARY:Śayana Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-07-14\, 05:50-10:14 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-07-14@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270714T155000Z
+DTEND:20270714T201400Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:50-10:14 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-07-29@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270730
+SUMMARY:Kāmikā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-07-30\, 05:56-10:16 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-07-30@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270730T155600Z
+DTEND:20270730T201600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:56-10:16 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-08-12@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:Pavitropana Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-08-13\, 06:00-10:17 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-08-13@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270813T160000Z
+DTEND:20270813T201700Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:00-10:17 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-08-16@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:Appearance of Lord Balarāma (fast)
+DESCRIPTION:Appearance of Lord Balarāma — Fast till noon then Ekādaśī
+  preparations only\nBreak fast 2027-08-17\, 06:01-10:17 HST.\nŚrī Caitan
+ ya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-08-17@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270817T160100Z
+DTEND:20270817T201700Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:01-10:17 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-08-24@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+SUMMARY:Śrī Kṛṣṇa Janmāṣṭamī: Appearance of Lord Śrī Kṛ
+ ṣṇa (fast)
+DESCRIPTION:Śrī Kṛṣṇa Janmāṣṭamī: Appearance of Lord Śrī K
+ ṛṣṇa — Fast till midnight\, then Ekādaśī preparations only\nBre
+ ak fast 2027-08-25\, 06:03-10:16 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-08-25@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270825T160300Z
+DTEND:20270825T201600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:03-10:16 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-08-27@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270828
+SUMMARY:Annadā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-08-28\, 06:04-10:16 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-08-28@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270828T160400Z
+DTEND:20270828T201600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:04-10:16 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-09-11@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Pārśva Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-09-12\, 06:07-06:43 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-09-12@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270912T160700Z
+DTEND:20270912T164300Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:07-06:43 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-09-26@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+SUMMARY:Indira Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-09-27\, 06:10-10:11 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-09-27@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270927T161000Z
+DTEND:20270927T201100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:10-10:11 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-10-10@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:Pāśānkuṣā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-10-11\, 06:14-10:09 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-10-11@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271011T161400Z
+DTEND:20271011T200900Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:14-10:09 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-10-25@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:Ramā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-10-26\, 06:19-09:34 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-10-26@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271026T161900Z
+DTEND:20271026T193400Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:19-09:34 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-11-09@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:Utthāna Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-11-10\, 06:26-10:11 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-11-10@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271110T162600Z
+DTEND:20271110T201100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:26-10:11 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-11-23@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
+SUMMARY:Utpannā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-11-24\, 06:34-10:16 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-11-24@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271124T163400Z
+DTEND:20271124T201600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:34-10:16 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-12-09@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:Mokṣadā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-12-10\, 06:44-10:23 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-12-10@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271210T164400Z
+DTEND:20271210T202300Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:44-10:23 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-12-23@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271224
+SUMMARY:Saphala Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-12-24\, 06:52-07:39 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-12-24@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271224T165200Z
+DTEND:20271224T173900Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:52-07:39 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-01-07@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280107
+DTEND;VALUE=DATE:20280108
+SUMMARY:Putradā Ekādaśī (fast)
+DESCRIPTION:Break fast 2028-01-08\, 09:46-10:37 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-01-08@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280108T194600Z
+DTEND:20280108T203700Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 09:46-10:37 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-01-21@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280121
+DTEND;VALUE=DATE:20280122
+SUMMARY:Ṣaṭ-tilā Ekādaśī (fast)
+DESCRIPTION:Break fast 2028-01-22\, 06:57-10:40 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-01-22@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280122T165700Z
+DTEND:20280122T204000Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:57-10:40 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-02-02@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280202
+DTEND;VALUE=DATE:20280203
+SUMMARY:Maha-viṣṇu-avatāra Śrī Advaita Ācārya (fast)
+DESCRIPTION:Maha-viṣṇu-avatāra Śrī Advaita Ācārya ~ Appearance —
+  Fast till noon then Ekādaśī preparations only\nBreak fast 2028-02-03\,
+  06:55-10:41 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-02-03@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280203T165500Z
+DTEND:20280203T204100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:55-10:41 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-02-06@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280206
+DTEND;VALUE=DATE:20280207
+SUMMARY:Bhaimi Ekādaśī (fast)
+DESCRIPTION:Break fast 2028-02-07\, 06:53-10:41 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-02-07@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280207T165300Z
+DTEND:20280207T204100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:53-10:41 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-02-08@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280208
+DTEND;VALUE=DATE:20280209
+SUMMARY:Nityānanda Trayodaśī (fast)
+DESCRIPTION:Nityānanda Trayodaśī ~ Appearance of Śrī Nityānanda Prabh
+ u — Fast till noon then Ekādaśī preparations only\nBreak fast 2028-02
+ -09\, 06:52-08:47 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-02-09@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280209T165200Z
+DTEND:20280209T184700Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:52-08:47 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-02-20@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280220
+DTEND;VALUE=DATE:20280221
+SUMMARY:Vijaya Ekādaśī (fast)
+DESCRIPTION:Break fast 2028-02-21\, 06:46-10:38 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-02-21@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280221T164600Z
+DTEND:20280221T203800Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:46-10:38 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-02-23@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280223
+DTEND;VALUE=DATE:20280224
+SUMMARY:Śiva-rātri (fast (fast)
+DESCRIPTION:Śiva-rātri (fast — Ekādaśī preparations only)\nBreak fas
+ t 2028-02-24\, 06:44-10:37 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-02-24@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280224T164400Z
+DTEND:20280224T203700Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:44-10:37 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+END:VCALENDAR

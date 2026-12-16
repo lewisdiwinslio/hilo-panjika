@@ -33,9 +33,9 @@ export function parseEvent(raw) {
   // month-long Cāturmāsya vows are observances, not fast days
   if (/for one month|for a month/i.test(t)) return { k: "fest", t };
   if (/not suitable for fasting/i.test(t)) return { k: "note", t: "Ekādaśī tithi, not suitable for fasting (fast the following day)" };
-  if (/eclipse/i.test(t)) return { k: "note", t: t.replace(/\(\s*Check visibility for your location\s*\)/i, "(check visibility for Hilo)") };
+  if (/eclipse/i.test(t)) return eclipse(t);
   if (/\bfast\b/i.test(t)) return { k: "xfast", t: t.replace(/\s+-\s+/g, " — ") };
-  if (/[~-]\s*(dis)?(app?earr?ann?ce|ppearance)\b|^appearance of |^disappearance of /i.test(t))
+  if (/[~-]\s*(dis)?(app?earr?ann?ce|ppearance)\b|^appearance of |^disappearance of |\s(appearance|disappearance)( festival)?$/i.test(t))
     return { k: "vais", t: t.replace(/disppearance/i, "Disappearance").replace(/appearannce/i, "Appearance").replace(/ - (Appearance|Disappearance)$/, " ~ $1") };
   return { k: "fest", t };
 }
@@ -45,6 +45,19 @@ export function parseEvent(raw) {
 // Extra day fields: te tithi end ("08:15", "*04:45" = after midnight, "--:--" = runs past the next sunrise),
 //   n nakṣatra and ne its end time, m māsa, h the day's hari-kathā link; events may carry u, their own link.
 const TAGS = /^https:\/\/(www\.)?purebhakti\.com\/tags\//;
+// "annular solar eclipse: (Check visibility…) 02:57:51 [HST (UTC -10), Feb 6] - start of eclipse 04:04:05 […] - …"
+// becomes one short line, with each phase kept in x for the day's panel.
+export function eclipse(t) {
+  const name = t.split(":")[0].trim();
+  const ph = [...t.matchAll(/(\d{1,2}:\d{2}):\d{2}\s*\[[^\]]*?,\s*([A-Z][a-z]{2} \d{1,2})\]\s*-\s*(.+?)(?=\s+\d{1,2}:\d{2}:\d{2}\s*\[|$)/g)]
+    .map(m => ({ time: m[1], day: m[2], what: m[3].trim().replace(/ofannularity/i, "of annularity").replace(/^Maximum/, "maximum") }));
+  const Name = name.charAt(0).toUpperCase() + name.slice(1);
+  if (!ph.length) return { k: "note", t: `${Name} (check visibility for Hilo)` };
+  const a = ph[0], b = ph.at(-1);
+  const span = a.day === b.day ? `${a.day}, ${a.time}–${b.time}` : `${a.day} ${a.time} – ${b.day} ${b.time}`;
+  return { k: "note", t: `${Name}, ${span} HST (check visibility for Hilo)`, x: ph.map(p => `${p.day} ${p.time} — ${p.what}`) };
+}
+
 export function parseRow(dateText, paras, masa) {
   const d = parseDate(dateText);
   if (!d || !paras || !paras.length) return null;

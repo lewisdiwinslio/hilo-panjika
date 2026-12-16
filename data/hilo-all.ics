@@ -1,0 +1,4235 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//hilo-panjika//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Hilo Vaiṣṇava Calendar
+X-WR-TIMEZONE:Pacific/Honolulu
+REFRESH-INTERVAL;VALUE=DURATION:P1D
+X-PUBLISHED-TTL:P1D
+BEGIN:VEVENT
+UID:fast-2026-12-04@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Utpannā Ekādaśī (fast)
+DESCRIPTION:Break fast 2026-12-05\, 06:41-09:22 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-04-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261204
+DTEND;VALUE=DATE:20261205
+SUMMARY:Śrīla Narahari Sarakāra Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2026-12-05@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20261205T164100Z
+DTEND:20261205T192200Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:41-09:22 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-05-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261205
+DTEND;VALUE=DATE:20261206
+SUMMARY:Śrī Kāliyā Kṛṣṇadāsa ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-06-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261206
+DTEND;VALUE=DATE:20261207
+SUMMARY:Śrī Sāraṅga Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-11-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:Śrī Śrīmad Bhakti Jīvana Janārdana Gosvāmī Mahārāja ~ Dis
+ appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2026-12-14-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Odana Ṣaṣṭhi
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/262\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-14-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261214
+DTEND;VALUE=DATE:20261215
+SUMMARY:Śrīla Bhaktisvarūpa Dāmodara Gosvāmī Mahārāja ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-17-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:Śrī Śrīmad Bhakti Jīvana Janārdana Gosvāmī Mahārāja ~ App
+ earance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-18-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261219
+SUMMARY:Śrī Śrīmad Bhakti Kamala Madhusūdana Gosvāmī Mahārāja ~ Ap
+ pearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2026-12-19-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Advent of Śrīmad Bhagavad-gītā ~ Śrī Krishna spoke Gītā to 
+ Arjuna
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/267\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-19-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261219
+DTEND;VALUE=DATE:20261220
+SUMMARY:Śrī Śrīmad Bhakti Kusum Śramaṇā Gosvāmī Mahārāja ~ Disa
+ ppearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2026-12-20@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261220
+DTEND;VALUE=DATE:20261221
+SUMMARY:Mokṣadā Ekādaśī (fast)
+DESCRIPTION:Break fast 2026-12-21\, 06:50-10:29 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2026-12-21@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20261221T165000Z
+DTEND:20261221T202900Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:50-10:29 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2026-12-23-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261223
+DTEND;VALUE=DATE:20261224
+SUMMARY:Kātyāyanī-vrata ends
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2026-12-24-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261224
+DTEND;VALUE=DATE:20261225
+SUMMARY:Nārāyaṇa Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-26-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261226
+DTEND;VALUE=DATE:20261227
+SUMMARY:Jagad-guru Śrī Śrīmad Bhaktisiddhānta Sarasvatī Ṭhākura Pr
+ abhupāda ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/376\,275\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-31-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Śrī Śrīmad Bhaktivedānta Vāmana Gosvāmī Mahārāja ~ Appear
+ ance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/389\,280\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2026-12-31-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20261231
+DTEND;VALUE=DATE:20270101
+SUMMARY:Śrī Śrīmad Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja ~ D
+ isappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/386\,280\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-01-02@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Saphala Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-01-03\, 07:09-10:35 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-02-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Śrī Devānanda Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-01-03@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270103T170900Z
+DTEND:20270103T203500Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 07:09-10:35 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-03-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Śrī Śrīmad Bhakti Bhūdeva Śrautī Gosvāmī Mahārāja ~ Disa
+ ppearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-03-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+SUMMARY:Śrī Śrīmad Bhakti Mayūkha Bhāgavata Gosvāmī Mahārāja ~ Di
+ sappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-04-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Śrī Mahesa Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-04-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270104
+DTEND;VALUE=DATE:20270105
+SUMMARY:Śrī Uddhāraṇa Daṭṭa Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-08-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270108
+DTEND;VALUE=DATE:20270109
+SUMMARY:Śrī Locana dāsa Ṭhākura ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-10-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Śrīla Jīva Gosvāmī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/387\,289\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-10-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270110
+DTEND;VALUE=DATE:20270111
+SUMMARY:Śrī Jagadīśa Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-01-14-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Makara-saṅkrānti ~ Celebration of Sun entering Capricorn
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/368\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-01-14-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270114
+DTEND;VALUE=DATE:20270115
+SUMMARY:Gaṇgā Sagar Snāna Mela (bathing in Gaṇgā)
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/367\,368\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-01-18@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270118
+DTEND;VALUE=DATE:20270119
+SUMMARY:Putradā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-01-19\, 06:58-10:40 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-01-19@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270119T165800Z
+DTEND:20270119T204000Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:58-10:40 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-19-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270120
+SUMMARY:Śrī Jagadīśa Paṇḍita ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-20-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270120
+DTEND;VALUE=DATE:20270121
+SUMMARY:Śrī Śrīmad Bhakti Kumuda Santa Gosvāmī Mahārāja ~ Disappear
+ ance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/299\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-01-21-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270121
+DTEND;VALUE=DATE:20270122
+SUMMARY:Śrī Kṛṣṇa Puṣyā Abhiṣeka
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-01-22-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270122
+DTEND;VALUE=DATE:20270123
+SUMMARY:Mādhava Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-24-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Śrīla Gopāla Bhaṭṭa Gosvāmī ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/405\,304\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-24-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270124
+DTEND;VALUE=DATE:20270125
+SUMMARY:Śrī Rāmacandra Kavirāja ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/419\,304\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-26-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Śrī Narahari Sevāvigraha ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/306\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-26-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270126
+DTEND;VALUE=DATE:20270127
+SUMMARY:Śrī Bhakti Vaibhava Purī Gosvāmī Mahārāja ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-27-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270127
+DTEND;VALUE=DATE:20270128
+SUMMARY:Śrī Jayadeva Gosvāmī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/421\,307\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-01-30-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270131
+SUMMARY:Śrī Locana dāsa Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-02-01@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270202
+SUMMARY:Ṣaṭ-tilā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-02-02\, 06:55-10:41 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-02-02@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270202T165500Z
+DTEND:20270202T204100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:55-10:41 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-02-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270202
+DTEND;VALUE=DATE:20270203
+SUMMARY:Śrī Śrīmad Bhaktivedānta Trivikrama Mahārāja ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/390\,313\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-05-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270205
+DTEND;VALUE=DATE:20270206
+SUMMARY:Appearance of Śrī Śrīmad Bhaktivedānta Nārāyaṇa Gosvāmī 
+ Mahārāja
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/386\,316\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-02-11-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Vasanta pañcamī
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/321\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-02-11-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Sarasvatī-pūjā
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-11-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Śrīmatī Viṣṇupriya-devī ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/321\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-11-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Śrī Puṇḍarīka Vidyānidhi ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-11-4@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Śrīla Raghunātha dāsa Gosvāmī ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/365\,321\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-11-5@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Śrīla Viśvanātha Cakravartī Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-11-6@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Śrī Raghunandana Ṭhākura ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-11-7@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270211
+DTEND;VALUE=DATE:20270212
+SUMMARY:Śrī Śrīmad Bhakti Vivek Bharti Gosvāmī Mahārāja ~ Disappear
+ ance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-02-13@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270213
+DTEND;VALUE=DATE:20270214
+SUMMARY:Maha-viṣṇu-avatāra Śrī Advaita Ācārya (fast)
+DESCRIPTION:Maha-viṣṇu-avatāra Śrī Advaita Ācārya ~ Appearance —
+  Fast till noon then Ekādaśī preparations only\nBreak fast 2027-02-14\,
+  06:50-09:12 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-02-14@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270214T165000Z
+DTEND:20270214T191200Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:50-09:12 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-15-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270215
+DTEND;VALUE=DATE:20270216
+SUMMARY:Śrī Madhvācārya ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/382\,325\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-02-16@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Bhaimi Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-02-17\, 07:18-10:39 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-16-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Śrī Rāmānujācārya ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/381\,326\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-16-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270216
+DTEND;VALUE=DATE:20270217
+SUMMARY:Śrīla Keśava Bhāratī ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-02-17@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270217T171800Z
+DTEND:20270217T203900Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 07:18-10:39 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-17-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270217
+DTEND;VALUE=DATE:20270218
+SUMMARY:Varāha Dvādaśī ~ Appearance of Lord Varāhadeva
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/380\,328\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-02-18@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270219
+SUMMARY:Nityānanda Trayodaśī (fast)
+DESCRIPTION:Nityānanda Trayodaśī ~ Appearance of Śrī Nityānanda Prabh
+ u — Fast till noon then Ekādaśī preparations only\nBreak fast 2027-02
+ -19\, 06:47-10:38 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-02-19@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270219T164700Z
+DTEND:20270219T203800Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:47-10:38 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-02-20-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Śrī Kṛṣṇa Madhura-utsava
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-20-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Śrīla Narottama dāsa Ṭhākura ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/378\,331\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-02-20-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Festival in remembrance of Śrīmān Mahāprabhu's sannyāsa-lila
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-02-20-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270220
+DTEND;VALUE=DATE:20270221
+SUMMARY:Manifestation of Śrī Śrī Rādhā-Gopināth in Śrī Vṛndāvan
+ a dhāma
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-02-21-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Govinda Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-21-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270221
+DTEND;VALUE=DATE:20270222
+SUMMARY:Śrī Śrīmad Bhakti Suhṛt Akiñcana Gosvāmī Mahārāja ~ Disa
+ ppearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-23-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270223
+DTEND;VALUE=DATE:20270224
+SUMMARY:Śrī Śrīmad Bhakti Prajñāna Keśava Gosvāmī Mahārāja ~ App
+ earance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/377\,334\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-24-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Jagad-guru Śrī Śrīmad Bhaktisiddhānta Sarasvatī Ṭhākura Pr
+ abhupāda ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/376\,336\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-24-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Śrī Śrīmad Bhakti Bhūdeva Śrautī Gosvāmī Mahārāja ~ Appe
+ arance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-24-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Śrīla Gour Govinda Svāmī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/413\,336\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-02-25-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270225
+DTEND;VALUE=DATE:20270226
+SUMMARY:Śrī Śrīmad Bhakti Sāraṅga Gosvāmī Mahārāja ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-03-03@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270304
+SUMMARY:Vijaya Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-03-04\, 06:38-10:34 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-03-04@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270304T163800Z
+DTEND:20270304T203400Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:38-10:34 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-04-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270304
+DTEND;VALUE=DATE:20270305
+SUMMARY:Śrī Īśvara Purī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-03-06@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270306
+DTEND;VALUE=DATE:20270307
+SUMMARY:Śiva-rātri (fast (fast)
+DESCRIPTION:Śiva-rātri (fast — Ekādaśī preparations only)\nBreak fas
+ t 2027-03-07\, 06:35-10:33 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-03-07@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270307T163500Z
+DTEND:20270307T203300Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:35-10:33 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-08-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Śrīla Jagannātha dāsa Bābājī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-08-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Śrī Rasikānanda Prabhu ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-08-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270308
+DTEND;VALUE=DATE:20270309
+SUMMARY:Śrī Śrīmad Bhakti Dayita Mādhava Gosvāmī Mahārāja ~ Disapp
+ earance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/347\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-12-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270312
+DTEND;VALUE=DATE:20270313
+SUMMARY:Śrī Śrīmad Bhakti Vivek Bhāratī Gosvāmī Mahārāja ~ Appear
+ ance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-13-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270313
+DTEND;VALUE=DATE:20270314
+SUMMARY:Śrī Śrīmad Bhakti Sarvasva Govinda Mahārāja ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-14-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270314
+DTEND;VALUE=DATE:20270315
+SUMMARY:Śrī Śrīmad Bhakti Vaibhava Purī Gosvāmī Mahārāja ~ Disappe
+ arance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-15-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Śrīla Bhaktivedānta Tīrtha Mahārāja ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-03-15-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270315
+DTEND;VALUE=DATE:20270316
+SUMMARY:Śrī Navadvīpa-dhāma parikramā Saṇkalpa grāhāna and/or star
+ t (see schedule)
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/353\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-03-18@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Āmalakī Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-03-19\, 06:25-07:48 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-03-19@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270319T162500Z
+DTEND:20270319T174800Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:25-07:48 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-19-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Śrī Mādhavendra Purī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/417\,358\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-19-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270319
+DTEND;VALUE=DATE:20270320
+SUMMARY:Śrīla Hṛdayānanda Gosvāmī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-03-21@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270321
+DTEND;VALUE=DATE:20270322
+SUMMARY:Śrī Gaura Pūrṇimā (fast)
+DESCRIPTION:Śrī Gaura Pūrṇimā — Appearance of Śrī Kṛṣṇa Cai
+ tanya Mahāprabhu — Fast till moonrise\, then Ekādaśī preparations on
+ ly\nBreak fast 2027-03-22\, 06:23-10:26 HST.\nŚrī Caitanya Pañjikā\, H
+ ilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-03-22@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270322T162300Z
+DTEND:20270322T202600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:23-10:26 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-03-22-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Viṣṇu Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-03-22-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270322
+DTEND;VALUE=DATE:20270323
+SUMMARY:Festival of Jagannātha Miśra
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/2\nŚrī Caitanya 
+ Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-03-24-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270324
+DTEND;VALUE=DATE:20270325
+SUMMARY:Arrival of Mahāprabhu in Kumāra-haṭṭa\, Śrī Īśvara Purī 
+ birthplace
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/4\nŚrī Caitanya 
+ Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-03-26-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270326
+DTEND;VALUE=DATE:20270327
+SUMMARY:Śrī Kṛṣṇa Pañcamī Dola-yātrā in Champākhaṭṭa
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-03-29-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270329
+DTEND;VALUE=DATE:20270330
+SUMMARY:Śrī Śrīvāsa Paṇḍita ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/374\,9\nŚrī Cait
+ anya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-04-02@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270402
+DTEND;VALUE=DATE:20270403
+SUMMARY:Pāpamocani Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-04-03\, 06:12-10:20 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-04-03@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270403T161200Z
+DTEND:20270403T202000Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:12-10:20 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-04-03-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:Śrī Caitanya Mahāprabhu departure for Varāhanagara
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-03-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270403
+DTEND;VALUE=DATE:20270404
+SUMMARY:Śrī Govinda Ghoṣa Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-11-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Śrī Rāmānujācārya ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/21\nŚrī Caitanya
+  Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-11-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270411
+DTEND;VALUE=DATE:20270412
+SUMMARY:Śrī Śrīmad Bhakti Hṛdaya Vana Gosvāmī Mahārāja ~ Appearan
+ ce
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-04-12-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:Śrī Yamunā ṣaṣṭhī. Manifestation day of Yamunājī.
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-12-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270412
+DTEND;VALUE=DATE:20270413
+SUMMARY:Śrī Śrīmad Bhakti Vilāsa Tīrtha Gosvāmī Mahārāja ~ Appear
+ ance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-04-14@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Rāma-navamī (fast)
+DESCRIPTION:Rāma-navamī ~ Appearance of Lord Śrī Rāmacandra — Fast t
+ ill noon then Ekādaśī preparations only\nBreak fast 2027-04-15\, 06:03-
+ 10:14 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-04-14-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Beginning of Śālagrāma and Tulasī-jala dāna
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-04-14-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Śrī Keśava-vrata ( constant watering of Tulasī with overhanging
+  pot drip )
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-14-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270414
+DTEND;VALUE=DATE:20270415
+SUMMARY:Śrīla Bhakti Ballabha Tīrtha Gosvāmī Mahārāja ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-04-15@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270415T160300Z
+DTEND:20270415T201400Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:03-10:14 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-04-16@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270416
+DTEND;VALUE=DATE:20270417
+SUMMARY:Kāmadā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-04-17\, 06:01-10:14 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-04-17@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270417T160100Z
+DTEND:20270417T201400Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:01-10:14 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-04-17-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270417
+DTEND;VALUE=DATE:20270418
+SUMMARY:Śrī Kṛṣṇa’s Damanaka-ropana-utsava
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-04-20-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Śrī Balarāma Rāsa-yātrā
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/397\,31\nŚrī Cai
+ tanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-04-20-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Śrī Kṛṣṇa Vasanta-rāsa
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/31\,384\nŚrī Cai
+ tanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-20-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Śrī Vaṁśivadana Gosvāmī ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-20-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270420
+DTEND;VALUE=DATE:20270421
+SUMMARY:Śrī Śyāmānanda Prabhu ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-04-21-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270421
+DTEND;VALUE=DATE:20270422
+SUMMARY:Madhusūdana Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-25-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270425
+DTEND;VALUE=DATE:20270426
+SUMMARY:Śrī Kṛṣṇadāsa Bābājī Mahārāja ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-26-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270426
+DTEND;VALUE=DATE:20270427
+SUMMARY:Śrī Śrīmad Bhakti Kumuda Santa Gosvāmī Mahārāja ~ Appearanc
+ e
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/37\nŚrī Caitanya
+  Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-27-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270427
+DTEND;VALUE=DATE:20270428
+SUMMARY:Śrī Abhirāma Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-29-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270429
+DTEND;VALUE=DATE:20270430
+SUMMARY:Śrīla Bhakti Ballabha Tīrtha Gosvāmī Mahārāja ~ Disappearanc
+ e
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-04-30-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270430
+DTEND;VALUE=DATE:20270501
+SUMMARY:Śrī Vṛndāvana dāsa Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-05-01@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270501
+DTEND;VALUE=DATE:20270502
+SUMMARY:Varūthinī Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-05-02\, soon after 10:30 HST.\nŚrī Caitanya P
+ añjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-05-02@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270502T203000Z
+DTEND:20270502T213000Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast soon after 10:30 HST. Śrī Caitanya Pañjikā\, Hil
+ o
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-05-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270505
+DTEND;VALUE=DATE:20270506
+SUMMARY:Śrī Gadādhara Paṇḍita ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/46\,363\nŚrī Cai
+ tanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-07-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270507
+DTEND;VALUE=DATE:20270508
+SUMMARY:Śrī Śrīmad Bhakti Vicāra Yāyāvara Gosvāmī Mahārāja ~ App
+ earance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-05-08-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Akṣaya Tritīyā (Auspicious day to start new projects)
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/49\,372\nŚrī Cai
+ tanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-05-08-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Candana-yātrā of Lord Jagannātha starts\, lasts for 21 days
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/49\,372\,373\nŚr
+ ī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-05-08-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Anniversary of Śrī Gaudīya Vedānta Samiti's Inauguration ~1941
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/49\nŚrī Caitanya
+  Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-05-08-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270508
+DTEND;VALUE=DATE:20270509
+SUMMARY:Opening the doors of Śrī Badrīnārāyaṇa
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/49\nŚrī Caitanya
+  Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-10-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Śrīpāda Śaṅkarācārya ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-10-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270510
+DTEND;VALUE=DATE:20270511
+SUMMARY:Śrī Śrīmad Bhakti Vilāsa Gabhastinemi Gosvāmī Mahārāja ~ A
+ ppearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-05-12-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270512
+DTEND;VALUE=DATE:20270513
+SUMMARY:Jahnu saptamī (Śrī Jāhnavā pūjā)
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-14-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:Śrīmatī Sītā-devī (consort of Lord Rāma) ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-14-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:Śrīmatī Jāhnavā-devī (consort of Lord Nityānanda) ~ Appearan
+ ce
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-14-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270514
+DTEND;VALUE=DATE:20270515
+SUMMARY:Śrī Madhu Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-05-15@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Mohinī Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-05-16\, 07:31-10:06 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-05-15-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270515
+DTEND;VALUE=DATE:20270516
+SUMMARY:Śrī Keśava-vrata Ends ( end of constant watering of Tulasī with
+  overhanging pot )
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-05-16@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270516T173100Z
+DTEND:20270516T200600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 07:31-10:06 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-17-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270517
+DTEND;VALUE=DATE:20270518
+SUMMARY:Śrī Śrīmad Bhakti Sarvasva Govinda Mahārāja ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-05-18@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270518
+DTEND;VALUE=DATE:20270519
+SUMMARY:Nṛsiṃha-caturdaśī (fast)
+DESCRIPTION:Nṛsiṃha-caturdaśī ~ Appearance of Lord Nṛsiṃhadeva 
+ — Fast till dusk then Ekādaśī preparations only\nBreak fast 2027-05-1
+ 9\, 05:43-10:06 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-05-19@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270519T154300Z
+DTEND:20270519T200600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:43-10:06 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-19-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Śrī Śrī Rādhā-Ramaṇa Deva Ji ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-05-19-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Salila Vihāra and Śrī Kṛṣṇa Phula Dolā (for 21 days Śrī
+  Jagannātha deva and Madan Mohan are taken on a boat at Narendra Sarovar 
+ in Jagannātha Purī)
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-19-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Śrī Mādhavendra Purī ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/61\nŚrī Caitanya
+  Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-19-4@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Śrī Śrīnivāsa Ācārya ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/61\nŚrī Caitanya
+  Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-19-5@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270519
+DTEND;VALUE=DATE:20270520
+SUMMARY:Śrī Parameśvarī Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-05-20-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Trivikrama Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-20-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270520
+DTEND;VALUE=DATE:20270521
+SUMMARY:Śrī Śrīmad Bhakti Sāraṅga Gosvāmī Mahārāja ~ Disappearan
+ ce
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-05-21-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270521
+DTEND;VALUE=DATE:20270522
+SUMMARY:Śrī Śrīmad Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja beg
+ an 1st Western tour
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/63\nŚrī Caitanya
+  Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-22-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270522
+DTEND;VALUE=DATE:20270523
+SUMMARY:Śrīla Nimānanda Sevā-tīrtha Prabhu ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-05-25-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270525
+DTEND;VALUE=DATE:20270526
+SUMMARY:Śrī Rāmānanda Rāya ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/66\nŚrī Caitanya
+  Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-05-31@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270531
+DTEND;VALUE=DATE:20270601
+SUMMARY:Aparā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-06-01\, 05:41-10:06 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-06-01@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270601T154100Z
+DTEND:20270601T200600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:41-10:06 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-06-01-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270601
+DTEND;VALUE=DATE:20270602
+SUMMARY:Śrī Vṛndāvana dāsa Ṭhākura ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-06-13-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:Śrī Baladeva Vidyābhūṣaṇa ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/86\nŚrī Caitanya
+  Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-06-13-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:Gaṇgā dāsahara - worship of Gaṇgā-devi
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/86\,367\nŚrī Cai
+ tanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-06-13-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270613
+DTEND;VALUE=DATE:20270614
+SUMMARY:Śrīmatī Gaṇgāmātā Gosvāminī Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/86\,367\nŚrī Cai
+ tanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-06-14@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270614
+DTEND;VALUE=DATE:20270615
+SUMMARY:Pāṇḍava Nirjala Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-06-15\, 05:41-10:08 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-06-15@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270615T154100Z
+DTEND:20270615T200800Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:41-10:08 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-06-16-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270616
+DTEND;VALUE=DATE:20270617
+SUMMARY:Ciḍā-dahī Mahotsava of Śrīla Raghunātha dāsa Gosvāmī at P
+ āṇihāṭī
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/89\,365\nŚrī Cai
+ tanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-06-18-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270619
+SUMMARY:Snāna yātrā (bathing) of Lord Jagannātha
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/91\,364\nŚrī Cai
+ tanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-06-18-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270619
+SUMMARY:Śrī Mukunda Daṭṭa ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-06-18-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270618
+DTEND;VALUE=DATE:20270619
+SUMMARY:Śrī Śrīdhara Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-06-19-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:Vāmana Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-06-19-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270619
+DTEND;VALUE=DATE:20270620
+SUMMARY:Śrī Śyāmānanda Prabhu ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-06-23-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270623
+DTEND;VALUE=DATE:20270624
+SUMMARY:Śrī Vakreśvara Paṇḍita ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-06-29-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270629
+DTEND;VALUE=DATE:20270630
+SUMMARY:Śrī Śrīvāsa Paṇḍita ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/374\,101\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-06-30@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270701
+SUMMARY:Yogini Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-07-01\, 05:45-10:11 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-07-01@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270701T154500Z
+DTEND:20270701T201100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:45-10:11 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-03-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+SUMMARY:Śrī Gadādhara Paṇḍita ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/106\,363\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-03-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270703
+DTEND;VALUE=DATE:20270704
+SUMMARY:Śrīla Saccidānanda Bhaktivinoda Ṭhākura ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/106\,362\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-07-04-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270704
+DTEND;VALUE=DATE:20270705
+SUMMARY:Guṇḍicā-mārjana (cleaning of Guṇḍicā temple)
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/107\,373\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-07-05-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:Ratha-yātrā (Chariot festival of Lord Jagannātha)
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/108\,373\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-05-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:Śrī Svarupa Dāmodara Gosvāmī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/108\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-05-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270705
+DTEND;VALUE=DATE:20270706
+SUMMARY:Śrī Śivananda Sena ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/108\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-08-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270708
+DTEND;VALUE=DATE:20270709
+SUMMARY:Śrī Vakresvara Paṇḍita ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/112\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-07-09-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270709
+DTEND;VALUE=DATE:20270710
+SUMMARY:Śrī Lakṣmī-devī's victory: Herā Pañcamī celebration
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/373\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-12-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270712
+DTEND;VALUE=DATE:20270713
+SUMMARY:Śrī Śrīmad Bhakti Kamal Madhusūdana Gosvāmī Mahārāja ~ Dis
+ appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-07-13@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
+SUMMARY:Śayana Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-07-14\, 05:50-10:14 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-07-13-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
+SUMMARY:Lord Jagannātha's return journey ~ End of Ratha-yātrā festival
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/373\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-13-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270713
+DTEND;VALUE=DATE:20270714
+SUMMARY:Śrī Śrīmad Bhakti Vijñāna Bhāratī Gosvāmī Mahārāja ~ Ap
+ pearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/117\,420\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-07-14@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270714T155000Z
+DTEND:20270714T201400Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:50-10:14 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-07-17-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:Guru (Vyāsa) Pūrṇimā
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/121\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-17-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:Śrīla Sanātana Gosvāmī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/121\,400\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-07-17-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:Fasting for first month of Cāturmāsya-vrata begins today
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/121\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-07-17-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270717
+DTEND;VALUE=DATE:20270718
+SUMMARY:Fast from sak\, green leafy vegetables\, for one month
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-07-18-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:Śrīdhara Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-18-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270718
+DTEND;VALUE=DATE:20270719
+SUMMARY:Śrīla Prabhodhānanda Sarasvatī Gosvāmī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-20-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:Śrī Śrīmad Bhakti Hṛdaya Vana Gosvāmī Mahārāja ~ Disappea
+ rance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/123\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-20-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270720
+DTEND;VALUE=DATE:20270721
+SUMMARY:Śrī Śrīmad Bhakti Saurabh Bhaktisāra Gosvāmī Mahārāja ~ Di
+ sappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-23-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270723
+DTEND;VALUE=DATE:20270724
+SUMMARY:Śrīla Gopāla Bhaṭṭa Gosvāmī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-26-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270726
+DTEND;VALUE=DATE:20270727
+SUMMARY:Śrīla Lokanātha Gosvāmī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-07-29@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270729
+DTEND;VALUE=DATE:20270730
+SUMMARY:Kāmikā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-07-30\, 05:56-10:16 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-07-30@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270730T155600Z
+DTEND:20270730T201600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 05:56-10:16 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-30-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:Śrīla Bhakti Kamal Govinda Gosvāmī Mahārāja ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-07-30-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270730
+DTEND;VALUE=DATE:20270731
+SUMMARY:Śrīla Bhaktivedānta Tīrtha Mahārāja ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-08-01-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270801
+DTEND;VALUE=DATE:20270802
+SUMMARY:Śrīla Bhakti Rakṣaka Śrīdhara Gosvāmī Mahārāja ~ Disappea
+ rance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/136\,418\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-08-05-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:Śrī Raghunandana Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-08-05-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270805
+DTEND;VALUE=DATE:20270806
+SUMMARY:Śrī Vamsidāsa Bābājī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-08-12@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:Pavitropana Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-08-13\, 06:00-10:17 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-08-12-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270812
+DTEND;VALUE=DATE:20270813
+SUMMARY:Rādhā-Govinda Jhūlana-yātrā begins (swing festival)
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/147\,399\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-08-13@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270813T160000Z
+DTEND:20270813T201700Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:00-10:17 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-08-13-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+SUMMARY:Śrī Kṛṣṇa's Pavitropana Utsava
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-08-13-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+SUMMARY:Śrīla Rūpa Gosvāmī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/148\,398\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-08-13-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+SUMMARY:Śrīla Gaurīdāsa Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-08-13-4@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270813
+DTEND;VALUE=DATE:20270814
+SUMMARY:Śrīla Govinda dāsa ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-08-16@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:Appearance of Lord Balarāma (fast)
+DESCRIPTION:Appearance of Lord Balarāma — Fast till noon then Ekādaśī
+  preparations only\nBreak fast 2027-08-17\, 06:01-10:17 HST.\nŚrī Caitan
+ ya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-08-16-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:Rādhā-Govinda Jhūlana-yātrā ends
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/151\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-08-16-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:Rakśa-bandhāna
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/151\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-08-16-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:Fasting for 2nd month of Cāturmāsya-vrata begins today
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/151\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-08-16-4@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270816
+DTEND;VALUE=DATE:20270817
+SUMMARY:Fast from yogurt for one month
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-08-17@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270817T160100Z
+DTEND:20270817T201700Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:01-10:17 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-08-17-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:Hṛṣīkeśa Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-08-17-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270817
+DTEND;VALUE=DATE:20270818
+SUMMARY:Tridaṇḍisvāmī Śrī Śrīmad Bhaktivedānta Swāmī Mahārāj
+ a's departure for the USA
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-08-24@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270824
+DTEND;VALUE=DATE:20270825
+SUMMARY:Śrī Kṛṣṇa Janmāṣṭamī: Appearance of Lord Śrī Kṛ
+ ṣṇa (fast)
+DESCRIPTION:Śrī Kṛṣṇa Janmāṣṭamī: Appearance of Lord Śrī K
+ ṛṣṇa — Fast till midnight\, then Ekādaśī preparations only\nBre
+ ak fast 2027-08-25\, 06:03-10:16 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-08-25@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270825T160300Z
+DTEND:20270825T201600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:03-10:16 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-08-25-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270826
+SUMMARY:Nandotsava
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/160\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-08-25-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270825
+DTEND;VALUE=DATE:20270826
+SUMMARY:Tridaṇḍisvāmī Śrīla Bhaktivedānta Swāmī Mahārāja's App
+ earance Festival
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/160\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-08-27@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270827
+DTEND;VALUE=DATE:20270828
+SUMMARY:Annadā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-08-28\, 06:04-10:16 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-08-28@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270828T160400Z
+DTEND:20270828T201600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:04-10:16 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-01-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270901
+DTEND;VALUE=DATE:20270902
+SUMMARY:Śrīla Gour Govinda Svāmī ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/167\,413\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-04-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270904
+DTEND;VALUE=DATE:20270905
+SUMMARY:Śrīmatī Sītā Ṭhākurāṇī (Śrī Advaita's consort) ~ Appe
+ arance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-06-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270906
+DTEND;VALUE=DATE:20270907
+SUMMARY:Appearance of Śrī Lalitā-devī
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/173\,395\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-07-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270907
+DTEND;VALUE=DATE:20270908
+SUMMARY:Rādhāṣṭamī ~ Appearance of Śrīmatī Rādhārāṇī ~ (no 
+ fasting)
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/174\,394\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-09-11@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Pārśva Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-09-12\, 06:07-06:43 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-11-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Śrī Vāmana Dvādaśī ~ Appearance of Lord Vāmanadeva
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/178\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-11-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270911
+DTEND;VALUE=DATE:20270912
+SUMMARY:Śrīla Jīva Gosvāmī ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/178\,387\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-09-12@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270912T160700Z
+DTEND:20270912T164300Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:07-06:43 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-13-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270913
+DTEND;VALUE=DATE:20270914
+SUMMARY:Śrīla Saccidānanda Bhaktivinoda Ṭhākura ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/179\,362\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-14-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
+SUMMARY:Nāmācārya Śrīla Haridāsa Ṭhākura ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/180\,411\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-14-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270914
+DTEND;VALUE=DATE:20270915
+SUMMARY:Śrī Śrīmad Bhakti Vijñāna Bhāratī Gosvāmī Mahārāja ~ Di
+ sappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-09-15-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Śrī Viśvarūpa-mahotsava
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/181\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-09-15-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Sannyāsa day of Tridaṇḍisvāmī Śrī Śrīmad Bhakti Prajñā
+ na Keśava Mahārāja
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/181\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-09-15-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Sannyāsa day of Tridaṇḍisvāmī Śrī Śrīmad Bhaktivedānta 
+ Swāmī Mahārāja
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/181\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-09-15-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Fasting for 3rd month of Cāturmāsya-vrata begins today
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-09-15-4@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270915
+DTEND;VALUE=DATE:20270916
+SUMMARY:Fasting from milk for one month\, continue fast for two months from
+  eggplants\, tomatoes (if possible)\, loki\, parmal\, urad dahl and honey.
+  Shaving (if so desired) for brahmacārīs and sannyāsais.
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-09-16-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270916
+DTEND;VALUE=DATE:20270917
+SUMMARY:Padmanābha Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-17-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270917
+DTEND;VALUE=DATE:20270918
+SUMMARY:Śrī Śrīmad Bhakti Vilāsa Tīrtha Gosvāmī Mahārāja ~ Disapp
+ earance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-09-21-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270921
+DTEND;VALUE=DATE:20270922
+SUMMARY:Śrī Śrīmad Bhaktiśrīrūpa Siddhānti Gosvāmī Mahārāja ~ D
+ isappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/187\,393\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-09-22-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270922
+DTEND;VALUE=DATE:20270923
+SUMMARY:Tridaṇḍisvāmī Śrī Śrīmad Bhaktivedānta Swāmī Mahārāj
+ a's arrival in the USA
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-09-26@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20270926
+DTEND;VALUE=DATE:20270927
+SUMMARY:Indira Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-09-27\, 06:10-10:11 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-09-27@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20270927T161000Z
+DTEND:20270927T201100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:10-10:11 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-03-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271003
+DTEND;VALUE=DATE:20271004
+SUMMARY:Śrī Śrīmad Bhakti Pramoda Purī Gosvāmī Mahārāja ~ Appearan
+ ce
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/200\,408\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-09-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:Rāmacandra Vijayotsava
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-09-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:Śrī Madhvācārya ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/206\,382\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-09-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271009
+DTEND;VALUE=DATE:20271010
+SUMMARY:Śrīla Bhaktisvarūpa Dāmodara Gosvāmī Mahārāja ~ Disappearan
+ ce
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/206\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-10-10@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271010
+DTEND;VALUE=DATE:20271011
+SUMMARY:Pāśānkuṣā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-10-11\, 06:14-10:09 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-10-11@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271011T161400Z
+DTEND:20271011T200900Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:14-10:09 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-11-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:Śrīla Raghunātha dāsa Gosvāmī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/208\,365\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-11-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:Śrīla Raghunātha Bhaṭṭa Gosvāmī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-11-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271011
+DTEND;VALUE=DATE:20271012
+SUMMARY:Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-14-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+SUMMARY:Śrī Kṛṣṇa Saradiya rāsa-yātrā
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/211\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-14-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+SUMMARY:Śrī Murāri Gupta ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-14-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+SUMMARY:Śrī Śrīmad Bhakti Prajñāna Keśava Gosvāmī Mahārāja ~ Dis
+ appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/211\,377\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-14-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+SUMMARY:Beginning of Ūrjā-vrata\, Kārtika-vrata\, Dāmodara-vrata and Ni
+ yama-sevā
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/211\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-14-4@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+SUMMARY:Fasting and special rules for 4th month of Cāturmāsya-vrata begin
+ s today
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-14-5@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271014
+DTEND;VALUE=DATE:20271015
+SUMMARY:For one month fast from sesame seeds\, mustard seeds\, sesame oil\,
+  mustard oil\, eggplants\, tomatoes\, loki\, parmal\, urad dahl and honey.
+  No shaving for brahmacārīs and sannyāsais.
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-15-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271015
+DTEND;VALUE=DATE:20271016
+SUMMARY:Dāmodara Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-17-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271017
+DTEND;VALUE=DATE:20271018
+SUMMARY:Ākāśa Dīpikā begins (offering lamp to the sky for one solar mo
+ nth)
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-19-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271019
+DTEND;VALUE=DATE:20271020
+SUMMARY:Śrī Śrīmad Bhaktikuśala Narasiṁha Mahārāja ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-20-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271020
+DTEND;VALUE=DATE:20271021
+SUMMARY:Śrī Śrīmad Bhakti Vicāra Yāyāvara Gosvāmī Mahārāja ~ Dis
+ appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-21-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271021
+DTEND;VALUE=DATE:20271022
+SUMMARY:Śrīla Narottama dāsa Ṭhākura ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/218\,378\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-22-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271023
+SUMMARY:Appearance of Śrī Rādhā-kuṇḍa\, bathing in Rādhā-kuṇḍ
+ a (Snāna-dhan) and giving charity
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/219\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-22-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271022
+DTEND;VALUE=DATE:20271023
+SUMMARY:Bahulāṣṭamī
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/219\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-23-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+SUMMARY:Śrīla Vīracandra Prabhu ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-23-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271023
+DTEND;VALUE=DATE:20271024
+SUMMARY:Śrī Śrīmad Bhakti Rakṣaka Śrīdhara Gosvāmī Mahārāja ~ A
+ ppearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/220\,418\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-10-25@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271025
+DTEND;VALUE=DATE:20271026
+SUMMARY:Ramā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-10-26\, 06:19-09:34 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-10-26@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271026T161900Z
+DTEND:20271026T193400Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:19-09:34 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-26-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271026
+DTEND;VALUE=DATE:20271027
+SUMMARY:Śrī Caitanya Mahāprabhu arrives at Pānihāṭi
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-27-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271027
+DTEND;VALUE=DATE:20271028
+SUMMARY:Yama Dīpa-dāna
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-28-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:Yama Caturdaśī ( offering fourteen lamps in temple )
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-28-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:Dīpa-dāna\, Dīpanvita (Festival of lights)
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/226\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-28-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271028
+DTEND;VALUE=DATE:20271029
+SUMMARY:Appearance of Mānasī-gaṅgā
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/226\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-29-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Govardhana-pūjā\, Go-pūjā\, Go-kṛda (Worship of Govardhana Hi
+ ll\, and worship and decorating of cows)
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/227\,391\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-29-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Śrī Rasikānanda ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-29-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271029
+DTEND;VALUE=DATE:20271030
+SUMMARY:Śrī Śrīmad Bhakti Kusum Śramaṇā Gosvāmī Mahārāja ~ Appe
+ arance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-30-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:Śrī Vàsudeva Ghoṣa ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-10-30-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271030
+DTEND;VALUE=DATE:20271031
+SUMMARY:Yama-dvitīyā -- The blessing of Yamarāja to his sister\, Śrī Y
+ amunā-devī that if brother and sister take bath in Yamunā on this day\,
+  they will not go to the abode of Yama after death.
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-31-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Śrī Śrīmad Bhaktivedānta Vāmana Gosvāmī Mahārāja ~ Disapp
+ earance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/229\,389\,390\nŚr
+ ī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-10-31-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271031
+DTEND;VALUE=DATE:20271101
+SUMMARY:Śrī Śrīmad Bhaktivedānta Trivrikrama Gosvāmī Mahārāja ~ Di
+ sappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/229\,389\,390\nŚr
+ ī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-01-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271101
+DTEND;VALUE=DATE:20271102
+SUMMARY:Tridaṇḍisvāmī Śrī Śrīmad Bhaktivedānta Swāmī Mahārāj
+ a ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/230\,388\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-02-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271102
+DTEND;VALUE=DATE:20271103
+SUMMARY:Śrī Śrīmad Bhaktiśrīrūpa Siddhānti Mahārāja ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/231\,393\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-11-06-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+SUMMARY:Gopāṣṭamī\, Goṣṭāṣṭamī
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/234\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-06-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+SUMMARY:Śrī Gadādhara dāsa Gosvāmī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-06-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+SUMMARY:Śrī Dhanañjaya Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-06-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271106
+DTEND;VALUE=DATE:20271107
+SUMMARY:Śrī Śrīnivāsa Ācārya ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-11-09@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:Utthāna Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-11-10\, 06:26-10:11 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-09-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:Śrīla Gaura-kiśora dāsa Bābājī Mahārāja ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/237\,409\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-09-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:Śrī Śrīmad Bhakti Dayita Mādhava Gosvāmī Mahārāja ~ Appear
+ ance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-11-09-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271109
+DTEND;VALUE=DATE:20271110
+SUMMARY:Bhīṣma-pañcaka begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-11-10@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271110T162600Z
+DTEND:20271110T201100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:26-10:11 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-11-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271111
+DTEND;VALUE=DATE:20271112
+SUMMARY:Śrī Śrīmad Bhakti Suhṛt Akiñcana Gosvāmī Mahārāja ~ Appe
+ arance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-12-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271112
+DTEND;VALUE=DATE:20271113
+SUMMARY:Śrī Bhūgarbha Gosvāmī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-12-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271112
+DTEND;VALUE=DATE:20271113
+SUMMARY:Śrī Kāśīśvara Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-12-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271112
+DTEND;VALUE=DATE:20271113
+SUMMARY:Śrī Śrīmad Bhakti Pramoda Purī Gosvāmī Mahārāja ~ Disappea
+ rance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/240\,408\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-11-13-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:Śrī Kṛṣṇa Rāsa-yātrā
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/241\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-13-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:Śrī Nimbāditya ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-11-13-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:End of Ūrjā-vrata\, Kārtika-vrata\, Dāmodara-vrata and Niyama-s
+ evā
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/241\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-11-13-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271113
+DTEND;VALUE=DATE:20271114
+SUMMARY:End of Cāturmāsya-vrata
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-11-14-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:Keśava Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-11-14-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:Kātyāyanī-vrata begins - Vraja-devīs take one month vow to plea
+ se Yogamāya\, (Kātyāyanī-devi) to get Śrī Kṛṣṇa as their belov
+ ed
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-14-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271114
+DTEND;VALUE=DATE:20271115
+SUMMARY:Śrīla Sundarānanda Ṭhākura ~ Disappearance (One of the twelve
+  cowherd boys in Caitanya-lila)
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-11-16-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271116
+DTEND;VALUE=DATE:20271117
+SUMMARY:End of Akāśa Dīpikā (offering lamp to the sky)
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-18-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271118
+DTEND;VALUE=DATE:20271119
+SUMMARY:Śrī Śrīmad Bhakti Vikāsa Hṛṣīkeśa Gosvāmī Mahārāja ~
+  Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-19-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271119
+DTEND;VALUE=DATE:20271120
+SUMMARY:Śrī Śrīmad Bhaktisambandha Turyāśramī Gosvāmī Mahārāja ~
+  Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-11-23@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
+SUMMARY:Utpannā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-11-24\, 06:34-10:16 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-23-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271123
+DTEND;VALUE=DATE:20271124
+SUMMARY:Śrīla Narahari Sarakāra Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-11-24@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271124T163400Z
+DTEND:20271124T201600Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:34-10:16 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-24-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271124
+DTEND;VALUE=DATE:20271125
+SUMMARY:Śrī Kāliyā Kṛṣṇadāsa ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-25-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271125
+DTEND;VALUE=DATE:20271126
+SUMMARY:Śrī Sāraṅga Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-11-30-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271130
+DTEND;VALUE=DATE:20271201
+SUMMARY:Śrī Śrīmad Bhakti Jīvana Janārdana Gosvāmī Mahārāja ~ Dis
+ appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-12-03-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:Odana Ṣaṣṭhi
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/262\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-03-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271203
+DTEND;VALUE=DATE:20271204
+SUMMARY:Śrīla Bhaktisvarūpa Dāmodara Gosvāmī Mahārāja ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-05-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271205
+DTEND;VALUE=DATE:20271206
+SUMMARY:Śrī Śrīmad Bhakti Jīvana Janārdana Gosvāmī Mahārāja ~ App
+ earance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-07-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271207
+DTEND;VALUE=DATE:20271208
+SUMMARY:Śrī Śrīmad Bhakti Kamala Madhusūdana Gosvāmī Mahārāja ~ Ap
+ pearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-12-09@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:Mokṣadā Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-12-10\, 06:44-10:23 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-12-09-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:Advent of Śrīmad Bhagavad-gītā ~ Śrī Krishna spoke Gītā to 
+ Arjuna
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/267\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-09-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271209
+DTEND;VALUE=DATE:20271210
+SUMMARY:Śrī Śrīmad Bhakti Kusum Śramaṇā Gosvāmī Mahārāja ~ Disa
+ ppearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-12-10@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271210T164400Z
+DTEND:20271210T202300Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:44-10:23 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-12-13-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:Kātyāyanī-vrata ends
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2027-12-13-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271213
+DTEND;VALUE=DATE:20271214
+SUMMARY:Nārāyaṇa Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-16-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271216
+DTEND;VALUE=DATE:20271217
+SUMMARY:Jagad-guru Śrī Śrīmad Bhaktisiddhānta Sarasvatī Ṭhākura Pr
+ abhupāda ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/376\,275\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-21-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271221
+DTEND;VALUE=DATE:20271222
+SUMMARY:Śrī Śrīmad Bhaktivedānta Vāmana Gosvāmī Mahārāja ~ Appear
+ ance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/389\,280\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-21-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271221
+DTEND;VALUE=DATE:20271222
+SUMMARY:Śrī Śrīmad Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja ~ D
+ isappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/386\,280\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2027-12-23@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271224
+SUMMARY:Saphala Ekādaśī (fast)
+DESCRIPTION:Break fast 2027-12-24\, 06:52-07:39 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-23-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271223
+DTEND;VALUE=DATE:20271224
+SUMMARY:Śrī Devānanda Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2027-12-24@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20271224T165200Z
+DTEND:20271224T173900Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:52-07:39 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-24-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271224
+DTEND;VALUE=DATE:20271225
+SUMMARY:Śrī Śrīmad Bhakti Bhūdeva Śrautī Gosvāmī Mahārāja ~ Disa
+ ppearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-24-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271224
+DTEND;VALUE=DATE:20271225
+SUMMARY:Śrī Śrīmad Bhakti Mayūkha Bhāgavata Gosvāmī Mahārāja ~ Di
+ sappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-25-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Śrī Mahesa Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-25-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271225
+DTEND;VALUE=DATE:20271226
+SUMMARY:Śrī Uddhāraṇa Daṭṭa Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-28-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271228
+DTEND;VALUE=DATE:20271229
+SUMMARY:Śrī Locana dāsa Ṭhākura ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-30-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271230
+DTEND;VALUE=DATE:20271231
+SUMMARY:Śrīla Jīva Gosvāmī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/387\,289\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2027-12-30-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20271230
+DTEND;VALUE=DATE:20271231
+SUMMARY:Śrī Jagadīśa Paṇḍita ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-01-07@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280107
+DTEND;VALUE=DATE:20280108
+SUMMARY:Putradā Ekādaśī (fast)
+DESCRIPTION:Break fast 2028-01-08\, 09:46-10:37 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-01-08@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280108T194600Z
+DTEND:20280108T203700Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 09:46-10:37 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-08-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280108
+DTEND;VALUE=DATE:20280109
+SUMMARY:Śrī Jagadīśa Paṇḍita ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-09-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280109
+DTEND;VALUE=DATE:20280110
+SUMMARY:Śrī Śrīmad Bhakti Kumuda Santa Gosvāmī Mahārāja ~ Disappear
+ ance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/299\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2028-01-11-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280111
+DTEND;VALUE=DATE:20280112
+SUMMARY:Śrī Kṛṣṇa Puṣyā Abhiṣeka
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2028-01-12-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280112
+DTEND;VALUE=DATE:20280113
+SUMMARY:Mādhava Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-14-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280114
+DTEND;VALUE=DATE:20280115
+SUMMARY:Śrīla Gopāla Bhaṭṭa Gosvāmī ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/405\,304\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-14-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280114
+DTEND;VALUE=DATE:20280115
+SUMMARY:Śrī Rāmacandra Kavirāja ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/419\,304\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2028-01-14-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280114
+DTEND;VALUE=DATE:20280115
+SUMMARY:Makara-saṅkrānti ~ Celebration of Sun entering Capricorn
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/368\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2028-01-14-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280114
+DTEND;VALUE=DATE:20280115
+SUMMARY:Gaṇgā Sagar Snāna Mela (bathing in Gaṇgā)
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/367\,368\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-15-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:Śrī Narahari Sevāvigraha ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/306\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-15-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280115
+DTEND;VALUE=DATE:20280116
+SUMMARY:Śrī Bhakti Vaibhava Purī Gosvāmī Mahārāja ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-16-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280116
+DTEND;VALUE=DATE:20280117
+SUMMARY:Śrī Jayadeva Gosvāmī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/421\,307\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-19-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280119
+DTEND;VALUE=DATE:20280120
+SUMMARY:Śrī Locana dāsa Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-01-21@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280121
+DTEND;VALUE=DATE:20280122
+SUMMARY:Ṣaṭ-tilā Ekādaśī (fast)
+DESCRIPTION:Break fast 2028-01-22\, 06:57-10:40 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-01-22@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280122T165700Z
+DTEND:20280122T204000Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:57-10:40 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-22-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280122
+DTEND;VALUE=DATE:20280123
+SUMMARY:Śrī Śrīmad Bhaktivedānta Trivikrama Mahārāja ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/390\,313\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-25-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280125
+DTEND;VALUE=DATE:20280126
+SUMMARY:Appearance of Śrī Śrīmad Bhaktivedānta Nārāyaṇa Gosvāmī 
+ Mahārāja
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/386\,316\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2028-01-31-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Vasanta pañcamī
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/321\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2028-01-31-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Sarasvatī-pūjā
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-31-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Śrīmatī Viṣṇupriya-devī ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/321\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-31-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Śrī Puṇḍarīka Vidyānidhi ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-31-4@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Śrīla Raghunātha dāsa Gosvāmī ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/365\,321\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-31-5@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Śrīla Viśvanātha Cakravartī Ṭhākura ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-31-6@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Śrī Raghunandana Ṭhākura ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-01-31-7@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280131
+DTEND;VALUE=DATE:20280201
+SUMMARY:Śrī Śrīmad Bhakti Vivek Bharti Gosvāmī Mahārāja ~ Disappear
+ ance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-02-02@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280202
+DTEND;VALUE=DATE:20280203
+SUMMARY:Maha-viṣṇu-avatāra Śrī Advaita Ācārya (fast)
+DESCRIPTION:Maha-viṣṇu-avatāra Śrī Advaita Ācārya ~ Appearance —
+  Fast till noon then Ekādaśī preparations only\nBreak fast 2028-02-03\,
+  06:55-10:41 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-02-03@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280203T165500Z
+DTEND:20280203T204100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:55-10:41 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-04-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280204
+DTEND;VALUE=DATE:20280205
+SUMMARY:Śrī Madhvācārya ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/382\,325\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-05-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280205
+DTEND;VALUE=DATE:20280206
+SUMMARY:Śrī Rāmānujācārya ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/381\,326\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-02-06@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280206
+DTEND;VALUE=DATE:20280207
+SUMMARY:Bhaimi Ekādaśī (fast)
+DESCRIPTION:Break fast 2028-02-07\, 06:53-10:41 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-06-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280206
+DTEND;VALUE=DATE:20280207
+SUMMARY:Śrīla Keśava Bhāratī ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-02-07@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280207T165300Z
+DTEND:20280207T204100Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:53-10:41 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-07-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280207
+DTEND;VALUE=DATE:20280208
+SUMMARY:Varāha Dvādaśī ~ Appearance of Lord Varāhadeva
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/380\,328\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-02-08@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280208
+DTEND;VALUE=DATE:20280209
+SUMMARY:Nityānanda Trayodaśī (fast)
+DESCRIPTION:Nityānanda Trayodaśī ~ Appearance of Śrī Nityānanda Prabh
+ u — Fast till noon then Ekādaśī preparations only\nBreak fast 2028-02
+ -09\, 06:52-08:47 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-02-09@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280209T165200Z
+DTEND:20280209T184700Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:52-08:47 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2028-02-10-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280210
+DTEND;VALUE=DATE:20280211
+SUMMARY:Śrī Kṛṣṇa Madhura-utsava
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-10-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280210
+DTEND;VALUE=DATE:20280211
+SUMMARY:Śrīla Narottama dāsa Ṭhākura ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/378\,331\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2028-02-10-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280210
+DTEND;VALUE=DATE:20280211
+SUMMARY:Festival in remembrance of Śrīmān Mahāprabhu's sannyāsa-lila
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2028-02-10-3@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280210
+DTEND;VALUE=DATE:20280211
+SUMMARY:Manifestation of Śrī Śrī Rādhā-Gopināth in Śrī Vṛndāvan
+ a dhāma
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fest-2028-02-10-4@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280210
+DTEND;VALUE=DATE:20280211
+SUMMARY:Govinda Māsa begins
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-10-5@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280210
+DTEND;VALUE=DATE:20280211
+SUMMARY:Śrī Śrīmad Bhakti Suhṛt Akiñcana Gosvāmī Mahārāja ~ Disa
+ ppearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-12-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280212
+DTEND;VALUE=DATE:20280213
+SUMMARY:Śrī Śrīmad Bhakti Prajñāna Keśava Gosvāmī Mahārāja ~ App
+ earance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/377\,334\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-14-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280214
+DTEND;VALUE=DATE:20280215
+SUMMARY:Jagad-guru Śrī Śrīmad Bhaktisiddhānta Sarasvatī Ṭhākura Pr
+ abhupāda ~ Appearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/376\,336\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-14-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280214
+DTEND;VALUE=DATE:20280215
+SUMMARY:Śrī Śrīmad Bhakti Bhūdeva Śrautī Gosvāmī Mahārāja ~ Appe
+ arance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-14-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280214
+DTEND;VALUE=DATE:20280215
+SUMMARY:Śrīla Gour Govinda Svāmī ~ Disappearance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/413\,336\nŚrī Ca
+ itanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-15-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280215
+DTEND;VALUE=DATE:20280216
+SUMMARY:Śrī Śrīmad Bhakti Sāraṅga Gosvāmī Mahārāja ~ Appearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-02-20@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280220
+DTEND;VALUE=DATE:20280221
+SUMMARY:Vijaya Ekādaśī (fast)
+DESCRIPTION:Break fast 2028-02-21\, 06:46-10:38 HST.\nŚrī Caitanya Pañji
+ kā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-02-21@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280221T164600Z
+DTEND:20280221T203800Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:46-10:38 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-21-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280221
+DTEND;VALUE=DATE:20280222
+SUMMARY:Śrī Īśvara Purī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:fast-2028-02-23@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280223
+DTEND;VALUE=DATE:20280224
+SUMMARY:Śiva-rātri (fast (fast)
+DESCRIPTION:Śiva-rātri (fast — Ekādaśī preparations only)\nBreak fas
+ t 2028-02-24\, 06:44-10:37 HST.\nŚrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:parana-2028-02-24@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART:20280224T164400Z
+DTEND:20280224T203700Z
+SUMMARY:Break fast (pāraṇa)
+DESCRIPTION:Break fast between 06:44-10:37 HST. Śrī Caitanya Pañjikā\, 
+ Hilo
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-25-0@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280225
+DTEND;VALUE=DATE:20280226
+SUMMARY:Śrīla Jagannātha dāsa Bābājī ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-25-1@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280225
+DTEND;VALUE=DATE:20280226
+SUMMARY:Śrī Rasikānanda Prabhu ~ Disappearance
+DESCRIPTION:Śrī Caitanya Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+BEGIN:VEVENT
+UID:vais-2028-02-25-2@hilo-panjika
+DTSTAMP:20261216T001049Z
+DTSTART;VALUE=DATE:20280225
+DTEND;VALUE=DATE:20280226
+SUMMARY:Śrī Śrīmad Bhakti Dayita Mādhava Gosvāmī Mahārāja ~ Disapp
+ earance
+DESCRIPTION:Hari-kathā: https://www.purebhakti.com/tags/347\nŚrī Caitany
+ a Pañjikā\, Hilo
+TRANSP:TRANSPARENT
+URL:https://lewisdiwinslio.github.io/hilo-panjika/
+END:VEVENT
+END:VCALENDAR

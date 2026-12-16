@@ -39,6 +39,7 @@ const r4 = parseRow("19 Dec 2026 Saturday", [
 assert.deepEqual(r4.e.map(e => e.k), ["note", "fest", "vais", "note"]);
 assert.match(r4.e[2].t, /~ Disappearance$/);
 assert.match(r4.e[3].t, /check visibility for Hilo/);
+assert.equal(r4.e[3].t, "Annular solar eclipse, Feb 6, 02:57–02:57 HST (check visibility for Hilo)");
 
 const r5 = parseRow("2 May 2027 Sunday", ["Dvādaśī 11:02, K, Sunrise-Set 05:52-18:46", "+Break fast soon after 10:30 HST (UTC -10)"]);
 assert.deepEqual(r5.e, [{ k: "brk", t: "after 10:30" }]);
@@ -65,6 +66,14 @@ const r9 = parseRow("15 Dec 2026", ["Saptamī --:--, G, Sunrise-Set 06:47-17:44,
 assert.equal(r9.te, "--:--"); assert.equal(r9.n, "Śatabhiṣā");
 const r10 = parseRow("9 Dec 2026", ["Pratipat 17:17, G, Sunrise-Set 06:44-17:42, Mūlā --:--, Tithi hari-kathā"]);
 assert.equal(r10.ne, "--:--");
+
+const ec = parseRow("1 Aug 2027", ["Navamī 10:00, K, Sunrise-Set 06:00-19:00",
+  "+total solar eclipse: ( Check visibility for your location ) 21:30:17 [HST (UTC -10), Aug 1] - start of eclipse 22:23:29 [HST (UTC -10), Aug 1] - start ofannularity/totality 00:06:39 [HST (UTC -10), Aug 2] - maximum eclipse point 02:43:08 [HST (UTC -10), Aug 2] - end of eclipse"]).e[0];
+assert.equal(ec.t, "Total solar eclipse, Aug 1 21:30 – Aug 2 02:43 HST (check visibility for Hilo)");
+assert.deepEqual(ec.x, ["Aug 1 21:30 — start of eclipse", "Aug 1 22:23 — start of annularity/totality", "Aug 2 00:06 — maximum eclipse point", "Aug 2 02:43 — end of eclipse"]);
+const mis = parseRow("13 Jun 2027", ["Ṣaṣṭhī 10:00, G, Sunrise-Set 05:40-19:10",
+  "+Śrīmatī Gaṇgāmātā Gosvāminī Appearance", "+Tridaṇḍisvāmī Śrīla Bhaktivedānta Swāmī Mahārāja's Appearance Festival", "+Rādhā-Govinda Jhūlana-yātrā ends"]);
+assert.deepEqual(mis.e.map(e => e.k), ["vais", "vais", "fest"]);
 
 assert.equal(parseRow("DATE", ["Tithi (ends)"]), null);
 assert.ok(checkDays([r1]).length > 0);
