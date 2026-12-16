@@ -81,6 +81,7 @@ def body(h):
     for tag, x in blocks:
         t = inline(x)
         if not t: continue
+        if re.fullmatch(r'(?i)(movie|mp3|\(cc\)|\s)+|edition \d+', re.sub(r'</?[ib]>', '', t)): continue
         if CREDITS.match(t) or (t.count('\n') and all(CREDITS.match(l) or not l.strip() for l in t.split('\n'))): continue
         lines = [l for l in t.split('\n') if l.strip()]
         plain = re.sub(r'</?[ib]>', '', t)
@@ -105,6 +106,17 @@ def head(p0, date):
     return ', '.join(x for x in (place, when) if x), True
 
 
+def tidy_sub(sub, title):
+    """"(Los Angeles, USA, May 13, 2001, pm)" → "Los Angeles, USA, May 13, 2001, pm"; who typed it up is left out."""
+    sub = re.sub(r'\s*[\[\]()]+\s*', ' ', sub).strip()
+    sub = re.sub(r'\s+([,:])', r'\1', re.sub(r',\s*,', ',', sub))
+    sub = re.sub(r'(?i)\b(?:audio transcript of video )?(?:edited|submitted|transcribed) by [^,]+,\s*', '', sub)
+    sub = re.sub(r'(?i)^(?:an? )?(?:lecture|discourse|class) (?:given |delivered )?(?:in|at) ', '', sub)
+    sub = re.sub(r'(?i)^audio transcript[^,]*,\s*', '', sub)
+    if title and sub.lower().startswith(title.lower()): sub = sub[len(title):].lstrip(' ,:-')
+    return sub.strip(' ,')
+
+
 def nice_date(s):
     try: d = datetime.date.fromisoformat(s[:10]); return f'{d.day} {MONTHS[d.month - 1]} {d.year}'
     except Exception: return ''
@@ -123,7 +135,7 @@ def main(src):
         where, drop = head(p[0], e['date'])
         if drop: p = p[1:]
         title = html.unescape(e['title']).strip()
-        sub = where or nice_date(e['date'])
+        sub = tidy_sub(where or nice_date(e['date']), title)
         text = ' '.join(x if isinstance(x, str) else x.get('q') or x.get('h') or '' for x in p)
         c = {'h': title + (f' · {sub}' if sub else ''), 'p': p, 'src': 'https://www.purebhakti.com' + e['url']}
         r = list(dict.fromkeys(refs(title + ' ' + re.sub(r'<[^>]+>', ' ', text))))

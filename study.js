@@ -787,7 +787,7 @@ async function homeHTML() {
   return cont + `<div class="st-ex" aria-label="Examples">${ex.map(x => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     ${savedHTML()}
     <h3 class="sb-part">Library</h3>
-    <div class="st-seg" role="tablist" aria-label="Arrange the library">${LIB_VIEWS.map(([k, n]) => `<button type="button" role="tab" data-view="${k}" aria-selected="${k === view}">${n}</button>`).join('')}</div>
+    <div class="st-seg" role="group" aria-label="Arrange the library">${LIB_VIEWS.map(([k, n]) => `<button type="button" data-view="${k}" aria-pressed="${k === view}">${n}</button>`).join('')}</div>
     <div id="st-lib-list">${libHTML(cat, view)}</div>
     <a class="sb-row st-gg" href="#gl"><span class="sb-t">Glossary</span><span class="sb-m">Sanskrit and Bengali terms, from the glossaries of the Gauḍīya Vedānta Publications books</span></a>
     <a class="sb-row st-gg" href="#songs"><span class="sb-t">Śrī Gauḍīya Gīti-guccha</span><span class="sb-m">Searched together with the books · in the Songbook tab</span></a>
@@ -1375,7 +1375,7 @@ body().addEventListener('click', e => {
   const sv = e.target.closest('.st-seg button');
   if (sv) {
     store.set('st-view', sv.dataset.view);
-    for (const x of sv.parentElement.children) x.setAttribute('aria-selected', x === sv);
+    for (const x of sv.parentElement.children) x.setAttribute('aria-pressed', x === sv);
     getCatalog().then(cat => { const box = $('st-lib-list'); if (box) box.innerHTML = libHTML(cat, sv.dataset.view); });
     return;
   }
@@ -1400,6 +1400,7 @@ const warm = () => { if (warmed) return; warmed = true;
 const READINGS = [
   [/janmastami/, ['v:sb-10.3', 'b:kb:birth of lord krsna', 'v:sb-10.2']],
   [/nandotsava/, ['v:sb-10.5', 'b:kb:meeting of nanda']],
+  [/jhulana yatra/, ['b:hk2003:the swing ceremony', 'b:rays12:sri jhulana yatra']],
   [/radhastami/, ['b:rrs:radha-tattva', 'v:cc-adi-4', 'b:gupa:who is sri krsna']],
   [/gaura purnima/, ['v:cc-adi-13', 'b:gvolcano:a mysterious incarnation', 'b:cmlp:his life', 'v:cc-adi-3']],
   [/nityananda trayodasi/, ['v:cc-adi-5', 'b:nmm']],
@@ -1456,7 +1457,9 @@ async function readingsFor(day) {
     const b = bookTitle(id); if (!b || !b.have) return;
     if (!words) { add(`#b-${id}`, b.title, why); return; }
     const ts = t.prose[id] || [], i = ts.findIndex((h, j) => j && fold(h).includes(fold(words)));
-    if (i > 0) add(`#b-${id}-${i}`, `${b.title} · ${ts[i].replace(/^\d+\.\s*/, '')}`, why);
+    // a talk or an article: its own title, then where it's from ("The Swing Ceremony · Hari-kathā, 2003")
+    const own = /^(hk|rays)/.test(id) ? `${ts[i].split(' · ')[0]} · ${/^rays/.test(id) ? 'Rays of the Harmonist' : b.title}` : `${b.title} · ${ts[i].replace(/^\d+\.\s*/, '')}`;
+    if (i > 0) add(`#b-${id}-${i}`, own, why);
   };
   for (const e of day.e) {
     if (!['fest', 'vais', 'xfast'].includes(e.k)) continue;

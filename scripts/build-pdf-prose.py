@@ -205,7 +205,10 @@ def unbreak(chapters):
     def walk(x):
         if isinstance(x, str): return rx.sub(fix, x)
         return {k: walk(v) for k, v in x.items()}
-    for c in chapters: c['p'] = [walk(x) for x in c['p']]
+    def keep(x):                                            # a stray word or page number left by the layout
+        t = re.sub(r'<[^>]+>', '', x if isinstance(x, str) else ' '.join(x.values())).strip()
+        return len(re.sub(r'[^\w]', '', t)) > 3 and not re.fullmatch(r'[•·\d\s()]+|[A-Z]?·', t)
+    for c in chapters: c['p'] = [walk(x) for x in c['p'] if keep(x)]
 
 
 def in_columns(pg):
