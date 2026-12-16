@@ -12,7 +12,9 @@ out.mkdir(parents=True, exist_ok=True)
 MAX = 1400
 for p in cfg['paintings']:
     pid = p['id']
-    url = f'https://openaccess-cdn.clevelandart.org/{pid}/{pid}_print.jpg'
+    if (out / f'{pid}.jpg').exists() and not p.get('refetch'):
+        continue
+    url = p.get('url') or f'https://openaccess-cdn.clevelandart.org/{pid}/{pid}_print.jpg'
     req = urllib.request.Request(url, headers={'User-Agent': 'hilo-panjika (github.com/lewisdiwinslio/hilo-panjika)'})
     data = urllib.request.urlopen(req, timeout=120).read()
     im = Image.open(io.BytesIO(data)).convert('RGB')
