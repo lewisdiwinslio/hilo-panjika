@@ -6,7 +6,8 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // translations keep the book's italics and bold as <i>/<b>; everything else is escaped
-const rich = s => esc(s).replace(/&lt;(\/?)([ib])&gt;/g, '<$1$2>');
+const rich = s => esc(s).replace(/&lt;(\/?)([ib])&gt;/g, '<$1$2>').replace(/&lt;br&gt;/g, '<br>').replace(/&amp;emsp;/g, '&emsp;')
+  .replace(/&lt;a href=&quot;(https:\/\/[^&"]+)&quot;&gt;(.*?)&lt;\/a&gt;/g, '<a href="$1">$2</a>').replace(/_a/g, '<span class="sa">a</span>');
 // verses mark the silent a (printed grey in the book) as _a
 const verse = s => esc(s).replace(/_a/g, '<span class="sa">a</span>');
 const plain = s => String(s).replace(/_a/g, 'a');
@@ -50,6 +51,14 @@ const load = () => loading || (loading = fetch('data/songs.json').then(r => { if
     s.ctx = fold([s.part, s.chapter || '', s.section, s.group || '', s.title].join(' '));
     s.auth = fold(s.by.join(' '));
   });
+  // the book's numbering changed (version 2 keeps the Maṅgalācaraṇa whole and adds Jaya-dhvani): move saved songs over
+  const ver = (d.meta && d.meta.ver) || 1;
+  if (store.get('bookver', 1) !== ver && d.meta && d.meta.renumber) {
+    const m = d.meta.renumber, mv = ids => [...new Set(ids.map(i => m[i]).filter(i => i != null))];
+    list = mv(list); saveList(); store.set('recent', mv(store.get('recent', [])));
+    const lv = String(store.get('lastView', '')).match(/^#song-(\d+)$/); if (lv) store.set('lastView', m[lv[1]] != null ? '#song-' + m[lv[1]] : '#songs');
+  }
+  store.set('bookver', ver);
   // contents: parts, each with its sections
   d.parts = [];
   for (const s of d.songs) {
@@ -67,6 +76,17 @@ const load = () => loading || (loading = fetch('data/songs.json').then(r => { if
 
 // ---------- views ----------
 const views = { cal: $('view-cal'), songs: $('view-songs') };
+// a song by its title (or the title as the book's lists spell it): its number, or -1
+const key = t => fold(plain(String(t))).replace(/\(.*?\)/g, '').replace(/\b(sri|srila)\b/g, '').replace(/[^a-z]/g, '').replace(/j/g, 'y').replace(/w/g, 'v').replace(/a(?=[^aeiou]|$)/g, '');
+function findSong(t) {
+  if (!book) return -1;
+  const k = key(t);
+  if (!k) return -1;
+  let s = book.songs.find(s => key(s.title) === k);
+  if (!s) s = book.songs.find(s => key(s.title).startsWith(k) || k.startsWith(key(s.title)) && key(s.title).length > 8);
+  if (!s) s = book.songs.find(s => key(s.first).startsWith(k));
+  return s ? s.id : -1;
+}
 const tabs = document.querySelectorAll('.tabbar a');
 let lock = null;
 const wake = async on => {
@@ -77,6 +97,8 @@ const wake = async on => {
 };
 const route = async () => {
   const h = location.hash;
+  const fm = h.match(/^#find-(.+)$/);
+  if (fm) { try { await load(); } catch (e) {} const id = findSong(decodeURIComponent(fm[1])); history.replaceState(null, '', id >= 0 ? '#song-' + id : '#songs'); return route(); }
   const m = h.match(/^#song-(\d+)$/), shared = h.match(/^#list-([\d-]+)$/), about = h.match(/^#about-(\d+)$/);
   const inSongs = h === '#songs' || h === '#list' || !!(m || shared || about);
   views.cal.hidden = inSongs; views.songs.hidden = !inSongs;
@@ -190,7 +212,7 @@ function showList() {
     html += `<p class="sb-count">${hits} of ${book.songs.length}</p>`;
   } else {
     const rec = store.get('recent', []).filter(id => book.songs[id]).slice(0, 6);
-    html = `<div id="sb-today"></div>${rec.length ? `<h3 class="sb-hl">Recently opened</h3><div class="sb-recent">${rec.map(id => `<a href="#song-${id}">${esc(book.songs[id].title)}</a>`).join('')}</div>` : ''}<div class="sb-abouts"><a class="sb-about" href="#about-0">About the book</a><a class="sb-about" href="#about-1">Performing kīrtana</a></div>
+    html = `<div id="sb-today"></div>${rec.length ? `<h3 class="sb-hl">Recently opened</h3><div class="sb-recent">${rec.map(id => `<a href="#song-${id}">${esc(book.songs[id].title)}</a>`).join('')}</div>` : ''}<div class="sb-abouts">${book.front.map((f, i) => `<a class="sb-about" href="#about-${i}">${esc(SHORT[i] || f.title)}</a>`).join('')}</div>
       <div class="pts">${book.parts.map(partHTML).join('')}</div>`;
   }
   out.innerHTML = tools() + html + credit();
@@ -225,6 +247,7 @@ function bindPart(sec) {
   }, { once: true });
 }
 
+const SHORT = ['About the book', 'Performing kīrtana', 'Upadeśāvalī · Keśava Gosvāmī', 'Upadeśāvalī · Prabhupāda', 'Pronunciation', 'Verse meters', 'Bhaktivinoda’s songs'];
 // ---------- my kīrtana list ----------
 const shareURL = ids => location.origin + location.pathname + '#list-' + ids.join('-');
 function showMyList() {
@@ -286,8 +309,10 @@ function showAbout(i) {
   store.set('lastView', '#about-' + i);
   const f = book.front[i];
   $('songs-body').innerHTML = `<div class="sg-bar"><a class="sg-back" href="#songs">‹ Songs</a></div>
-    <article class="sg ab" style="--fs:${size}"><p class="sg-where">From the front of the book</p><h2>${esc(f.title)}</h2>
-    ${f.blocks.map(b => b.h ? `<h3>${rich(b.h)}</h3>` : b.p ? `<p>${rich(b.p)}</p>` : b.cite ? `<p class="ab-cite">— ${rich(b.cite)}</p>`
+    <article class="sg ab" style="--fs:${size}"><p class="sg-where">${esc(f.where || 'From the front of the book')}</p><h2>${esc(f.title)}</h2>
+    ${f.blocks.map(b => b.h ? `<h3>${rich(b.h)}</h3>` : b.h3 ? `<h4>${rich(b.h3)}</h4>` : b.p ? `<p>${rich(b.p)}</p>` : b.note ? `<p class="ab-note">${rich(b.note)}</p>`
+      : b.songs ? `<ul class="ab-songs">${b.songs.map(t => { const id = findSong(t); return `<li>${id >= 0 ? `<a href="#song-${id}">${rich(t)}</a>` : rich(t)}</li>`; }).join('')}</ul>`
+      : b.cite ? `<p class="ab-cite">— ${rich(b.cite)}</p>`
       : b.sign ? `<p class="ab-sign">${b.sign.map(rich).join('<br>')}</p>` : b.sep ? '<hr>' : '').join('')}
     </article>
     <nav class="sg-nav">${book.front[i - 1] ? `<a href="#about-${i - 1}"><small>Previous</small>${esc(book.front[i - 1].title)}</a>` : '<a href="#songs"><small>Back to</small>All songs</a>'}
@@ -326,6 +351,8 @@ function showSong(s) {
       <div class="orn" aria-hidden="true">${LOTUS}</div>
       </header>
       ${s.blocks.map(b => `<section class="sg-b">
+        ${b.h ? `<h3 class="sg-hd">${rich(b.h)}</h3>` : ''}
+        ${b.pre ? b.pre.map(n => `<p class="sg-note sg-pre">${rich(n)}</p>`).join('') : ''}
         ${b.v ? `<div class="sg-v">${b.v.map((l, i) => `<div${l.startsWith('\t') ? ' class="in"' : ''}>${verse(l.replace(/^\t/, ''))}${b.n && i === b.v.length - 1 ? ` <span class="sg-n">(${esc(b.n)})</span>` : ''}</div>`).join('')}</div>` : ''}
         ${b.src ? `<p class="sg-src">${rich(b.src)}</p>` : ''}
         ${b.tr ? `<p class="sg-tr"${showTr ? '' : ' hidden'}>${rich(b.tr)}</p>` : ''}

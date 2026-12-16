@@ -11,7 +11,7 @@ Roles come from the book's fonts:
 Running headers (top), page numbers (bottom) and side tabs (right edge) are skipped.
 The Contents pages give each song's part and section.
 """
-import json, re, sys, unicodedata
+import json, re, sys, unicodedata, difflib
 import pymupdf as fitz
 
 PDF = sys.argv[1] if len(sys.argv) > 1 else "ggg.pdf"
@@ -33,6 +33,8 @@ def lines_of(pno):
     spans = []
     for b in doc[pno].get_text("dict")["blocks"]:
         for l in b.get("lines", []):
+            if abs(l["dir"][0]) < 0.5:
+                continue                   # side tab (vertical text)
             for s in l["spans"]:
                 if s["text"].strip() == "":
                     continue
@@ -47,7 +49,6 @@ def lines_of(pno):
             out.append([s])
     for l in out:
         l.sort(key=lambda s: s["x0"])
-    out = [[s for s in l if s["x0"] < 300] for l in out]
     return [l for l in out if l]
 
 GREY = 0x797a7d
@@ -79,10 +80,10 @@ def role(line):
         return "skip"                      # running header
     if y > 440 and re.fullmatch(r"[\divxl]+", text):
         return "skip"                      # page number
-    if x > 300:
-        return "skip"                      # side tab
     if re.fullmatch(r"\d{1,2}", text) and z < 8:
         return "skip"                      # superscript footnote marker
+    if f.startswith("NouveauFLF"):
+        return "part"
     if any(s["f"] == "Ornament" for s in line):
         return "section"
     if f == "Aver-Bold" and z >= 10.9:
@@ -143,6 +144,21 @@ for pno in range(6, 20):
         prev_was_section = False
 print("contents entries:", len(toc), file=sys.stderr)
 
+def para(lines):
+    """Join wrapped lines into paragraphs; keep a hyphen at a line end without a space."""
+    out = ""
+    for l in lines:
+        if not out:
+            out = l
+        elif re.sub(r"</i>$", "", out).endswith(("-", "—", "―")):
+            if out.endswith("</i>") and l.startswith("<i>"):
+                out = out[:-4] + l[3:]
+            else:
+                out += l
+        else:
+            out += " " + l
+    return re.sub(r"</i>\s*<i>", " ", re.sub(r"\s+", " ", out)).strip()
+
 # ---------- Body ----------
 songs = []
 cur = None
@@ -153,16 +169,32 @@ def new_block():
 
 def flush_block():
     global block
-    if cur is not None and block and (block["v"] or block["tr"] or block["notes"]):
+    if cur is not None and block and (block["v"] or block["tr"] or block["notes"] or block.get("pre")):
         cur["blocks"].append(block)
     block = new_block()
 
 cur_section = ""
+FOOT = "\x00"   # marks a footnote kept whole (its sung lines included)
 for pno in range(FIRST - 1, LAST):
     book_page = pno + 1 - OFFSET
+    foot = None
+    last_part_y = None
     for line in lines_of(pno):
         r = role(line)
         if r == "skip":
+            continue
+        # a footnote at the foot of a page: it and every line after it on the page stay together as one note
+        if foot is not None:
+            foot.append((r == "note" or r == "tr", join(line, True).strip())); continue
+        if r == "note" and re.match(r"\d+\s+\S", join(line).strip()) and line[0]["y"] > 200 and cur is not None:
+            foot = [(True, join(line, True).strip())]; continue
+        if r == "part":
+            text = "".join(s["t"] for s in line)
+            if last_part_y is not None and cur is not None and cur.get("part_open"):
+                cur["raw"] += " " + text; continue
+            flush_block()
+            cur = dict(title="", raw=text, sub="", by=[], page=book_page, section_hdr="", blocks=[], from_section=True, part_open=True)
+            songs.append(cur); block = new_block(); last_part_y = line[0]["y"]
             continue
         if r == "section":
             cur_section = join([s for s in line if s["f"] != "Ornament"]).strip()
@@ -174,10 +206,12 @@ for pno in range(FIRST - 1, LAST):
         if r == "title":
             text = join(line).strip()
             group = ""
-            if cur is not None and cur.get("from_section") and not cur["blocks"] and not (block["v"] or block["tr"] or block["notes"]):
-                group = cur.get("group", "")
+            carry = []
+            if cur is not None and cur.get("from_section") and not cur["blocks"] and not (block["v"] or block["tr"]):
+                group = cur.get("group", "") if not cur.get("part_open") else ("Siddhi-lālasā · " + cur["opener_sub"] if "Siddhi" in cur["raw"] and cur.get("opener_sub") else "")
+                carry = ([para(block["notes"])] if block["notes"] else []) + block.get("pre", [])
                 songs.pop(); cur = None                # the heading only introduced a titled song
-            if cur is not None and not cur["blocks"] and block is not None and not (block["v"] or block["tr"]) and cur["page"] == book_page and not cur["by"]:
+            if cur is not None and not cur.get("from_section") and not cur["blocks"] and block is not None and not (block["v"] or block["tr"] or block["notes"]) and cur["page"] == book_page and not cur["by"]:
                 cur["title"] += " " + text          # title wrapped onto a second line
                 continue
             flush_block()
@@ -186,6 +220,8 @@ for pno in range(FIRST - 1, LAST):
                 cur["group"] = group.strip("() ")
             songs.append(cur)
             block = new_block()
+            if carry:
+                block["pre"] = carry
             continue
         if cur is None:
             continue
@@ -198,7 +234,7 @@ for pno in range(FIRST - 1, LAST):
         if r == "head":
             if block["v"] or block["tr"]:
                 flush_block()
-            block["notes"].append("<b>" + join(line).strip() + "</b>")
+            block.setdefault("pre", []).append("<b>" + join(line).strip() + "</b>")
             continue
         if r == "small":
             text = join(line).strip()
@@ -209,10 +245,17 @@ for pno in range(FIRST - 1, LAST):
             elif not cur["blocks"] and not block["v"] and not block["tr"]:
                 cur["by"].append(text.strip("~ ").strip())
             continue
+        if r == "verse" and cur.get("part_open") and not cur["blocks"] and not block["v"] and line[0]["z"] == 10.0:
+            cur["opener_sub"] = join(line).strip(); continue   # e.g. "Hankering for Ultimate Perfection" under "Siddhi-lālasā"
         if r == "verse":
             if block["tr"] or block["n"] or block["notes"] and block["v"]:
                 flush_block()
             text = join(line).rstrip()
+            if re.match(r"\[", text.strip()):
+                if block["v"]:
+                    flush_block()
+                block.setdefault("pre", []).append(join(line, True).strip())   # an instruction in brackets
+                continue
             # typesetting quirk: a space after ḍ/ṭ/ṇ before the vowel a ("makaraṇḍ a" is printed "makaraṇḍa")
             text = re.sub(r"([ḍṭṇḓ]|[dtn][\u0323\u032d]) +(_?a)(?=[\s,.;:!?)\-’'—]|$)", r"\1\2", text)
             m = re.search(r"\s*\((\d+)\)\s*$", text)
@@ -241,31 +284,46 @@ for pno in range(FIRST - 1, LAST):
             text = join(line, True).strip()
             if block["v"] and not block["tr"] and line[0]["z"] >= 8.5 and not re.match(r"\d", text):
                 block["tr"].append(text)    # small translation text under a verse
+            elif not block["v"] and not block["tr"]:
+                block.setdefault("pre", []).append(text)   # an instruction before the verse
             else:
                 block["notes"].append(text)
             continue
+    if foot is not None and cur is not None:
+        # prose lines of a footnote are joined into paragraphs; sung lines inside it keep their own lines
+        paras, run = [], []
+        for prose, t in foot:
+            if prose and re.match(r"\d+\s+\S", t) and run:
+                paras.append(run); run = []
+            run.append((prose, t))
+        if run: paras.append(run)
+        for pr in paras:
+            out_, prose_buf = [], []
+            for prose, t in pr:
+                if prose: prose_buf.append(t)
+                else:
+                    if prose_buf: out_.append(para(prose_buf)); prose_buf = []
+                    out_.append(t)
+            if prose_buf: out_.append(para(prose_buf))
+            block["notes"].append(FOOT + "<br>".join(out_))
 flush_block()
 
-def para(lines):
-    """Join wrapped lines into paragraphs; keep a hyphen at a line end without a space."""
-    out = ""
-    for l in lines:
-        if not out:
-            out = l
-        elif re.sub(r"</i>$", "", out).endswith(("-", "—", "―")):
-            if out.endswith("</i>") and l.startswith("<i>"):
-                out = out[:-4] + l[3:]
-            else:
-                out += l
-        else:
-            out += " " + l
-    return re.sub(r"</i>\s*<i>", " ", re.sub(r"\s+", " ", out)).strip()
+
 
 for s in songs:
-    s["title"] = re.sub(r"\s+", " ", s["title"]).strip()
+    s["title"] = re.sub(r"^[.\s]+", "", re.sub(r"\s+", " ", s["title"])).strip()
     for b in s["blocks"]:
         b["tr"] = para(b["tr"])
-        b["notes"] = [para(b["notes"])] if b["notes"] else []
+        plain_ = [n for n in b["notes"] if not n.startswith(FOOT)]
+        b["notes"] = ([para(plain_)] if plain_ else []) + [re.sub(r"\s+", " ", n[1:]).strip() for n in b["notes"] if n.startswith(FOOT)]
+        if b.get("pre"):
+            merged = []
+            for x in b["pre"]:
+                if merged and not x.startswith("<b>") and not merged[-1].startswith("<b>") and not re.search(r"[.\]):!?”]$", merged[-1]):
+                    merged[-1] = para([merged[-1], x])      # one instruction wrapped over two lines
+                else:
+                    merged.append(para([x]))
+            b["pre"] = merged
         # verse number may have been glued to the last line
         if b["v"] and not b["n"]:
             t, x, c = b["v"][-1]
@@ -296,7 +354,9 @@ for s in songs:
         if id(e) in used:
             continue
         a, b = norm(e["title"]), norm(s["title"] + s["sub"])
-        if a and (a in b or b in a or a[:12] == b[:12]):
+        if not b:
+            continue                      # a part opener with no title of its own
+        if a and (a in b or b in a or a[:12] == b[:12] or difflib.SequenceMatcher(None, a, b[:len(a) + 3]).ratio() > 0.85):
             best = e; break
     if best:
         used.add(id(best)); s["part"], s["chapter"], s["section"] = best["part"], best["chapter"], best["section"]; s["toc"] = best["title"]
@@ -316,6 +376,17 @@ def clean_part(p):
     k = re.sub(r"^(Sr|Śrī)\W*\s*", "", p.replace("\x07", "")).strip()
     return PART_NAMES.get(k, PART_NAMES.get(p, p))
 songs[:] = [s for s in songs if any(b.get("v") for b in s["blocks"])]
+# part openers that carry text of their own
+OPENERS = {"jayadhvani": "Jaya-dhvani", "theglories of mahaprasada": "The Glories of Mahā-prasāda"}
+for i, s in enumerate(songs):
+    if s.get("part_open"):
+        key = re.sub(r"[^a-z ]", "", unicodedata.normalize("NFKD", s["raw"].lower()).encode("ascii", "ignore").decode())
+        key = re.sub(r"\s+", " ", key).replace(" ", "") if "dhvani" in key else re.sub(r"\s+", " ", key).strip()
+        s["title"] = OPENERS.get(key, "Mahā-prasāda" if "prasa" in key else fix_part(s["raw"]))
+        if "prasa" in key:
+            s["title"] = "The Glories of Mahā-prasāda"
+            s["part"], s["chapter"], s["section"] = "Mahāprasada", "", ""
+        s.pop("raw", None)
 for s in songs:
     if "part" in s: s["part"] = clean_part(s["part"])
 # carry part/section forward for songs the contents don't list on their own
@@ -332,8 +403,54 @@ for e in missing[:40]:
     print("  missing:", e["page"], e["title"], file=sys.stderr)
 
 for s in songs:
-    for k in ("section_hdr", "from_section", "toc", "unlisted"):
+    for k in ("section_hdr", "from_section", "toc", "unlisted", "part_open", "raw", "opener_sub"):
         s.pop(k, None)
+# ---------- typesetting gaps: a space the PDF leaves after a dotted letter inside one word ("kṛ ṣṇa") ----------
+def _strings(o, f):
+    if isinstance(o, str): return f(o)
+    if isinstance(o, list): return [_strings(x, f) for x in o]
+    if isinstance(o, dict): return {k: (_strings(v, f) if k not in ("page",) else v) for k, v in o.items()}
+    return o
+songs[:] = _strings(songs, lambda t: unicodedata.normalize("NFC", t))
+WORD = r"[^\W\d]+(?:_a)?"
+vocab = {}
+for s_ in songs:
+    for b in s_["blocks"]:
+        for t in (b.get("v") or []) + [b.get("tr", ""), s_["title"]]:
+            for w in re.findall(WORD, t):
+                vocab[w] = vocab.get(w, 0) + 1
+def _mend(t):
+    def fix(m):
+        a, b = m.group(1), m.group(2)
+        whole = a + b
+        return whole if vocab.get(whole, 0) >= 2 else m.group(0)
+    return re.sub(r"([^\W\d]*[ṛṣṇḍṭḥḍṃ̇̃]) ([^\W\d][^\W\d_]*(?:_a)?)", fix, t)
+songs[:] = _strings(songs, _mend)
+
+# ---------- the Maṅgalācaraṇa is recited as one prayer: keep it whole, with its headings ----------
+first = next(i for i, s in enumerate(songs) if s["part"] == "Maṅgalācaraṇa")
+mang = [s for s in songs if s["part"] == "Maṅgalācaraṇa"]
+whole = dict(title="Maṅgalācaraṇa", sub="", by=[], page=mang[0]["page"], part="Maṅgalācaraṇa", section="", blocks=[])
+for s in mang:
+    bl = [dict(b) for b in s["blocks"]]
+    bl[0]["h"] = s["title"]
+    whole["blocks"] += bl
+songs[:] = songs[:first] + [whole] + [s for s in songs[first:] if s["part"] != "Maṅgalācaraṇa"]
+# ---------- Jaya-dhvani: one call per block ----------
+for s in songs:
+    if s["part"] == "Jaya-dhvani":
+        out = []
+        for b in s["blocks"]:
+            cur_b = dict(v=[], pre=b.get("pre", []))
+            for l in b.get("v", []):
+                cur_b["v"].append(l.lstrip("\t"))
+                if re.search(r"(jay_?a|bol)!\s*$", l):
+                    out.append({k: v for k, v in cur_b.items() if v}); cur_b = dict(v=[])
+            if cur_b["v"] or cur_b.get("pre"):
+                out.append({k: v for k, v in cur_b.items() if v})
+        s["blocks"] = out
+        s["title"] = "Jaya-dhvani"
+
 meta = dict(source="Śrī Gauḍīya Gīti-guccha, An Anthology of Gauḍīya Vaiṣṇava Songs, Abridged Edition, 7th edition (February 2016)",
             publisher="Gauḍīya Vedānta Publications", copyright="© 2013 Gauḍīya Vedānta Publications",
             license="Creative Commons Attribution-NoDerivatives 4.0 International (text only; not the design, photos or art)",

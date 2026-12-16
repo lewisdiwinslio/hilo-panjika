@@ -616,6 +616,14 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 .sg-src{font-size:.8em;color:var(--soft);margin:6px 0 0}
 .sg-tr{font-family:var(--serif);margin:8px 0 0;font-size:.9em;line-height:1.6;color:var(--soft)}
 .sg-note{font-size:.82em;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0 0}
+.sg-pre{margin:0 0 10px;background:none;border:0;padding:0;font-style:normal;color:var(--soft)}
+.sg-hd{font:600 1.05em/1.3 var(--display);color:var(--label);margin:6px 0 10px;text-align:center}
+.sg-hd::after{content:"";display:block;width:60px;height:1px;background:var(--gold);opacity:.6;margin:8px auto 0}
+.ab h4{font:600 1em/1.3 var(--display);color:var(--label);margin:18px 0 6px}
+.ab .ab-note{font-size:.82em;color:var(--soft)}
+.ab-songs{margin:4px 0 14px;padding-left:18px;columns:2 150px;column-gap:18px;font-size:.9em}
+.ab-songs li{break-inside:avoid;margin:0 0 5px}
+.ab-songs a{color:var(--acc)}
 .sg-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
 .sg-nav a{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;font-family:var(--serif)}
 .sg-nav a.nx{text-align:right}
@@ -807,23 +815,23 @@ const PERIODS=[
           [/3rd month of caturmasya/,'Month 3','No milk. If it is needed, it may be taken with a drop of lemon juice.'],
           [/4th month of caturmasya/,'Month 4','No urad dāl or masūra dāl, no mustard seeds or mustard oil, and no sesame seeds or sesame oil.']],
   rules:[ALLC]},
- {key:'kartika',title:'Kārtika · Ūrjā-vrata',start:/beginning of urja vrata/,end:/end of urja vrata/,song:235,
+ {key:'kartika',title:'Kārtika · Ūrjā-vrata',start:/beginning of urja vrata/,end:/end of urja vrata/,song:"Śrī Dāmodarāṣṭakam",
   about:'Kārtika, also called Dāmodara-māsa and Ūrjā-vrata after Śrī Rādhā, is the dearest month to Her. Every evening devotees offer a ghee lamp to Śrī Dāmodara while singing the Dāmodarāṣṭakam, and take up extra vows of hearing, chanting and service (niyama-sevā).'},
  {key:'bhisma',title:'Bhīṣma-pañcaka',start:/bhisma pancaka begins/,days:5,
   about:'The last five days of Kārtika, from Utthāna Ekādaśī to Rāsa-pūrṇimā, named after Grandfather Bhīṣma, who observed them. Devotees who are able keep a stricter fast for these five days, as their guru advises.'},
- {key:'akasa',title:'Ākāśa-dīpikā',start:/akasa dipika begins/,end:/end of akasa dipika/,song:235,
+ {key:'akasa',title:'Ākāśa-dīpikā',start:/akasa dipika begins/,end:/end of akasa dipika/,song:"Śrī Dāmodarāṣṭakam",
   about:'For one solar month around Kārtika, a lamp is raised high on a pole each evening and offered to the sky for the pleasure of Śrī Dāmodara.'},
  {key:'katyayani',title:'Kātyāyanī-vrata',start:/katyayani vrata begins/,end:/katyayani vrata ends/,
   about:'In this month the young gopīs of Vraja bathed in the Yamunā at dawn and worshipped Kātyāyanī-devī (Yogamāyā), praying for Śrī Kṛṣṇa to be their husband (Śrīmad-Bhāgavatam 10.22). Devotees remember their vow during the month.'},
- {key:'kesava',title:'Keśava-vrata · Tulasī-jala-dāna',start:/kesava vrata\s+constant|beginning of salagrama and tulasi jala dana/,end:/kesava vrata ends/,song:213,
+ {key:'kesava',title:'Keśava-vrata · Tulasī-jala-dāna',start:/kesava vrata\s+constant|beginning of salagrama and tulasi jala dana/,end:/kesava vrata ends/,song:"Śrī Tulasī Parikramā and Ārati (1)",
   about:'In the hot season a pot with a small hole is hung over Tulasī-devī so that water drips on her all day, and water is offered to Śālagrāma, until the vow ends.'},
- {key:'candana',title:'Candana-yātrā',start:/candana yatra .*starts/,days:21,song:239,
+ {key:'candana',title:'Candana-yātrā',start:/candana yatra .*starts/,days:21,song:"Śrī Jagannāthāṣṭakam",
   about:'For 21 days in summer, Lord Jagannātha\'s festival Deities are anointed with cooling sandalwood paste (candana) and taken out on the waters in Purī.'},
- {key:'salila',title:'Salila-vihāra · Phula-dolā',start:/salila vihara/,days:21,song:239,
+ {key:'salila',title:'Salila-vihāra · Phula-dolā',start:/salila vihara/,days:21,song:"Śrī Jagannāthāṣṭakam",
   about:'For 21 days Śrī Jagannātha and Madana-mohana are taken on a boat at Narendra-sarovara in Jagannātha Purī, and Śrī Kṛṣṇa is swung among flowers (Phula-dolā).'},
- {key:'ratha',title:'Ratha-yātrā',start:/^ratha yatra chariot/,end:/return journey/,song:239,
+ {key:'ratha',title:'Ratha-yātrā',start:/^ratha yatra chariot/,end:/return journey/,song:"Śrī Jagannāthāṣṭakam",
   about:'Lord Jagannātha, Baladeva and Subhadrā ride their chariots from the temple to the Guṇḍicā temple, where they stay until the return journey. Śrī Caitanya Mahāprabhu and His associates danced and sang before the chariots.'},
- {key:'jhulana',title:'Jhūlana-yātrā',start:/jhulana yatra begins/,end:/jhulana yatra ends/,song:285,
+ {key:'jhulana',title:'Jhūlana-yātrā',start:/jhulana yatra begins/,end:/jhulana yatra ends/,song:"Jhūlā Jhūle Rādhā Dāmodara",
   about:'The swing festival of Śrī Śrī Rādhā-Govinda in the rainy month of Śrāvaṇa. The Deities are placed on a decorated swing and gently swung while devotees sing.'},
 ];
 const PURU={key:'purusottama',title:'Puruṣottama-māsa',about:'An extra lunar month that comes every few years to keep the lunar calendar in step with the seasons. Śrī Kṛṣṇa accepted it as His own month, so it is a time for extra devotion.',
@@ -897,7 +905,7 @@ const openPeriod=(key,start,push=true)=>{
   showSheet(`<header><h2 id="sheet-title">${esc(p.title)}</h2><button class="x" type="button" id="sheet-close" aria-label="Close">×</button></header>
     <p class="sub">${esc(when)}</p>
     <p class="about">${esc(p.about)}</p>${rules}
-    ${p.song!=null?`<a class="song-link" href="#song-${p.song}">Open the song in the songbook</a>`:''}
+    ${p.song!=null?`<a class="song-link" href="#find-${encodeURIComponent(p.song)}">Open the song in the songbook</a>`:''}
     ${p.rules||p.months?`<p class="more">Food rules from the Pañjikā's guidance on <a href="${RULES}">purebhakti.com</a>, which has the full lists. Follow your guru's instructions where they differ.</p>`:''}`,`#period-${key}${x.start?'-'+x.start:''}`,push);
 };
 // ---- Ekādaśī guide ----
@@ -918,7 +926,7 @@ const GUIDE=`<header><h2 id="sheet-title">Ekādaśī</h2><button class="x" type=
 <h3>Breaking the fast (pāraṇa)</h3><p>Break the fast the next morning within the time the calendar gives for Hilo. If you kept a complete fast, without even water, you may break it with caraṇāmṛta or fruit. If you took fruit or vegetables on Ekādaśī, break it with grains.</p>
 <h3>Why the fast is sometimes on Dvādaśī</h3><p>An Ekādaśī is pure only if it begins at least 96 minutes before sunrise; otherwise the fast moves to the next day, and the calendar shows the Ekādaśī tithi as “not suitable for fasting”. Under eight special conditions Dvādaśī becomes Mahā-dvādaśī and is fasted like Ekādaśī. The app always shows the fast on the right day for Hilo.</p>
 <h3>Fasting till noon, dusk or moonrise</h3><p>On the appearance days of Śrī Advaita Ācārya, Nityānanda Prabhu, Caitanya Mahāprabhu, Rāmacandra, Nṛsiṁhadeva, Balarāma and Kṛṣṇa, devotees fast from grains, often taking nothing until noon, dusk, midnight or moonrise as the calendar says, and then eat only Ekādaśī food.</p>
-<a class="song-link" href="#song-221">Song for Ekādaśī: Śrī Hari-vāsare Hari-kīrtana-vidhāna</a>
+<a class="song-link" href="#find-Śrī%20Hari-vāsare%20Hari-kīrtana-vidhāna">Song for Ekādaśī: Śrī Hari-vāsare Hari-kīrtana-vidhāna</a>
 <p class="more">Summarised from the Pañjikā's guidance on <a href="${RULES}">purebhakti.com</a>, which has the complete lists. Follow your guru's instructions where they differ.</p>`;
 const openGuide=(push=true)=>showSheet(GUIDE,'#guide-ekadasi',push);
 
