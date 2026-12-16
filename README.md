@@ -89,6 +89,14 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   the GVP Upadeśāmṛta, Essence of All Advice and Brahma-saṁhitā link to their verses too. Two SCS books are scans
   (Brahma-saṁhitā; Loving Search for the Lost Servant, whose text layer is poor OCR) and wait for a better source.
   run these before `build-books.py`, which adds what they made to the index and the catalogue.
+- Reading: the phone keeps your place in each chapter (`st-pos`) and the last page read (`st-last`), shown as
+  "Continue reading" at the top of the Study page; a chapter opens where you left it. "Aa" in the reading bar steps the
+  text size (`st-size`); a chapter with four or more sections has "In this chapter" to jump between them. A verse that
+  a whole chapter is written on (Gopī-gīta, Śikṣāṣṭaka, Upadeśāmṛta …) lists it under "Chapters on this verse"
+  (`ch` in the index). Searches match book and chapter titles too ("Books and chapters").
+- `build-books.py` tidies the prose books' titles (line breaks, "FIRST CHAPTER", "Text 1 Uttama-bhakti"), drops
+  portrait pages and publishers' lists, turns Vedabase's `\\` into line breaks, and drops citations of verses that
+  can't exist in a book the library holds whole.
 - Search within one book or one main text: a book, canto or līlā page has "Search in …", and so does each main text in
   the Books list (searching it with all the books under it). The search box then says where it's searching, with
   "All books ✕" to widen it again. A scope of up to four files is searched whole, purports and chapters included.

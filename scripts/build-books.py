@@ -38,10 +38,12 @@ def clean(h):
     # unescape may bring back < and >: escape them, then restore the kept tags
     h = h.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
     h = re.sub(r'&lt;(/?)(i|b|br)&gt;', r'<\1\2>', h)
-    return h
+    h = re.sub(r'\s*\\\\\s*', '<br>', h)                     # Vedabase's " \\ ": a new line in a list or a dialogue
+    return h.replace('\\', '')
 
 
 def text(h):
+    h = re.sub(r'\s*\\\\\s*', '\n', h).replace('\\', '')
     return html.unescape(re.sub(r'<[^>]+>', '', re.sub(r'<br\s*/?>', '\n', h))).strip()
 
 
@@ -151,7 +153,7 @@ def citations(text, here_book, here_lila):
 
 
 def plain(h):
-    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h))).strip()
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h.replace('<br>', ' ')))).strip()
 
 
 def parse_prose(epub):
@@ -181,7 +183,7 @@ def parse_prose(epub):
                 else:
                     c = clean(inner)
                     if c: items.append(c)
-            if len(head) > 80:                            # Light of the Bhāgavata: its pages are captions, not chapters
+            if len(head) > 80 and 'lob' in str(epub):    # Light of the Bhāgavata: its pages are captions, not chapters
                 if not chapters: chapters.append({'h': '', 'p': []})
                 chapters[-1]['p'] += items or [clean(head)]
                 continue
@@ -190,10 +192,58 @@ def parse_prose(epub):
     return [c for c in chapters if c['p']]
 
 
+ORD = {w: i + 1 for i, w in enumerate('first second third fourth fifth sixth seventh eighth ninth tenth'.split())}
+NUMS = 'One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty'.split()
+CTRL = re.compile(r'[\x00-\x08\x0b-\x1f\x7f\xad]')
+
+
+def tidy_title(h):
+    h = CTRL.sub('', h)
+    h = re.sub(r'[ऀ-ॿঀ-৿]+[^\w]*', '', h).strip(' ·')            # Devanāgarī or Bengali letters
+    h = re.sub(r'-\s*·\s*', '-', h)                                                    # "Navadvīpa- · dhāma"
+    h = re.sub(r':\s*·\s*', ': ', h)
+    parts = h.split(' · ')                                                             # a line broken mid-phrase
+    h = parts[0]
+    for x in parts[1:]:
+        h += (' ' if re.match(r'[a-z&(]', x) and not re.search(r'\b(Verse|Text|Chapter|Song|Act|Part) [\w-]+$', h) else ' · ') + x
+    m = re.match(r'(?i)(first|second|third|fourth|fifth|sixth|seventh|eighth|ninth|tenth) chapter\b\s*·?\s*', h)
+    if m: h = f'Chapter {NUMS[ORD[m.group(1).lower()] - 1]} · ' + h[m.end():]
+    h = re.sub(r'\b(Verse|Chapter|Text|Song|Act|Part)s? (one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\b',
+               lambda m: m.group(0).split(' ')[0] + ' ' + m.group(2).capitalize(), h)
+    h = re.sub(r'^((?:Chapter|Part|Text) [\w-]+?) (?=[A-ZĀĪŪŚṢṚṬḌṆ])(?!Verses?\b)', r'\1 · ', h)   # "Text 1 Uttama-bhakti"
+    h = re.sub(r'^(\w+ Shower of Nectar) (?=[A-Z])', r'\1 · ', h)
+    h = re.sub(r'\s+', ' ', h).strip(' ·')
+    return h
+
+
+def tidy_book(d):
+    """Titles as the PDFs and ePubs leave them, put right; pages with next to no text (portraits and their captions)
+    and the publisher's lists at the end left out."""
+    d = json.loads(json.dumps(d))
+    out = []
+    for c in d['chapters']:
+        if re.match(r'(?i)(publications available|other books|books by|centres|worldwide)', c['h']): break
+        c['h'] = tidy_title(c['h'])
+        if not re.search(r'\w', c['h']) and out:                    # "•": no title, it belongs to the page before
+            out[-1]['p'] += c['p']; continue
+        if re.fullmatch(r'(Text|Verse|Chapter|Śloka) [\w–-]+', c['h']):  # "Text 1", its name just after
+            for j, x in enumerate(c['p'][:2]):
+                if isinstance(x, dict) and 'h' in x and len(x['h']) < 70:
+                    c['h'] += ' · ' + x['h']; del c['p'][j]; break
+        c['p'] = [CTRL.sub('', x) if isinstance(x, str) else {k: CTRL.sub('', v) if k != 'h' else tidy_title(v) for k, v in x.items()}
+                  for x in c['p']]
+        text = sum(len(re.sub(r'<[^>]+>', '', x if isinstance(x, str) else ' '.join(x.values()))) for x in c['p'])
+        if text < 80 and not c.get('ref') and len(d['chapters']) > 3: continue
+        out.append(c)
+    d['chapters'] = out
+    return d
+
+
 def main(src):
     src = pathlib.Path(src)
     dest = ROOT / 'data/study'; dest.mkdir(exist_ok=True)
     files, index, cites, prose_titles = [], [], {}, {}
+    onv = {}                                              # a verse → the chapters written on it
     for fid, fname, book, title, abbr, edition in VOLS:
         f = src / f'{fname}.epub'
         if not f.exists():
@@ -225,7 +275,7 @@ def main(src):
                 m = re.match(r'(\d+)\.', c['h'])
                 if m: c['ref'] = f'sb-1.8.{17 + int(m.group(1))}'
         for i, c in enumerate(chs):
-            if c.get('ref'): cites.setdefault(c['ref'], []).append(f'@{fid}-{i + 1}')
+            if c.get('ref'): cites.setdefault(c['ref'], []).append(f'@{fid}-{i + 1}'); onv.setdefault(c['ref'], []).append(f'@{fid}-{i + 1}')
         out = {'id': fid, 'book': fid, 'kind': 'prose', 'title': title,
                'credit': f'{title}, by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda (original edition). © The Bhaktivedanta Book Trust '
                          'International, used with permission. Text from Vedabase Original (vedabase.cc).',
@@ -257,20 +307,33 @@ def main(src):
         if g.stem in {f['id'] for f in files} or g.stem in ('index', 'files', 'catalog'): continue
         d = json.loads(g.read_text(encoding='utf-8'))
         if d.get('kind') != 'prose': continue
+        t = tidy_book(d)
+        if t != d: g.write_text(json.dumps(t, ensure_ascii=False, separators=(',', ':')), encoding='utf-8'); d = t
         fid, chs = d['id'], d['chapters']
         files.append(stamp(g, {'id': fid, 'book': fid, 'kind': 'prose', 'title': d['title'], 'count': len(chs), 'chapters': len(chs)}))
         prose_titles[fid] = [d['title']] + [c['h'] for c in chs]
         for i, c in enumerate(chs):                       # a chapter on one verse (Veṇu-gīta, Gopī-gīta …)
             if c.get('ref'):
                 head, last = re.match(r'(.*?)(\d+)$', c['ref']).groups()          # sb-10.21.5, noi-5
-                for n in range(int(last), (c.get('to') or int(last)) + 1): cites.setdefault(f'{head}{n}', []).append(f'@{fid}-{i + 1}')
+                for n in range(int(last), (c.get('to') or int(last)) + 1):
+                    cites.setdefault(f'{head}{n}', []).append(f'@{fid}-{i + 1}'); onv.setdefault(f'{head}{n}', []).append(f'@{fid}-{i + 1}')
         for i, c in enumerate(chs):
             for t in sorted(set(k for para in c['p'] for k in citations(para if isinstance(para, str) else para.get('q') or para.get('qt') or para.get('h') or '', '', ''))):
                 cites.setdefault(t, []).append(f'@{fid}-{i + 1}')
         print(f'{fid}: {len(chs)} chapters (from its PDF)')
     # the search index: every verse's roman text and translation, and which purports cite which verse
     cites = {k: list(dict.fromkeys(v)) for k, v in cites.items()}      # each source once
-    idx = {'files': files, 'v': index, 'cites': cites, 'prose': prose_titles}
+    # a citation read wrongly ("Bg. 17.56", a Bhakti-rasāmṛta-sindhu number taken for the Bhāgavatam's) points at a verse
+    # that does not exist; in books the library holds whole, such targets are dropped
+    have = set()
+    for fi, n, to, *_ in index:
+        f = files[fi]; book = f['book'] + ('-' + f['id'].split('-', 1)[1] if f['book'] == 'cc' else '')
+        head, last = n.rsplit('.', 1) if '.' in n else ('', n)
+        for x in range(int(last), (to or int(last)) + 1): have.add(f"{book}-{head + '.' if head else ''}{x}")
+    whole = re.compile(r'(bg|cc-adi|cc-madhya|cc-antya|iso|noi|sb-[1-9]\.|sb-10\.([1-9]|1[0-3])\.)')
+    for t in [t for t in cites if whole.match(t) and t not in have]: del cites[t]
+    for t in cites: cites[t] = [x for x in cites[t] if x.startswith('@') or not whole.match(x) or x in have]
+    idx = {'files': files, 'v': index, 'cites': cites, 'prose': prose_titles, 'ch': onv}
     p = dest / 'index.json'
     p.write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'index: {len(index)} verses, {len(cites)} verses cited, {sum(map(len, cites.values()))} citations, {p.stat().st_size // 1024} KB')

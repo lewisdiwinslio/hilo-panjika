@@ -49,7 +49,7 @@ const GITA_ED = { bg: ['Bhagavad-gītā As It Is', 'Śrīla Prabhupāda'], gbg: 
   sgita: ['The Hidden Treasure of the Sweet Absolute', 'Śrīla Śrīdhara Mahārāja'] };
 const LILA_NAME = { adi: 'Ādi-līlā', madhya: 'Madhya-līlā', antya: 'Antya-līlā' };
 // strict: the whole text is a reference (the search box); otherwise find one inside a citation
-function parseRef(text, strict) {
+function parseRef(text, strict, chapter) {
   // like fold, but keeping the dots, colons and dashes between numbers
   const f = String(text).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[–—]/g, '-')
     .replace(/[^a-z0-9.:\- ]+/g, ' ').replace(/([a-z])[.\-]+(?=[a-z\s]|$)/g, '$1 ').replace(/\blila\b/g, ' ').replace(/\s+/g, ' ').trim();
@@ -70,7 +70,7 @@ function parseRef(text, strict) {
     if (!lila || n.length !== 2) return null;
   } else if (n.length !== BOOKS[b].parts) {
     if (b === 'bs' && n.length === 1) n = [5, n[0]];        // the Brahma-saṁhitā we have is its fifth chapter
-    else return null;
+    else if (!(chapter && n.length === BOOKS[b].parts - 1)) return null;   // "Śrīmad Bhāgavatam (10.31)": the chapter
   }
   if (to && to <= n[n.length - 1]) to = 0;
   return mkRef(b, lila, n, to);
@@ -143,7 +143,7 @@ function loadFile(id) {
     return d;
   }).catch(e => { delete loading[id]; throw e; }));
 }
-let index = null, indexing = null, citedBy = null, cites = null;
+let index = null, indexing = null, citedBy = null, cites = null, onVerse = {};
 function loadIndex() {
   return indexing || (indexing = getList().then(l => fetchJSON(l.index, true)).then(d => {
     const fs = d.files;
@@ -153,7 +153,7 @@ function loadIndex() {
     });
     d.byKey = {};
     for (const v of d.v) d.byKey[v.ref.key] = v;
-    citedBy = d.cites;
+    citedBy = d.cites; onVerse = d.ch || {};
     cites = {};
     for (const [t, srcs] of Object.entries(citedBy)) for (const s of srcs) (cites[s] = cites[s] || []).push(t);
     index = d;
@@ -273,13 +273,23 @@ function scopeFiles() {
   return all.filter(f => ids.has(f.book) || ids.has(f.id)).map(f => f.id);
 }
 async function search(q) {
-  const out = { bg: [], gbg: [], sgita: [], sb: [], cc: [], iso: [], noi: [], purports: [], books: [], songs: [] };
+  const out = { bg: [], gbg: [], sgita: [], sb: [], cc: [], iso: [], noi: [], purports: [], books: [], songs: [], titles: [] };
   const inScope = scopeFiles(), okFile = id => !inScope || inScope.includes(id);
   // a small scope is searched whole, purports and chapters too: bring its files in
   if (inScope && inScope.length <= 4) await Promise.all(inScope.map(id => loadFile(id).catch(() => {})));
   const k = skey(q), ws = words(q), phrase = ' ' + fold(q);
   if (k.length < 3 && ws.join('').length < 3) return out;
   try { await loadIndex(); } catch (e) { out.offline = true; }
+  // the books and chapters whose titles match: "Jaiva-dharma", "Gopī-gīta", "Rāya Rāmānanda"
+  if (ws.length && !inScope) {
+    await getCatalog().catch(() => {});
+    if (catalog) for (const t of catalog.texts) for (const b of t.books)
+      if (b.have && hasAll(' ' + fold(b.title + ' ' + b.id) + ' ', ws)) out.titles.push({ href: bookHref(b.id), t: b.title, sub: b.by });
+    if (index && index.prose) for (const [id, ts] of Object.entries(index.prose)) ts.slice(1).forEach((h, i) => {
+      if (out.titles.length < 200 && hasAll(' ' + fold(h) + ' ', ws) && !/^(verse|text|song|chapter|part|act|śloka)s? [\w–-]+$/i.test(h))
+        out.titles.push({ href: `#b-${id}-${i + 1}`, t: h, sub: ts[0] });
+    });
+  }
   if (index) for (const v of index.v) {
     if (!okFile(v.file)) continue;
     const inR = k.length >= 4 && v.rk.includes(k), inT = ws.length && hasAll(v.tf, ws);
@@ -315,6 +325,38 @@ async function search(q) {
 const body = () => $('study-body');
 let query = store.get('st-q', ''), qTimer = 0, showAll = '';
 const remember = h => store.set('studyView', h);
+// ---------- where the reader is: the place in each chapter, and the last thing read ----------
+const SIZES = [0.9, 1, 1.12, 1.25];                     // text size of the reading pages ("Aa")
+let sizeAt = Math.min(SIZES.length - 1, Math.max(0, +store.get('st-size', 1) || 0));
+const applySize = () => document.documentElement.style.setProperty('--st-size', SIZES[sizeAt]);
+applySize();
+const sizeBtn = () => `<button type="button" id="st-size" aria-label="Text size">Aa</button>`;
+function wireSize() {
+  const b = $('st-size'); if (!b) return;
+  b.addEventListener('click', () => {
+    const f = readFrac(); sizeAt = (sizeAt + 1) % SIZES.length; store.set('st-size', sizeAt); applySize();
+    if (f) scrollTo(0, f * (document.documentElement.scrollHeight - innerHeight));      // keep the place
+  });
+}
+let reading = null;                                     // the chapter on screen: { key, h, t, s }
+const readFrac = () => { const m = document.documentElement.scrollHeight - innerHeight; return m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0; };
+function setReading(r) {
+  reading = r;
+  if (r) store.set('st-last', { h: r.h, t: r.t, s: r.s, f: (store.get('st-pos', {})[r.key]) || 0 });
+}
+let posTimer = 0;
+addEventListener('scroll', () => {
+  if (!reading || !$('view-study') || $('view-study').hidden) return;
+  clearTimeout(posTimer);
+  posTimer = setTimeout(() => {
+    if (!reading) return;
+    const pos = store.get('st-pos', {}), f = Math.round(readFrac() * 1000) / 1000;
+    pos[reading.key] = f;
+    const keys = Object.keys(pos); if (keys.length > 300) delete pos[keys[0]];     // the oldest places go
+    store.set('st-pos', pos);
+    store.set('st-last', { h: reading.h, t: reading.t, s: reading.s, f });
+  }, 350);
+}, { passive: true });
 const bar = (back, label, extra = '') => `<div class="sg-bar"><a class="sg-back" href="${back}">‹ ${esc(label)}</a><span class="sg-sp"></span>${extra}</div>`;
 const vhref = r => `#v-${r.key}`;
 const verseRow = (r, text, cls = '') => `<a class="sb-row" href="${vhref(r)}"><span class="sb-t">${esc(refShort(r))}</span><span class="sb-f${cls}">${esc(text)}</span></a>`;
@@ -355,6 +397,7 @@ async function showHome() {
   }
   drawScope();
   await results(false);
+  scrollTo(0, homeY);
   const t = $('st-tools');
   if (t) document.documentElement.style.setProperty('--tools-h', t.offsetHeight + 'px');
 }
@@ -367,7 +410,7 @@ async function results(typing) {
   $('view-study').classList.toggle('compact', !!query.trim());
   const q = query.trim(), run = ++searchRun;
   if (!q && scope) { res.innerHTML = `<p class="sb-msg">Type words to search in ${esc(scope.label)}: its translations${scopeFiles() && scopeFiles().length <= 4 ? ', purports and chapters' : ', and the purports of its books saved on this phone'}.</p>`; return; }
-  if (!q) { res.innerHTML = await homeHTML(); return; }
+  if (!q) { const h = await homeHTML(); if (run === searchRun) res.innerHTML = h; return; }   // a search typed meanwhile wins
   const r = parseRef(q, true);
   let html = '';
   if (r && !scope) {
@@ -375,7 +418,7 @@ async function results(typing) {
     res.innerHTML = html;
     return;
   }
-  if (!index && !typing) res.innerHTML = '<p class="sb-msg">Searching…</p>';
+  if (!index) res.innerHTML = '<p class="sb-msg">Searching…</p>';   // the first search loads the index
   const found = await search(q);
   if (run !== searchRun) return;     // a newer search started
   const cap = (arr, id, row) => {
@@ -385,6 +428,8 @@ async function results(typing) {
   // one part per book: the translations of each verse book, then the purports and chapters of the books on the phone,
   // then the songbook
   const groups = [];
+  if (found.titles.length) groups.push({ key: 'titles', title: 'Books and chapters', sub: 'Titles that match', n: found.titles.length,
+    rows: () => cap(found.titles, 'titles', x => `<a class="sb-row" href="${x.href}"><span class="sb-t">${esc(x.t)}</span><span class="sb-m">${esc(x.sub)}</span></a>`) });
   const NAME = { bg: 'Bhagavad-gītā As It Is', gbg: 'Bhagavad-gītā with Sārārtha-varṣiṇī', sgita: 'Bhagavad-gītā: The Hidden Treasure' };
   for (const b of ['bg', 'gbg', 'sgita', 'sb', 'cc', 'iso', 'noi']) if (found[b].length)
     groups.push({ key: b, title: NAME[b] || BOOKS[b].n, sub: 'Verses and translations', n: found[b].length, rows: () => cap(found[b], b, x => verseRow(x.v.ref, x.text, x.sanskrit ? '' : ' st-tr')) });
@@ -442,7 +487,9 @@ async function homeHTML() {
       }
     }
   }
-  return `<div class="st-ex" aria-label="Examples">${ex.map(x => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+  const last = store.get('st-last', null);
+  const cont = last && last.h ? `<a class="st-cont" href="${esc(last.h)}"><small>Continue reading${last.f > 0.02 ? ` · ${Math.round(last.f * 100)}%` : ''}</small><b>${esc(last.t)}</b><span>${esc(last.s || '')}</span></a>` : '';
+  return cont + `<div class="st-ex" aria-label="Examples">${ex.map(x => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
     <h3 class="sb-part">Books</h3>
     ${books}
     <a class="sb-row st-gg" href="#songs"><span class="sb-t">Śrī Gauḍīya Gīti-guccha</span><span class="sb-m">Searched together with the books · in the Songbook tab</span></a>
@@ -623,11 +670,16 @@ async function showProseChapter(id, n) {
   const para = x => typeof x === 'string' ? `<p>${rich(x)}</p>` : x.q ? `<p class="st-q">${rich(x.q)}</p>` : x.qt ? `<p class="st-qt">${rich(x.qt)}</p>` : `<h4 class="st-sub">${rich(x.h)}</h4>`;
   let ref = '';
   if (c.ref) { const r = keyRef(c.ref); if (r) ref = `<section class="rel st-read"><a class="song" href="${vhref(r)}"><b>${esc(refName(r))} ›</b><span>The verse this chapter takes up</span></a></section>`; }
-  body().innerHTML = bar(`#b-${id}`, d.title.length > 26 ? 'Contents' : d.title, '<button type="button" id="st-copy">Copy</button>') + `
+  // a long chapter's sections, to jump to
+  let hi = 0;
+  const heads = c.p.map((x, i) => typeof x !== 'string' && x.h && plainText(x.h).length < 80 && !/^[“"‘']/.test(plainText(x.h)) ? { i, h: x.h } : null).filter(Boolean);
+  const toc = heads.length >= 4 ? `<details class="st-toc"><summary>In this chapter <span>${heads.length} sections</span></summary>${heads.map(x => `<button type="button" data-to="st-h${x.i}">${rich(x.h)}</button>`).join('')}</details>` : '';
+  const para2 = (x, i) => typeof x !== 'string' && x.h ? `<h4 class="st-sub" id="st-h${i}">${rich(x.h)}</h4>` : para(x);
+  body().innerHTML = bar(`#b-${id}`, d.title.length > 26 ? 'Contents' : d.title, sizeBtn() + '<button type="button" id="st-copy">Copy</button>') + `
     <article class="sg st-verse st-prose">
       <header class="sg-h"><p class="sg-where">${esc(d.title)}</p><h2>${esc(c.h)}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
-      ${ref}
-      <div class="st-pp">${c.p.map(para).join('')}</div>
+      ${ref}${toc}
+      <div class="st-pp">${c.p.map(para2).join('')}</div>
     </article>
     <nav class="sg-nav">${prev ? `<a href="#b-${id}-${n - 1}"><small>Previous</small>${esc(prev.h)}</a>` : '<span></span>'}${next ? `<a class="nx" href="#b-${id}-${n + 1}"><small>Next</small>${esc(next.h)}</a>` : '<span></span>'}</nav>
     <p class="sb-credit">${esc(d.credit)}</p>`;
@@ -636,9 +688,16 @@ async function showProseChapter(id, n) {
     try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch (x) { e.target.textContent = 'Couldn\'t copy'; }
     setTimeout(() => { e.target.textContent = 'Copy'; }, 1600);
   });
+  wireSize();
+  const tc = body().querySelector('.st-toc');
+  if (tc) tc.addEventListener('click', e => { const b = e.target.closest('button[data-to]'); if (b) { tc.open = false; $(b.dataset.to).scrollIntoView({ behavior: 'smooth' }); } });
   const dx = lastCh && lastCh.id === id ? (n > lastCh.n ? 40 : -40) : 0;
   lastCh = { id, n };
+  const key = `${id}-${n}`, was = store.get('st-pos', {})[key] || 0;
+  setReading({ key, h: `#b-${id}-${n}`, t: d.title, s: c.h });
   scrollTo(0, 0); enter(body().querySelector('.st-verse'), dx);
+  // back where the reader left off (not for a chapter finished, or barely begun)
+  if (was > 0.02 && was < 0.98) requestAnimationFrame(() => scrollTo(0, was * (document.documentElement.scrollHeight - innerHeight)));
 }
 
 // #v-sb-1, #v-cc-adi: the chapters of a canto or līlā
@@ -717,7 +776,8 @@ async function showVerse(d, v) {
   const sc = (await songCitations())[r.key] || [];
   const book = await SB().load();
   try { await loadIndex(); } catch (e) {}
-  const by = (citedBy && citedBy[r.key]) || [], out = (cites && cites[r.key]) || [];
+  const on = onVerse[r.key] || [];                       // whole chapters on this verse (Śikṣāṣṭaka, Gopī-gīta …)
+  const by = ((citedBy && citedBy[r.key]) || []).filter(k => !on.includes(k)), out = (cites && cites[r.key]) || [];
   const rel = related(d, v);
   const font = v.os === 'bn' ? 'bn' : 'sa';
   // what cites this verse, what its purport cites, and verses like it: folding parts, closed until opened
@@ -731,7 +791,7 @@ async function showVerse(d, v) {
   // this edition has no Devanāgarī of its own: borrow As It Is's when it's on the phone
   if (r.b === 'gbg' && !v.o && books.bg) { const w = findIn(books.bg, v.n); if (w && w.n[1] === v.n[1] && (w.to || 0) === (v.to || 0)) { v.o = w.o; v.os = w.os; } }
   body().innerHTML = bar(`#v-${chKey}`, flat ? BOOKS[r.b].short : `Chapter ${ch}`,
-    (v.o ? `<button type="button" id="st-dev" aria-pressed="${origOn}" aria-label="Show the ${v.os === 'bn' ? 'Bengali' : 'Devanāgarī'}">${v.os === 'bn' ? 'বাং' : 'देव'}</button>` : '') + '<button type="button" id="st-copy">Copy</button>') + `
+    (v.o ? `<button type="button" id="st-dev" aria-pressed="${origOn}" aria-label="Show the ${v.os === 'bn' ? 'Bengali' : 'Devanāgarī'}">${v.os === 'bn' ? 'বাং' : 'देव'}</button>` : '') + sizeBtn() + '<button type="button" id="st-copy">Copy</button>') + `
     <article class="sg st-verse">
       <header class="sg-h"><p class="sg-where">${esc(where)}${d.names[ch] ? ' · ' + esc(d.names[ch]) : ''}</p>
       <h2>${r.b === 'iso' ? 'Mantra' : 'Text'}${v.to ? `s ${last}–${v.to}` : ` ${last}`}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
@@ -742,6 +802,7 @@ async function showVerse(d, v) {
       <p class="st-trans">${rich(v.t)}</p>
       ${v.p ? `<h3 class="st-lbl">Purport</h3><div class="st-pp">${v.p.map(p => `<p>${rich(p)}</p>`).join('')}</div>` : ''}
       ${(v.c || []).map(c => `<h3 class="st-lbl">${esc(c.h)}</h3><div class="st-pp">${c.p.map(p => typeof p === 'string' ? `<p>${rich(p)}</p>` : p.q ? `<p class="st-q">${rich(p.q)}</p>` : `<p class="st-qt">${rich(p.qt)}</p>`).join('')}</div>`).join('')}
+      ${on.length ? `<section class="rel st-read"><h3>Chapters on this verse</h3>${on.map(k => refRow(k)).join('')}</section>` : ''}
       ${others.length ? `<section class="rel st-read"><h3>This verse in the other editions</h3>${others.map(o => `<a class="song" href="${vhref(o)}"><b>${esc(GITA_ED[o.b][0])} ›</b><span>${esc(GITA_ED[o.b][1])}</span></a>`).join('')}</section>` : ''}
       ${verseParts}
       ${focus.length ? `<section class="rel"><h3>Books on this ${r.b === 'sb' && focus.every(b => (b.covers || []).some(c => /^sb-\d+$/.test(c))) ? 'canto' : 'chapter'}</h3>${focusRows(focus)}</section>` : ''}
@@ -750,6 +811,8 @@ async function showVerse(d, v) {
     </article>
     <nav class="sg-nav">${prev ? `<a href="${vhref(prev.ref)}"><small>Previous</small>${esc(refShort(prev.ref))}</a>` : '<span></span>'}${next ? `<a class="nx" href="${vhref(next.ref)}"><small>Next</small>${esc(refShort(next.ref))}</a>` : '<span></span>'}</nav>
     <p class="sb-credit">${esc(d.credit)}</p>`;
+  wireSize();
+  setReading({ key: r.key, h: vhref(r), t: refName(r), s: (d.names[ch] || '') });
   const dv = $('st-dev');
   if (dv) dv.addEventListener('click', () => {
     origOn = !origOn; store.set('st-dev', origOn);
@@ -773,14 +836,16 @@ async function showRef(r, inLib) {
   remember(vhref(r));
   const sc = (await songCitations())[r.key] || [];
   try { await loadIndex(); } catch (e) {}
-  const by = (citedBy && citedBy[r.key]) || [];
+  const on = onVerse[r.key] || [];
+  const by = ((citedBy && citedBy[r.key]) || []).filter(k => !on.includes(k));
   const beyond = r.b === 'sb' && (r.n[0] > 10 || (r.n[0] === 10 && r.n.length > 1 && r.n[1] > 13));
   const where = beyond ? 'Śrīla Prabhupāda\'s translation of the Bhāgavatam ends at the Tenth Canto\'s 13th chapter; the Bhaktivedanta Book Trust\'s edition continues from there.' : 'This book isn\'t in the app\'s library yet.';
   await getCatalog();
   const focus = focusOn(r, r.n.length === BOOKS[r.b].parts);
   body().innerHTML = bar('#study', 'Study') + `<article class="sg st-verse">
     <header class="sg-h"><p class="sg-where">${esc(BOOKS[r.b].n)}</p><h2>${esc(refName(r))}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
-    <p class="st-note">${beyond || !inLib ? esc(where) : 'There is no such verse in this book. Check the numbers.'}</p>
+    <p class="st-note">${on.length && !beyond ? 'Read this verse with its commentary in the chapter below.' : beyond || !inLib ? esc(where) : 'There is no such verse in this book. Check the numbers.'}</p>
+    ${on.length ? `<section class="rel st-read"><h3>Chapters on this verse</h3>${on.map(k => refRow(k)).join('')}</section>` : ''}
     ${focus.length ? `<section class="rel"><h3>Books on this ${r.n.length === BOOKS[r.b].parts ? 'verse\'s chapter' : 'chapter'}</h3>${focusRows(focus)}</section>` : ''}
     ${inLib && !beyond ? '' : `<section class="rel st-read"><h3>Read it</h3><a class="song" href="${beyond ? online(r).replace('vedabase.cc', 'vedabase.io') : online(r)}"><b>${beyond ? 'Vedabase' : 'Vedabase Original'} ↗</b><span>${r.n.length === BOOKS[r.b].parts ? 'This verse' : 'This chapter'} online</span></a></section>`}
     ${by.length ? partsHTML('verse', [partHTML('verse', 'by', `Cited in ${by.length > 1 ? by.length + ' places' : 'one place'}`, 'Purports, commentaries and chapters that quote this verse', by.length, `<div class="rel">${by.map(k => refRow(k)).join('')}</div>`)]) : ''}
@@ -789,8 +854,11 @@ async function showRef(r, inLib) {
   scrollTo(0, 0); enter(body().querySelector('.st-verse'));
 }
 
+let homeY = 0;
 async function route(h) {
   const out = body();
+  if ($('st-tools') && h !== '#study') homeY = scrollY;  // the Study page keeps its place for the way back
+  reading = null;                                       // a reading page sets it again
   warm();
   if (h === '#study') return showHome();
   const pb = h.match(/^#b-([a-z0-9]+)(?:-(\d+))?$/);
@@ -855,7 +923,7 @@ let warmed = false;
 const warm = () => { if (warmed) return; warmed = true;
   getList().then(l => Promise.all(l.files.map(async f => { if (await isSaved(f)) loadFile(f.id).catch(() => {}); }))).catch(() => {}); };
 
-window.Study = { route, refOf: src => { const r = parseRef(String(src).replace(/<[^>]+>/g, ''), false); return r ? r.key : null; }, parseRef };
+window.Study = { route, refOf: src => { const r = parseRef(String(src).replace(/<[^>]+>/g, ''), false, true); return r ? r.key : null; }, parseRef };
 if (/^#(study|v-|b-)/.test(location.hash)) route(location.hash);
 // a song opened before this file loaded: draw it again, now with its "Look up ›" links (songbook.js redraws on lookchange)
 else if (/^#song-/.test(location.hash)) document.dispatchEvent(new Event('lookchange'));

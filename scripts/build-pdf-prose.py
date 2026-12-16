@@ -30,6 +30,9 @@ GODA = str.maketrans({'Å': 'ā', 'å': 'Ā', 'È': 'ī', 'ß': 'Ś', 'Í': 'ś'
                       '⁄': 'ṅ', 'Ê': 'ṭ', 'Ë': 'ū', '†': 'Ṭ', '\xad': '', '\xa0': ' '})
 # small capitals in the private-use area (Palatino): the letter itself, lower case
 PUA = str.maketrans({**{0xf761 + i: chr(97 + i) for i in range(26)}, 0xe04a: 'ś', 0xe04c: 'ā', 0xe04e: 'ī', 0xfb01: 'fi', 0xfb02: 'fl', 0xf8ff: ''})
+# the GaraD fonts of Subjective Evolution of Consciousness: "Vai!@ava" for Vaiṣṇava, "Ír(" for Śrī
+GARAD = str.maketrans({'å': 'ā', '•': 'Ā', '(': 'ī', 'ª': 'Ī', ')': 'ū', '~': 'ṛ', '\\': 'ṛ', '±': 'ṛ', '!': 'ṣ', '@': 'ṇ', '&': 'ṅ',
+                       '#': 'ḍ', '$': 'ṭ', '¢': 'Ṭ', '%': 'ḥ', '^': 'ṁ', 'ß': 'ś', 'Í': 'Ś', '\uf8ff': 'ñ', '¡': '!', '{': '(', '}': ')'})
 FONTMAP = {}     # font → its encoding, judged from the letters it uses (the same font name is encoded differently in other books)
 
 
@@ -43,7 +46,8 @@ def judge_fonts(d):
     for f, c in seen.items():
         n = lambda chars: sum(c[ch] for ch in chars)
         uni, bal, gara, goda = n('āīūṛṣṇśṁḥṭḍṅĀĪŚṢṚṬ'), n('äéüçñëàùöòìïÄÇ'), n('√ß®μ∫˙†î'), n('ÅÈ›˜ˆÎÂÓ⁄Ê')
-        if f.startswith('Phyllis'): FONTMAP[f] = PHYL
+        if f.startswith('GaraD'): FONTMAP[f] = GARAD
+        elif f.startswith('Phyllis'): FONTMAP[f] = PHYL
         elif f.startswith('Hoefler'): FONTMAP[f] = None
         elif max(uni, bal, gara, goda) == 0:                 # no diacritics to judge by: go by the family
             FONTMAP[f] = None if f.startswith(UNICODE_FONTS) else GARA if f.startswith(('Gara', 'Gaudiya')) else BAL
@@ -90,12 +94,12 @@ BOOKS = {
 }
 
 SCS = 'Śrī Chaitanya Sāraswat Maṭh'
-STOP = ['glossary', 'verse index', 'worldwide', 'centres', 'index of verses', 'bibliography', 'index']
+STOP = ['glossary', 'verse index', 'worldwide', 'centres', 'index of verses', 'bibliography', 'index', 'publications available']
 CAT = {b['id']: b for t in json.loads((ROOT / 'scripts/catalog.json').read_text())['texts'] for b in t['books']}
 for _id, _src, _cfg in [
         ('brsb', 'gvp-brsb', {'start': 'Introduction', 'chapter_re': r'(Text \d|Maṅgalācaraṇ)'}),
         ('rvc', 'gvp-rvc', {'start': 'Preface', 'sub': r'Text\b'}),
-        ('mk', 'gvp-mk', {'start': 'Introduction'}),
+        ('mk', 'gvp-mk', {'start': 'Introduction', 'title_fix': {'\x02': 'ṛ', '\x06\x05': 'ṣṭ'}}),
         ('gupa', 'gvp-upa', {'start': 'Introduction', 'title_refs': [(t, f'noi-{i + 1}') for i, t in enumerate([
             'Six Urges', 'Six Impediments', 'Six Vows', 'Association That', 'to the Three Kinds', 'It is Forbidden', 'The Process of Performing',
             'The Process of Bhajana', 'What is the Topmost', 'Who is Śrī Kṛṣṇa', 'The Glories of Śrī Rādhā-kuṇḍa'])]}),
@@ -122,10 +126,10 @@ def is_it(f):
 
 
 def dec(s):
-    t = s['text'].translate(PUA)
-    t = re.sub(r'([aiuAIU])ˉ', lambda m: {'a': 'ā', 'i': 'ī', 'u': 'ū', 'A': 'Ā', 'I': 'Ī', 'U': 'Ū'}[m.group(1)], t)
     m = FONTMAP.get(s['font'], BAL)
-    return t.translate(m) if m else t
+    t = (s['text'].translate(m) if m else s['text']).translate(PUA)
+    t = re.sub(r'([aiuAIU])ˉ', lambda m: {'a': 'ā', 'i': 'ī', 'u': 'ū', 'A': 'Ā', 'I': 'Ī', 'U': 'Ū'}[m.group(1)], t)
+    return t
 
 
 def esc(t):
@@ -172,12 +176,13 @@ def main(bid, pdf):
     cfg = BOOKS[bid]
     d = pymupdf.open(pdf)
     judge_fonts(d)
-    sizes = collections.Counter()
+    sizes, fonts = collections.Counter(), collections.Counter()
     for pg in d:
         for b in pg.get_text('dict')['blocks']:
             for l in b.get('lines', []):
-                for s in l['spans']: sizes[round(s['size'], 1)] += len(s['text'])
+                for s in l['spans']: sizes[round(s['size'], 1)] += len(s['text']); fonts[s['font']] += len(s['text'])
     body = sizes.most_common(1)[0][0]
+    bodyfont = fonts.most_common(1)[0][0]
     chapters, para, last_y, started, done = [], None, 0, False, False
     pz = 0
     in_main = False
@@ -194,7 +199,8 @@ def main(bid, pdf):
         H = pg.rect.height
         lines = []
         pending = None
-        for b in pg.get_text('dict')['blocks']:
+        # blocks top to bottom: some books store a page's titles after its body text
+        for b in sorted(pg.get_text('dict')['blocks'], key=lambda b: (round(b['bbox'][1] / 3), b['bbox'][0])):
             for l in b.get('lines', []):
                 sp = [s for s in l['spans'] if s['text'].strip() and not s['font'].startswith(SKIP_FONTS)]
                 if not sp: continue
@@ -257,6 +263,11 @@ def main(bid, pdf):
                 continue
             if not started: continue
             h = span_html(allsp)
+            if chapters and not chapters[-1]['p'] and para is None and not chapters[-1].get('sub') and y - last_y < 2 * z + 12 \
+                    and len(text) < 70 and len(re.sub(r'\W', '', text)) > 3 and not italic \
+                    and not any(s['font'] == bodyfont for s in sp) and not re.search(r'[.,;:]$', text) \
+                    and not re.match(r'(text|verse|śloka|chapter|part|song|act)\b|[\d(\[~]', text, re.I):      # its subtitle
+                chapters[-1]['h'] += ' · ' + text; chapters[-1]['sub'] = 1; last_y = y; continue
             indent = x - margin
             bold = all('Bold' in s['font'] for s in sp if re.search(r'\w', s['text']))
             gap = y - last_y
@@ -300,6 +311,9 @@ def main(bid, pdf):
         if prev and re.fullmatch(r'(Chapter|Part) [\w-]+', prev['h']) and len(prev['p']) <= 2 and all(isinstance(x, dict) for x in prev['p']):
             prev['h'] = f"{prev['h']}: {c['h']}"; prev['p'] += c['p']
         else: merged.append(c)
+    for c in merged: c.pop('sub', None)
+    for a, b in zip(merged, merged[1:]):                      # a title page of its own ("Second Shower of Nectar"): the next chapter's
+        if not a['p'] and b['p'] and len(a['h']) < 90: b['h'] = a['h'] + ' · ' + b['h']
     chapters = [c for c in merged if c['p'] and not re.fullmatch(r'(table of )?contents?', c['h'].strip().lower())]
     for c in chapters:
         c['p'] = [x for x in c['p'] if not (isinstance(x, dict) and len(re.sub(r'<[^>]+>|\W', '', str(list(x.values())[0]))) < 3)]
@@ -323,6 +337,7 @@ def main(bid, pdf):
             c['h'] = re.sub(r"\b(\w)(\w*)", lambda m: m.group(1).upper() + m.group(2).lower(), c['h'])
             c['h'] = re.sub(r'\b(Of|The|And|In|To|A|On|For)\b(?!$)', lambda m: m.group(1).lower(), c['h'])
             c['h'] = c['h'][:1].upper() + c['h'][1:]
+            c['h'] = re.sub(r' · (\w)', lambda m: ' · ' + m.group(1).upper(), c['h'])
         for a, b in cfg.get('title_fix', {}).items(): c['h'] = c['h'].replace(a, b)
     if cfg.get('first'):                                     # front matter before the first real chapter
         i = next((i for i, c in enumerate(chapters) if c['h'].startswith(cfg['first'])), 0)

@@ -62,9 +62,11 @@ def main(epub):
                 sp_dev = txt.rstrip(' ।'); continue
             if cls.startswith('s1-d-14'):                     # a verse in Devanāgarī
                 ls = lines(inner)
-                mm = re.search(r'॥\s*([०-९\d]+)(?:\s*[-–]\s*([०-९\d]+))?\s*॥', ls[-1] if ls else '')
+                mm = re.search(r'[।॥[]\s*([०-९\d]+)(?:\s*[-–]\s*([०-९\d]+))?\s*[।॥\]]?\s*$', ls[-1] if ls else '')   # ॥२४॥, or a typo ॥२५।
                 if not mm: continue
                 a = int(mm.group(1).translate(DEVNUM)); b = int(mm.group(2).translate(DEVNUM)) if mm.group(2) else 0
+                if v is not None and v['n'][0] == ch and a <= v.get('to', v['n'][1]):   # a misprint (11.16 reads ॥१॥): the next verse
+                    a, b = v.get('to', v['n'][1]) + 1, 0
                 if v is not None and v['n'][0] == ch and not v['r'] and not v['t'] and a == v.get('to', v['n'][1]) + 1:
                     v['o'] += ([sp_dev + ' ।'] if sp_dev else []) + ls; v['to'] = b or a; sp_dev = None   # verses the book takes together
                     continue
@@ -76,6 +78,9 @@ def main(epub):
             if cls == 's1-14':
                 sp_rom = txt; continue
             if cls.startswith('s1-14'):
+                nn = [int(x) for x in re.findall(r'\[(\d+)\]\s*$', txt)]
+                if nn and v['n'][0] == ch and nn[0] < v['n'][1] and not v['r']:   # its Devanāgarī missing (2.26): the roman's number
+                    v['to'] = v.get('to', v['n'][1]); v['n'] = [ch, nn[0]]
                 v['r'] += ([sp_rom] if sp_rom else []) + [re.sub(r'\s*\[[\d\s–-]+\]\s*$', '', l) for l in lines(inner)]
                 sp_rom = None; continue
             if cls.startswith('ww'):
