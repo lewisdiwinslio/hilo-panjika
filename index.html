@@ -1267,7 +1267,18 @@ document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click'
 // redraw when the day changes while the app stays open (a new day can bring a new look)
 let lastDay=ymd(new Date());
 setInterval(()=>{const t=ymd(new Date());if(t!==lastDay){lastDay=t;draw();document.dispatchEvent(new Event('lookchange'))}},60000);
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator){
+  // a new version of the app takes over as soon as it's downloaded: reload once so the phone runs it
+  // (checked again whenever the app comes back to the screen); never while something is being typed
+  const had=!!navigator.serviceWorker.controller;let done=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!had||done)return;done=true;
+    const go=()=>{const a=document.activeElement;if(a&&a.tagName==='INPUT'){a.addEventListener('blur',go,{once:true});return}location.reload()};go();
+  });
+  navigator.serviceWorker.register('sw.js').then(r=>{
+    document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})});
+  }).catch(()=>{});
+}
 }
 </script>
 <style>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>

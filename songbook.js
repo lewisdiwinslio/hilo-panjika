@@ -169,7 +169,7 @@ tabs.forEach(a => a.addEventListener('click', e => {
 
 // ---------- song list ----------
 // The book's 29 parts are collapsible rows; an open part's header stays pinned under the search bar.
-let listScroll = 0;
+let listScroll = 0, qTimer = 0;
 // only one part is open at a time
 let open = new Set(store.get('open', []).slice(-1));
 const saveOpen = () => store.set('open', [...open]);
@@ -196,7 +196,8 @@ function bindTools() {
     if (mode === 'list' && query) { mode = 'all'; history.replaceState(null, '', '#songs'); }
     // only the results are redrawn: the search box itself is left alone while typing,
     // so the phone keyboard (backspace, word suggestions) keeps working normally
-    listScroll = 0; showList(true);
+    // results follow a moment after the last key, so holding backspace never waits on redrawing the list
+    clearTimeout(qTimer); qTimer = setTimeout(() => { listScroll = 0; showList(true); }, 120);
   });
   $('sb-mylist').addEventListener('click', () => { query = ''; go(mode === 'list' ? '#songs' : '#list'); });
   const fold = $('sb-fold');
@@ -286,7 +287,7 @@ function showList(typing = false) {
     const box = $('sb-today'); if (!box || !r.length) return;
     box.innerHTML = `<h3 class="sb-hl">For today</h3>${r.slice(0, 5).map(x => `<a class="sb-row sb-td" href="#song-${x.id}"><span class="sb-t">${esc(x.title)}</span><span class="sb-m">${esc(x.why)}</span></a>`).join('')}`;
   }).catch(() => {});
-  requestAnimationFrame(() => scrollTo(0, listScroll));
+  if (!(typing && scrollY === listScroll)) requestAnimationFrame(() => scrollTo(0, listScroll));
 }
 // open or close a part; it is redrawn in place
 function bindPart(sec) {
