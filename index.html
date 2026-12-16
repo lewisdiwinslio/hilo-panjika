@@ -718,6 +718,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
       <div class="tb-l"><div class="brand"><svg class="lotus" aria-hidden="true" width="22" height="22" viewBox="0 0 40 40"><g fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linejoin="round"><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(45 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(90 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(135 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(180 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(225 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(270 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(315 20 20)"/></g><circle cx="20" cy="20" r="2.6" fill="var(--gold)"/></svg>Study</div><div class="inscr">Verses and the library</div></div>
       <button class="iconbtn look-btn" type="button" aria-label="Choose the look"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/></svg></button>
     </div>
+    <figure class="art" id="art-study"><div class="f"><img alt="" decoding="async" loading="lazy"></div><figcaption></figcaption></figure>
     <div class="ttl"><h1>Study</h1><p>Look up a verse or search the library · works offline</p></div>
   </header>
   <div class="wrap" id="study-body"></div>
@@ -734,7 +735,7 @@ html,body{overscroll-behavior-x:none}
 :root[data-look=mount] #totop{bottom:calc(92px + env(safe-area-inset-bottom));right:24px;border-color:var(--gold)}
 /* ---------- study ---------- */
 #view-study{min-height:100vh;padding-bottom:20px}
-#view-study.compact .sb-head .ttl{display:none}
+#view-study.compact .sb-head .ttl,#view-study.compact .sb-head .art{display:none}
 #view-study:has(.sg-bar) .sb-head{display:none}
 #study-body{padding-top:4px;overflow-wrap:break-word}
 :root[data-look=mount] #study-body{padding-inline:16px}
@@ -936,7 +937,11 @@ const paint=()=>{
   const td=days.find(d=>d.d===ymd(new Date()));
   const first=L.pick(look,td?td.e:[]);
   setArt(document.getElementById('art-cal'),first);
-  setArt(document.getElementById('art-songs'),L.art[first].look===look?L.second(look,first):L.list(look)[0]);
+  const song=L.art[first].look===look?L.second(look,first):L.list(look)[0];
+  setArt(document.getElementById('art-songs'),song);
+  // Study gets a third painting of the look, a different one each day
+  const rest=L.list(look).filter(k=>k!==first&&k!==song);
+  setArt(document.getElementById('art-study'),rest.length?rest[Math.floor(Date.now()/864e5)%rest.length]:song);
 };
 
 const RULES='https://www.purebhakti.com/calendar-information';
