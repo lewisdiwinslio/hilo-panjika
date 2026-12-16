@@ -269,7 +269,7 @@ function scopeFiles() {
   if (scope.kind === 'file') return all.filter(f => f.id === scope.id).map(f => f.id);
   if (scope.kind === 'book') return all.filter(f => f.book === scope.id).map(f => f.id);
   const t = catalog && catalog.texts.find(x => x.id === scope.id);
-  const ids = new Set(t ? t.books.map(b => b.id) : []);
+  const ids = new Set(t ? t.books.map(b => b.id).concat(lecBooks(catalog).filter(b => LEC_TEXT(b.id) === t.id).map(b => b.id)) : []);
   return all.filter(f => ids.has(f.book) || ids.has(f.id)).map(f => f.id);
 }
 async function search(q) {
@@ -595,8 +595,12 @@ function restoreData(d) {
   }
   return n;
 }
-function backupHTML() {
+function backupHTML(plain) {
   const at = store.get('st-bak-at', ''), n = marks().length;
+  if (plain) return `<section class="st-bak"><h3 class="st-lbl">Backup · ${at ? 'last ' + new Date(at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'not yet'}</h3>
+    <p class="st-note">Your saved things${n ? ` (${n})` : ''} and their notes, your places in the books, your kīrtana lists and your settings live only in this phone's browser. A backup puts them in one small file: keep it in Drive or email it to yourself. Restoring adds it to what's here, on this phone or a new one.</p>
+    <div class="st-share-b"><button type="button" class="st-bak-go" data-a="img">Back up now</button><button type="button" class="st-bak-in">Restore from a file</button></div>
+    <input type="file" class="st-bak-file" accept=".json,application/json,text/plain" hidden></section>`;
   return `<details class="st-off st-bak"${store.get('st-bak-open', false) ? ' open' : ''}><summary><span class="st-off-t">Backup</span><span class="st-off-s">${at ? 'last ' + new Date(at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'not yet'}</span><span class="pt-chev" aria-hidden="true"></span></summary>
     <p class="st-note">Your saved things${n ? ` (${n})` : ''} and their notes, your places in the books, your kīrtana lists and your settings live only in this phone's browser. A backup puts them in one small file: keep it in Drive or email it to yourself. Restoring adds it to what's here, on this phone or a new one.</p>
     <div class="st-share-b"><button type="button" class="st-bak-go" data-a="img">Back up now</button><button type="button" class="st-bak-in">Restore from a file</button></div>
@@ -775,16 +779,104 @@ async function homeHTML() {
   let l = null;
   try { l = await getList(); } catch (e) {}
   const cat = await getCatalog();
-  const meta = {
-    bg: 'Original edition, 1972', gbg: 'Gauḍīya Vedānta Publications, 2015', sb: 'Cantos 1–10 · original editions', cc: 'Original edition, 1975',
-  };
-  // Books: each main text folds open (one at a time) to its translations, commentaries, summaries and focus books
-  const books = partsHTML('texts', cat.texts.map(textHTML));
-  // Offline: the files, in the catalogue's order
-  let rows = '', saved = 0, total = 0;
-  if (l) {
+  const last = store.get('st-last', null);
+  const cont = last && last.h ? `<a class="st-cont" href="${esc(last.h)}"><small>Continue reading${last.f > 0.02 ? ` · ${Math.round(last.f * 100)}%` : ''}</small><b>${esc(last.t)}</b><span>${esc(last.s || '')}</span></a>` : '';
+  const view = libView();
+  const off = l ? await offCount(l) : null;
+  const bak = store.get('st-bak-at', '');
+  return cont + `<div class="st-ex" aria-label="Examples">${ex.map(x => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    ${savedHTML()}
+    <h3 class="sb-part">Library</h3>
+    <div class="st-seg" role="tablist" aria-label="Arrange the library">${LIB_VIEWS.map(([k, n]) => `<button type="button" role="tab" data-view="${k}" aria-selected="${k === view}">${n}</button>`).join('')}</div>
+    <div id="st-lib-list">${libHTML(cat, view)}</div>
+    <a class="sb-row st-gg" href="#gl"><span class="sb-t">Glossary</span><span class="sb-m">Sanskrit and Bengali terms, from the glossaries of the Gauḍīya Vedānta Publications books</span></a>
+    <a class="sb-row st-gg" href="#songs"><span class="sb-t">Śrī Gauḍīya Gīti-guccha</span><span class="sb-m">Searched together with the books · in the Songbook tab</span></a>
+    <a class="sb-row st-gg" href="#off"><span class="sb-t">Saving offline and backup</span><span class="sb-m">${off ? `${off.saved} of ${off.total} saved on this phone` : 'Read with no connection; keep your notes safe'} · ${bak ? 'backed up ' + new Date(bak).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'not backed up yet'}</span></a>
+    <p class="sb-credit">${LIB_CREDIT}</p>`;
+}
+const LIB_CREDIT = 'Books by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda, © The Bhaktivedanta Book Trust International, used with permission; text of the original editions from Vedabase Original (vedabase.cc); his lectures transcribed by Vanisource (vanisource.org), used with permission. Books of Gauḍīya Vedānta Publications, CC BY-ND 4.0, used unchanged and with permission.';
+// ---------- the library, three ways in: by text, by teacher, by kind ----------
+const LIB_VIEWS = [['text', 'By text'], ['teacher', 'By teacher'], ['kind', 'By kind']];
+const libView = () => { const v = store.get('st-view', 'text'); return LIB_VIEWS.some(x => x[0] === v) ? v : 'text'; };
+// Śrīla Prabhupāda's lecture transcripts: which text each volume belongs with
+const LEC_TEXT = id => /^lecbg/.test(id) ? 'bg' : /^lecsb/.test(id) ? 'sb' : /^leccc/.test(id) ? 'cc' : /^lecnod/.test(id) ? 'brs' : /^lecisobs/.test(id) ? 'iso' : null;
+const lecBooks = cat => ((cat.texts.find(t => t.id === 'lec') || {}).books || []);
+const TEACHERS = [
+  ['Śrīla A. C. Bhaktivedānta Swami Prabhupāda', /Prabhupāda/],
+  ['Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja', /Nārāyaṇa Gosvāmī/],
+  ['Śrīla Bhakti Rakṣaka Śrīdhara Mahārāja', /Śrīdhara Mahārāja|Chaitanya Sāraswat/],
+  ['Śrīla Bhakti Sundar Govinda Mahārāja', /Govinda Mahārāja/],
+  ['Śrīla Bhaktivinoda Ṭhākura', /Bhaktivinoda/],
+  ['Śrīla Viśvanātha Cakravartī Ṭhākura', /Viśvanātha/],
+];
+const KINDS = [
+  ['translation', 'Translations with purports', b => b.kind === 'translation', 'The texts themselves, verse by verse'],
+  ['commentary', 'Commentaries', b => b.kind === 'commentary', 'A text with an ācārya\'s commentary'],
+  ['study', 'Summaries and studies', b => /^(summary|focus|related)$/.test(b.kind), 'On a text, a chapter or a verse'],
+  ['original', 'Original works', b => b.kind === 'original', 'Books in their own right'],
+  ['talks', 'Talks in book form', b => b.kind === 'lectures', 'Talks on a text, gathered into books'],
+];
+const sameTitle = (a, b) => { const x = fold(a).replace(/\b(sri|srimad)\b/g, '').trim(), y = fold(b).replace(/\b(sri|srimad)\b/g, '').trim(); return x.includes(y) || y.includes(x); };
+function bookRow(b, textTitle, noBy) {
+  const sub = [noBy ? '' : b.by, BOOK_META[b.id] || '', b.covers ? coversText(b.covers) : '', textTitle && !sameTitle(b.title, textTitle) ? 'on ' + textTitle : ''].filter(Boolean).join(' · ');
+  return b.have ? `<a class="sb-row st-bk" href="${bookHref(b.id)}"><span class="sb-t">${esc(b.title)}</span><span class="sb-m">${esc(sub)}</span></a>`
+    : `<div class="sb-row st-bk st-soon"><span class="sb-t">${esc(b.title)}</span><span class="sb-m">${esc(sub)} · coming</span></div>`;
+}
+const lecRows = bs => bs.map(b => `<a class="sb-row st-bk" href="${bookHref(b.id)}"><span class="sb-t">${esc(b.title.replace(/^Lectures on (the )?/, ''))}</span><span class="sb-m">${esc(b.by)}</span></a>`).join('');
+const lecCount = bs => bs.reduce((a, b) => a + (parseInt(b.by) || 0), 0);
+function libHTML(cat, view) {
+  const all = cat.texts.filter(t => t.id !== 'lec').flatMap(t => t.books.map(b => ({ b, t })));
+  const lec = lecBooks(cat);
+  if (view === 'teacher') {
+    const used = new Set();
+    const parts = TEACHERS.map(([name, re]) => {
+      const mine = all.filter(x => re.test(x.b.by || ''));
+      mine.forEach(x => used.add(x.b.id));
+      const groups = KINDS.map(([, n, f]) => [n, mine.filter(x => f(x.b))]).filter(g => g[1].length);
+      const ls = /Prabhupāda/.test(name) ? lec : [];
+      if (!mine.length && !ls.length) return '';
+      const rows = groups.map(([n, xs]) => `<h4 class="st-grp">${esc(n)}</h4>` + xs.map(x => bookRow(x.b, x.t.title, !/·/.test(x.b.by || ''))).join('')).join('') +
+        (ls.length ? `<h4 class="st-grp">Lectures · ${lecCount(ls)} transcripts, with recordings</h4>${lecRows(ls)}` : '');
+      return partHTML('lib', 'who-' + name, name, groups.map(g => g[0]).concat(ls.length ? ['Lectures'] : []).join(' · '), mine.length + ls.length, rows);
+    });
+    const rest = all.filter(x => !used.has(x.b.id));
+    if (rest.length) parts.push(partHTML('lib', 'who-other', 'The Gosvāmīs and other ācāryas', 'In the translations of Gauḍīya Vedānta Publications', rest.length, rest.map(x => bookRow(x.b, x.t.title)).join('')));
+    return partsHTML('lib', parts.filter(Boolean));
+  }
+  if (view === 'kind') {
+    const parts = KINDS.map(([k, n, f, sub]) => {
+      const xs = all.filter(x => f(x.b));
+      return xs.length ? partHTML('lib', 'kind-' + k, n, sub, xs.length, xs.map(x => bookRow(x.b, x.t.title)).join('')) : '';
+    });
+    if (lec.length) parts.push(partHTML('lib', 'kind-lec', 'Śrīla Prabhupāda\'s lectures', `${lecCount(lec)} transcripts, with recordings`, lec.length, lecRows(lec)));
+    return partsHTML('lib', parts.filter(Boolean));
+  }
+  // by text: each main text with its editions, commentaries and studies, and Śrīla Prabhupāda's lectures on it
+  return partsHTML('texts', cat.texts.filter(t => t.id !== 'lec').map(t => {
+    const ls = lec.filter(b => LEC_TEXT(b.id) === t.id);
+    const have = t.books.filter(b => b.have).length;
+    const sub = [t.by, have === t.books.length ? `${have} ${have > 1 ? 'books' : 'book'}` : `${have} of ${t.books.length} ready`, ls.length ? 'lectures' : ''].filter(Boolean).join(' · ');
+    return partHTML('texts', t.id, t.title, sub, t.books.length + ls.length, textRows(t) + (ls.length ? `<h4 class="st-grp">Śrīla Prabhupāda's lectures</h4>${lecRows(ls)}` : ''));
+  }));
+}
+async function offCount(l) {
+  let saved = 0;
+  try {
+    const keys = new Set((await (await caches.open(OFFLINE)).keys()).map(k => new URL(k.url).pathname.split('/').pop()));
+    saved = [l.index, ...l.files].filter(f => keys.has(f.id + '.json')).length;
+  } catch (e) {}
+  return { saved, total: l.files.length + 1 };
+}
+// ---------- #off: saving offline, and backup ----------
+async function showOffline() {
+  remember('#off');
+  const out = body();
+  let l = null;
+  try { l = await getList(); } catch (e) {}
+  const cat = await getCatalog().catch(() => null);
+  let rows = '';
+  if (l && cat) {
     const idxSaved = await isSaved(l.index);
-    total = l.files.length + 1; saved += idxSaved;
     rows += `<div class="st-lib"><div><b>Search index</b><small>Every verse and translation · ${mb(l.index.kb)}</small></div>
       <button type="button" class="st-dl" data-id="index" aria-pressed="${idxSaved}">${idxSaved ? 'Saved ✓' : 'Save offline'}</button></div>`;
     const done = new Set();
@@ -794,29 +886,24 @@ async function homeHTML() {
       rows += `<h4 class="st-grp">${esc(t.title)}</h4>`;
       for (const f of fs) {
         done.add(f.id);
-        const on = await isSaved(f); saved += on;
+        const on = await isSaved(f);
         const label = f.book === 'bg' ? 'Bhagavad-gītā As It Is' : f.book === 'gbg' ? 'With Sārārtha-varṣiṇī' : f.book === 'sb' || f.book === 'cc' ? f.title.replace(/^.*?, /, '') : f.title;
-        rows += `<div class="st-lib"><div><b>${esc(label)}</b><small>${f.count} ${f.kind === 'prose' ? 'chapters' : 'verses'} · ${mb(f.kb)}</small></div>
+        rows += `<div class="st-lib"><div><b>${esc(label)}</b><small>${f.count} ${f.kind === 'prose' ? (isLec(f) ? 'lectures' : 'chapters') : 'verses'} · ${mb(f.kb)}</small></div>
           <button type="button" class="st-dl" data-id="${f.id}" aria-pressed="${on}">${on ? 'Saved ✓' : 'Save offline'}</button></div>`;
       }
     }
   }
-  const last = store.get('st-last', null);
-  const cont = last && last.h ? `<a class="st-cont" href="${esc(last.h)}"><small>Continue reading${last.f > 0.02 ? ` · ${Math.round(last.f * 100)}%` : ''}</small><b>${esc(last.t)}</b><span>${esc(last.s || '')}</span></a>` : '';
-  return cont + `<div class="st-ex" aria-label="Examples">${ex.map(x => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
-    ${savedHTML()}
-    <h3 class="sb-part">Books</h3>
-    ${books}
-    <a class="sb-row st-gg" href="#gl"><span class="sb-t">Glossary</span><span class="sb-m">Sanskrit and Bengali terms, from the glossaries of the Gauḍīya Vedānta Publications books</span></a>
-    <a class="sb-row st-gg" href="#songs"><span class="sb-t">Śrī Gauḍīya Gīti-guccha</span><span class="sb-m">Searched together with the books · in the Songbook tab</span></a>
-    <details class="st-off"${store.get('st-off', false) ? ' open' : ''}><summary><span class="st-off-t">Offline</span><span class="st-off-s">${saved} of ${total} saved</span><span class="pt-chev" aria-hidden="true"></span></summary>
+  const off = l ? await offCount(l) : null;
+  out.innerHTML = bar('#study', 'Study') + `<article class="sg st-offp">
+    <header class="sg-h"><h2>Saving and backup</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
+    ${backupHTML(true)}
+    <h3 class="st-lbl">Offline${off ? ` · ${off.saved} of ${off.total} saved` : ''}</h3>
     <p class="st-note">Books open online as you read. Save them here to read and search them with no connection; a saved book's purports and chapters are searched too.</p>
     <button type="button" class="st-dl st-all" data-id="all">Save every book</button>
     ${l && l.files.some(isLec) ? `<button type="button" class="st-dl st-all" data-id="lec">Save Śrīla Prabhupāda's lectures too (${Math.round(l.files.filter(isLec).reduce((a, f) => a + (f.kb || 0), 0) / 1024)} MB)</button>` : ''}
     ${l ? rows : '<p class="st-note">Connect to the internet to see the library.</p>'}
-    </details>
-    ${backupHTML()}
-    <p class="sb-credit">Books by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda, © The Bhaktivedanta Book Trust International, used with permission; text of the original editions from Vedabase Original (vedabase.cc); his lectures transcribed by Vanisource (vanisource.org), used with permission. Books of Gauḍīya Vedānta Publications, CC BY-ND 4.0, used unchanged and with permission.</p>`;
+  </article>`;
+  scrollTo(0, 0); enter(out.querySelector('.st-offp'));
 }
 // ---------- folding lists (the Books list, search results, a verse's citations): each part opens like the songbook's ----------
 // A list is <div class="pts st-pts" data-kind="…">, its parts <section class="pt" data-key="…">. One part of a list is
@@ -844,10 +931,6 @@ function textRows(t) {
     return b.have ? `<a class="sb-row st-bk" href="${bookHref(b.id)}"><span class="sb-t">${esc(b.title)}</span><span class="sb-m">${esc(sub)}</span></a>`
       : `<div class="sb-row st-bk st-soon"><span class="sb-t">${esc(b.title)}</span><span class="sb-m">${esc(sub)} · coming</span></div>`;
   }).join('');
-}
-function textHTML(t) {
-  const have = t.books.filter(b => b.have).length;
-  return partHTML('texts', t.id, t.title, `${t.by || ''}${t.by ? ' · ' : ''}${have === t.books.length ? 'all ready' : have + ' of ' + t.books.length + ' ready'}`, t.books.length, textRows(t));
 }
 // Nothing animates height: rows fade, and the headings below glide to their new places, while the tapped heading
 // stays where it was on screen (as in the songbook).
@@ -1110,14 +1193,17 @@ async function showVerse(d, v) {
   const by = ((citedBy && citedBy[r.key]) || []).filter(k => !on.includes(k)), out = (cites && cites[r.key]) || [];
   const rel = related(d, v);
   const font = v.os === 'bn' ? 'bn' : 'sa';
-  // what cites this verse, what its purport cites, and verses like it: folding parts, closed until opened
+  // everything on this verse, in one list of folding parts, closed until opened
   const vp = [];
   const lecs = lecOn[r.key] || [];
-  if (lecs.length) vp.push(partHTML('verse', 'lec', 'Śrīla Prabhupāda\'s lectures', `On this verse${lecs.length > 1 ? ', ' + lecs.length + ' of them' : ''} · transcripts and recordings`, lecs.length, `<div class="rel">${lecs.map(lecRow).join('')}</div>`));
-  if (by.length) vp.push(partHTML('verse', 'by', `Cited in ${by.length > 1 ? by.length + ' places' : 'one place'}`, 'Purports, commentaries and chapters that quote this verse', by.length, `<div class="rel">${by.map(k => refRow(k)).join('')}</div>`));
-  if (out.length) vp.push(partHTML('verse', 'out', 'Verses quoted here', 'Cited in this verse\'s purport or commentary', out.length, `<div class="rel">${out.map(k => refRow(k)).join('')}</div>`));
-  if (rel.length) vp.push(partHTML('verse', 'rel', 'Verses with the same words', 'Sharing this verse\'s rarer words', rel.length, `<div class="rel">${rel.map(x => `<a class="song" href="${vhref(x.x.ref)}"><b>${esc(refShort(x.x.ref))}</b><span>${esc(x.x.r[0] || '')}</span></a>`).join('')}</div>`));
-  const verseParts = vp.length ? partsHTML('verse', vp) : '';
+  if (lecs.length) vp.push(partHTML('verse', 'lec', 'Śrīla Prabhupāda\'s lectures', `Transcripts and recordings`, lecs.length, `<div class="rel">${lecs.map(lecRow).join('')}</div>`));
+  if (on.length) vp.push(partHTML('verse', 'on', 'Chapters on this verse', 'Whole chapters written on it', on.length, `<div class="rel">${on.map(k => refRow(k)).join('')}</div>`));
+  if (focus.length) vp.push(partHTML('verse', 'focus', `Books on this ${r.b === 'sb' && focus.every(b => (b.covers || []).some(c => /^sb-\d+$/.test(c))) ? 'canto' : 'chapter'}`, 'Studies and talks on the part it\'s in', focus.length, focusRows(focus)));
+  if (by.length) vp.push(partHTML('verse', 'by', 'Cited in', 'Purports, commentaries and chapters that quote it', by.length, `<div class="rel">${by.map(k => refRow(k)).join('')}</div>`));
+  if (out.length) vp.push(partHTML('verse', 'out', 'Verses quoted here', 'Cited in its purport or commentary', out.length, `<div class="rel">${out.map(k => refRow(k)).join('')}</div>`));
+  if (sc.length) vp.push(partHTML('verse', 'sc', 'In the songbook', 'Songs that quote it', sc.length, `<div class="rel">${sc.map(c => `<a class="song" href="#song-${c.id}"><b>${esc(book.songs[c.id].title)}</b><span>${SB().rich(c.src)}</span></a>`).join('')}</div>`));
+  if (rel.length) vp.push(partHTML('verse', 'rel', 'Verses with the same words', 'Sharing its rarer words', rel.length, `<div class="rel">${rel.map(x => `<a class="song" href="${vhref(x.x.ref)}"><b>${esc(refShort(x.x.ref))}</b><span>${esc(x.x.r[0] || '')}</span></a>`).join('')}</div>`));
+  const verseParts = vp.length ? `<h3 class="st-lbl st-on">On this verse</h3>${partsHTML('verse', vp)}` : '';
   // the same verse in the other editions of the Gītā
   const others = GITAS.includes(r.b) ? GITAS.filter(g => g !== r.b && fileMeta(g)).map(g => mkRef(g, '', v.n)) : [];
   // this edition has no Devanāgarī of its own: borrow As It Is's when it's on the phone
@@ -1134,11 +1220,8 @@ async function showVerse(d, v) {
       <p class="st-trans">${rich(v.t)}</p>
       ${v.p ? `<h3 class="st-lbl">Purport</h3><div class="st-pp">${v.p.map(p => `<p>${rich(p)}</p>`).join('')}</div>` : ''}
       ${(v.c || []).map(c => `<h3 class="st-lbl">${esc(c.h)}</h3><div class="st-pp">${c.p.map(p => typeof p === 'string' ? `<p>${rich(p)}</p>` : p.q ? `<p class="st-q">${rich(p.q)}</p>` : `<p class="st-qt">${rich(p.qt)}</p>`).join('')}</div>`).join('')}
-      ${on.length ? `<section class="rel st-read"><h3>Chapters on this verse</h3>${on.map(k => refRow(k)).join('')}</section>` : ''}
       ${others.length ? `<section class="rel st-read"><h3>This verse in the other editions</h3>${others.map(o => `<a class="song" href="${vhref(o)}"><b>${esc(GITA_ED[o.b][0])} ›</b><span>${esc(GITA_ED[o.b][1])}</span></a>`).join('')}</section>` : ''}
       ${verseParts}
-      ${focus.length ? `<section class="rel"><h3>Books on this ${r.b === 'sb' && focus.every(b => (b.covers || []).some(c => /^sb-\d+$/.test(c))) ? 'canto' : 'chapter'}</h3>${focusRows(focus)}</section>` : ''}
-      ${sc.length ? `<section class="rel"><h3>In the songbook</h3>${sc.map(c => `<a class="song" href="#song-${c.id}"><b>${esc(book.songs[c.id].title)}</b><span>${SB().rich(c.src)}</span></a>`).join('')}</section>` : ''}
       ${r.b === 'gbg' || r.b === 'sgita' ? '' : `<section class="rel st-read"><a class="song" href="${online(r)}"><b>On Vedabase Original ↗</b><span>This verse online</span></a></section>`}
     </article>
     <nav class="sg-nav">${prev ? `<a href="${vhref(prev.ref)}"><small>Previous</small>${esc(refShort(prev.ref))}</a>` : '<span></span>'}${next ? `<a class="nx" href="${vhref(next.ref)}"><small>Next</small>${esc(refShort(next.ref))}</a>` : '<span></span>'}</nav>
@@ -1161,6 +1244,13 @@ async function showVerse(d, v) {
   scrollTo(0, 0); enter(body().querySelector('.st-verse'), dx);
 }
 
+function refParts(r, by, sc) {
+  const vp = [], lecs = lecOn[r.key] || [];
+  if (lecs.length) vp.push(partHTML('verse', 'lec', 'Śrīla Prabhupāda\'s lectures', 'Transcripts and recordings', lecs.length, `<div class="rel">${lecs.map(lecRow).join('')}</div>`));
+  if (by.length) vp.push(partHTML('verse', 'by', 'Cited in', 'Purports, commentaries and chapters that quote it', by.length, `<div class="rel">${by.map(k => refRow(k)).join('')}</div>`));
+  if (sc.length) vp.push(partHTML('verse', 'sc', 'In the songbook', 'Songs that quote it', sc.length, `<div class="rel">${sc.map(c => `<a class="song" href="#song-${c.id}"><b>${esc(c.title)}</b><span>${SB().rich(c.src)}</span></a>`).join('')}</div>`));
+  return vp.length ? `<h3 class="st-lbl st-on">On this verse</h3>${partsHTML('verse', vp)}` : '';
+}
 // a reference to a verse that isn't in the library (or doesn't exist)
 async function showRef(r, inLib) {
   openPart.verse = null;
@@ -1179,9 +1269,7 @@ async function showRef(r, inLib) {
     ${on.length ? `<section class="rel st-read"><h3>Chapters on this verse</h3>${on.map(k => refRow(k)).join('')}</section>` : ''}
     ${focus.length ? `<section class="rel"><h3>Books on this ${r.n.length === BOOKS[r.b].parts ? 'verse\'s chapter' : 'chapter'}</h3>${focusRows(focus)}</section>` : ''}
     ${inLib && !beyond ? '' : `<section class="rel st-read"><h3>Read it</h3><a class="song" href="${beyond ? online(r).replace('vedabase.cc', 'vedabase.io') : online(r)}"><b>${beyond ? 'Vedabase' : 'Vedabase Original'} ↗</b><span>${r.n.length === BOOKS[r.b].parts ? 'This verse' : 'This chapter'} online</span></a></section>`}
-    ${(lecOn[r.key] || []).length ? `<section class="rel"><h3>Śrīla Prabhupāda's lectures on this verse</h3>${lecOn[r.key].map(lecRow).join('')}</section>` : ''}
-    ${by.length ? partsHTML('verse', [partHTML('verse', 'by', `Cited in ${by.length > 1 ? by.length + ' places' : 'one place'}`, 'Purports, commentaries and chapters that quote this verse', by.length, `<div class="rel">${by.map(k => refRow(k)).join('')}</div>`)]) : ''}
-    ${sc.length ? `<section class="rel"><h3>Cited in the songbook</h3>${sc.map(c => `<a class="song" href="#song-${c.id}"><b>${esc(c.title)}</b><span>${SB().rich(c.src)}</span></a>`).join('')}</section>` : ''}
+    ${refParts(r, by, sc)}
   </article>`;
   scrollTo(0, 0); enter(body().querySelector('.st-verse'));
 }
@@ -1195,6 +1283,7 @@ async function route(h) {
   warm();
   if (h === '#study') return showHome();
   if (h === '#gl') return showGlossary();
+  if (h === '#off') return showOffline();
   const pb = h.match(/^#b-([a-z0-9]+)(?:-(\d+))?$/);
   if (pb) {
     try {
@@ -1264,6 +1353,13 @@ body().addEventListener('click', e => {
   if (ph) { togglePart(ph.closest('.pt')); return; }
   const ex = e.target.closest('.st-ex button');
   if (ex) { query = ex.dataset.q; store.set('st-q', query); $('st-q').value = query; results(false); return; }
+  const sv = e.target.closest('.st-seg button');
+  if (sv) {
+    store.set('st-view', sv.dataset.view);
+    for (const x of sv.parentElement.children) x.setAttribute('aria-selected', x === sv);
+    getCatalog().then(cat => { const box = $('st-lib-list'); if (box) box.innerHTML = libHTML(cat, sv.dataset.view); });
+    return;
+  }
   const dl = e.target.closest('.st-dl');
   if (dl) /^(all|lec)$/.test(dl.dataset.id) ? saveAll(dl) : save(dl);
 });
@@ -1370,7 +1466,7 @@ async function readingsFor(day) {
   return out;
 }
 window.Study = { readingsFor,  route, refOf: src => { const r = parseRef(String(src).replace(/<[^>]+>/g, ''), false, true); return r ? r.key : null; }, parseRef };
-if (/^#(study|v-|b-|gl)/.test(location.hash)) route(location.hash);
+if (/^#(study|v-|b-|gl|off)/.test(location.hash)) route(location.hash);
 // a song opened before this file loaded: draw it again, now with its "Look up ›" links (songbook.js redraws on lookchange)
 else if (/^#song-/.test(location.hash)) document.dispatchEvent(new Event('lookchange'));
 }

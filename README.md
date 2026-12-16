@@ -161,6 +161,15 @@ artists' and owners' permission. The photographs make the reading "Our guru-varg
 Swipe sideways on a tab's main page (the calendar, the song list, the Study page) for the next or previous tab;
 on a song, a verse or a day's details, for the next or previous song, verse or day.
 
+## The library's layout
+
+The Study page's library can be arranged three ways (kept in `st-view`): **By text** (each main text with its
+editions, commentaries, studies and Śrīla Prabhupāda's lectures on it), **By teacher** (matched on each book's
+`by` in catalog.json, then grouped by kind) and **By kind** (translations, commentaries, summaries and studies,
+original works, talks in book form, lectures). A verse page gathers everything on the verse in one "On this
+verse" list: lectures, chapters on it, books on its chapter, cited in, verses quoted, the songbook, similar
+verses. Saving offline and backup have their own page, `#off`.
+
 ## Śrīla Prabhupāda's lectures
 
 2,121 lecture transcripts from Vanisource (vanisource.org, part of Vanipedia), used with permission. The
