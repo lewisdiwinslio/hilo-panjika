@@ -94,6 +94,9 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   chapters (`READINGS` in study.js: Janmāṣṭamī → SB 10.3 and Kṛṣṇa book's chapter 3, Gaura Pūrṇimā → CC Ādi 13 …);
   for a Vaiṣṇava, a few of the books they wrote (`AUTHORS`: the calendar's name for them → the catalogue's) and the
   chapters whose titles name them. It reads `data/study/titles.json` (every chapter title, 17 KB), not the index.
+- Share (in a verse's or chapter's bar): a card image of the verse (its reference, the roman verse, the translation
+  and the book's credit, in the look in use) to share or save, the page's link (it opens straight to that verse or
+  chapter), or the text. In a chapter, select a passage first and the card is made of it.
 - Saved: the bookmark in a verse's or chapter's bar saves it with a note (and the passage selected, if any; a chapter
   keeps the place read). "Saved" on the Study page lists them, opens each where it was saved, and "Copy all, with
   notes" puts them on the clipboard for a class. They're kept on this phone (`gg-st-marks`), so copy them out now and
@@ -155,5 +158,5 @@ on a song, a verse or a day's details, for the next or previous song, verse or d
 - **Vanipedia:** waiting on permission.
 - **SCS Brahma-saṁhitā and Loving Search for the Lost Servant:** only scans online (scsmath.org, gaudiyadarshan.com);
   ask Śrī Chaitanya Sāraswat Maṭh for the typeset files.
-- **Ideas not yet started:** shareable verse cards; lighter offline saving (one main text at a time, sizes shown);
+- **Ideas not yet started:** lighter offline saving (one main text at a time, sizes shown);
   chosen readings for festivals still without them (Jhūlana-yātrā, Snāna-yātrā).

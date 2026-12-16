@@ -338,6 +338,109 @@ function wireSize() {
     if (f) scrollTo(0, f * (document.documentElement.scrollHeight - innerHeight));      // keep the place
   });
 }
+// ---------- sharing: a card image of a verse or a passage, its link, its text ----------
+const pageLink = h => location.origin + location.pathname + h;
+// info: { label, title, lines (the verse, may be empty), text, foot, link, copy (all of the text), name (file name) }
+async function cardCanvas(info) {
+  const W = 1080, H = 1350, P = 96, cs = getComputedStyle(document.documentElement), v = k => cs.getPropertyValue(k).trim();
+  const bg = v('--bg') || '#fff', ink = v('--ink') || '#222', acc = v('--acc') || '#a33', soft = v('--soft') || '#666', gold = v('--gold') || acc;
+  const SERIF = '"Noto Serif", Georgia, serif', DISP = '"Noto Serif Display", "Noto Serif", Georgia, serif', SANS = '"Noto Sans", system-ui, sans-serif';
+  try { await Promise.all([`400 40px ${SERIF}`, `600 40px ${DISP}`, `700 26px ${SANS}`].map(f => document.fonts.load(f, 'Śrī ṛṣṭ ā'))); } catch (e) {}
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d');
+  x.fillStyle = bg; x.fillRect(0, 0, W, H);
+  x.strokeStyle = gold; x.lineWidth = 6; x.strokeRect(30, 30, W - 60, H - 60);
+  x.lineWidth = 1.5; x.strokeRect(46, 46, W - 92, H - 92);
+  const wrap = (t, font, max) => {               // lines of t that fit in max pixels
+    x.font = font; const out = [];
+    for (const para of String(t).split('\n')) {
+      let line = '';
+      for (const w of para.split(/\s+/).filter(Boolean)) {
+        const tr = line ? line + ' ' + w : w;
+        if (x.measureText(tr).width > max && line) { out.push(line); line = w; } else line = tr;
+      }
+      out.push(line);
+    }
+    return out;
+  };
+  // the sizes that fit: the verse and the translation shrink together, down to a floor; past it, the text is cut
+  const top = 150, bottom = H - 150;
+  let vs = 42, ts = 44, vl, tl, fit, lines = info.lines, need = 0;
+  for (;;) {
+    vl = lines.flatMap(l => wrap(l, `400 ${vs}px ${SERIF}`, W - 2 * P));
+    tl = wrap(info.text, `400 ${ts}px ${SERIF}`, W - 2 * P);
+    need = (vl.length ? vl.length * vs * 1.45 + 46 : 0) + tl.length * ts * 1.5;
+    fit = need <= bottom - top - 260;
+    if (fit) break;
+    if (ts <= 32 && lines.length) { lines = []; vs = 42; ts = 40; continue; }   // a long verse: the translation alone, readable
+    if (ts <= 27) break;
+    ts -= 1; vs = Math.max(28, vs - 1);
+  }
+  if (!fit) {                                     // still too long: as many lines as fit, then …
+    const room = Math.floor((bottom - top - 260 - (vl.length ? vl.length * vs * 1.45 + 46 : 0)) / (ts * 1.5));
+    tl = tl.slice(0, Math.max(3, room)); tl[tl.length - 1] = tl[tl.length - 1].replace(/\s*\S*$/, ' …');
+  }
+  let y = top;
+  x.textAlign = 'center'; x.fillStyle = acc; x.font = `700 26px ${SANS}`;
+  x.letterSpacing = '4px';
+  x.fillText(info.label.toUpperCase().slice(0, 60), W / 2, y); x.letterSpacing = '0px';
+  y += 84; x.fillStyle = ink; x.font = `600 ${info.title.length > 34 ? 46 : 60}px ${DISP}`;
+  for (const l of wrap(info.title, x.font, W - 2 * P).slice(0, 2)) { x.fillText(l, W / 2, y); y += 66; }
+  y -= 20;
+  // the ornament: a line, a diamond, a line
+  x.strokeStyle = gold; x.lineWidth = 2; x.beginPath(); x.moveTo(P + 60, y); x.lineTo(W / 2 - 22, y); x.moveTo(W / 2 + 22, y); x.lineTo(W - P - 60, y); x.stroke();
+  x.fillStyle = gold; x.beginPath(); x.moveTo(W / 2, y - 11); x.lineTo(W / 2 + 11, y); x.lineTo(W / 2, y + 11); x.lineTo(W / 2 - 11, y); x.fill();
+  y += 70;
+  y += Math.max(0, (bottom - 40 - y - need) / 2) * 0.8;     // the text in the middle of what's left (a little above)
+  if (vl.length) {
+    x.fillStyle = acc; x.font = `400 ${vs}px ${SERIF}`;
+    for (const l of vl) { x.fillText(l, W / 2, y); y += vs * 1.45; }
+    y += 46;
+  }
+  x.textAlign = info.lines.length ? 'left' : 'center'; x.fillStyle = ink; x.font = `400 ${ts}px ${SERIF}`;
+  const tx = info.lines.length ? P : W / 2;
+  for (const l of tl) { x.fillText(l, tx, y); y += ts * 1.5; }
+  // the foot: where it is from
+  x.textAlign = 'center'; x.fillStyle = soft; x.font = `400 22px ${SANS}`;
+  for (const [i, l] of wrap(info.foot, x.font, W - 2 * P - 40).slice(0, 2).entries()) x.fillText(l, W / 2, H - 126 + i * 30);
+  x.fillStyle = gold; x.font = `700 18px ${SANS}`; x.letterSpacing = '3px'; x.fillText('HILO PAÑJIKĀ', W / 2, H - 66); x.letterSpacing = '0px';
+  return c;
+}
+function sharePanel(info) {
+  const old = $('st-share-p'); if (old) { old.remove(); return; }
+  const ed = $('st-note-ed'); if (ed) ed.remove();
+  const pn = document.createElement('div'); pn.id = 'st-share-p'; pn.className = 'st-note-ed st-share-p';
+  const canFiles = !!(navigator.canShare && navigator.share);
+  pn.innerHTML = `${info.text ? '<div class="st-card-pv"><p class="st-note">Making the card…</p></div>' : `<p class="st-note">To make a card from this chapter, select a passage first, then tap Share.</p>`}
+    <div class="st-share-b">
+      ${info.text ? `<button type="button" data-a="img">${canFiles ? 'Share image' : 'Save image'}</button>` : ''}
+      <button type="button" data-a="link">Copy link</button><button type="button" data-a="text">Copy text</button>
+    </div>`;
+  body().querySelector('.sg-bar').after(pn);
+  let canvas = null, blob = null;
+  const ready = info.text ? cardCanvas(info).then(cv => new Promise(res => cv.toBlob(b => res([cv, b]), 'image/png'))).then(([cv, b]) => {
+    canvas = cv; blob = b;
+    const pv = pn.querySelector('.st-card-pv'); if (!pv) return;
+    const img = new Image(); img.alt = 'The card'; img.src = URL.createObjectURL(b); pv.innerHTML = ''; pv.appendChild(img);
+  }) : Promise.resolve();
+  const say = (btn, t) => { const o = btn.textContent; btn.textContent = t; setTimeout(() => { btn.textContent = o; }, 1600); };
+  pn.addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.a === 'link') { try { await navigator.clipboard.writeText(info.link); say(b, 'Link copied'); } catch (x) { say(b, 'Couldn\'t copy'); } }
+    if (b.dataset.a === 'text') { try { await navigator.clipboard.writeText(info.copy + '\n' + info.link); say(b, 'Copied'); } catch (x) { say(b, 'Couldn\'t copy'); } }
+    if (b.dataset.a === 'img') {
+      await ready; if (!blob) return;
+      const file = new File([blob], info.name + '.png', { type: 'image/png' });
+      if (canFiles && navigator.canShare({ files: [file] })) {
+        try { await navigator.share({ files: [file], title: info.title, text: info.link }); } catch (x) {}
+      } else {
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+        say(b, 'Saved');
+      }
+    }
+  });
+}
+const shareBtn = () => `<button type="button" id="st-share" aria-label="Share: an image, the link or the text">Share</button>`;
 // ---------- saved: verses and places in chapters, each with a note (kept on this phone) ----------
 const marks = () => store.get('st-marks', []);
 const MARK_SVG = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
@@ -720,7 +823,7 @@ async function showProseChapter(id, n) {
   const heads = c.p.map((x, i) => typeof x !== 'string' && x.h && plainText(x.h).length < 80 && !/^[“"‘']/.test(plainText(x.h)) ? { i, h: x.h } : null).filter(Boolean);
   const toc = heads.length >= 4 ? `<details class="st-toc"><summary>In this chapter <span>${heads.length} sections</span></summary>${heads.map(x => `<button type="button" data-to="st-h${x.i}">${rich(x.h)}</button>`).join('')}</details>` : '';
   const para2 = (x, i) => typeof x !== 'string' && x.h ? `<h4 class="st-sub" id="st-h${i}">${rich(x.h)}</h4>` : para(x);
-  body().innerHTML = bar(`#b-${id}`, d.title.length > 26 ? 'Contents' : d.title, markBtn(`${id}-${n}`) + sizeBtn() + '<button type="button" id="st-copy">Copy</button>') + `
+  body().innerHTML = bar(`#b-${id}`, d.title.length > 26 ? 'Contents' : d.title, markBtn(`${id}-${n}`) + sizeBtn() + shareBtn()) + `
     <article class="sg st-verse st-prose">
       <header class="sg-h"><p class="sg-where">${esc(d.title)}</p><h2>${esc(c.h)}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
       ${ref}${toc}
@@ -728,10 +831,11 @@ async function showProseChapter(id, n) {
     </article>
     <nav class="sg-nav">${prev ? `<a href="#b-${id}-${n - 1}"><small>Previous</small>${esc(prev.h)}</a>` : '<span></span>'}${next ? `<a class="nx" href="#b-${id}-${n + 1}"><small>Next</small>${esc(next.h)}</a>` : '<span></span>'}</nav>
     <p class="sb-credit">${esc(d.credit)}</p>`;
-  $('st-copy').addEventListener('click', async e => {
-    const t = c.p.map(x => plainText(typeof x === 'string' ? x : (x.q || x.qt || x.h || '').replace(/<br>/g, '\n'))).join('\n\n') + `\n\n(${d.title}, ${c.h})`;
-    try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch (x) { e.target.textContent = 'Couldn\'t copy'; }
-    setTimeout(() => { e.target.textContent = 'Copy'; }, 1600);
+  $('st-share').addEventListener('click', () => {
+    const sel = String(getSelection ? getSelection() : '').trim();
+    const all = c.p.map(x => plainText(typeof x === 'string' ? x : (x.q || x.qt || x.h || '').replace(/<br>/g, '\n'))).join('\n\n');
+    sharePanel({ label: d.title, title: c.h.replace(/^\d+\.\s*/, ''), lines: [], text: sel ? (/^[“"‘]/.test(sel) ? sel : `“${sel}”`) : '',
+      foot: d.credit.split(/(?<![A-Z])\.\s/)[0], link: pageLink(`#b-${id}-${n}`), copy: (sel || all) + `\n\n(${d.title}, ${c.h})`, name: `${id}-${n}` });
   });
   wireSize();
   wireMark({ k: `${id}-${n}`, h: `#b-${id}-${n}`, t: c.h.replace(/^\d+\.\s*/, ''), s: d.title });
@@ -837,7 +941,7 @@ async function showVerse(d, v) {
   // this edition has no Devanāgarī of its own: borrow As It Is's when it's on the phone
   if (r.b === 'gbg' && !v.o && books.bg) { const w = findIn(books.bg, v.n); if (w && w.n[1] === v.n[1] && (w.to || 0) === (v.to || 0)) { v.o = w.o; v.os = w.os; } }
   body().innerHTML = bar(`#v-${chKey}`, flat ? BOOKS[r.b].short : `Chapter ${ch}`,
-    (v.o ? `<button type="button" id="st-dev" aria-pressed="${origOn}" aria-label="Show the ${v.os === 'bn' ? 'Bengali' : 'Devanāgarī'}">${v.os === 'bn' ? 'বাং' : 'देव'}</button>` : '') + markBtn(r.key) + sizeBtn() + '<button type="button" id="st-copy">Copy</button>') + `
+    (v.o ? `<button type="button" id="st-dev" aria-pressed="${origOn}" aria-label="Show the ${v.os === 'bn' ? 'Bengali' : 'Devanāgarī'}">${v.os === 'bn' ? 'বাং' : 'देव'}</button>` : '') + markBtn(r.key) + sizeBtn() + shareBtn()) + `
     <article class="sg st-verse">
       <header class="sg-h"><p class="sg-where">${esc(where)}${d.names[ch] ? ' · ' + esc(d.names[ch]) : ''}</p>
       <h2>${r.b === 'iso' ? 'Mantra' : 'Text'}${v.to ? `s ${last}–${v.to}` : ` ${last}`}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
@@ -865,11 +969,8 @@ async function showVerse(d, v) {
     origOn = !origOn; store.set('st-dev', origOn);
     dv.setAttribute('aria-pressed', origOn); body().querySelector('.st-dev').hidden = !origOn;
   });
-  $('st-copy').addEventListener('click', async e => {
-    const t = `${v.r.join('\n')}\n\n${plainText(v.t)}\n(${refName(r)})`;
-    try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch (x) { e.target.textContent = 'Couldn\'t copy'; }
-    setTimeout(() => { e.target.textContent = 'Copy'; }, 1600);
-  });
+  $('st-share').addEventListener('click', () => sharePanel({ label: where, title: refName(r), lines: v.r, text: plainText(v.t),
+    foot: d.credit.split(/(?<![A-Z])\.\s/)[0], link: pageLink(vhref(r)), copy: `${v.r.join('\n')}\n\n${plainText(v.t)}\n(${refName(r)})`, name: r.key }));
   const sb = body().querySelector('.sg-bar');
   if (sb) document.documentElement.style.setProperty('--bar-h', sb.offsetHeight + 'px');
   const dx = lastVerse && lastVerse.f === v.file ? (v.i > lastVerse.i ? 40 : v.i < lastVerse.i ? -40 : 0) : 0;

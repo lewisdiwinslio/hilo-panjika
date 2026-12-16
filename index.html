@@ -826,6 +826,11 @@ html,body{overscroll-behavior-x:none}
 .st-toc summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:10px}
 .st-toc summary::-webkit-details-marker{display:none}
 .st-toc summary span{color:var(--soft);font-weight:500}
+/* sharing: the card's preview and the buttons */
+.st-card-pv img{display:block;width:100%;max-width:340px;margin:0 auto 10px;border-radius:8px;box-shadow:0 8px 24px -14px rgba(0,0,0,.5)}
+.st-share-b{display:flex;flex-wrap:wrap;gap:8px}
+.st-share-b button{flex:1 1 auto;min-height:40px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:13.5px;font-weight:600}
+.st-share-b button[data-a=img]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 /* saved, with a note */
 .sg-bar .st-mark{display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
 .sg-bar .st-mark[aria-pressed=true] svg{fill:currentColor}
