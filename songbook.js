@@ -144,7 +144,7 @@ function rowHTML(s, extra = '') {
 }
 function tools() {
   return `<div class="sb-tools" id="sb-tools">
-    <input id="sb-q" type="search" placeholder="Search songs, lines, authors" value="${esc(query)}" aria-label="Search the songbook" autocomplete="off">
+    <input id="sb-q" type="search" placeholder="Search songs, lines, authors, page" value="${esc(query)}" aria-label="Search the songbook" autocomplete="off">
     <div class="sb-chips">
       <button type="button" id="sb-mylist" aria-pressed="${mode === 'list'}">★ My list (${list.length})</button>
       ${mode === 'all' && !query ? `<button type="button" id="sb-fold" ${open.size ? '' : 'hidden'}><span class="fold-i" aria-hidden="true"></span>Close all</button>` : ''}
@@ -197,7 +197,22 @@ function showList() {
   if (mode === 'list') return showMyList();
   const q = fold(query), qJ = q.replace(/ /g, '');
   let html = '', hits = 0;
-  if (q) {
+  const pg = query.trim().match(/^(?:p(?:age|g)?\.?\s*)?(\d{1,3}|xxxix)$/i);
+  if (pg) {
+    // a page number: the songs printed on that page (a song that starts earlier and runs onto it counts too)
+    const n = /xxxix/i.test(pg[1]) ? -1 : +pg[1];
+    const on = book.songs.filter((s, i) => {
+      const next = book.songs[i + 1], end = next ? Math.max(s.page, next.page - (next.page > s.page ? 1 : 0)) : s.page + 20;
+      return s.page === n || (s.page < n && n <= end);
+    });
+    // pages at the back of the book are readings
+    const READ = [[421, 422, 2], [423, 426, 3], [427, 430, 4], [431, 437, 5], [439, 441, 6], [443, 447, 7]];
+    const rd = READ.find(([a, b]) => n >= a && n <= b);
+    html = on.length && n <= 420 ? `<h3 class="sb-part">Page ${esc(pageText(n))} <span>${on.length}</span></h3>${on.map(s => rowHTML(s)).join('')}`
+      : rd && book.front[rd[2]] ? `<h3 class="sb-part">Page ${n}</h3><a class="sb-row" href="#about-${rd[2]}"><span class="sb-t">${esc(book.front[rd[2]].title)}</span><span class="sb-m">From the back of the book · p. ${rd[0]}–${rd[1]}</span></a>`
+      : `<p class="sb-msg">Nothing is printed on page ${esc(pg[1])}. The songs run from page xxxix to page 420, and the readings at the back to page 447.</p>`;
+    html += `<p class="sb-count">Searching by page number</p>`;
+  } else if (q) {
     const top = [], inText = [];
     for (const s of book.songs) {
       if (q.split(' ').every(w => s.key.includes(w) || s.keyJ.includes(w)) || s.keyJ.includes(qJ)) { top.push(rowHTML(s)); continue; }
