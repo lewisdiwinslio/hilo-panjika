@@ -25,7 +25,7 @@ const artFor = (part, cls = 'sg-art') => {
   if (!id) return '';
   const a = L.art[id], pp = L.partPos && L.partPos[id];
   const pos = pp ? pp[0] : a.pos, apos = pp ? pp[1] : (a.apos || a.pos);
-  return `<figure class="${cls}"><img src="${L.src(id)}" alt="${esc(a.alt)}" style="object-position:var(--pos);--pos:${pos};--apos:${apos}" loading="lazy" decoding="async"></figure>`;
+  return `<figure class="${cls}"><img src="${L.src(id)}" alt="${esc(a.alt)}" style="--pos:${pos};--apos:${apos}" loading="lazy" decoding="async"></figure>`;
 };
 const STAR = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
 const LOTUS = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 40 40" style="flex:none"><g fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linejoin="round">' +
