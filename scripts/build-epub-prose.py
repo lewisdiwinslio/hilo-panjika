@@ -21,6 +21,14 @@ BOOKS = {
     'cmlp': {'title': 'Śrī Chaitanya Mahāprabhu: His Life and Precepts', 'by': BV},
     'sgg': {'title': 'Śrī Guru and His Grace', 'by': SM},
     'pj': {'title': 'Śrī Śrī Prapanna-jīvanāmṛtam', 'by': SM},
+    'gr': {'title': 'Golden Reflections', 'by': GM},
+    'hh': {'title': 'Heart and Halo', 'by': SM},
+    'hc': {'title': 'Home Comfort', 'by': SM},
+    'if': {'title': 'Inner Fulfilment', 'by': SM},
+    'nmm': {'title': 'The Nectarean Glories of Śrī Nityānanda Prabhu', 'by': GM},
+    'os': {'title': 'In Search of the Original Source', 'by': GM},
+    'rt': {'title': 'Revealed Truth', 'by': GM},
+    'ds': {'title': 'The Divine Servitor', 'by': GM},
 }
 
 
@@ -78,6 +86,9 @@ def main(bid, epub):
         for c in chapters:
             if c['h'].startswith(t): c['ref'] = sik[i + cfg.get('first_ref', 0)]
     chapters = [c for c in chapters if not re.match(r'(abbreviations|glossary|index|sanskrit verse index|verse index)\b', c['h'].lower())]
+    small = lambda c: sum(len(re.sub(r'<[^>]+>', '', str(x))) for x in c['p']) < 400
+    chapters = [c for c in chapters if not ((c['h'] == cfg['title'] or c['h'].lower().startswith(cfg['title'].lower()[:20])) and small(c))
+                and not re.match(r'(inner )?(front|back) cover', c['h'].lower())]       # the title page and the covers
     chapters = [c for c in chapters if c['p'] and c['h'].lower() not in ('back cover', 'front cover')
                 and not (len(c['p']) <= 3 and sum(len(str(x)) for x in c['p']) < 120)]
     out = {'id': bid, 'book': bid, 'kind': 'prose', 'title': cfg['title'],

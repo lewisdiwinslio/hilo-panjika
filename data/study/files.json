@@ -1,13 +1,13 @@
 {
  "index": {
   "id": "index",
-  "v": "863ffa73",
-  "kb": 2697
+  "v": "f57c9ae8",
+  "kb": 2698
  },
  "titles": {
   "id": "titles",
-  "v": "aaeb22a4",
-  "kb": 17
+  "v": "431a586a",
+  "kb": 18
  },
  "files": [
   {
@@ -363,6 +363,16 @@
    "kb": 132
   },
   {
+   "id": "ds",
+   "book": "ds",
+   "kind": "prose",
+   "title": "The Divine Servitor",
+   "count": 11,
+   "chapters": 11,
+   "v": "a0707076",
+   "kb": 48
+  },
+  {
    "id": "eaa",
    "book": "eaa",
    "kind": "prose",
@@ -413,6 +423,16 @@
    "kb": 173
   },
   {
+   "id": "gr",
+   "book": "gr",
+   "kind": "prose",
+   "title": "Golden Reflections",
+   "count": 6,
+   "chapters": 6,
+   "v": "c59f6ca6",
+   "kb": 34
+  },
+  {
    "id": "gupa",
    "book": "gupa",
    "kind": "prose",
@@ -431,6 +451,36 @@
    "chapters": 17,
    "v": "4591ef40",
    "kb": 88
+  },
+  {
+   "id": "hc",
+   "book": "hc",
+   "kind": "prose",
+   "title": "Home Comfort",
+   "count": 7,
+   "chapters": 7,
+   "v": "d407ff89",
+   "kb": 21
+  },
+  {
+   "id": "hh",
+   "book": "hh",
+   "kind": "prose",
+   "title": "Heart and Halo",
+   "count": 9,
+   "chapters": 9,
+   "v": "4caad2e6",
+   "kb": 35
+  },
+  {
+   "id": "if",
+   "book": "if",
+   "kind": "prose",
+   "title": "Inner Fulfilment",
+   "count": 10,
+   "chapters": 10,
+   "v": "8e0159ff",
+   "kb": 17
   },
   {
    "id": "jd",
@@ -473,6 +523,26 @@
    "kb": 237
   },
   {
+   "id": "nmm",
+   "book": "nmm",
+   "kind": "prose",
+   "title": "The Nectarean Glories of Śrī Nityānanda Prabhu",
+   "count": 8,
+   "chapters": 8,
+   "v": "853725cb",
+   "kb": 38
+  },
+  {
+   "id": "os",
+   "book": "os",
+   "kind": "prose",
+   "title": "In Search of the Original Source",
+   "count": 3,
+   "chapters": 3,
+   "v": "2d1785e1",
+   "kb": 9
+  },
+  {
    "id": "pds",
    "book": "pds",
    "kind": "prose",
@@ -511,6 +581,16 @@
    "chapters": 16,
    "v": "43835919",
    "kb": 167
+  },
+  {
+   "id": "rt",
+   "book": "rt",
+   "kind": "prose",
+   "title": "Revealed Truth",
+   "count": 13,
+   "chapters": 13,
+   "v": "958c3b31",
+   "kb": 229
   },
   {
    "id": "rvc",

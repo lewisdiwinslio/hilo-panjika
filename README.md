@@ -101,7 +101,8 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   spellings that differ only by a space or hyphen, plurals and other names of the same thing are one entry, and "see …"
   inside a definition is a link)
   into `data/study/glossary.json`. In a verse or chapter, a term in italics that's in it is underlined (its first time
-  on the page); tapping it shows each book's definition, the chapters named for it and "Find … in the books".
+  on the page; a word written with diacritics is looked up too, since it can't be English, except the names on every
+  page); tapping it shows each book's definition, the chapters named for it and "Find … in the books".
   Searching a term shows its entry first; "Glossary" on the Study page (`#gl`) lists every term A–Z with a filter. (Prabhupāda's purports from vedabase.cc have no italics, so their terms
   aren't marked.)
 - Backup (foot of the Study page): one file with everything kept on the phone (`gg-…` and `hvc-…` in localStorage:
@@ -166,6 +167,9 @@ on a song, a verse or a day's details, for the next or previous song, verse or d
   of Ekādaśī* (tr. Bhūmipati dāsa and Puṇḍarīka Vidyānidhi dāsa, Rasbihari Lal & Sons; a chapter per Ekādaśī) or
   *Śrī Mādhava-tithi* (Bhaktivedānta Daṇḍī Mahārāja). Needs the choice of book, permission and a clean digital copy.
 - **Vanipedia:** waiting on permission.
+- **More from Śrī Chaitanya Sāraswat Maṭh:** eight more of its ePubs are in (Golden Reflections, Heart and Halo, Home
+  Comfort, Inner Fulfilment, In Search of the Original Source, Revealed Truth, The Divine Servitor, The Nectarean
+  Glories of Śrī Nityānanda Prabhu).
 - **SCS Brahma-saṁhitā and Loving Search for the Lost Servant:** only scans online (scsmath.org, gaudiyadarshan.com);
   ask Śrī Chaitanya Sāraswat Maṭh for the typeset files.
 - **Ideas not yet started:** lighter offline saving (one main text at a time, sizes shown);

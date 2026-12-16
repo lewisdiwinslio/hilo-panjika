@@ -350,6 +350,10 @@ function glossKey(w) {
   for (const c of [k, k.replace(/s$/, ''), k.replace(/es$/, ''), k.replace(/as$/, 'a'), k.replace(/is$/, 'i')]) { if (gloss[c]) return c; if (glossAlias[c]) return glossAlias[c]; }
   return null;
 }
+const DIA = /[āīūṛṝḷṣṇśṁṅñḥṭḍĀĪŪṚṢṆŚṬḌ]/;
+const WORD = /([A-Za-zāīūṛṝḷṣṇśṁṅñḥṭḍĀĪŪṚṢṆŚṬḌ’'-]*[āīūṛṝḷṣṇśṁṅñḥṭḍĀĪŪṚṢṆŚṬḌ][A-Za-zāīūṛṝḷṣṇśṁṅñḥṭḍĀĪŪṚṢṆŚṬḌ’'-]*)/;
+// names on nearly every page, and honorifics: not underlined in running text
+const COMMON = new Set('krsna sri srila srimad radha caitanya mahaprabhu bhagavan gauranga vrndavana gosvami prabhupada thakura maharaja bhagavatam srimadbhagavatam gita bhagavadgita radharani nityananda arjuna vyasadeva svami vaisnava vaisnavas'.split(' '));
 function glossify(root) {
   if (!root) return;
   getGlossary().then(() => {
@@ -360,6 +364,24 @@ function glossify(root) {
       const k = glossKey(el.textContent); if (!k || done.has(k)) continue;
       done.add(k);
       el.classList.add('gl'); el.dataset.g = k; el.setAttribute('role', 'button'); el.tabIndex = 0;
+    }
+    // terms written upright (Śrīla Prabhupāda's purports, the SCS books): a word with diacritics is Sanskrit or
+    // Bengali, never English, so such words are looked up too; the names on every page are left alone
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+      n.parentElement.closest('.st-pp, .st-trans') && !n.parentElement.closest('.gl, .st-q, i, em, b, h4, a, button') && DIA.test(n.data) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const n of nodes) {
+      const parts = n.data.split(WORD); if (parts.length < 2) continue;
+      let changed = false;
+      const frag = parts.map((w, i) => {
+        if (i % 2 === 0 || !DIA.test(w)) return document.createTextNode(w);
+        const k = glossKey(w);
+        if (!k || done.has(k) || COMMON.has(k)) return document.createTextNode(w);
+        done.add(k); changed = true;
+        const sp = document.createElement('span'); sp.className = 'gl'; sp.dataset.g = k; sp.setAttribute('role', 'button'); sp.tabIndex = 0; sp.textContent = w;
+        return sp;
+      });
+      if (changed) n.replaceWith(...frag);
     }
   }).catch(() => {});
 }
@@ -1252,7 +1274,7 @@ const READINGS = [
   [/nandotsava/, ['v:sb-10.5', 'b:kb:meeting of nanda']],
   [/radhastami/, ['b:rrs:radha-tattva', 'v:cc-adi-4', 'b:gupa:who is sri krsna']],
   [/gaura purnima/, ['v:cc-adi-13', 'b:gvolcano:a mysterious incarnation', 'b:cmlp:his life', 'v:cc-adi-3']],
-  [/nityananda trayodasi/, ['v:cc-adi-5']],
+  [/nityananda trayodasi/, ['v:cc-adi-5', 'b:nmm']],
   [/advaita acarya appearance/, ['v:cc-adi-6']],
   [/appearance of lord balarama/, ['v:cc-adi-5', 'b:kb:lord balarama visits vrndavana']],
   [/nrsimha ?caturdasi/, ['v:sb-7.8', 'v:sb-7.9']],
