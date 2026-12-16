@@ -52,8 +52,10 @@ every phone, never the same two days running; the palette button chooses one to 
 `window.LOOKS.art` with their caption, crop focus and description. Festival days (Govardhana-pūjā, Gaura Pūrṇimā, Nityānanda
 Trayodaśī, Janmāṣṭamī, Nandotsava, Rādhāṣṭamī) show their own painting, and songs in some parts of the book open with one.
 
-Paintings come from the Cleveland Museum of Art's open-access collection (public domain, CC0). To add one: put its accession
-number and crop in `scripts/art.json` and push — the "Fetch paintings" Action downloads it into `images/art/` — then add it to
+Paintings come from the Cleveland Museum of Art's open-access collection (public domain, CC0), plus one public-domain
+print of Śrī Gaurāṅga (Kolkata, 1895) from the Metropolitan Museum of Art. Each of the songbook's 21 parts has its own
+painting (`window.LOOKS.parts`); paintings with `look: 'book'` appear only there. To add one: put its accession
+number and crop (and `url` if it isn't from Cleveland) in `scripts/art.json` and push — the "Fetch paintings" Action downloads it into `images/art/` — then add it to
 `window.LOOKS.art` and to the file list in `sw.js` (and change `CACHE`). Fonts are bundled in `fonts/` (Noto, SIL Open Font License).
 
 The moon on each day is drawn from its tithi: each tithi is 12° of the moon's journey, Pūrṇimā is full and Amāvasyā new.
