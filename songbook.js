@@ -247,7 +247,8 @@ function bindPart(sec) {
   }, { once: true });
 }
 
-const SHORT = ['About the book', 'Performing kīrtana', 'Upadeśāvalī · Keśava Gosvāmī', 'Upadeśāvalī · Prabhupāda', 'Pronunciation', 'Verse meters', 'Bhaktivinoda’s songs'];
+const IDX = b => `${b.letter ? `<h3 class="ab-letter">${esc(b.letter)}</h3>` : ''}<ul class="ab-idx">${b.idx.map(e => `<li><a href="#song-${e.id}"><span>${verse(e.t)}</span><small>${e.p}</small></a></li>`).join('')}</ul>`;
+const SHORT = ['About the book', 'Performing kīrtana', 'Upadeśāvalī · Keśava Gosvāmī', 'Upadeśāvalī · Prabhupāda', 'Pronunciation', 'Verse meters', 'Bhaktivinoda’s songs', 'Songs index'];
 // ---------- my kīrtana list ----------
 const shareURL = ids => location.origin + location.pathname + '#list-' + ids.join('-');
 function showMyList() {
@@ -310,7 +311,7 @@ function showAbout(i) {
   const f = book.front[i];
   $('songs-body').innerHTML = `<div class="sg-bar"><a class="sg-back" href="#songs">‹ Songs</a></div>
     <article class="sg ab" style="--fs:${size}"><p class="sg-where">${esc(f.where || 'From the front of the book')}</p><h2>${esc(f.title)}</h2>
-    ${f.blocks.map(b => b.h ? `<h3>${rich(b.h)}</h3>` : b.h3 ? `<h4>${rich(b.h3)}</h4>` : b.p ? `<p>${rich(b.p)}</p>` : b.note ? `<p class="ab-note">${rich(b.note)}</p>`
+    ${f.blocks.map(b => b.idx ? IDX(b) : b.h ? `<h3>${rich(b.h)}</h3>` : b.h3 ? `<h4>${rich(b.h3)}</h4>` : b.p ? `<p>${rich(b.p)}</p>` : b.note ? `<p class="ab-note">${rich(b.note)}</p>`
       : b.songs ? `<ul class="ab-songs">${b.songs.map(t => { const id = findSong(t); return `<li>${id >= 0 ? `<a href="#song-${id}">${rich(t)}</a>` : rich(t)}</li>`; }).join('')}</ul>`
       : b.cite ? `<p class="ab-cite">— ${rich(b.cite)}</p>`
       : b.sign ? `<p class="ab-sign">${b.sign.map(rich).join('<br>')}</p>` : b.sep ? '<hr>' : '').join('')}

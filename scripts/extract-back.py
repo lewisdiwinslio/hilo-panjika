@@ -301,9 +301,55 @@ bvt = dict(title="Songs of Śrīla Bhaktivinoda Ṭhākura in this book", where=
     songs_list("Kabe Gaura-Vane", "Dekhite Dekhite", "Pālya-Dāsī Kôri", "Cintāmaṇi-May", "Vṛṣabhānu-Sutā", "Śrī Kṛṣṇa-Virahe"),
 ])
 
+# ---------- Songs Index (pages 443–447): first lines and refrains, each opening its song ----------
+def songs_index(songs):
+    import unicodedata
+    norm = lambda t: re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", t.lower().replace("_a", "a")).encode("ascii", "ignore").decode())
+    entries = []      # (letter, text, page)
+    for bp in range(443, 448):
+        cols = {0: [], 1: []}
+        for l in lines(bp):
+            t = "".join(s["text"] for s in l["spans"]).replace("\u00a0", " ").strip()
+            if l["y"] < 36 or l["y"] > 440 or l["f"].startswith("NouveauFLF"):
+                continue
+            col = 0 if l["x"] < 170 else 1
+            if l["f"].startswith("Georgia"):
+                cols[col].append(("letter", t)); continue
+            m = re.match(r"(.*?)[\s.…]*?\.{2,}[\s.]*(\d+)$", t) or re.match(r"(.*?)\s+(\d+)$", t)
+            if m:
+                cols[col].append(("e", re.sub(r"\s+", " ", m.group(1)).strip(" ."), int(m.group(2))))
+        for col in (0, 1):
+            entries += cols[col]
+    out, letter = [], None
+    for e in entries:
+        if e[0] == "letter":
+            out.append(dict(letter=e[1], items=[])); continue
+        _, t, page = e
+        k = norm(t)
+        best = None
+        for i, s_ in enumerate(songs):
+            if abs(s_["page"] - page) > 1 and not (s_["page"] <= page and i + 1 < len(songs) and songs[i + 1]["page"] > page):
+                continue
+            txt = norm(" ".join([s_["title"]] + [" ".join(b.get("v", [])) for b in s_["blocks"]]))
+            if k[:14] and k[:14] in txt:
+                best = i; break
+        if best is None:   # spelled a little differently: the closest title or first line among the songs on that page
+            import difflib
+            cands = [i for i, s_ in enumerate(songs) if s_["page"] == page] or \
+                    [max((i for i, s_ in enumerate(songs) if s_["page"] <= page), default=0)]
+            score = lambda i: max(difflib.SequenceMatcher(None, k, norm(x)[:len(k)]).ratio()
+                                  for x in [songs[i]["title"]] + [(b.get("v") or [""])[0] for b in songs[i]["blocks"]])
+            best = max(cands, key=score)
+        if not out:
+            out.append(dict(letter="", items=[]))
+        out[-1]["items"].append(dict(t=t, p=page, id=best))
+    return dict(title="Songs Index", where="From the back of the book",
+                blocks=[dict(p="First lines and refrains of the songs, as listed at the back of the book. Tap a line to open its song.")] +
+                       [dict(idx=g["items"], letter=g["letter"]) for g in out if g["items"]])
+
 d = json.load(open(OUT))
 d["front"] = [f for f in d.get("front", []) if f.get("where") != "From the back of the book" and f.get("where") != "Appendix"]
-d["front"] += [up1, up2, pron, meter, bvt]
+d["front"] += [up1, up2, pron, meter, bvt, songs_index(d["songs"])]
 json.dump(d, open(OUT, "w"), ensure_ascii=False, separators=(",", ":"))
 for f in d["front"]:
     print(f["title"], len(f["blocks"]))
