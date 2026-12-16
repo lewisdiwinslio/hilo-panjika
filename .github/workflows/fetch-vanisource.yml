@@ -1,0 +1,34 @@
+name: Fetch Vanisource
+# Fetches Śrīla Prabhupāda's lectures from Vanisource (used with permission of Vanipedia) through its API, on
+# GitHub's servers, and keeps them on the branch "vani-src" (never published). scripts/build-lectures.py turns
+# them into data/study/lectures-*.json.
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/fetch-vanisource.py, .github/workflows/fetch-vanisource.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the lectures
+        run: |
+          mkdir -p /tmp/vani
+          python3 scripts/fetch-vanisource.py /tmp/vani/vanisource-lectures.json
+          gzip -9 /tmp/vani/vanisource-lectures.json
+          ls -la /tmp/vani
+      - name: Keep them on the vani-src branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan vani-src
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/vani/* .
+          printf 'Lectures of Śrīla Prabhupāda from Vanisource (vanisource.org), used with permission. Fetched by the "Fetch Vanisource" action. Not published.\n' > README.md
+          git add -A
+          git commit -qm "Vanisource lectures, fetched $(date -u +%F)"
+          git push -f origin vani-src
