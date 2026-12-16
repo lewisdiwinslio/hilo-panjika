@@ -1,10 +1,13 @@
 name: Fetch books
 # Downloads the books listed in scripts/books.json (on GitHub's servers, which can reach the publishers' sites)
-# and keeps them for 30 days as the run's "books" artifact. scripts/build-study.py turns them into data/study/*.json.
+# and keeps them on the branch "books-src" (never published: GitHub Pages serves main).
+# scripts/build-study.py turns them into data/study/*.json.
 on:
   workflow_dispatch:
   push:
     paths: [scripts/books.json, .github/workflows/fetch-books.yml]
+permissions:
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -12,19 +15,26 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download
         run: |
-          mkdir -p books
+          mkdir -p /tmp/books
           python3 - <<'EOF'
           import json, subprocess, time
           for b in json.load(open('scripts/books.json')):
               print('fetching', b['id'], b['url'], flush=True)
               subprocess.run(['curl', '-sSfL', '--retry', '3', '-A', 'hilo-panjika study app (github.com/lewisdiwinslio/hilo-panjika)',
-                              '-o', f"books/{b['id']}.{b['ext']}", b['url']], check=True)
+                              '-o', f"/tmp/books/{b['id']}.{b['ext']}", b['url']], check=True)
               time.sleep(2)
           EOF
-          ls -la books
-          file books/*
-      - uses: actions/upload-artifact@v4
-        with:
-          name: books
-          path: books/
-          retention-days: 30
+          ls -la /tmp/books
+          file /tmp/books/*
+      - name: Keep them on the books-src branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan books-src
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/books/* .
+          printf 'Source books for the Study tab, fetched by the "Fetch books" action. Not published.\n' > README.md
+          git add -A
+          git commit -qm "Source books, fetched $(date -u +%F)"
+          git push -f origin books-src
