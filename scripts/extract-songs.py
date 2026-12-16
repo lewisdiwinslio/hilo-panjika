@@ -1,0 +1,306 @@
+"""Extract the songs of Śrī Gauḍīya Gīti-guccha (7th ed., 2016 PDF) into songs.json.
+
+Roles come from the book's fonts:
+  Aver-Bold 12            song title (Aver-Bold 10 right after it: subtitle)
+  Calibri-Bold 8 / 7      author line(s) under the title; elsewhere small headings
+  Calibri-Bold >= 9.5     verse text (original language, roman)
+  Calibri-Bold 8.8 "(n)"  verse number
+  Aver / Aver-Italic 9.3-10.1  English translation (italic = <i>)
+  Aver < 9.3              notes and instructions
+  Calibri-Bold(-Italic) 8.4-8.6  source reference of a verse
+Running headers (top), page numbers (bottom) and side tabs (right edge) are skipped.
+The Contents pages give each song's part and section.
+"""
+import json, re, sys, unicodedata
+import pymupdf as fitz
+
+PDF = sys.argv[1] if len(sys.argv) > 1 else "ggg.pdf"
+OFFSET = 40          # book page n is pdf page n + OFFSET
+FIRST, LAST = 39, 460  # pdf pages that hold songs (Jaya-dhvani .. last song)
+
+doc = fitz.open(PDF)
+PARTS = {"Sr- Guru": "Śrī Guru", "Vais.n.avas": "Vaiṣṇavas"}
+
+def fix_part(s):
+    s = re.sub(r"\s+", " ", s.replace("", "").replace("�", "")).strip()
+    s = s.replace("Sr-", "Śrī").replace("Sr -", "Śrī").replace("Sr ", "Śrī ")
+    s = s.replace(".n.", "ṇ").replace("s.n", "ṣṇ").replace(".s", "ṣ").replace(".t", "ṭ").replace(".d", "ḍ").replace(".r", "ṛ").replace(".h", "ḥ").replace(".m", "ṁ")
+    s = s.replace("-a", "ā").replace("-i", "ī").replace("-u", "ū").replace("a-", "ā").replace("i-", "ī").replace("u-", "ū").replace("�-", "ī")
+    return s
+
+def lines_of(pno):
+    """Spans grouped into visual lines, top to bottom, each line's spans left to right."""
+    spans = []
+    for b in doc[pno].get_text("dict")["blocks"]:
+        for l in b.get("lines", []):
+            for s in l["spans"]:
+                if s["text"].strip() == "":
+                    continue
+                spans.append(dict(t=s["text"], f=s["font"], z=round(s["size"], 1),
+                                  x0=s["bbox"][0], x1=s["bbox"][2], y=s["bbox"][1], base=s["origin"][1]))
+    spans.sort(key=lambda s: (round(s["base"]), s["x0"]))
+    out = []
+    for s in spans:
+        if out and abs(out[-1][-1]["base"] - s["base"]) < 2.6 and not (s["z"] == 8.8 and re.fullmatch(r"\(\d+\)", s["t"].strip()) and False):
+            out[-1].append(s)
+        else:
+            out.append([s])
+    for l in out:
+        l.sort(key=lambda s: s["x0"])
+    out = [[s for s in l if s["x0"] < 300] for l in out]
+    return [l for l in out if l]
+
+def join(spans, italic=False):
+    txt = ""
+    prev = None
+    for s in spans:
+        t = s["t"]
+        if italic and "Italic" in s["f"]:
+            t = "<i>" + t.strip() + "</i>" + (" " if t.endswith(" ") else "")
+            if s["t"].startswith(" "):
+                t = " " + t
+        if prev is not None and not txt.endswith(" ") and not t.startswith(" ") and s["x0"] - prev["x1"] > 1.6:
+            txt += " "
+        txt += t
+        prev = s
+    return txt
+
+def role(line):
+    f, z = line[0]["f"], line[0]["z"]
+    y, x = line[0]["y"], line[0]["x0"]
+    text = "".join(s["t"] for s in line).strip()
+    if y < 32 and z <= 8.1:
+        return "skip"                      # running header
+    if y > 440 and re.fullmatch(r"[\divxl]+", text):
+        return "skip"                      # page number
+    if x > 300:
+        return "skip"                      # side tab
+    if any(s["f"] == "Ornament" for s in line):
+        return "section"
+    if f == "Aver-Bold" and z >= 10.9:
+        return "title"
+    if f == "Aver-Bold" and 9.9 <= z <= 10.1:
+        return "subtitle"
+    if f.startswith("Calibri-Bold") and z >= 9.5 and z != 10.0:
+        return "verse"
+    if f.startswith("Calibri-Bold") and z == 10.0 and not re.fullmatch(r"\d+", text):
+        return "verse"
+    if f == "Calibri-Bold" and z in (8.8, 7.0, 8.4) and re.fullmatch(r"\(\d+\)", text):
+        return "num"
+    if f.startswith("Calibri-Bold") and 8.3 <= z <= 8.7:
+        return "src"
+    if f.startswith("Aver") and 9.3 <= z <= 10.1:
+        return "tr"
+    if f.startswith("Aver") and z < 9.3:
+        return "note"
+    if f.startswith("Calibri-Bold") and z <= 8.1:
+        return "small"
+    return "skip"
+
+# ---------- Contents: part / section / title / page ----------
+toc = []
+part = section = ""
+for pno in range(6, 20):
+    for line in lines_of(pno):
+        f, z = line[0]["f"], line[0]["z"]
+        text = join([s for s in line if not re.fullmatch(r"[\divxl]+", s["t"].strip())]).strip()
+        nums = [s["t"].strip() for s in line if s["f"] in ("Calibri", "AGaramondPro-Regular") and re.fullmatch(r"[\divxl]+", s["t"].strip())]
+        if f.startswith("NouveauFLF") or (f == "Aver-Bold" and z >= 11.5):
+            p = fix_part(text)
+            if p and p != "Contents":
+                part, section = p, ""
+        elif f == "Calibri-Bold" and z <= 8.1 and line[0]["y"] > 32 and line[0]["x0"] < 60:
+            if toc and toc[-1].get("_sec_cont") and False:
+                pass
+            # sections can wrap over two lines with no page number
+            if section and prev_was_section:
+                section += " " + text
+            else:
+                section = text
+            prev_was_section = True
+            continue
+        elif f.startswith("Aver-Bold") and nums:
+            n = nums[0]
+            if re.fullmatch(r"\d+", n):
+                toc.append(dict(part=part, section=section, title=text, page=int(n)))
+        prev_was_section = False
+print("contents entries:", len(toc), file=sys.stderr)
+
+# ---------- Body ----------
+songs = []
+cur = None
+block = None  # current verse block
+
+def new_block():
+    return dict(v=[], n="", tr=[], src="", notes=[])
+
+def flush_block():
+    global block
+    if cur is not None and block and (block["v"] or block["tr"] or block["notes"]):
+        cur["blocks"].append(block)
+    block = new_block()
+
+cur_section = ""
+for pno in range(FIRST - 1, LAST):
+    book_page = pno + 1 - OFFSET
+    for line in lines_of(pno):
+        r = role(line)
+        if r == "skip":
+            continue
+        if r == "section":
+            cur_section = join([s for s in line if s["f"] != "Ornament"]).strip()
+            flush_block()
+            cur = dict(title=cur_section, sub="", by=[], page=book_page, section_hdr=cur_section, blocks=[], from_section=True)
+            songs.append(cur)
+            block = new_block()
+            continue
+        if r == "title":
+            text = join(line).strip()
+            if cur is not None and cur.get("from_section") and not cur["blocks"] and not (block["v"] or block["tr"] or block["notes"]):
+                songs.pop(); cur = None                # the heading only introduced a titled song
+            if cur is not None and not cur["blocks"] and block is not None and not (block["v"] or block["tr"]) and cur["page"] == book_page and not cur["by"]:
+                cur["title"] += " " + text          # title wrapped onto a second line
+                continue
+            flush_block()
+            cur = dict(title=text, sub="", by=[], page=book_page, section_hdr=cur_section, blocks=[])
+            songs.append(cur)
+            block = new_block()
+            continue
+        if cur is None:
+            continue
+        if r == "subtitle":
+            if not cur["blocks"] and not block["v"]:
+                cur["sub"] = (cur["sub"] + " " + join(line).strip()).strip()
+            else:
+                block["notes"].append("<b>" + join(line, True).strip() + "</b>")
+            continue
+        if r == "small":
+            text = join(line).strip()
+            if not cur["blocks"] and not block["v"] and not block["tr"]:
+                cur["by"].append(text.strip("~ ").strip())
+            continue
+        if r == "verse":
+            if block["tr"] or block["n"] or block["notes"] and block["v"]:
+                flush_block()
+            text = join(line).rstrip()
+            m = re.search(r"\s*\((\d+)\)\s*$", text)
+            if m:
+                text = text[:m.start()]
+            x = line[0]["x0"]
+            halves = [t for t in re.split(r"\s{3,}", text.strip()) if t]
+            for k, part_ in enumerate(halves):
+                # a row printed as two half-lines: first half flush left, second indented
+                block["v"].append((part_, (-1 if len(halves) > 1 else x) if k == 0 else 10**6))
+            if m:
+                block["n"] = m.group(1)
+            # a verse number can sit on the same line
+            continue
+        if r == "num":
+            block["n"] = "".join(s["t"] for s in line).strip("() ")
+            continue
+        if r == "src":
+            block["src"] = (block["src"] + " " + join(line, True).strip()).strip()
+            continue
+        if r == "tr":
+            text = join(line, True).strip()
+            block["tr"].append(text)
+            continue
+        if r == "note":
+            text = join(line, True).strip()
+            if block["v"] and not block["tr"] and line[0]["z"] >= 8.5 and not re.match(r"\d", text):
+                block["tr"].append(text)    # small translation text under a verse
+            else:
+                block["notes"].append(text)
+            continue
+flush_block()
+
+def para(lines):
+    """Join wrapped lines into paragraphs; keep a hyphen at a line end without a space."""
+    out = ""
+    for l in lines:
+        if not out:
+            out = l
+        elif re.sub(r"</i>$", "", out).endswith(("-", "—", "―")):
+            if out.endswith("</i>") and l.startswith("<i>"):
+                out = out[:-4] + l[3:]
+            else:
+                out += l
+        else:
+            out += " " + l
+    return re.sub(r"</i>\s*<i>", " ", re.sub(r"\s+", " ", out)).strip()
+
+for s in songs:
+    s["title"] = re.sub(r"\s+", " ", s["title"]).strip()
+    for b in s["blocks"]:
+        b["tr"] = para(b["tr"])
+        b["notes"] = [para(b["notes"])] if b["notes"] else []
+        # verse number may have been glued to the last line
+        if b["v"] and not b["n"]:
+            t, x = b["v"][-1]
+            m = re.search(r"\s*\((\d+)\)\s*$", t)
+            if m:
+                b["n"] = m.group(1); b["v"][-1] = (t[:m.start()], x)
+    for b in s["blocks"]:
+        if b["v"]:
+            xs = [x for _, x in b["v"] if 0 <= x < 10**6]
+            lo = min(xs) if xs else 0
+            # an indented line starts with a tab; the app shows it indented like the book
+            b["v"] = [("\t" if x == 10**6 or (x >= 0 and x - lo > 12) else "") + t for t, x in b["v"]]
+    s["blocks"] = [{k: v for k, v in b.items() if v} for b in s["blocks"]]
+
+# ---------- match body songs to contents entries ----------
+norm = lambda t: re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", t.lower()).encode("ascii", "ignore").decode())
+by_page = {}
+for e in toc:
+    by_page.setdefault(e["page"], []).append(e)
+used = set()
+for s in songs:
+    cands = by_page.get(s["page"], []) + by_page.get(s["page"] - 1, []) + by_page.get(s["page"] + 1, [])
+    best = None
+    for e in cands:
+        if id(e) in used:
+            continue
+        a, b = norm(e["title"]), norm(s["title"] + s["sub"])
+        if a and (a in b or b in a or a[:12] == b[:12]):
+            best = e; break
+    if best:
+        used.add(id(best)); s["part"], s["section"] = best["part"], best["section"]; s["toc"] = best["title"]
+for s in songs:
+    if s["page"] < 1:
+        s["part"], s["section"] = "Jaya-dhvani", ""
+    elif s["page"] < 10:
+        s["part"], s["section"] = "Maṅgalācaraṇa", ""
+    elif s["page"] < 23 and "part" not in s:
+        s["part"], s["section"] = "Additional Prayers", s.get("section_hdr", "")
+PART_NAMES = {"Guru": "Śrī Guru", "Vaisṇavas": "Vaiṣṇavas", "Pañcātattva": "Pañca-tattva", "Gauranga": "Śrī Gaurāṅga",
+  "Siddhīlālasā": "Siddhi-lālasā", "Radha": "Śrī Rādhā", "Krṣṇa": "Śrī Kṛṣṇa", "Namākrtana": "Śrī Nāma-kīrtana",
+  "Siks.asṭ.aka": "Śrī Śikṣāṣṭaka", "Upadesamrṭa": "Śrī Upadeśāmṛta", "Saran.agati": "Śaraṇāgati", "Arati": "Ārati",
+  "Mahāprasada": "Mahā-prasāda", "Ekada´s": "Śrī Ekādaśī", "Hindi & Braj Bhasha Krtanas": "Hindi & Braj Bhāṣā Kīrtanas",
+  "Oriya Krtanas": "Oriya Kīrtanas"}
+def clean_part(p):
+    k = re.sub(r"^(Sr|Śrī)\W*\s*", "", p.replace("\x07", "")).strip()
+    return PART_NAMES.get(k, PART_NAMES.get(p, p))
+songs[:] = [s for s in songs if any(b.get("v") for b in s["blocks"])]
+for s in songs:
+    if "part" in s: s["part"] = clean_part(s["part"])
+# carry part/section forward for songs the contents don't list on their own
+last = {}
+for s in songs:
+    if "part" in s:
+        last = dict(part=s["part"], section=s["section"])
+    else:
+        s.update(last); s["unlisted"] = True
+
+missing = [e for e in toc if id(e) not in used]
+print("songs:", len(songs), " matched:", sum(1 for s in songs if "toc" in s), " contents not matched:", len(missing), file=sys.stderr)
+for e in missing[:40]:
+    print("  missing:", e["page"], e["title"], file=sys.stderr)
+
+for s in songs:
+    for k in ("section_hdr", "from_section", "toc", "unlisted"):
+        s.pop(k, None)
+meta = dict(source="Śrī Gauḍīya Gīti-guccha, An Anthology of Gauḍīya Vaiṣṇava Songs, Abridged Edition, 7th edition (February 2016)",
+            publisher="Gauḍīya Vedānta Publications", copyright="© 2013 Gauḍīya Vedānta Publications",
+            license="Creative Commons Attribution-NoDerivatives 4.0 International (text only; not the design, photos or art)",
+            license_url="https://creativecommons.org/licenses/by-nd/4.0/", download="https://purebhakti.com/resources/ebooks-magazines/bhakti-books/english/617-gaudiya-giti-guccha-7th-edition-2016")
+json.dump(dict(meta=meta, songs=songs), open("songs.json", "w"), ensure_ascii=False, separators=(",", ":"))

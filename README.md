@@ -20,4 +20,13 @@ GitHub Pages serves it at https://lewisdiwinslio.github.io/hilo-panjika/. In Chr
 `index.html` the app · `sw.js` offline · `manifest.webmanifest` + `icons/` home-screen install ·
 `scripts/` the weekly fetch · `test/parse.test.mjs` parser tests (`npm test`).
 
-Planned next: a Gauḍīya Gīti-guccha songbook tab.
+## Songbook
+The Songbook tab holds all 299 songs and prayers of *Śrī Gauḍīya Gīti-guccha*, 7th edition (2016): verses with the book's
+indentation, English translations, notes and source references, with search (diacritics and hyphens ignored), saved songs,
+text size and an English on/off switch. It works offline and keeps the screen awake while a song is open.
+
+`data/songs.json` is made from the book's PDF (free from purebhakti.com) by `scripts/extract-songs.py`, which reads the
+book's fonts to tell titles, verses and translations apart: `python3 scripts/extract-songs.py Gaudiya-Giti-guccha.pdf`.
+
+Text © 2013 Gauḍīya Vedānta Publications, used under the Creative Commons Attribution-NoDerivatives 4.0 license
+(https://creativecommons.org/licenses/by-nd/4.0/), unchanged. The book's design, photos and art are not included.

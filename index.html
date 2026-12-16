@@ -39,6 +39,7 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 .btn{display:inline-flex;align-items:center;padding:0 16px;background:#1a0e04;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
 .btn.lt{background:transparent;color:#1a0e04;border:2px solid #1a0e04}
 </style>
+<div id="view-cal">
 <header class="top">
   <div class="wrap">
     <h1>Hilo Vaiṣṇava Calendar</h1>
@@ -180,6 +181,67 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
     <p>Pāraṇa: if you fasted completely (even from water), you may break with caraṇāmṛta or fruit; if you took fruit or vegetables, break with grains within the window. Mahā-dvādaśī is observed like Ekādaśī.</p>
   </div>
 </footer>
+</div>
+
+<style>
+#view-songs{min-height:100vh;padding-bottom:20px}
+.sb-head{background:var(--deep);color:#fff;padding:22px 0 18px}
+.sb-head h1{font-size:clamp(26px,6vw,38px)}
+.sb-head p{margin:6px 0 0;color:#c9cff0;font-size:15px}
+.sb-msg{padding:24px 0;color:var(--soft)}
+#view-songs.reading .sb-head{display:none}
+.sb-tools{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
+#sb-q{width:100%;font:inherit;font-size:16px;min-height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+#sb-q:focus{border-color:var(--saf);outline:none}
+.sb-chips{display:flex;gap:8px;margin-top:8px}
+.sb-chips button,.sg-bar button{border:2px solid light-dark(var(--deep),#8f9be0);background:transparent;color:var(--ink);padding:0 14px;font-size:15px}
+.sb-chips button[aria-pressed=true],.sg-bar button[aria-pressed=true]{background:light-dark(var(--deep),#8f9be0);color:light-dark(#fff,#0f1433)}
+.sb-parts{display:flex;gap:6px;padding:10px 0;white-space:nowrap}
+.sb-parts a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--deep2);text-decoration:none}
+.sb-part{font-size:22px;margin:24px 0 4px;padding-bottom:6px;border-bottom:3px solid var(--saf);scroll-margin-top:130px}
+.sb-part span{font:600 13px "Noto Sans",sans-serif;color:var(--soft)}
+.sb-row{display:block;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line)}
+.sb-row:hover{background:var(--deep2)}
+.sb-t{display:block;font:700 17px/1.3 "Noto Serif",Georgia,serif}
+.sb-sub{font:400 14px "Noto Sans",sans-serif;color:var(--soft)}
+.sb-star{color:var(--saf)}
+.sb-f{display:block;font-style:italic;color:var(--soft);font-size:15px;margin-top:2px}
+.sb-m{display:block;font-size:13px;color:var(--soft);margin-top:2px}
+.sb-count{color:var(--soft);font-size:14px;margin-top:16px}
+.sb-credit{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+.sg-bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
+.sg-back{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;padding-right:8px}
+.sg-sp{flex:1}
+.sg-bar button{padding:0 11px;font-size:14px}
+.sg{font-size:calc(17px * var(--fs,1));padding-top:10px}
+.sg-where{font-size:13px;color:var(--soft);margin:6px 0}
+.sg h2{font-size:1.75em;margin:4px 0}
+.sg-subt{margin:2px 0;font-weight:600}
+.sg-by{margin:2px 0;color:light-dark(#a8480a,#ffb070);font-weight:600;font-size:.88em}
+.sg-b{padding:14px 0;border-bottom:1px solid var(--line)}
+.sg-v{font-weight:600;font-size:1.08em;line-height:1.5}
+.sg-v .in{padding-left:1.6em}
+.sg-n{display:inline-block;font-size:.75em;color:var(--soft);margin-left:.3em}
+.sg-src{font-size:.8em;color:var(--soft);margin:6px 0 0}
+.sg-tr{font-family:"Noto Serif",Georgia,serif;margin:8px 0 0;font-size:.95em}
+.sg-note{font-size:.82em;color:var(--soft);background:var(--deep2);border-radius:10px;padding:8px 10px;margin:8px 0 0}
+.sg-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.sg-nav a{display:block;text-decoration:none;background:var(--deep2);border-radius:12px;padding:10px 12px;font-weight:600}
+.sg-nav a.nx{text-align:right}
+.sg-nav small{display:block;font-weight:400;color:var(--soft)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;background:var(--deep);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;color:#c9cff0;text-decoration:none;font-weight:600}
+.tabbar a[aria-current=page]{color:#fff;box-shadow:inset 0 -4px 0 var(--saf)}
+body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+</style>
+<div id="view-songs" hidden>
+  <header class="sb-head"><div class="wrap"><h1>Śrī Gauḍīya Gīti-guccha</h1><p>An anthology of Gauḍīya Vaiṣṇava songs · works offline</p></div></header>
+  <div class="wrap" id="songs-body"></div>
+</div>
+<nav class="tabbar" aria-label="App sections">
+  <a href="./" data-v="cal" aria-current="page">Calendar</a>
+  <a href="#songs" data-v="songs" aria-current="false">Songbook</a>
+</nav>
 
 <script>
 {
@@ -360,5 +422,6 @@ setInterval(()=>{const t=ymd(new Date());if(t!==lastDay){lastDay=t;draw()}},6000
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<script src="songbook.js"></script>
 </body>
 </html>
