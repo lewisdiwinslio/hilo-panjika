@@ -185,7 +185,7 @@ function tools() {
     <input id="sb-q" type="search" placeholder="Search songs, lines, authors, page" value="${esc(query)}" aria-label="Search the songbook" autocomplete="off">
     <div class="sb-chips">
       <button type="button" id="sb-mylist" aria-pressed="${mode === 'list'}">★ My list (${list.length})</button>
-      ${mode === 'all' && !query ? `<button type="button" id="sb-fold" ${open.size ? '' : 'hidden'}><span class="fold-i" aria-hidden="true"></span>Close</button>` : ''}
+      ${mode === 'all' ? `<button type="button" id="sb-fold" ${open.size && !query ? '' : 'hidden'}><span class="fold-i" aria-hidden="true"></span>Close</button>` : ''}
     </div>
   </div>`;
 }
@@ -194,7 +194,9 @@ function bindTools() {
   qi.addEventListener('input', () => {
     query = qi.value;
     if (mode === 'list' && query) { mode = 'all'; history.replaceState(null, '', '#songs'); }
-    const pos = qi.selectionStart; listScroll = 0; showList(); const n = $('sb-q'); n.focus(); n.setSelectionRange(pos, pos);
+    // only the results are redrawn: the search box itself is left alone while typing,
+    // so the phone keyboard (backspace, word suggestions) keeps working normally
+    listScroll = 0; showList(true);
   });
   $('sb-mylist').addEventListener('click', () => { query = ''; go(mode === 'list' ? '#songs' : '#list'); });
   const fold = $('sb-fold');
@@ -227,7 +229,7 @@ function partHTML(p, i) {
     <div class="pt-b" id="pt-b-${i}">${rows}</div>
   </section>`;
 }
-function showList() {
+function showList(typing = false) {
   store.set('lastView', mode === 'list' ? '#list' : '#songs');
   views.songs.classList.remove('reading');
   views.songs.classList.toggle('compact', mode === 'list' || !!query);
@@ -268,8 +270,14 @@ function showList() {
     html = `<div id="sb-today"></div>${rec.length ? `<h3 class="sb-hl">Recently opened</h3><div class="sb-recent">${rec.map(id => `<a href="#song-${id}">${esc(book.songs[id].title)}</a>`).join('')}</div>` : ''}<h3 class="sb-hl">From the book</h3><div class="sb-abouts">${book.front.map((f, i) => `<a class="sb-about" href="#about-${i}">${esc(SHORT[i] || f.title)}</a>`).join('')}</div>
       <div class="pts">${book.parts.map(partHTML).join('')}</div>`;
   }
-  out.innerHTML = tools() + html + credit();
-  bindTools();
+  const res = $('sb-res');
+  if (typing && res && $('sb-q')) {
+    res.innerHTML = html + credit();
+    const f = $('sb-fold'); if (f) f.hidden = !(open.size && !query);
+  } else {
+    out.innerHTML = tools() + `<div id="sb-res">${html + credit()}</div>`;
+    bindTools();
+  }
   out.querySelectorAll('.sb-row').forEach(a => a.addEventListener('click', () => { listScroll = scrollY; fromList = false; }));
   out.querySelectorAll('.pt').forEach(bindPart);
   // songs for today's festivals and appearance days, from the calendar
