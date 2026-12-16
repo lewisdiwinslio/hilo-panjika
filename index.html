@@ -125,6 +125,19 @@ h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;font-weight:600}
 a{color:inherit}
 button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+/* light motion: things slide or fade in so it's clear what just changed (none when the phone asks for reduced motion) */
+@keyframes sheet-up{from{transform:translateY(48px);opacity:.3}}
+@keyframes sheet-down{to{transform:translateY(64px);opacity:0}}
+@keyframes fade{from{opacity:0}}
+@keyframes fade-out{to{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
+dialog.sheet[open]{animation:sheet-up .3s cubic-bezier(.2,.8,.3,1)}
+dialog.sheet[open]::backdrop{animation:fade .3s ease}
+dialog.sheet.closing{animation:sheet-down .2s ease-in forwards}
+dialog.sheet.closing::backdrop{animation:fade-out .2s ease-in forwards}
+.rise{animation:rise .26s cubic-bezier(.2,.7,.3,1)}
+#sg-save[aria-pressed=true] svg{animation:pop .34s ease}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .lotus{display:block;flex:none}
 .moon{display:inline-block;vertical-align:-2px;flex:none}
@@ -183,6 +196,9 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 .daytop .cap{color:var(--label)}
 .daytop h1{font:600 clamp(24px,6.3vw,34px)/1.15 var(--display);letter-spacing:-.2px;margin-top:3px}
 .daytop .meta{font-size:13px;color:var(--soft);margin-top:5px}
+.daytop .tpar{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;margin-top:8px;padding:7px 11px;border-radius:10px;background:var(--hl);color:var(--brk-ink);font-size:14px;line-height:1.4;width:fit-content}
+.daytop .tpar b{font-weight:600;white-space:nowrap}
+.daytop .tpar-st{font-weight:600}
 .sunrow{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--soft);margin-top:5px}
 .sunrow>span{display:flex;align-items:center;gap:5px;white-space:nowrap}
 :root[data-look=sandhya] .daytop{padding-top:14px}
@@ -725,6 +741,9 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 <script>
 {
 const L=window.LOOKS;
+const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+// close a bottom sheet with a short slide down
+const shut=d=>{if(!d.open)return;if(RM()){d.close();return}d.classList.add('closing');setTimeout(()=>{if(d.classList.contains('closing')){d.classList.remove('closing');d.close()}},190)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -839,7 +858,7 @@ const showSheet=(html,hash,push=true)=>{
   document.getElementById('sheet-close').addEventListener('click',()=>closeDay());
   body.querySelectorAll('a.song-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toSong(a.getAttribute('href'))}));
   bindSheet();
-  if(!sheet.open){sheet.showModal();document.documentElement.classList.add('locked')}body.focus({preventScroll:true});
+  sheet.classList.remove('closing');if(!sheet.open){sheet.showModal();document.documentElement.classList.add('locked')}body.focus({preventScroll:true});
   body.scrollTop=0;sheet.scrollTop=0;
   if(push)history.pushState({sheet:hash},'',hash);
 };
@@ -1015,7 +1034,9 @@ const drawMonth=()=>{
       if(!past.length||!rest.length||mview!==today.slice(0,7))return rows.join('');
       return `<button type="button" class="mearlier" id="m-earlier">Show ${past.length} earlier day${past.length>1?'s':''} this month</button><div id="m-past" hidden>${past.join('')}</div>${rest.join('')}`;
     })()}</div>`;
-  const go=k=>{const[yy,mm]=mview.split('-').map(Number),dd=new Date(yy,mm-1+k,1);mview=ymd(dd).slice(0,7);drawMonth()};
+  const go=k=>{const[yy,mm]=mview.split('-').map(Number),dd=new Date(yy,mm-1+k,1);mview=ymd(dd).slice(0,7);drawMonth();
+    // the new month slides in from the side it came from
+    if(!RM())document.querySelectorAll('#month .mgrid,#month .mlist,#month h3').forEach(x=>x.animate([{opacity:0,transform:`translateX(${k*28}px)`},{opacity:1,transform:'none'}],{duration:240,easing:'cubic-bezier(.2,.7,.3,1)'}))};
   document.getElementById('m-prev').addEventListener('click',()=>go(-1));
   document.getElementById('m-next').addEventListener('click',()=>go(1));
   const me=document.getElementById('m-earlier');if(me)me.addEventListener('click',()=>{document.getElementById('m-past').hidden=false;me.remove()});
@@ -1028,6 +1049,7 @@ const setView=v=>{
   document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
   document.getElementById('days').hidden=v!=='list';document.getElementById('month').hidden=v!=='month';
   if(v==='month')drawMonth();
+  const t=document.getElementById(v==='month'?'month':'days');t.classList.remove('rise');void t.offsetWidth;t.classList.add('rise');
 };
 // ---- songs for today's festival, appearance day or fast ----
 const drawTodaySongs=()=>{
@@ -1058,6 +1080,10 @@ const drawSoon=()=>{
   });
   el.innerHTML=days.length?`<div class="soon"><h2 class="cap">Next two weeks <span>to ${esc(fmtD(end))}</span></h2>${rows.join('')||'<p class="empty">No fasts or festivals in the next two weeks.</p>'}</div>`:'';
 };
+// on a pāraṇa morning: is the window still to come, open now, or over?
+const parState=w=>{const[a,b]=w.replace('after ','').split('-'),m=t=>{const[h,mm]=t.split(':').map(Number);return h*60+mm};
+  const d=new Date(),n=d.getHours()*60+d.getMinutes();
+  return b&&n>m(b)?' · the time has passed':n>=m(a)?' · now':'';};
 const draw=()=>{
   paint();
   const now=new Date(),today=ymd(now);
@@ -1071,7 +1097,8 @@ const draw=()=>{
     <div class="cap">Today</div>
     <h1>${WD[now.getDay()]}, <span class="dd">${now.getDate()} </span>${MON[now.getMonth()]}</h1>
     ${td?`<div class="meta">${moonSVG(td,14)}${esc(td.t)} · ${td.p==='G'?'Gaura':'Kṛṣṇa'} pakṣa${td.m?' · '+esc(td.m)+' māsa':''}</div>
-    <div class="sunrow"><span>${SUN}<span class="vh">Sunrise</span> ${esc(ampm(td.r))}</span><span>${SET}<span class="vh">Sunset</span> ${esc(ampm(td.s))}</span>${(()=>{const m=moonrise(td);return m.rise?`<span>${MOONI}moonrise ${esc(m.rise)}</span>`:''})()}</div>`
+    <div class="sunrow"><span>${SUN}<span class="vh">Sunrise</span> ${esc(ampm(td.r))}</span><span>${SET}<span class="vh">Sunset</span> ${esc(ampm(td.s))}</span>${(()=>{const m=moonrise(td);return m.rise?`<span>${MOONI}moonrise ${esc(m.rise)}</span>`:''})()}</div>
+    ${(()=>{const b=td.e.find(e=>e.k==='brk');return b?`<div class="tpar" data-w="${esc(b.t)}">Break fast today, <b>${esc(winNice(b.t))}</b><span class="tpar-st">${parState(b.t)}</span></div>`:''})()}`
     :`<div class="meta">Not in the saved dates. Tap Refresh while online.</div>`}
   </div>${td&&elong(td)!==null?`<div class="bigmoon" title="${esc(moonWords(td))}">${moonSVG(td,44)}<span>${esc(moonWords(td)).replace(', ','<br>')}</span></div>`:''}</div>`;
   // next fast
@@ -1203,19 +1230,19 @@ const openDay=(ds,push=true)=>{
       box.querySelectorAll('a.song').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toSong('#song-'+a.dataset.id)}));
     }).catch(()=>{});
   }
-  if(!sheet.open){sheet.showModal();document.documentElement.classList.add('locked')}body.focus({preventScroll:true});
+  sheet.classList.remove('closing');if(!sheet.open){sheet.showModal();document.documentElement.classList.add('locked')}body.focus({preventScroll:true});
   body.scrollTop=0;sheet.scrollTop=0;
   if(push)history.pushState({day:d.d},'','#day-'+d.d);
 };
 // from a day's panel to a song: the panel's place in history becomes the song list, so Back from the song
 // goes to the list, then to the calendar
 const toSong=h=>{sheet.close();history.replaceState(null,'',(history.state&&(history.state.day||history.state.sheet))?'#songs':location.pathname+location.search);if(window.SBGo)SBGo(h);else location.hash=h.slice(1)};
-const closeDay=()=>{if(history.state&&(history.state.day||history.state.sheet))history.back();else if(sheet.open)sheet.close()};
+const closeDay=()=>{if(history.state&&(history.state.day||history.state.sheet))history.back();else shut(sheet)};
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeDay()});
 sheet.addEventListener('close',()=>{document.documentElement.classList.remove('locked');if(/^#(day-|guide-|period-)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 sheet.addEventListener('cancel',e=>{e.preventDefault();closeDay()});
 const route=(push,h=location.hash)=>{const m=h.match(/^#day-(\d{4}-\d{2}-\d{2})$/),p=h.match(/^#period-([a-z]+)(?:-(\d{4}-\d{2}-\d{2}))?$/);
-  if(m)openDay(m[1],push);else if(h==='#guide-ekadasi')openGuide(push);else if(p)openPeriod(p[1],p[2]||'',push);else{if(sheet.open)sheet.close();return false}return true};
+  if(m)openDay(m[1],push);else if(h==='#guide-ekadasi')openGuide(push);else if(p)openPeriod(p[1],p[2]||'',push);else{shut(sheet);return false}return true};
 addEventListener('popstate',()=>route(false));
 const opener=e=>{
   if(e.target.closest('a,button'))return;
@@ -1241,9 +1268,9 @@ const drawLooks=()=>{
     document.dispatchEvent(new Event('lookchange'));
   }));
 };
-document.querySelectorAll('.look-btn').forEach(b=>b.addEventListener('click',()=>{drawLooks();dlg.showModal();document.documentElement.classList.add('locked')}));
-document.getElementById('look-close').addEventListener('click',()=>dlg.close());
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.querySelectorAll('.look-btn').forEach(b=>b.addEventListener('click',()=>{drawLooks();dlg.classList.remove('closing');if(!dlg.open)dlg.showModal();document.documentElement.classList.add('locked')}));
+document.getElementById('look-close').addEventListener('click',()=>shut(dlg));
+dlg.addEventListener('click',e=>{if(e.target===dlg)shut(dlg)});
 dlg.addEventListener('close',()=>document.documentElement.classList.remove('locked'));
 
 // ---- calendar feeds ----
@@ -1263,10 +1290,14 @@ document.getElementById('periods').addEventListener('click',e=>{const b=e.target
  mo.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)&&e.target.closest('.mgrid')&&mo.go)mo.go(dx<0?1:-1)});}
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
   filter=b.dataset.f;try{localStorage.setItem('hvc-filter',filter)}catch(e){}draw();
+  const t=document.getElementById(view==='month'?'month':'days');t.classList.remove('rise');void t.offsetWidth;t.classList.add('rise');
 }));
 // redraw when the day changes while the app stays open (a new day can bring a new look)
 let lastDay=ymd(new Date());
-setInterval(()=>{const t=ymd(new Date());if(t!==lastDay){lastDay=t;draw();document.dispatchEvent(new Event('lookchange'))}},60000);
+setInterval(()=>{const t=ymd(new Date());if(t!==lastDay){lastDay=t;draw();document.dispatchEvent(new Event('lookchange'))}
+  else{const p=document.querySelector('#today .tpar');if(p)p.querySelector('.tpar-st').textContent=parState(p.dataset.w)}},60000);
+// links to other websites open in a new tab, so the app stays where it was
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a&&new URL(a.href).origin!==location.origin){a.target='_blank';a.rel='noopener'}},true);
 if('serviceWorker' in navigator){
   // a new version of the app takes over as soon as it's downloaded: reload once so the phone runs it
   // (checked again whenever the app comes back to the screen); never while something is being typed

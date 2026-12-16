@@ -18,6 +18,8 @@ const store = {
 // search ignores diacritics, the book's special letters, hyphens and spaces inside words
 const fold = s => plain(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/ĵ/g, 'j').replace(/ŵ/g, 'w').replace(/[’'‘“”]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+const EASE = 'cubic-bezier(.2,.7,.3,1)';
 const pageText = p => p > 0 ? p : 'xxxix';
 // paintings for parts of the book (see window.LOOKS in index.html)
 const artFor = (part, cls = 'sg-art') => {
@@ -102,7 +104,10 @@ const route = async () => {
   if (fm) { try { await load(); } catch (e) {} const id = findSong(decodeURIComponent(fm[1])); history.replaceState(history.state, '', id >= 0 ? '#song-' + id : '#songs'); return route(); }
   const m = h.match(/^#song-(\d+)$/), shared = h.match(/^#list-([\d-]+)$/), about = h.match(/^#about-(\d+)(?:-([a-z-]+))?$/);
   const inSongs = h === '#songs' || h === '#list' || !!(m || shared || about);
+  const switching = views.songs.hidden === inSongs;
   views.cal.hidden = inSongs; views.songs.hidden = !inSongs;
+  // switching tabs: the new page fades in
+  if (switching && !RM()) (inSongs ? views.songs : views.cal).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' });
   tabs.forEach(a => a.setAttribute('aria-current', (a.dataset.v === 'songs') === inSongs ? 'page' : 'false'));
   document.title = inSongs ? 'Gīti-guccha · Hilo Pañjikā' : 'Hilo Pañjikā';
   if (!inSongs) { wake(false); stopPartWatch(); return; }
@@ -231,6 +236,7 @@ function partHTML(p, i) {
   </section>`;
 }
 function showList(typing = false) {
+  if (!typing) lastShown = null;
   store.set('lastView', mode === 'list' ? '#list' : '#songs');
   views.songs.classList.remove('reading');
   views.songs.classList.toggle('compact', mode === 'list' || !!query);
@@ -278,6 +284,7 @@ function showList(typing = false) {
   } else {
     out.innerHTML = tools() + `<div id="sb-res">${html + credit()}</div>`;
     bindTools();
+    enter($('sb-res'));
   }
   out.querySelectorAll('.sb-row').forEach(a => a.addEventListener('click', () => { listScroll = scrollY; fromList = false; }));
   out.querySelectorAll('.pt').forEach(bindPart);
@@ -289,37 +296,64 @@ function showList(typing = false) {
   }).catch(() => {});
   if (!(typing && scrollY === listScroll)) requestAnimationFrame(() => scrollTo(0, listScroll));
 }
-// open or close a part; it is redrawn in place
+// open or close a part. Only one part is open at a time; the part's list slides open or shut,
+// so it's clear what changed. The tapped heading stays where it was on screen.
+let partBusy = false;
+function fillPart(sec, k) {
+  const tmp = document.createElement('div'); tmp.innerHTML = partHTML(book.parts[k], k);
+  const n = tmp.firstElementChild, isOpen = open.has(k);
+  sec.className = n.className;
+  const h = sec.querySelector('.pt-h');
+  h.setAttribute('aria-expanded', isOpen);
+  h.querySelector('.pt-txt').innerHTML = n.querySelector('.pt-txt').innerHTML;
+  const body = sec.querySelector('.pt-b');
+  body.innerHTML = n.querySelector('.pt-b').innerHTML;
+  body.querySelectorAll('.sb-row').forEach(a => a.addEventListener('click', () => { listScroll = scrollY; fromList = false; }));
+  return body;
+}
 function bindPart(sec) {
+  if (sec.dataset.bound) return; sec.dataset.bound = '1';
   const btn = sec.querySelector('.pt-h');
   btn.addEventListener('click', () => {
-    const i = +sec.dataset.part;
-    const wasOpen = open.has(i);
+    if (partBusy) return;
+    const i = +sec.dataset.part, wasOpen = open.has(i);
     const th = ($('sb-tools') || { offsetHeight: 0 }).offsetHeight;
     const pinned = wasOpen && sec.getBoundingClientRect().top < th;   // closing from inside a part scrolled under the search bar
-    const before = btn.getBoundingClientRect().top;
-    const redraw = (el, k) => {
-      const tmp = document.createElement('div'); tmp.innerHTML = partHTML(book.parts[k], k);
-      const n = tmp.firstElementChild; el.replaceWith(n);
-      n.querySelectorAll('.sb-row').forEach(a => a.addEventListener('click', () => { listScroll = scrollY; fromList = false; }));
-      bindPart(n);
-      return n;
-    };
-    // opening one part closes whichever other part was open
-    const others = wasOpen ? [] : [...open].filter(k => k !== i);
+    const before = sec.getBoundingClientRect().top;   // the section's own top (its heading can be stuck under the search bar)
+    const others = wasOpen ? [] : [...open].filter(k => k !== i).map(k => [k, document.querySelector(`.pt[data-part="${k}"]`)]).filter(x => x[1]);
     wasOpen ? open.delete(i) : (open.clear(), open.add(i));
     saveOpen();
-    others.forEach(k => { const el = document.querySelector(`.pt[data-part="${k}"]`); if (el) redraw(el, k); });
-    const now = redraw(sec, i);
     const f = $('sb-fold'); if (f) f.hidden = !open.size;
-    if (pinned) scrollTo(0, now.getBoundingClientRect().top + scrollY - th);
-    else if (others.length) {
-      // keep the tapped heading where it was on screen (or just under the search bar if the closed part pulled it above)
-      const top = now.getBoundingClientRect().top;
-      scrollTo(0, scrollY + top - Math.max(before, th));
+    const still = !RM();
+    // keep the tapped heading in place while things above it change size
+    const hold = () => { const top = sec.getBoundingClientRect().top, want = pinned ? th : Math.max(before, th); if (Math.abs(top - want) > 0.5) scrollTo(0, scrollY + top - want); };
+    const shut = (el, k, done) => {
+      const body = el.querySelector('.pt-b'), h = body.offsetHeight;
+      if (!still || !h || pinned) { fillPart(el, k); done && done(); return; }
+      el.classList.remove('open'); el.querySelector('.pt-h').setAttribute('aria-expanded', 'false');
+      const a = body.animate([{ height: h + 'px', opacity: 1 }, { height: '0px', opacity: 0 }], { duration: Math.min(320, 200 + h / 40), easing: EASE });
+      a.onfinish = () => { fillPart(el, k); done && done(); };
+      return a;
+    };
+    if (wasOpen) {
+      partBusy = true;
+      shut(sec, i, () => { partBusy = false; if (pinned) scrollTo(0, sec.getBoundingClientRect().top + scrollY - th); });
+      return;
     }
-    now.querySelector('.pt-h').focus({ preventScroll: true });
-  }, { once: true });
+    // open the tapped part and close the other one at the same time
+    partBusy = true;
+    const body = fillPart(sec, i);
+    let anims = [];
+    others.forEach(([k, el]) => { const a = shut(el, k); if (a) anims.push(a); });
+    if (still) {
+        // only the part of the list that fits on screen needs to visibly unfold
+      anims.push(body.animate([{ clipPath: 'inset(0 0 100% 0)', opacity: 0, transform: 'translateY(-6px)' }, { clipPath: 'inset(0 0 0 0)', opacity: 1, transform: 'none' }], { duration: 280, easing: EASE }));
+    }
+    hold();
+    if (!anims.length) { partBusy = false; return; }
+    let raf = 0; const tick = () => { hold(); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
+    Promise.all(anims.map(a => a.finished.catch(() => {}))).then(() => { cancelAnimationFrame(raf); hold(); partBusy = false; });
+  });
 }
 
 const IDX = b => `${b.letter ? `<h3 class="ab-letter">${esc(b.letter)}</h3>` : ''}<ul class="ab-idx">${b.idx.map(e => `<li><a href="#song-${e.id}"><span>${verse(e.t)}</span><small>${e.p}</small></a></li>`).join('')}</ul>`;
@@ -382,6 +416,7 @@ function showShared(ids) {
 
 // ---------- about the book ----------
 function showAbout(i, anchor) {
+  lastShown = null;
   views.songs.classList.add('reading');
   store.set('lastView', '#about-' + i);
   const f = book.front[i];
@@ -395,12 +430,15 @@ function showAbout(i, anchor) {
     </article>
     <nav class="sg-nav">${book.front[i - 1] ? `<a href="#about-${i - 1}"><small>Previous</small>${esc(book.front[i - 1].title)}</a>` : '<a href="#songs"><small>Back to</small>All songs</a>'}
       ${book.front[i + 1] ? `<a class="nx" href="#about-${i + 1}"><small>Next</small>${esc(book.front[i + 1].title)}</a>` : `<a class="nx" href="#songs"><small>Next</small>All songs</a>`}</nav>` + credit();
+  enter($('songs-body').querySelector('.ab'));
   const target = anchor && document.getElementById('m-' + anchor);
   if (target) { target.classList.add('hl'); requestAnimationFrame(() => target.scrollIntoView({ block: 'start' })); return; }
   scrollTo(0, 0);
 }
 
 // ---------- one song ----------
+let lastShown = null;   // the song on screen before this one, to slide Next/Previous the right way
+const enter = (el, dx = 0) => { if (el && !RM()) el.animate([{ opacity: 0, transform: dx ? `translateX(${dx}px)` : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE }); };
 function showSong(s) {
   store.set('lastView', '#song-' + s.id);
   store.set('recent', [s.id, ...store.get('recent', []).filter(i => i !== s.id)].slice(0, 6));
@@ -446,6 +484,12 @@ function showSong(s) {
     </nav>
     ${credit()}`;
   scrollTo(0, 0);
+  {
+    const order = inList ? list : null, a = lastShown, here = s.id;
+    const dir = a === null || a === here ? 0 : order ? Math.sign(order.indexOf(here) - order.indexOf(a)) : Math.sign(here - a);
+    enter(out.querySelector('.sg'), dir * 36); enter(out.querySelector('.sg-nav'), dir * 36);
+    lastShown = here;
+  }
   $('sg-save').addEventListener('click', e => {
     const k = list.indexOf(s.id);
     if (k >= 0) list.splice(k, 1); else list.push(s.id);
