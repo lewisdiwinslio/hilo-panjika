@@ -724,7 +724,7 @@ const PERIODS=[
   about:'The swing festival of Śrī Śrī Rādhā-Govinda in the rainy month of Śrāvaṇa. The Deities are placed on a decorated swing and gently swung while devotees sing.'},
 ];
 const PURU={key:'purusottama',title:'Puruṣottama-māsa',about:'An extra lunar month that comes every few years to keep the lunar calendar in step with the seasons. Śrī Kṛṣṇa accepted it as His own month, so it is a time for extra devotion.',
-  rules:['No urad dāl, mustard seeds, mustard oil, sesame seeds or sesame oil.','If it falls during Cāturmāsya, also keep that month\'s rules.']};
+  rules:['No urad dāl, mustard seeds, mustard oil, sesame seeds or sesame oil.','Many devotees also avoid eggplant, tomatoes, lauki, parmal and honey, as in Kārtika.','If it falls during Cāturmāsya, also keep that month\'s rules.']};
 let PER=[];
 const addDays=(s,n)=>ymd(new Date(pd(s).getTime()+n*864e5));
 const findPeriods=()=>{
@@ -740,9 +740,20 @@ const findPeriods=()=>{
     });
     if(open){open.end=null;out.push(open)}
   }
-  // Puruṣottama-māsa: the days whose month is Puruṣottama
-  const pm=days.filter(d=>/puru/i.test(L.fold(d.m||'')));
-  if(pm.length)out.push({p:PURU,start:pm[0].d,end:pm[pm.length-1].d});
+  // Puruṣottama-māsa (the extra month, every 2–3 years). Calendars word it as
+  // "Puruṣottama Māsa begins" / "Fasting for Puruṣottama vrata begins today" / "Puruṣottama-vrata ends".
+  // If no end line is given, it runs until the day before the next month begins.
+  const PS=/purusottama (masa|vrata|month)? ?begins|fasting for purusottama/,PE=/purusottama (masa|vrata|month)? ?ends|end of purusottama/,NM=/^(?!purusottama)\S+ masa begins/;
+  for(let i=0;i<F.length;i++){
+    const byLine=F[i].t.some(t=>PS.test(t)),byName=/purusottama|adhika/.test(fl(days[i].m||''))&&(i===0||!/purusottama|adhika/.test(fl(days[i-1].m||'')));
+    if(!byLine&&!byName)continue;
+    let end=null;
+    for(let j=i+1;j<F.length;j++){
+      if(F[j].t.some(t=>PE.test(t))){end=F[j].d;break}
+      if(F[j].t.some(t=>NM.test(t))){end=F[j-1].d;break}
+    }
+    if(!out.some(x=>x.p===PURU&&x.start&&Math.abs(pd(x.start)-pd(F[i].d))<864e5*5))out.push({p:PURU,start:F[i].d,end});
+  }
   PER=out.sort((a,b)=>(a.start||'')<(b.start||'')?-1:1);
 };
 const inPer=(x,ds)=>(!x.start||x.start<=ds)&&(!x.end||ds<=x.end);
