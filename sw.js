@@ -1,6 +1,6 @@
 /* Offline shell for the Hilo Vaiṣṇava Calendar. Network first for the app's own files, so new dates and new versions show as soon
    as the phone is online; offline, the last saved copy opens. Other sites (Google Fonts, Google Calendar links) are not cached. */
-const CACHE = "panjika-v1";
+const CACHE = "panjika-v2";
 const SHELL = ["./", "./index.html", "./data/hilo.json", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

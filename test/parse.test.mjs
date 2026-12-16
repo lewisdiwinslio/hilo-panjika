@@ -7,7 +7,7 @@ const r1 = parseRow("4 Dec 2026\nFriday", [
   "+ŚUDDHA EKĀDAŚĪ VRATA: FASTING FOR Utpannā EKĀDAŚĪ",
   "+Śrīla Narahari Sarakāra Ṭhākura ~ Disappearance",
 ]);
-assert.deepEqual(r1, { d: "2026-12-04", t: "Ekādaśī", p: "K", r: "06:41", s: "17:41", e: [
+assert.deepEqual(r1, { d: "2026-12-04", t: "Ekādaśī", p: "K", r: "06:41", s: "17:41", te: "08:15", n: "Citrā", ne: "20:17", e: [
   { k: "fast", t: "Utpannā" }, { k: "vais", t: "Śrīla Narahari Sarakāra Ṭhākura ~ Disappearance" }] });
 
 const r2 = parseRow("19 Mar 2027\nFriday", [
@@ -51,6 +51,20 @@ const r7 = parseRow("7 May 2027 Friday", ["Dvitīyā 10:00, G, Sunrise-Set 05:48
   "+Śrī Śrīmad Bhakti Vicāra Yāyāvara Gosvāmī Mahārāja - Appearance", "+Śrī Śrīmad Bhakti Vilāsa Tīrtha Gosvāmī Mahārāja ~ Appearannce"]);
 assert.deepEqual(r7.e.map(e => e.k), ["vais", "vais"]);
 assert.match(r7.e[0].t, /~ Appearance$/);
+
+const r8 = parseRow("10 Jan 2027 Sunday", [
+  { text: "Tritīyā 17:59, G, Sunrise-Set 06:57-17:59, Dhaniṣṭhā *02:22, Tithi hari-kathā", href: "https://www.purebhakti.com/tags/289" },
+  { text: "+Śrīla Jīva Gosvāmī ~ Disappearance", href: "https://www.purebhakti.com/tags/387,289" },
+  { text: "+Śrī Jagadīśa Paṇḍita ~ Disappearance", href: "" },
+], "Nārāyaṇa");
+assert.deepEqual(r8, { d: "2027-01-10", t: "Tritīyā", p: "G", r: "06:57", s: "17:59", te: "17:59", n: "Dhaniṣṭhā", ne: "*02:22", m: "Nārāyaṇa",
+  h: "https://www.purebhakti.com/tags/289", e: [
+  { k: "vais", t: "Śrīla Jīva Gosvāmī ~ Disappearance", u: "https://www.purebhakti.com/tags/387,289" },
+  { k: "vais", t: "Śrī Jagadīśa Paṇḍita ~ Disappearance" }] });
+const r9 = parseRow("15 Dec 2026", ["Saptamī --:--, G, Sunrise-Set 06:47-17:44, Śatabhiṣā 22:31"]);
+assert.equal(r9.te, "--:--"); assert.equal(r9.n, "Śatabhiṣā");
+const r10 = parseRow("9 Dec 2026", ["Pratipat 17:17, G, Sunrise-Set 06:44-17:42, Mūlā --:--, Tithi hari-kathā"]);
+assert.equal(r10.ne, "--:--");
 
 assert.equal(parseRow("DATE", ["Tithi (ends)"]), null);
 assert.ok(checkDays([r1]).length > 0);

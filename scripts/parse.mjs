@@ -40,15 +40,32 @@ export function parseEvent(raw) {
   return { k: "fest", t };
 }
 
-export function parseRow(dateText, paras) {
+// paras items are strings or { text, href }; href is the purebhakti.com hari-kathā link in that paragraph, if any.
+// masa is the month name from the table's header rows, e.g. "Keśava".
+// Extra day fields: te tithi end ("08:15", "*04:45" = after midnight, "--:--" = runs past the next sunrise),
+//   n nakṣatra and ne its end time, m māsa, h the day's hari-kathā link; events may carry u, their own link.
+const TAGS = /^https:\/\/(www\.)?purebhakti\.com\/tags\//;
+export function parseRow(dateText, paras, masa) {
   const d = parseDate(dateText);
   if (!d || !paras || !paras.length) return null;
-  const head = clean(paras[0]);
-  const tithi = head.split(/[\s,]+/)[0];
-  const pk = (head.match(/,\s*([GK])\s*,/) || [])[1] || "";
-  const rs = head.match(/Sunrise-Set\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/) || [];
-  const e = paras.slice(1).map(parseEvent).filter(Boolean);
-  return { d, t: tithi, p: pk, r: rs[1] || "", s: rs[2] || "", e };
+  const P = paras.map(x => typeof x === "string" ? { text: x } : x);
+  const head = clean(P[0].text);
+  const hm = head.match(/^(\S+)\s+(\*?[\d-]{1,2}:[\d-]{2}),\s*([GK]),\s*Sunrise-Set\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2}),\s*(.+?)\s+(\*?[\d-]{1,2}:[\d-]{2})/);
+  const tithi = hm ? hm[1] : head.split(/[\s,]+/)[0];
+  const pk = hm ? hm[3] : (head.match(/,\s*([GK])\s*,/) || [])[1] || "";
+  const rs = hm ? [, hm[4], hm[5]] : head.match(/Sunrise-Set\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/) || [];
+  const e = [];
+  for (const x of P.slice(1)) {
+    const ev = parseEvent(x.text);
+    if (!ev) continue;
+    if (x.href && TAGS.test(x.href) && (ev.k === "vais" || ev.k === "fest" || ev.k === "xfast")) ev.u = x.href;
+    e.push(ev);
+  }
+  const day = { d, t: tithi, p: pk, r: rs[1] || "", s: rs[2] || "", e };
+  if (hm) { day.te = hm[2]; day.n = hm[6]; day.ne = hm[7]; }
+  if (masa) day.m = masa;
+  if (P[0].href && TAGS.test(P[0].href)) day.h = P[0].href;
+  return day;
 }
 
 // Sanity checks before a fresh scrape replaces the saved dates.

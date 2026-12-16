@@ -99,6 +99,32 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
     <div id="days"></div>
   </div>
 </main>
+
+<style>
+.day,.hero[data-d]{cursor:pointer}
+.day:hover{background:var(--deep2)}
+.day.isfast:hover{background:var(--saf2)}
+.more{font-size:13px;color:var(--soft);margin-top:4px}
+#sheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:88vh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -10px 40px #0004}
+@media(min-width:720px){#sheet{margin:auto;max-width:640px;border-radius:22px}}
+#sheet::backdrop{background:#0008}
+#sheet .in{padding:18px 20px 28px;max-width:820px;margin:0 auto}
+#sheet header{display:flex;align-items:flex-start;gap:12px}
+#sheet h2{font-size:28px;flex:1}
+#sheet .x{border:2px solid var(--line);background:transparent;color:var(--ink);width:44px;padding:0;font-size:22px;line-height:1}
+#sheet .sub{color:var(--soft);margin:4px 0 14px}
+#sheet dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;margin:0 0 18px;background:var(--deep2);border-radius:14px;padding:14px}
+#sheet dt{font-size:13px;color:var(--soft)}
+#sheet dd{margin:0;font-weight:600}
+#sheet h3{font-size:19px;margin:18px 0 8px}
+#sheet .evs{list-style:none;margin:0;padding:0}
+#sheet .evs li{padding:10px 0;border-bottom:1px solid var(--line)}
+#sheet .evs a,#sheet .lk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:light-dark(#a8480a,#ffb070)}
+#sheet .fastbox{background:var(--saf2);border-radius:14px;padding:14px;margin-top:6px}
+#sheet .fastbox .btn{margin:8px 8px 0 0}
+#sheet .fastbox .btn.lt{color:var(--ink);border-color:var(--ink)}
+</style>
+<dialog id="sheet" aria-labelledby="sheet-title"><div class="in" id="sheet-body"></div></dialog>
 <footer>
   <div class="wrap">
     <p>Dates, tithis and break-fast times are from the Śrī Caitanya Pañjikā on <a href="https://www.purebhakti.com/resources/vaisnava-calendar">purebhakti.com</a>, location Hilo, Hawaiʻi (last updated there 1 December 2026). The dates are checked against purebhakti.com every week; Refresh brings the newest copy to this phone, which then works offline. The calendar team asks devotees to check the web version before major events, in case of changes after printing.</p>
@@ -146,6 +172,7 @@ const draw=()=>{
     const x=nf.e.find(e=>e.k==='xfast');
     const diff=Math.round((pd(nf.d)-pd(today))/864e5);
     const away=diff===0?'Today':diff===1?'Tomorrow':`In ${diff} days`;
+    hero.dataset.d=nf.d;hero.setAttribute('role','button');hero.tabIndex=0;
     hero.innerHTML=`<small>Next fast</small>
     <h2>${esc(fastTitle(nf))}</h2>
     <div class="when">${away} · ${esc(nice(nf.d))}</div>
@@ -177,11 +204,11 @@ const draw=()=>{
     const dt=pd(d.d),m=MON[dt.getMonth()]+' '+dt.getFullYear();
     if(m!==mo){html+=`<h3 class="month">${m}</h3>`;mo=m}
     const isf=isFast(d);
-    html+=`<div class="day${isf?' isfast':''}${d.d===today?' istoday':''}">
+    html+=`<div class="day${isf?' isfast':''}${d.d===today?' istoday':''}" data-d="${d.d}" role="button" tabindex="0" aria-label="${esc(nice(d.d))}, details">
       <div class="date"><b>${dt.getDate()}</b><span>${WD[dt.getDay()].slice(0,3)}</span></div>
       <div><div class="tithi">${esc(d.t)} · ${d.p==='G'?'Gaura':'Kṛṣṇa'} · sunrise ${esc(d.r)}${d.d===today?' · today':''}</div>
       <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast: ':e.k==='brk'?'Break fast ':''}${esc(e.k==='fast'?e.t+' Ekādaśī':e.k==='brk'?winText(e.t):e.t)}${e.k==='brk'?' HST':''}</li>`).join('')}</ul>
-      ${isf&&(filter==='all'||filter==='fast')?`<a class="gc" href="${esc(fastLink(d))}">Add to Google Calendar</a>`:''}
+      ${d.e.some(e=>e.u)||d.h||isf?'<div class="more">Tap for details and readings</div>':''}
       </div></div>`;
   });
   document.getElementById('days').innerHTML=html||'<p class="empty">Nothing ahead in the saved dates. Tap Refresh while online.</p>';
@@ -210,7 +237,53 @@ const load=async quiet=>{
 };
 let saved=null;try{saved=JSON.parse(localStorage.getItem('hvc-data')||'null')}catch(e){}
 use(saved);
-load(true);
+load(true).then(()=>{const m=location.hash.match(/^#day-(\d{4}-\d{2}-\d{2})$/);if(m&&!sheet.open){history.replaceState(null,'',location.pathname);openDay(m[1])}});
+
+// ---- day details panel ----
+const RULES='https://www.purebhakti.com/calendar-information';
+const KIND={fast:'Ekādaśī fast',xfast:'Fast',brk:'Break fast',vais:'Appearance & disappearance',fest:'Festival',note:'Note'};
+const endText=t=>!t?'':t.startsWith('--')?'runs past the next sunrise':t.startsWith('*')?`ends ${t.slice(1)} (after midnight)`:`ends ${t}`;
+const sheet=document.getElementById('sheet'),body=document.getElementById('sheet-body');
+const openDay=(ds,push=true)=>{
+  const i=days.findIndex(x=>x.d===ds);if(i<0)return;
+  const d=days[i];
+  const evs=d.e.filter(e=>e.k!=='brk');
+  const brk=d.e.find(e=>e.k==='brk');
+  const prevFast=brk&&days.slice(Math.max(0,i-4),i).reverse().find(isFast);
+  const isf=isFast(d);
+  body.innerHTML=`<header><h2 id="sheet-title">${esc(nice(d.d))}</h2><button class="x" type="button" id="sheet-close" aria-label="Close">×</button></header>
+  <p class="sub">${d.m?esc(d.m)+' Māsa · ':''}${d.p==='G'?'Gaura':'Kṛṣṇa'} pakṣa</p>
+  <dl>
+    <div><dt>Tithi</dt><dd>${esc(d.t)}</dd>${d.te?`<dt>${esc(endText(d.te))}</dt>`:''}</div>
+    <div><dt>Nakṣatra</dt><dd>${esc(d.n||'—')}</dd>${d.ne?`<dt>${esc(endText(d.ne))}</dt>`:''}</div>
+    <div><dt>Sunrise</dt><dd>${esc(d.r)}</dd></div>
+    <div><dt>Sunset</dt><dd>${esc(d.s)}</dd></div>
+  </dl>
+  ${isf?`<div class="fastbox"><strong>${esc(fastTitle(d))}</strong>
+    ${d.parana?`<div>Break fast ${esc(nice(d.parana.d))}, <b>${esc(winText(d.parana.w))}</b> HST</div>`:''}
+    <a class="btn" href="${esc(fastLink(d))}">Add fast to Google Calendar</a>${d.parana?`<a class="btn lt" href="${esc(parLink(d))}">Add pāraṇa reminder</a>`:''}
+    <div><a class="lk" href="${RULES}">Ekādaśī and break-fast guidance (purebhakti.com)</a></div></div>`:''}
+  ${brk?`<div class="fastbox"><strong>Break fast ${esc(winText(brk.t))} HST</strong>${prevFast?`<div>After ${esc(fastTitle(prevFast))} on ${esc(nice(prevFast.d))}</div>`:''}
+    <div><a class="lk" href="${RULES}">Break-fast guidance (purebhakti.com)</a></div></div>`:''}
+  ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li><div>${esc(e.t)}</div>${e.u?`<a href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
+  ${d.h?`<h3>Readings for this tithi</h3><a class="lk" href="${esc(d.h)}">Tithi hari-kathā on purebhakti.com</a>`:''}
+  ${d.e.some(e=>e.u)||d.h?'<p class="more">Readings open on purebhakti.com and need internet.</p>':''}`;
+  document.getElementById('sheet-close').addEventListener('click',()=>closeDay());
+  if(!sheet.open)sheet.showModal();
+  body.scrollTop=0;sheet.scrollTop=0;
+  if(push)history.pushState({day:d.d},'','#day-'+d.d);
+};
+const closeDay=()=>{if(history.state&&history.state.day)history.back();else if(sheet.open)sheet.close()};
+sheet.addEventListener('click',e=>{if(e.target===sheet)closeDay()});
+sheet.addEventListener('cancel',e=>{e.preventDefault();closeDay()});
+addEventListener('popstate',()=>{const m=location.hash.match(/^#day-(\d{4}-\d{2}-\d{2})$/);if(m)openDay(m[1],false);else if(sheet.open)sheet.close()});
+const opener=e=>{
+  if(e.target.closest('a,button'))return;
+  const el=e.target.closest('[data-d]');if(!el)return;
+  if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
+  e.preventDefault();openDay(el.dataset.d);
+};
+for(const id of ['days','hero']){const el=document.getElementById(id);el.addEventListener('click',opener);el.addEventListener('keydown',opener)}
 document.getElementById('refresh').addEventListener('click',()=>load(false));
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
   filter=b.dataset.f;try{localStorage.setItem('hvc-filter',filter)}catch(e){}draw();

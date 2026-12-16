@@ -42,15 +42,28 @@ try {
   }
   console.log(`Table cells after loading: ${last}`);
 
-  // 3. rows: a date cell and a cell of paragraphs
-  const rows = await page.$$eval("table tr", trs => trs.map(tr => {
-    const tds = tr.querySelectorAll("td");
-    if (tds.length < 2) return null;
-    const ps = [...tds[1].querySelectorAll("p")].map(p => p.innerText);
-    return { date: tds[0].innerText, paras: ps.length ? ps : [tds[1].innerText] };
-  }).filter(Boolean));
+  // 3. rows: month headers (th) set the māsa; day rows have a date cell and a cell of paragraphs
+  const rows = await page.$$eval("table tr", trs => {
+    let masa = "";
+    const out = [];
+    for (const tr of trs) {
+      const tds = tr.querySelectorAll("td");
+      if (tds.length < 2) {
+        const m = tr.innerText.match(/([^\s-]+)\s+Māsa/);
+        if (m) masa = m[1];
+        continue;
+      }
+      const ps = [...tds[1].querySelectorAll("p")];
+      const paras = (ps.length ? ps : [tds[1]]).map(p => {
+        const a = [...p.querySelectorAll("a[href]")].find(a => /\/tags\//.test(a.href));
+        return { text: p.innerText, href: a ? a.href : "" };
+      });
+      out.push({ date: tds[0].innerText, paras, masa });
+    }
+    return out;
+  });
 
-  const days = rows.map(r => parseRow(r.date, r.paras)).filter(Boolean);
+  const days = rows.map(r => parseRow(r.date, r.paras, r.masa)).filter(Boolean);
   const problems = checkDays(days);
   if (problems.length) throw new Error("Calendar looks wrong, keeping the saved dates: " + problems.join("; "));
 
