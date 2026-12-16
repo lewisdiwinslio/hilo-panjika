@@ -146,3 +146,14 @@ artists' and owners' permission. The photographs make the reading "Our guru-varg
 ### Gestures
 Swipe sideways on a tab's main page (the calendar, the song list, the Study page) for the next or previous tab;
 on a song, a verse or a day's details, for the next or previous song, verse or day.
+
+## Open items
+
+- **Ekādaśī readings:** link each named Ekādaśī fast to its own chapter. Candidates: *Ekādaśī-māhātmya: The Glories
+  of Ekādaśī* (tr. Bhūmipati dāsa and Puṇḍarīka Vidyānidhi dāsa, Rasbihari Lal & Sons; a chapter per Ekādaśī) or
+  *Śrī Mādhava-tithi* (Bhaktivedānta Daṇḍī Mahārāja). Needs the choice of book, permission and a clean digital copy.
+- **Vanipedia:** waiting on permission.
+- **SCS Brahma-saṁhitā and Loving Search for the Lost Servant:** only scans online (scsmath.org, gaudiyadarshan.com);
+  ask Śrī Chaitanya Sāraswat Maṭh for the typeset files.
+- **Ideas not yet started:** shareable verse cards; lighter offline saving (one main text at a time, sizes shown);
+  chosen readings for festivals still without them (Jhūlana-yātrā, Snāna-yātrā).
