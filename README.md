@@ -80,6 +80,10 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   Śrīla Śrīdhara Mahārāja's The Hidden Treasure of the Sweet Absolute (`data/study/sgita.json`, from its ePub by
   `scripts/build-scs-gita.py`; © Śrī Chaitanya Sāraswat Maṭh, used with permission). Prose books from PDFs (Essence of
   Bhagavad-gītā …) are made by `scripts/build-pdf-prose.py <id> <pdf>`, with each book's settings in its BOOKS table;
+  SCS Math's ePubs are made by `scripts/build-epub-prose.py <id> <epub>`. The PDF converter reads three old font
+  encodings (Balaram, GaraScsm, the Phyllis heading fonts) as well as Unicode, joins drop caps to their words, and
+  takes chapters titled "Verse One" … as the verses of a Bhāgavatam chapter (`'verses': 'sb-10.21'`), so Veṇu-gīta and
+  Gopī-gīta link verse by verse to SB 10.21 and 10.31–32.
   run these before `build-books.py`, which adds what they made to the index and the catalogue.
 - Search within one book or one main text: a book, canto or līlā page has "Search in …", and so does each main text in
   the Books list (searching it with all the books under it). The search box then says where it's searching, with

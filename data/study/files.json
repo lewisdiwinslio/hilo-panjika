@@ -1,8 +1,8 @@
 {
  "index": {
   "id": "index",
-  "v": "84aa4230",
-  "kb": 2683
+  "v": "43c313a7",
+  "kb": 2685
  },
  "files": [
   {
@@ -268,14 +268,84 @@
    "kb": 229
   },
   {
+   "id": "bdarshan",
+   "book": "bdarshan",
+   "kind": "prose",
+   "title": "Bhāgavat Darśan",
+   "count": 2,
+   "chapters": 2,
+   "v": "a4e3b22b",
+   "kb": 10
+  },
+  {
+   "id": "bhagavat",
+   "book": "bhagavat",
+   "kind": "prose",
+   "title": "The Bhāgavat",
+   "count": 8,
+   "chapters": 8,
+   "v": "f2bbde9f",
+   "kb": 38
+  },
+  {
+   "id": "bhrs",
+   "book": "bhrs",
+   "kind": "prose",
+   "title": "Bhakti-rasāyana",
+   "count": 20,
+   "chapters": 20,
+   "v": "421d7cbb",
+   "kb": 120
+  },
+  {
+   "id": "butter",
+   "book": "butter",
+   "kind": "prose",
+   "title": "Butter Thief",
+   "count": 6,
+   "chapters": 6,
+   "v": "4d57dc65",
+   "kb": 29
+  },
+  {
    "id": "ebg",
    "book": "ebg",
    "kind": "prose",
    "title": "Essence of Bhagavad-gītā",
    "count": 4,
    "chapters": 4,
-   "v": "24f3ca16",
+   "v": "087c1bc2",
    "kb": 25
+  },
+  {
+   "id": "gopi",
+   "book": "gopi",
+   "kind": "prose",
+   "title": "Gopī-gīta",
+   "count": 30,
+   "chapters": 30,
+   "v": "cd8aacab",
+   "kb": 173
+  },
+  {
+   "id": "stb",
+   "book": "stb",
+   "kind": "prose",
+   "title": "Secret Truths of the Bhāgavatam",
+   "count": 70,
+   "chapters": 70,
+   "v": "3805bc2e",
+   "kb": 133
+  },
+  {
+   "id": "venu",
+   "book": "venu",
+   "kind": "prose",
+   "title": "Veṇu-gīta",
+   "count": 23,
+   "chapters": 23,
+   "v": "38207cd7",
+   "kb": 121
   }
  ]
 }

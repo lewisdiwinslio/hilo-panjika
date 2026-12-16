@@ -260,6 +260,10 @@ def main(src):
         fid, chs = d['id'], d['chapters']
         files.append(stamp(g, {'id': fid, 'book': fid, 'kind': 'prose', 'title': d['title'], 'count': len(chs), 'chapters': len(chs)}))
         prose_titles[fid] = [d['title']] + [c['h'] for c in chs]
+        for i, c in enumerate(chs):                       # a chapter on one verse (Veṇu-gīta, Gopī-gīta …)
+            if c.get('ref'):
+                head, last = c['ref'].rsplit('.', 1)
+                for n in range(int(last), (c.get('to') or int(last)) + 1): cites.setdefault(f'{head}.{n}', []).append(f'@{fid}-{i + 1}')
         for i, c in enumerate(chs):
             for t in sorted(set(k for para in c['p'] for k in citations(para if isinstance(para, str) else para.get('q') or para.get('qt') or para.get('h') or '', '', ''))):
                 cites.setdefault(t, []).append(f'@{fid}-{i + 1}')
