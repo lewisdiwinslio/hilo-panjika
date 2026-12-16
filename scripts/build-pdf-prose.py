@@ -23,8 +23,34 @@ GARA = str.maketrans({'å': 'ā', 'Å': 'Ā', 'î': 'ī', 'Î': 'Ī', 'ü': 'ū'
                       '†': 'ṭ', 'ˇ': 'Ṭ', '∫': 'ṅ', 'μ': 'ṁ', '∂': 'ḍ', '˙': 'ḥ', '‰': 'Ṛ', 'Í': 'Ṣ', 'ˆ': 'Ī', '\xad': '', '\u200a': ' ', '\u2009': ' ', '\xa0': ' '})
 UNICODE_FONTS = ('AGaramond', 'Trajan', 'Optima', 'Times', 'Arial', 'Helvetica', 'Minion', 'AJenson', 'Cambria', 'Cochin', 'Didot',
                  'Hoefler', 'Georgia', 'Palatino-Roman', 'Calibri', 'Aver', 'BB-AJenson', 'RamaGaramond')
-SKIP_FONTS = ('P22Corinthia', 'ZapfDingbats', 'Wingdings', 'LDecoration',      # ornaments
-              'Devanagari', 'ScaMahadev')                                       # verses in Devanāgarī or Bengali letters
+SKIP_FONTS = ('P22Corinthia', 'ZapfDingbats', 'Wingdings', 'LDecoration', 'HiddenHorzOCR', 'Ornament',      # ornaments
+              'Devanagari', 'AARitu', 'ABShubh', 'Nadia', 'Bengkeys')  # Devanāgarī or Bengali letters
+# the Godavari fonts of SCS Math's books: "ßrÈ" for Śrī, "GaurÅ⁄ga" for Gaurāṅga
+GODA = str.maketrans({'Å': 'ā', 'å': 'Ā', 'È': 'ī', 'ß': 'Ś', 'Í': 'ś', '›': 'ṣ', '˜': 'ṁ', 'ˆ': 'ṇ', 'Î': 'ḍ', 'Â': 'ṛ', 'Ó': 'ḥ',
+                      '⁄': 'ṅ', 'Ê': 'ṭ', 'Ë': 'ū', '†': 'Ṭ', '\xad': '', '\xa0': ' '})
+# small capitals in the private-use area (Palatino): the letter itself, lower case
+PUA = str.maketrans({**{0xf761 + i: chr(97 + i) for i in range(26)}, 0xe04a: 'ś', 0xe04c: 'ā', 0xe04e: 'ī', 0xfb01: 'fi', 0xfb02: 'fl', 0xf8ff: ''})
+FONTMAP = {}     # font → its encoding, judged from the letters it uses (the same font name is encoded differently in other books)
+
+
+def judge_fonts(d):
+    seen = collections.defaultdict(collections.Counter)
+    for pg in d:
+        for b in pg.get_text('dict')['blocks']:
+            for l in b.get('lines', []):
+                for s in l['spans']: seen[s['font']].update(ch for ch in s['text'] if ord(ch) > 127)
+    FONTMAP.clear()
+    for f, c in seen.items():
+        n = lambda chars: sum(c[ch] for ch in chars)
+        uni, bal, gara, goda = n('āīūṛṣṇśṁḥṭḍṅĀĪŚṢṚṬ'), n('äéüçñëàùöòìïÄÇ'), n('√ß®μ∫˙†î'), n('ÅÈ›˜ˆÎÂÓ⁄Ê')
+        if f.startswith('Phyllis'): FONTMAP[f] = PHYL
+        elif f.startswith('Hoefler'): FONTMAP[f] = None
+        elif max(uni, bal, gara, goda) == 0:                 # no diacritics to judge by: go by the family
+            FONTMAP[f] = None if f.startswith(UNICODE_FONTS) else GARA if f.startswith(('Gara', 'Gaudiya')) else BAL
+        elif uni >= max(bal, gara, goda): FONTMAP[f] = None
+        elif goda >= max(bal, gara): FONTMAP[f] = GODA
+        elif gara > bal: FONTMAP[f] = GARA
+        else: FONTMAP[f] = BAL
 # the Phyllis heading fonts' own letters: "Kíîìa" for Kṛṣṇa, "gèta" for gīta
 PHYL = str.maketrans({'ì': 'ṇ', 'è': 'ī', 'í': 'ṛ', 'î': 'ṣ', 'é': 'ā', 'ä': 'ā', 'ë': 'ṇ', 'ç': 'ś', 'Ç': 'Ś', 'Ã': 'Ā', 'ğ': 'ī', 'Ğ': 'ā',
                        '\u200a': ''})
@@ -63,17 +89,43 @@ BOOKS = {
             'start': 'Introduction to the', 'stop': ['glossary', 'verse index', 'worldwide', 'centres'], 'sub': r'Text \d+'},
 }
 
+SCS = 'Śrī Chaitanya Sāraswat Maṭh'
+STOP = ['glossary', 'verse index', 'worldwide', 'centres', 'index of verses', 'bibliography', 'index']
+CAT = {b['id']: b for t in json.loads((ROOT / 'scripts/catalog.json').read_text())['texts'] for b in t['books']}
+for _id, _src, _cfg in [
+        ('brsb', 'gvp-brsb', {'start': 'Introduction', 'chapter_re': r'(Text \d|Maṅgalācaraṇ)'}),
+        ('rvc', 'gvp-rvc', {'start': 'Preface', 'sub': r'Text\b'}),
+        ('mk', 'gvp-mk', {'start': 'Introduction'}),
+        ('gupa', 'gvp-upa', {'start': 'Introduction', 'title_refs': [(t, f'noi-{i + 1}') for i, t in enumerate([
+            'Six Urges', 'Six Impediments', 'Six Vows', 'Association That', 'to the Three Kinds', 'It is Forbidden', 'The Process of Performing',
+            'The Process of Bhajana', 'What is the Topmost', 'Who is Śrī Kṛṣṇa', 'The Glories of Śrī Rādhā-kuṇḍa'])]}),
+        ('eaa', 'gvp-eaa', {'start': 'Introduction', 'ref_re': (r'ślokas? (\d+)(?:\s*[-–]\s*(\d+))?', 'noi-{}')}),
+        ('gbs', 'gvp-bs', {'start': 'Introduction', 'ref_re': (r'^verses? (\d+)(?:\s*[-–]\s*(\d+))?', 'bs-5.{}'), 'chapter_re': r'Verses? \d'}),
+        ('unk', 'gvp-unk', {'start': 'Editor', 'chapter_re': r'(Ujjvala-nīlamaṇi-kiraṇa|\d+\b)'}),
+        ('bb21', 'gvp-bb21', {'start': 'Preface'}),
+        ('dam', 'gvp-dam', {'start': 'Foreword', 'chapter_re': r'(Foreword|A few words|Verse \w+$|Concluding|Appendix)'}),
+        ('mana', 'gvp-mana', {'start': 'Preface'}),
+        ('ukv', 'gvp-ukv', {'start': 'Introduction', 'title_re': r'Verse \d+'}),
+        ('rkgd', 'gvp-rkgd', {'start': 'Foreword'}),
+        ('gg', 'gvp-gg', {'start': 'Preface'}),
+        ('jd', 'gvp-jd', {'start': 'Preface'}),
+        ('pds', 'scs-pds', {'start': 'Introduction', 'pub': SCS}),
+        ('ndm', 'scs-ndm', {'start': 'Translator', 'pub': SCS}),
+        ('search', 'scs-search', {'first': 'Foreword', 'pub': SCS}),
+        ('sec', 'scs-sec', {'start': 'Preface', 'pub': SCS, 'title_fix': {'(': 'ī', 'Ofmisconception': 'of Misconception', ' · ': ' '}}),
+        ]:
+    BOOKS[_id] = {'title': CAT[_id]['title'], 'by': CAT[_id]['by'], 'pub': GVP, 'stop': STOP, 'src': _src, **_cfg}
+
 
 def is_it(f):
     return bool(re.search(r'Ital|Ita$|It$|-It\b|Oblique', f))
 
 
 def dec(s):
-    t = s['text']
-    if s['font'].startswith(UNICODE_FONTS): return t
-    if s['font'].startswith(('Gara', 'Gaudiya')): return t.translate(GARA)
-    if s['font'].startswith('Phyllis'): return t.translate(PHYL)
-    return t.translate(BAL)
+    t = s['text'].translate(PUA)
+    t = re.sub(r'([aiuAIU])ˉ', lambda m: {'a': 'ā', 'i': 'ī', 'u': 'ū', 'A': 'Ā', 'I': 'Ī', 'U': 'Ū'}[m.group(1)], t)
+    m = FONTMAP.get(s['font'], BAL)
+    return t.translate(m) if m else t
 
 
 def esc(t):
@@ -97,6 +149,20 @@ def join(a, b):
     return a + ' ' + b.lstrip()
 
 
+MAC = {'a': 'ā', 'i': 'ī', 'u': 'ū', 'A': 'Ā', 'I': 'Ī', 'U': 'Ū'}
+DOT = {'r': 'ṛ', 't': 'ṭ', 'd': 'ḍ', 'n': 'ṇ', 's': 'ṣ', 'm': 'ṁ', 'h': 'ḥ', 'R': 'Ṛ', 'T': 'Ṭ', 'D': 'Ḍ', 'N': 'Ṇ', 'S': 'Ṣ'}
+
+
+def joined(t, title=False):
+    """Accents some fonts set as separate characters: "aˉ" for ā, "´s" for ś; in titles also "r. " and ".n" for ṛ, ṇ."""
+    t = re.sub(r'([aiuAIU])\s?ˉ', lambda m: MAC[m.group(1)], t)
+    t = re.sub(r'´\s?([sS])', lambda m: 'ś' if m.group(1) == 's' else 'Ś', t)
+    if title:
+        t = re.sub(r'(?<=\w)([rtdnsmh])\. (?=[a-z])', lambda m: DOT[m.group(1)], t)
+        t = re.sub(r' ?\.([rtdnsmh])(?=[a-zāīū])', lambda m: DOT[m.group(1)], t)
+    return t
+
+
 def tidy(h):
     h = re.sub(r'\s+', ' ', h).strip()
     return re.sub(r'</([ib])>(\s*)<\1>', r'\2', h)
@@ -105,6 +171,7 @@ def tidy(h):
 def main(bid, pdf):
     cfg = BOOKS[bid]
     d = pymupdf.open(pdf)
+    judge_fonts(d)
     sizes = collections.Counter()
     for pg in d:
         for b in pg.get_text('dict')['blocks']:
@@ -113,6 +180,7 @@ def main(bid, pdf):
     body = sizes.most_common(1)[0][0]
     chapters, para, last_y, started, done = [], None, 0, False, False
     pz = 0
+    in_main = False
 
     def end_para():
         nonlocal para
@@ -168,12 +236,17 @@ def main(bid, pdf):
             first_on_page = False
             inset = right < rmax - 12                               # stops short of the right margin: an indented block
             italic = all(is_it(s['font']) for s in sp if re.search(r'\w', s['text']))
-            if z >= cfg.get('title_size', body + 3) and len(text) < 60 and not (len(text) > 28 and right >= rmax - 15):   # a chapter's title (not a big first line)
+            if (z >= cfg.get('title_size', body + 3) and len(text) < 60 and not (len(text) > 28 and right >= rmax - 15)) \
+                    or (cfg.get('title_re') and re.fullmatch(cfg['title_re'], text)):   # a chapter's title (not a big first line)
                 low = text.lower()
                 if any(w in low for w in cfg.get('stop', [])) and started: done = True; break
-                if not started and cfg.get('start') and not text.startswith(cfg['start']): continue
+                if not started and cfg.get('start') and not text.lower().startswith(cfg['start'].lower()): continue
                 started = True
                 end_para()
+                if cfg.get('chapter_re'):                     # once the main sections begin, only they start chapters
+                    if re.match(cfg['chapter_re'], text): in_main = True
+                    elif in_main and chapters and chapters[-1]['p']:
+                        para = ['h', esc(text)]; end_para(); last_y = y; continue
                 if chapters and cfg.get('sub') and re.match(cfg['sub'], text):         # "Text 12": a heading inside the chapter
                     para = ['h', esc(text)]; end_para(); last_y = y; continue
                 if chapters and norm_title(text) == norm_title(chapters[-1]['h']): pass          # "Verse One" … "Verse 1": the same
@@ -227,12 +300,16 @@ def main(bid, pdf):
         if prev and re.fullmatch(r'(Chapter|Part) [\w-]+', prev['h']) and len(prev['p']) <= 2 and all(isinstance(x, dict) for x in prev['p']):
             prev['h'] = f"{prev['h']}: {c['h']}"; prev['p'] += c['p']
         else: merged.append(c)
-    chapters = [c for c in merged if c['p']]
+    chapters = [c for c in merged if c['p'] and not re.fullmatch(r'(table of )?contents?', c['h'].strip().lower())]
     for c in chapters:
+        c['p'] = [x for x in c['p'] if not (isinstance(x, dict) and len(re.sub(r'<[^>]+>|\W', '', str(list(x.values())[0]))) < 3)]
         c['p'] = [{'h': re.sub(r'</?b>', '', x['qt'])} if isinstance(x, dict) and re.fullmatch(r'<b>[^<]{1,40}</b>', x.get('qt', '')) else x for x in c['p']]
-        c['h'] = re.sub(r'\s+', ' ', c['h']).strip()
+        c['h'] = joined(re.sub(r'\s+', ' ', c['h']).strip(), title=True)
+        for a, b in cfg.get('title_fix', {}).items(): c['h'] = c['h'].replace(a, b)
+        c['h'] = c['h'][:1].upper() + c['h'][1:]
+        c['p'] = [{'h': joined(x['h'], True)} if isinstance(x, dict) and 'h' in x else x for x in c['p']]
         c['h'] = re.sub(r'\b(Four|Six|Seven|Eight|Nine)tee$', r'\1teen', c['h'])
-        if not re.search(r'\b(chapter|part|text|verse|canto)\s+\d+$', c['h'], re.I):
+        if not re.search(r'\b(chapters?|parts?|texts?|verses?|cantos?|ślokas?|kiraṇa|shower|wave)\s+\d+$|[-–]\s*\d+$|^\d+$', c['h'], re.I):
             c['h'] = re.sub(r'\s+\d+$', '', c['h'])                    # a page number set beside the title
     if cfg.get('marks'):                       # passages headed by their verse ("8.61"): the chapter covers those verses
         for c in chapters:
@@ -241,6 +318,26 @@ def main(bid, pdf):
             if ns:
                 c['ref'] = f"{cfg['marks']}-{ns[0]}"
                 if int(ns[-1].split('.')[1]) > int(ns[0].split('.')[1]): c['to'] = int(ns[-1].split('.')[1])
+    for c in chapters:                                       # display fonts' odd capitals: "FIRSt illUMInAtIoN"
+        if re.search(r'[a-zāīū][A-ZĀĪŚ]', c['h']) or (c['h'].isupper() and len(c['h']) > 4):
+            c['h'] = re.sub(r"\b(\w)(\w*)", lambda m: m.group(1).upper() + m.group(2).lower(), c['h'])
+            c['h'] = re.sub(r'\b(Of|The|And|In|To|A|On|For)\b(?!$)', lambda m: m.group(1).lower(), c['h'])
+            c['h'] = c['h'][:1].upper() + c['h'][1:]
+        for a, b in cfg.get('title_fix', {}).items(): c['h'] = c['h'].replace(a, b)
+    if cfg.get('first'):                                     # front matter before the first real chapter
+        i = next((i for i, c in enumerate(chapters) if c['h'].startswith(cfg['first'])), 0)
+        chapters = chapters[i:]
+    if cfg.get('ref_re'):                                    # a chapter titled by the verse it explains
+        rx, tpl = cfg['ref_re']
+        for c in chapters:
+            m = re.search(rx, re.sub(r'\b(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty)\b',
+                                     lambda w: str(NUMWORDS[w.group(1)]), c['h'].lower()))
+            if m:
+                c['ref'] = tpl.format(int(m.group(1)))
+                if m.lastindex and m.lastindex > 1 and m.group(2): c['to'] = int(m.group(2))
+    for pre, ref in cfg.get('title_refs', []):               # chapters named by topic, a verse each
+        for c in chapters:
+            if c['h'].lower().startswith(pre.lower()): c['ref'] = ref; break
     if cfg.get('verse_refs'):                                # verses gathered from across a book (Śikṣāṣṭaka in CC Antya 20)
         for c in chapters:
             m = re.search(r'verse (\d+)', norm_title(c['h']))

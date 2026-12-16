@@ -262,8 +262,8 @@ def main(src):
         prose_titles[fid] = [d['title']] + [c['h'] for c in chs]
         for i, c in enumerate(chs):                       # a chapter on one verse (Veṇu-gīta, Gopī-gīta …)
             if c.get('ref'):
-                head, last = c['ref'].rsplit('.', 1)
-                for n in range(int(last), (c.get('to') or int(last)) + 1): cites.setdefault(f'{head}.{n}', []).append(f'@{fid}-{i + 1}')
+                head, last = re.match(r'(.*?)(\d+)$', c['ref']).groups()          # sb-10.21.5, noi-5
+                for n in range(int(last), (c.get('to') or int(last)) + 1): cites.setdefault(f'{head}{n}', []).append(f'@{fid}-{i + 1}')
         for i, c in enumerate(chs):
             for t in sorted(set(k for para in c['p'] for k in citations(para if isinstance(para, str) else para.get('q') or para.get('qt') or para.get('h') or '', '', ''))):
                 cites.setdefault(t, []).append(f'@{fid}-{i + 1}')

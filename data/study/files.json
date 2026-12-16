@@ -1,8 +1,8 @@
 {
  "index": {
   "id": "index",
-  "v": "e6e6e397",
-  "kb": 2688
+  "v": "f488e51a",
+  "kb": 2695
  },
  "files": [
   {
@@ -268,6 +268,16 @@
    "kb": 229
   },
   {
+   "id": "bb21",
+   "book": "bb21",
+   "kind": "prose",
+   "title": "Bṛhad-bhāgavatāmṛta, Canto 2, Volume 1",
+   "count": 10,
+   "chapters": 10,
+   "v": "21797884",
+   "kb": 531
+  },
+  {
    "id": "bdarshan",
    "book": "bdarshan",
    "kind": "prose",
@@ -294,7 +304,7 @@
    "title": "Bhajana-rahasya",
    "count": 16,
    "chapters": 16,
-   "v": "1b9e0968",
+   "v": "57546a6c",
    "kb": 258
   },
   {
@@ -304,8 +314,18 @@
    "title": "Bhakti-rasāyana",
    "count": 20,
    "chapters": 20,
-   "v": "421d7cbb",
+   "v": "4cb53018",
    "kb": 120
+  },
+  {
+   "id": "brsb",
+   "book": "brsb",
+   "kind": "prose",
+   "title": "Bhakti-rasāmṛta-sindhu-bindu",
+   "count": 36,
+   "chapters": 36,
+   "v": "18b778f9",
+   "kb": 165
   },
   {
    "id": "butter",
@@ -328,6 +348,26 @@
    "kb": 26
   },
   {
+   "id": "dam",
+   "book": "dam",
+   "kind": "prose",
+   "title": "Śrī Dāmodarāṣṭakam",
+   "count": 10,
+   "chapters": 10,
+   "v": "21139fbd",
+   "kb": 132
+  },
+  {
+   "id": "eaa",
+   "book": "eaa",
+   "kind": "prose",
+   "title": "Essence of All Advice",
+   "count": 12,
+   "chapters": 12,
+   "v": "8dcc12d5",
+   "kb": 136
+  },
+  {
    "id": "ebg",
    "book": "ebg",
    "kind": "prose",
@@ -338,14 +378,44 @@
    "kb": 25
   },
   {
+   "id": "gbs",
+   "book": "gbs",
+   "kind": "prose",
+   "title": "Śrī Brahma-saṁhitā",
+   "count": 63,
+   "chapters": 63,
+   "v": "da9c7a76",
+   "kb": 202
+  },
+  {
+   "id": "gg",
+   "book": "gg",
+   "kind": "prose",
+   "title": "Gīta-govinda",
+   "count": 41,
+   "chapters": 41,
+   "v": "784987ca",
+   "kb": 183
+  },
+  {
    "id": "gopi",
    "book": "gopi",
    "kind": "prose",
    "title": "Gopī-gīta",
    "count": 30,
    "chapters": 30,
-   "v": "cd8aacab",
+   "v": "f2612720",
    "kb": 173
+  },
+  {
+   "id": "gupa",
+   "book": "gupa",
+   "kind": "prose",
+   "title": "Śrī Upadeśāmṛta",
+   "count": 25,
+   "chapters": 25,
+   "v": "e1197694",
+   "kb": 149
   },
   {
    "id": "gvolcano",
@@ -358,14 +428,124 @@
    "kb": 88
   },
   {
+   "id": "jd",
+   "book": "jd",
+   "kind": "prose",
+   "title": "Jaiva-dharma",
+   "count": 46,
+   "chapters": 46,
+   "v": "41649c0c",
+   "kb": 516
+  },
+  {
+   "id": "mana",
+   "book": "mana",
+   "kind": "prose",
+   "title": "Manaḥ-śikṣā",
+   "count": 15,
+   "chapters": 15,
+   "v": "ec00615b",
+   "kb": 85
+  },
+  {
+   "id": "mk",
+   "book": "mk",
+   "kind": "prose",
+   "title": "Mādhurya-kādambinī",
+   "count": 10,
+   "chapters": 10,
+   "v": "45f436ec",
+   "kb": 300
+  },
+  {
+   "id": "ndm",
+   "book": "ndm",
+   "kind": "prose",
+   "title": "Navadvīpa-dhāma-māhātmya and Navadvīpa-bhāva-taraṅga",
+   "count": 50,
+   "chapters": 50,
+   "v": "751bf6c3",
+   "kb": 237
+  },
+  {
+   "id": "pds",
+   "book": "pds",
+   "kind": "prose",
+   "title": "Śrī Śrī Premadhāma-deva-stotram",
+   "count": 2,
+   "chapters": 2,
+   "v": "8b2aab0e",
+   "kb": 24
+  },
+  {
+   "id": "pj",
+   "book": "pj",
+   "kind": "prose",
+   "title": "Śrī Śrī Prapanna-jīvanāmṛtam",
+   "count": 17,
+   "chapters": 17,
+   "v": "b2854458",
+   "kb": 105
+  },
+  {
+   "id": "rkgd",
+   "book": "rkgd",
+   "kind": "prose",
+   "title": "Rādhā-kṛṣṇa-gaṇoddeśa-dīpikā",
+   "count": 3,
+   "chapters": 3,
+   "v": "df1f3dc8",
+   "kb": 67
+  },
+  {
    "id": "rrs",
    "book": "rrs",
    "kind": "prose",
    "title": "Rāya Rāmānanda Saṁvāda",
    "count": 16,
    "chapters": 16,
-   "v": "e56c5701",
-   "kb": 152
+   "v": "8856302c",
+   "kb": 167
+  },
+  {
+   "id": "rvc",
+   "book": "rvc",
+   "kind": "prose",
+   "title": "Rāga-vartma-candrikā",
+   "count": 9,
+   "chapters": 9,
+   "v": "4fff9509",
+   "kb": 83
+  },
+  {
+   "id": "search",
+   "book": "search",
+   "kind": "prose",
+   "title": "The Search for Śrī Kṛṣṇa: Reality the Beautiful",
+   "count": 29,
+   "chapters": 29,
+   "v": "5bc4aefa",
+   "kb": 87
+  },
+  {
+   "id": "sec",
+   "book": "sec",
+   "kind": "prose",
+   "title": "Subjective Evolution of Consciousness",
+   "count": 14,
+   "chapters": 14,
+   "v": "81d19339",
+   "kb": 78
+  },
+  {
+   "id": "sgg",
+   "book": "sgg",
+   "kind": "prose",
+   "title": "Śrī Guru and His Grace",
+   "count": 18,
+   "chapters": 18,
+   "v": "92633168",
+   "kb": 87
   },
   {
    "id": "sik",
@@ -384,8 +564,28 @@
    "title": "Secret Truths of the Bhāgavatam",
    "count": 70,
    "chapters": 70,
-   "v": "3805bc2e",
+   "v": "8b106c26",
    "kb": 133
+  },
+  {
+   "id": "ukv",
+   "book": "ukv",
+   "kind": "prose",
+   "title": "Utkalikā-vallarī",
+   "count": 73,
+   "chapters": 73,
+   "v": "4d057461",
+   "kb": 41
+  },
+  {
+   "id": "unk",
+   "book": "unk",
+   "kind": "prose",
+   "title": "Ujjvala-nīlamaṇi-kiraṇa",
+   "count": 13,
+   "chapters": 13,
+   "v": "9d632b35",
+   "kb": 32
   },
   {
    "id": "venu",
@@ -394,7 +594,7 @@
    "title": "Veṇu-gīta",
    "count": 23,
    "chapters": 23,
-   "v": "38207cd7",
+   "v": "27674cb7",
    "kb": 121
   }
  ]

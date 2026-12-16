@@ -77,6 +77,7 @@ def main(bid, epub):
     for i, t in enumerate(cfg.get('refs', [])):
         for c in chapters:
             if c['h'].startswith(t): c['ref'] = sik[i + cfg.get('first_ref', 0)]
+    chapters = [c for c in chapters if not re.match(r'(abbreviations|glossary|index|sanskrit verse index|verse index)\b', c['h'].lower())]
     chapters = [c for c in chapters if c['p'] and c['h'].lower() not in ('back cover', 'front cover')
                 and not (len(c['p']) <= 3 and sum(len(str(x)) for x in c['p']) < 120)]
     out = {'id': bid, 'book': bid, 'kind': 'prose', 'title': cfg['title'],
