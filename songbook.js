@@ -18,6 +18,16 @@ const store = {
 const fold = s => plain(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/ĵ/g, 'j').replace(/ŵ/g, 'w').replace(/[’'‘“”]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const pageText = p => p > 0 ? p : 'xxxix';
+// paintings for parts of the book (see window.LOOKS in index.html)
+const artFor = (part, cls = 'sg-art') => {
+  const L = window.LOOKS, id = L && L.parts[part];
+  if (!id) return '';
+  const a = L.art[id];
+  return `<figure class="${cls}"><img src="${L.src(id)}" alt="${esc(a.alt)}" style="object-position:${a.pos}" loading="lazy" decoding="async"></figure>`;
+};
+const LOTUS = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 40 40" style="flex:none"><g fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linejoin="round">' +
+  [0, 45, 90, 135, 180, 225, 270, 315].map(r => `<path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(${r} 20 20)"/>`).join('') +
+  '</g><circle cx="20" cy="20" r="2.6" fill="var(--gold)"/></svg>';
 
 let book = null, loading = null;
 // my kīrtana list: song ids in the order they'll be sung (the first version saved the same array as "saved")
@@ -86,6 +96,7 @@ const route = async () => {
   showList();
 };
 addEventListener('hashchange', route);
+document.addEventListener('lookchange', () => { if (!views.songs.hidden && book) route(); });
 addEventListener('popstate', route);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && /^#song-/.test(location.hash)) wake(true); });
 tabs.forEach(a => a.addEventListener('click', e => {
@@ -137,6 +148,7 @@ function partHTML(p, i) {
   const hint = secNames.length ? secNames.slice(0, 3).join(' · ') + (secNames.length > 3 ? ' · …' : '') : '';
   let rows = '';
   if (isOpen) {
+    rows += artFor(p.name, 'pt-art');
     let sec = '', ch = '';
     for (let id = p.first; id < p.first + p.count; id++) {
       const s = book.songs[id];
@@ -293,10 +305,14 @@ function showSong(s) {
     </div>
     ${inList ? `<p class="sg-inlist">Song ${pos + 1} of ${list.length} in my list</p>` : ''}
     <article class="sg" style="--fs:${size}">
+      <header class="sg-h">
+      ${artFor(s.part)}
       <p class="sg-where">${esc(s.part)}${s.chapter ? ' › ' + esc(s.chapter) : ''}${s.section && s.section !== s.chapter ? ' › ' + esc(s.section) : ''}${s.group ? ' › ' + esc(s.group.replace(/^\(|\)$/g, '')) : ''} · page ${pageText(s.page)}</p>
       <h2>${esc(s.title)}</h2>
       ${s.sub ? `<p class="sg-subt">${esc(s.sub)}</p>` : ''}
       ${s.by.map(b => `<p class="sg-by">${esc(b)}</p>`).join('')}
+      <div class="orn" aria-hidden="true">${LOTUS}</div>
+      </header>
       ${s.blocks.map(b => `<section class="sg-b">
         ${b.v ? `<div class="sg-v">${b.v.map((l, i) => `<div${l.startsWith('\t') ? ' class="in"' : ''}>${verse(l.replace(/^\t/, ''))}${b.n && i === b.v.length - 1 ? ` <span class="sg-n">(${esc(b.n)})</span>` : ''}</div>`).join('')}</div>` : ''}
         ${b.src ? `<p class="sg-src">${rich(b.src)}</p>` : ''}

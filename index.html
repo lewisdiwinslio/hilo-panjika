@@ -1,100 +1,260 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-look="gallery">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hilo Vaiṣṇava Calendar</title>
-<meta name="theme-color" content="#1d2a6b">
+<meta name="theme-color" content="#FBF7EF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@500;700&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script>
+// Choose today's look before anything is drawn, so the page never flashes the wrong colours.
+// Each look has its own paintings. "Surprise me" (the default) gives a new look each day.
+window.LOOKS = {
+  names: { gallery: 'Gallery', sandhya: 'Sandhyā', mount: 'Pahari mount' },
+  about: { gallery: 'Light paper, an arched frame', sandhya: 'Deep indigo and gold, easy on the eyes', mount: 'Mounted like a hill painting' },
+  theme: { gallery: '#FBF7EF', sandhya: '#11142A', mount: '#E3B43C' },
+  // Paintings: Cleveland Museum of Art, open access (CC0, public domain). Files are fetched by scripts/fetch-art.py.
+  art: {
+    '1989.339': { look: 'gallery', title: 'Kṛṣṇa calls the cows', made: 'Pahari, c. 1780–90', pos: '50% 60%', alt: 'Kṛṣṇa plays His flute among the forest trees as cows of every colour gather to Him beside the Yamunā' },
+    '1971.80':  { look: 'gallery', title: 'Kṛṣṇa reaches for the moon', made: 'Pahari, c. 1820', pos: '50% 56%', alt: 'Mother Yaśodā holds baby Kṛṣṇa, who reaches for the moon reflected in a basin of water, as cows rest in the courtyard' },
+    '2003.154': { look: 'gallery', title: 'Nitāi and Gaura', made: 'Kalighat, Kolkata, c. 1890', pos: '50% 5%', alt: 'Śrī Nityānanda Prabhu and Śrī Caitanya Mahāprabhu standing side by side, arms raised in kīrtana' },
+    '2013.352': { look: 'sandhya', title: 'Rādhā and Kṛṣṇa meet in the forest as a storm gathers', made: 'Bengal, c. 1770', pos: '50% 62%', alt: 'Kṛṣṇa with the gopīs, cows and peacocks in a deep green forest under dark storm clouds' },
+    '1988.120': { look: 'sandhya', title: 'Rādhā and Kṛṣṇa in the rain', made: 'Bundi, c. 1780', pos: '50% 46%', alt: 'Rādhā and Kṛṣṇa walk together under a leaf umbrella, with leaping white cows and a lotus pond' },
+    '2001.45':  { look: 'sandhya', title: 'Kṛṣṇa lifts Govardhana', made: 'Kangra, c. 1780–90', pos: '50% 44%', alt: 'Kṛṣṇa holds up Govardhana Hill as the Vrajavāsīs and their cows shelter from the storm beneath it' },
+    '1971.301': { look: 'mount', title: 'Kṛṣṇa and the cowherd boys return to Braj', made: 'Pahari, c. 1830', pos: '50% 72%', alt: 'Kṛṣṇa and the cowherd boys eat on banana leaves in the forest, then drive the cows home along the river' },
+    '2018.157': { look: 'mount', title: 'Kṛṣṇa plays the flute', made: 'Bundi, c. 1675–1700', pos: '50% 30%', alt: 'Blue Kṛṣṇa, crowned with lotuses, plays the flute on a red ground beside a cow and a banana tree' },
+    '1988.70':  { look: 'mount', title: 'Nanda celebrates Kṛṣṇa’s birth', made: 'Pahari, c. 1725–30', pos: '50% 26%', alt: 'Nanda Mahārāja gives gifts as musicians play horn and drums to celebrate the birth of Kṛṣṇa' },
+  },
+  // Festival days always open with their own painting.
+  festivals: [
+    [/govardhana|annakuta|giriraja/, '2001.45'],
+    [/gaura purnima|nityananda trayodasi/, '2003.154'],
+    [/janmastami|nandotsava/, '1988.70'],
+    [/radhastami/, '1988.120'],
+  ],
+  // Songs in these parts of the book open with a painting.
+  parts: { 'Śrī Kṛṣṇa': '1989.339', 'Śrī Rādhā': '1988.120', 'Śrī Gaurāṅga': '2003.154', 'Pañca-tattva': '2003.154', 'Śrī Nāma-kīrtana': '2003.154', 'Śrī Śikṣāṣṭaka': '2003.154' },
+};
+(() => {
+  const L = window.LOOKS;
+  const h = s => { let x = 2166136261; for (const c of s) { x ^= c.charCodeAt(0); x = Math.imul(x, 16777619) >>> 0; } return x; };
+  const ORDER = ['gallery', 'sandhya', 'mount'];
+  // each day moves one or two steps on from the day before (picked at random but the same on every phone),
+  // so the look changes every day and all three come round often
+  const dayNo = d => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  const START = 20454;   // 1 Jan 2026
+  const mix = n => { let x = (n * 2654435761) >>> 0; x ^= x >>> 16; x = Math.imul(x, 0x45d9f3b) >>> 0; x ^= x >>> 16; x = Math.imul(x, 0x45d9f3b) >>> 0; x ^= x >>> 16; return x >>> 3; };
+  const memo = {};
+  const lookNo = n => { if (n <= START) return 0; if (memo[n] !== undefined) return memo[n]; let k = START, v = 0; for (const m in memo) if (+m < n && +m > k) { k = +m; v = memo[m]; } for (let i = k + 1; i <= n; i++) v = (v + 1 + (mix(i) & 1)) % 3; return memo[n] = v; };
+  L.ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  L.daily = d => ORDER[lookNo(dayNo(d))];
+  L.choice = () => { try { return localStorage.getItem('hvc-look') || 'auto'; } catch (e) { return 'auto'; } };
+  L.current = () => { const c = L.choice(); return c === 'auto' ? L.daily(new Date()) : c; };
+  L.list = look => Object.keys(L.art).filter(k => L.art[k].look === look);
+  L.fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ');
+  // today's painting: a festival's own, else one of the look's paintings
+  L.pick = (look, events) => {
+    const t = L.fold((events || []).map(e => e.t).join(' '));
+    for (const [re, id] of L.festivals) if (re.test(t)) return id;
+    const list = L.list(look);
+    return list[h(L.ymd(new Date()) + 'p') % list.length];
+  };
+  L.second = (look, first) => { const list = L.list(look).filter(k => k !== first); return list[h(L.ymd(new Date()) + 's') % list.length]; };
+  L.src = id => `images/art/${id}.jpg`;
+  L.apply = () => {
+    const look = L.current();
+    document.documentElement.dataset.look = look;
+    const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = L.theme[look];
+    return look;
+  };
+  L.apply();
+})();
+</script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1433);--ink:light-dark(#1a1f3d,#eef0fa);--soft:light-dark(#5b6283,#aab0d0);--deep:#1d2a6b;--deep2:light-dark(#eef1fb,#18205a);--saf:#e8731a;--saf2:light-dark(#fff1e4,#3a2414);--line:light-dark(#e3e6f2,#262e66)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* ---------- the three looks ---------- */
+:root{color-scheme:light;
+  --bg:#FBF7EF;--paper:#FFFFFF;--ink:#211A15;--soft:#6B5C4F;--line:#E6DAC3;--acc:#A33A20;--acc-ink:#FFFFFF;--gold:#A9843A;--label:#8E6B26;
+  --fastlbl:#A84E14;--brk-ink:#2E6528;--hl:#FBEBD9;--tab:#FFFDF8;--frame:#E2D3B4;--sa:#A89886;
+  --c-fast:#E8731A;--c-brk:#3F7A35;--c-fest:#2C5AA0;--c-vais:#B3405E;--c-note:#8A8FA8;
+  --moon-dk:#CFC0A0;--moon-lt:#FFF6DC;--moon-rim:#A08A5E;
+  --serif:"Noto Serif",Georgia,serif;--display:"Noto Serif Display","Noto Serif",Georgia,serif;--sans:"Noto Sans",system-ui,sans-serif}
+:root[data-look=sandhya]{color-scheme:dark;
+  --bg:#11142A;--paper:#1A1E3B;--ink:#F2E8D4;--soft:#A9A3BD;--line:#2D3152;--acc:#D9B25F;--acc-ink:#11142A;--gold:#D9B25F;--label:#D9B25F;
+  --fastlbl:#F2A365;--brk-ink:#B9DBAE;--hl:#23254A;--tab:#0C0F22;--frame:#8C7440;--sa:#6E6A8A;
+  --c-fast:#F08A3C;--c-brk:#8FC27F;--c-fest:#7FA6E6;--c-vais:#E8829D;--c-note:#8A8FA8;--moon-dk:#262A4C;--moon-lt:#F3E2BC;--moon-rim:#6F6A8F}
+:root[data-look=mount]{
+  --bg:#F7EEDB;--paper:#FFF9EE;--ink:#2A1D16;--soft:#6B5646;--line:#E2D2AE;--acc:#9B2F1A;--acc-ink:#FFFFFF;--gold:#C9A24A;--label:#6E1A0E;
+  --fastlbl:#A84E14;--brk-ink:#2E6528;--hl:#F6E2C4;--tab:#F1E4C8;--frame:#1C2040;--sa:#A89886;--ind:#1C2040;--ochre:#E3B43C;--moon-dk:#D6C3A0;--moon-rim:#8E7650}
+
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Noto Serif",Georgia,serif;line-height:1.1;margin:0}
-.wrap{max-width:820px;margin:0 auto;padding:0 16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0;font-weight:600}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
 a{color:inherit}
 button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
-:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lotus{display:block;flex:none}
+.moon{display:inline-block;vertical-align:-2px;flex:none}
+.moon .dk{fill:var(--moon-dk)}.moon .lt{fill:var(--moon-lt)}.moon .rim{fill:none;stroke:var(--moon-rim);stroke-width:1}
+.cap{font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
+
+/* the Pahari mount: the whole app sits in a painting's mount */
+:root[data-look=mount] body{background-color:#E7B49F;background-image:radial-gradient(circle at 30% 40%,rgba(160,70,45,.28) 0 .9px,transparent 1.3px),radial-gradient(circle at 70% 80%,rgba(255,245,230,.55) 0 .8px,transparent 1.2px);background-size:7px 7px,11px 11px;padding:9px 9px calc(78px + env(safe-area-inset-bottom))}
+:root[data-look=mount] #frame{background:var(--bg);border:4px solid var(--ind);box-shadow:inset 0 0 0 1px var(--gold);min-height:calc(100vh - 18px);overflow:clip}
 </style>
 </head>
 <body>
+<div id="frame">
 
 <style>
-.top{background:var(--deep);color:#fff;padding:22px 0 0}
-.top h1{font-size:clamp(26px,6vw,40px)}
-.top p{margin:6px 0 0;color:#c9cff0;font-size:15px}
-.hero{margin-top:20px;background:var(--saf);color:#1a0e04;border-radius:22px 22px 0 0;padding:22px 20px 24px}
-.hero small{font-size:14px;font-weight:600}
-.hero h2{font-size:clamp(32px,8vw,50px);margin:4px 0 6px}
-.hero .when{font-size:19px;font-weight:600}
-.hero .par{margin-top:14px;background:#fff6ec;border-radius:14px;padding:12px 14px;font-size:16px}
-.hero .par b{font-size:22px;font-family:"Noto Serif",serif}
-.hero .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.btn{display:inline-flex;align-items:center;padding:0 16px;background:#1a0e04;color:#fff;text-decoration:none;font-weight:600;font-size:15px}
-.btn.lt{background:transparent;color:#1a0e04;border:2px solid #1a0e04}
+/* ---------- top bar and painting ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:60px;padding:0 8px 0 20px;max-width:820px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:2.4px;text-transform:uppercase}
+.inscr{display:none}
+.iconbtn{all:unset;box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;border-radius:22px;cursor:pointer;color:var(--soft)}
+.iconbtn:focus-visible{outline:3px solid var(--acc)}
+.art{margin:0 auto;max-width:820px}
+.art img{display:block;width:100%;object-fit:cover}
+.art figcaption{font:italic 12px/1.4 var(--serif);color:var(--soft);padding:8px 20px 0;text-align:center}
+.art figcaption a{text-decoration:none}
+/* Gallery: an arched museum plate */
+:root[data-look=gallery] .art{padding:2px 20px 0}
+:root[data-look=gallery] .art .f{padding:5px;background:#fff;border:1px solid var(--frame);border-radius:50% 50% 10px 10px/34% 34% 10px 10px;box-shadow:0 14px 30px -22px rgba(70,45,20,.55)}
+:root[data-look=gallery] .art img{height:clamp(190px,50vw,330px);border-radius:50% 50% 6px 6px/33% 33% 6px 6px}
+/* Sandhyā: full width between gold rules */
+:root[data-look=sandhya] .art .f{border-block:1px solid var(--frame);padding:3px 0;background:#0C0F22}
+:root[data-look=sandhya] .art img{height:clamp(200px,56vw,360px)}
+:root[data-look=sandhya] .art figcaption{text-align:right}
+/* Pahari mount: an ochre inscription band, then the painting */
+:root[data-look=mount] .topbar{background:var(--ochre);border-bottom:2px solid var(--ind);min-height:64px;padding:8px 8px 8px 16px;max-width:none}
+:root[data-look=mount] .topbar .lotus{display:none}
+:root[data-look=mount] .brand{font-size:10px;letter-spacing:2px;color:#5A1509;font-weight:700}
+:root[data-look=mount] .tb-l{display:flex;flex-direction:column}
+:root[data-look=mount] .inscr{display:block;font:600 21px/1.15 var(--display);color:#5A1509;margin-top:1px}
+:root[data-look=mount] .topbar .iconbtn{color:#5A1509}
+:root[data-look=mount] .art{max-width:none}
+:root[data-look=mount] .art .f{border-bottom:2px solid var(--ind)}
+:root[data-look=mount] .art img{height:clamp(190px,54vw,340px)}
+:root[data-look=mount] .art figcaption{text-align:left;padding:7px 16px 0}
+
+/* ---------- today ---------- */
+.daytop{padding-top:18px;cursor:pointer}
+.daytop .in{display:flex;gap:16px;align-items:center}
+.daytop .in>div:nth-child(2){flex:1}
+.daytop .bigmoon{flex:none;align-self:center;text-align:center;font-size:10.5px;color:var(--soft);line-height:1.2}
+.daytop .bigmoon .moon{display:block;margin:0 auto 4px}
+:root[data-look=mount] .daytop .bigmoon{display:none}
+:root[data-look=mount] .meta .moon{display:inline-block}
+.meta .moon{display:none;margin-right:5px}
+.dnum{display:none;font:600 66px/.95 var(--display);color:var(--gold);letter-spacing:-1px}
+.daytop .cap{color:var(--label)}
+.daytop h1{font:600 clamp(24px,6.3vw,34px)/1.15 var(--display);letter-spacing:-.2px;margin-top:3px}
+.daytop .meta{font-size:13px;color:var(--soft);margin-top:5px}
+.sunrow{display:flex;gap:16px;font-size:12.5px;color:var(--soft);margin-top:5px}
+.sunrow span{display:flex;align-items:center;gap:5px}
+:root[data-look=sandhya] .daytop{padding-top:14px}
+:root[data-look=sandhya] .dnum{display:block}
+:root[data-look=sandhya] .daytop .cap,:root[data-look=sandhya] .daytop .dd{display:none}
+:root[data-look=sandhya] .daytop h1{font:600 21px/1.2 var(--serif);margin:0}
+:root[data-look=sandhya] .bigmoon span{display:none}
+:root[data-look=mount] .daytop{padding:9px 16px;border-bottom:1px solid var(--line);max-width:none}
+:root[data-look=mount] .daytop .cap,:root[data-look=mount] .daytop h1{display:none}
+:root[data-look=mount] .daytop .in>div:nth-child(2){display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;width:100%;align-items:center}
+:root[data-look=mount] .daytop .meta,:root[data-look=mount] .sunrow{margin:0}
+
+/* ---------- next fast ---------- */
+.herobox{padding-top:16px}
+.hero{display:block;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 22px -20px rgba(70,45,20,.6);cursor:pointer}
+.hero .row{display:flex;gap:16px;align-items:center}
+.hdate{width:54px;flex:none;text-align:center;line-height:1.1}
+.hdate span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.4px;color:var(--acc);text-transform:uppercase}
+.hdate span+b+span{color:var(--soft);font-weight:600}
+.hdate b{display:block;font:600 34px/1.05 var(--display)}
+.hero .bar{width:1px;align-self:stretch;background:var(--line)}
+.hero .lbl{color:var(--fastlbl)}
+.hero h2{font:600 19px/1.25 var(--serif);margin-top:2px}
+.hero .when{display:none;font-size:13.5px;margin-top:2px}
+.hero .xt{font-size:13px;color:var(--soft);margin-top:3px}
+.hero .par{display:flex;align-items:baseline;gap:7px;margin-top:5px;font-size:13px;line-height:1.4;color:var(--brk-ink)}
+.hero .par::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c-brk);flex:none;transform:translateY(-1px)}
+.hero .par b{font-weight:600;white-space:nowrap}
+.hero .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.btn{display:inline-flex;align-items:center;padding:0 16px;background:var(--acc);color:var(--acc-ink);text-decoration:none;font-weight:600;font-size:14px;border:0}
+.btn.lt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero .btn{min-height:40px;font-size:13.5px;padding:0 14px}
+:root[data-look=sandhya] .hero{border-radius:18px;padding:15px 18px 14px;border-color:#3A3A58;box-shadow:none}
+:root[data-look=sandhya] .hdate,:root[data-look=sandhya] .hero .bar{display:none}
+:root[data-look=sandhya] .hero h2{font:600 25px/1.15 var(--display);margin-top:6px}
+:root[data-look=sandhya] .hero .when{display:block}
+:root[data-look=sandhya] .hero .par{font-size:13.5px;margin-top:10px;padding-top:10px;border-top:1px solid #33365A}
+:root[data-look=mount] .herobox{padding:14px 14px 0}
+:root[data-look=mount] .hero{border-radius:0;border-color:var(--gold);outline:1px solid var(--gold);outline-offset:3px;box-shadow:none;text-align:center;margin:4px}
+:root[data-look=mount] .hdate,:root[data-look=mount] .hero .bar{display:none}
+:root[data-look=mount] .hero .lbl{display:flex;align-items:center;justify-content:center;gap:8px}
+:root[data-look=mount] .hero .lbl::before,:root[data-look=mount] .hero .lbl::after{content:"";height:1px;width:22px;background:var(--gold)}
+:root[data-look=mount] .hero h2{font:600 25px/1.15 var(--display);color:var(--acc);margin-top:4px}
+:root[data-look=mount] .hero .when{display:block}
+:root[data-look=mount] .hero .par{justify-content:center}
+:root[data-look=mount] .hero .acts{justify-content:center}
+
+/* ---------- status and refresh ---------- */
+.status .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding-top:14px}
+#status{font-size:12.5px;color:var(--soft);flex:1 1 200px}
+#status.stale{color:light-dark(#a3261e,#ff9d94);font-weight:600}
+#msg{font-size:13.5px;flex-basis:100%}
+#msg:empty{display:none}
+#refresh{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;font-size:13.5px;font-weight:600;min-height:40px}
+#refresh:disabled{opacity:.6}
+:root[data-look=mount] .status .wrap{padding-inline:16px}
 </style>
 <div id="view-cal">
-<header class="top">
-  <div class="wrap">
-    <h1>Hilo Vaiṣṇava Calendar</h1>
-    <p>Śrī Caitanya Pañjikā · Gaurābda 540–541 · Hilo, Hawaiʻi (HST)</p>
-    <section class="hero" id="hero" aria-live="polite"><small>Next fast</small><h2>Loading…</h2></section>
+<header>
+  <div class="topbar">
+    <div class="tb-l"><div class="brand"><svg class="lotus" aria-hidden="true" width="22" height="22" viewBox="0 0 40 40"><g fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linejoin="round"><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(45 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(90 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(135 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(180 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(225 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(270 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(315 20 20)"/></g><circle cx="20" cy="20" r="2.6" fill="var(--gold)"/></svg>Hilo Pañjikā</div><div class="inscr" id="inscr"></div></div>
+    <button class="iconbtn look-btn" type="button" aria-label="Choose the look"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/></svg></button>
   </div>
+  <figure class="art" id="art-cal"><div class="f"><img alt="" decoding="async"></div><figcaption></figcaption></figure>
 </header>
 
-<style>
-.today{background:var(--deep2)}
-.today .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding-block:18px}
-.today div div{font-size:13px;color:var(--soft)}
-.today strong{color:var(--ink);display:block;font-family:"Noto Serif",serif;font-size:22px}
-</style>
-<section class="today" aria-label="Today"><div class="wrap" id="today"></div></section>
+<section class="wrap daytop" id="today" aria-label="Today" aria-live="polite"></section>
+<section class="wrap herobox"><div class="hero" id="hero" aria-live="polite"><span class="cap lbl">Next fast</span><h2>Loading…</h2></div></section>
+<section class="status"><div class="wrap"><span id="status">Loading the calendar…</span><button id="refresh" type="button">Refresh dates</button><span id="msg" role="status"></span></div></section>
 
 <style>
-.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding-block:12px;border-bottom:1px solid var(--line)}
-.bar #status{font-size:14px;color:var(--soft);flex:1 1 220px}
-.bar #msg{font-size:14px;flex-basis:100%}
-.bar #msg:empty{display:none}
-#refresh{border:2px solid var(--saf);background:transparent;color:var(--ink);padding:0 18px;font-weight:600}
-#refresh:disabled{opacity:.6}
-.bar #status.stale{color:light-dark(#a3261e,#ff9d94);font-weight:600}
-.today [data-d]{cursor:pointer}
-</style>
-<section class="bar"><div class="wrap"><span id="status">Loading the calendar…</span><button id="refresh" type="button">Refresh dates</button><span id="msg" role="status"></span></div></section>
-
-<style>
-.list{padding:20px 0 40px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
-.chips button{border:2px solid var(--deep);background:transparent;color:var(--ink);padding:0 16px;font-size:15px}
-:root[data-theme=dark] .chips button,.chips button{border-color:light-dark(var(--deep),#8f9be0)}
-.chips button[aria-pressed=true]{background:light-dark(var(--deep),#8f9be0);color:light-dark(#fff,#0f1433)}
-.month{font-size:24px;margin:26px 0 8px;padding-bottom:6px;border-bottom:3px solid var(--saf)}
-.day{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
-.date{text-align:center}
-.date b{display:block;font-family:"Noto Serif",serif;font-size:28px;line-height:1}
-.date span{font-size:13px;color:var(--soft)}
-.tithi{font-size:13px;color:var(--soft)}
-:root{--c-fast:#e8731a;--c-brk:light-dark(#2e7d4f,#5fc48a);--c-fest:light-dark(#3557d6,#8fa6ff);--c-vais:light-dark(#b52a64,#f07aac);--c-note:light-dark(#8a8fa8,#8a8fa8)}
-.ev{margin:4px 0 0;padding:0;list-style:none}
-.ev li{margin-top:3px;padding-left:18px;position:relative}
-.ev li::before,.dot{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;border-radius:50%;background:var(--c,var(--c-note))}
-.fast{--c:var(--c-fast)}.brk{--c:var(--c-brk)}.fest{--c:var(--c-fest)}.vais{--c:var(--c-vais)}.note{--c:var(--c-note)}
-.ev .fast{font-weight:600;color:light-dark(#a8480a,#ffb070)}
-.ev .brk{font-weight:600;color:light-dark(#22603c,#7fd8a3)}
-.ev .note{color:var(--soft);font-size:14px}
-.chips .k{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c)}
+/* ---------- the list of days ---------- */
+.list{padding:18px 0 40px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.chips button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:0 14px;font-size:13.5px;font-weight:500;min-height:40px;display:inline-flex;align-items:center}
+.chips button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chips .k{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--c)}
 .chips .k+.k{margin-left:-4px}
-.day.isfast{background:var(--saf2);border-radius:12px;padding-inline:8px;border-bottom-color:transparent}
-.day.istoday .date b{color:var(--saf)}
-.gc{font-size:14px;margin-top:6px;display:inline-block}
+.month{font:600 19px var(--serif);margin:26px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.month::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.6}
+.day{display:grid;grid-template-columns:50px minmax(0,1fr);gap:4px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.date span{display:block;font-size:10.5px;font-weight:700;letter-spacing:1.3px;color:var(--soft);text-transform:uppercase}
+.date b{display:block;font:600 18px/1.15 var(--serif)}
+.tithi{font-size:12.5px;color:var(--soft)}
+.tithi .moon{margin-right:5px}
+.tithi.pm{color:var(--ink);font-weight:600}
+.ev{margin:2px 0 0;padding:0;list-style:none}
+.ev li{margin-top:3px;padding-left:18px;position:relative;font-size:14.5px;line-height:1.4}
+.ev li::before{content:"";position:absolute;left:0;top:.45em;width:8px;height:8px;border-radius:50%;background:var(--c,var(--c-note))}
+.fast{--c:var(--c-fast)}.brk{--c:var(--c-brk)}.fest{--c:var(--c-fest)}.vais{--c:var(--c-vais)}.note{--c:var(--c-note)}
+.ev .fast{font-weight:600}
+.ev .brk{font-weight:600;color:var(--brk-ink)}
+.ev .note{color:var(--soft);font-size:13.5px}
+.day.isfast{background:var(--hl);border-radius:12px;padding-inline:10px;margin-inline:-10px;border-bottom-color:transparent}
+.day.istoday .date b{color:var(--acc)}
+.more{font-size:12.5px;color:var(--soft);margin-top:4px}
 .empty{color:var(--soft);padding:20px 0}
-footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color:var(--soft)}
+@media(hover:hover){.day:hover{background:var(--hl)}}
+:root[data-look=mount] .list .wrap{padding-inline:16px}
+:root[data-look=mount] .day{border-bottom-style:dashed;border-bottom-color:#CDB88C}
+:root[data-look=mount] .date b{color:var(--ind)}
 </style>
 <main class="list">
   <div class="wrap">
@@ -109,49 +269,51 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
 </main>
 
 <style>
-.day,.hero[data-d]{cursor:pointer}
-@media(hover:hover){.day:hover{background:var(--deep2)}.day.isfast:hover{background:var(--saf2)}}
-.more{font-size:13px;color:var(--soft);margin-top:4px}
-#sheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:88vh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -10px 40px #0004}
-@media(min-width:720px){#sheet{margin:auto;max-width:640px;border-radius:22px}}
-#sheet::backdrop{background:#0008}
-#sheet{overflow-y:auto;overscroll-behavior:contain}
+/* ---------- day details ---------- */
+dialog.sheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:88vh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -10px 40px #0004;overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:720px){dialog.sheet{margin:auto;max-width:640px;border-radius:22px}}
+dialog.sheet::backdrop{background:#0008}
 html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 #sheet .in{padding:18px 20px 28px;max-width:820px;margin:0 auto}
-#sheet header{display:flex;align-items:flex-start;gap:12px}
-#sheet h2{font-size:28px;flex:1}
-#sheet .x{border:2px solid var(--line);background:transparent;color:var(--ink);width:44px;padding:0;font-size:22px;line-height:1}
+.sheet header{display:flex;align-items:flex-start;gap:12px}
+#sheet h2{font:600 26px/1.15 var(--display);flex:1}
+.sheet .x{border:1.5px solid var(--line);background:transparent;color:var(--ink);width:44px;padding:0;font-size:22px;line-height:1}
 #sheet .sub{color:var(--soft);margin:4px 0 14px}
-#sheet dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;margin:0 0 18px;background:var(--deep2);border-radius:14px;padding:14px}
-#sheet dt{font-size:13px;color:var(--soft)}
+#sheet dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 16px;margin:0 0 18px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px}
+#sheet dt{font-size:12.5px;color:var(--soft)}
 #sheet dd{margin:0;font-weight:600}
-#sheet h3{font-size:19px;margin:18px 0 8px}
+#sheet h3{font-size:18px;margin:18px 0 8px}
 #sheet .evs{list-style:none;margin:0;padding:0}
-#sheet .evs li{padding:10px 0 10px 14px;border-bottom:1px solid var(--line);border-left:4px solid var(--c,var(--c-note));margin-bottom:6px}
-#sheet .evs a,#sheet .lk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:light-dark(#a8480a,#ffb070)}
-#sheet .fastbox{background:var(--saf2);border-radius:14px;padding:14px;margin-top:6px;border-left:6px solid var(--c-fast)}
-#sheet .fastbox.brkbox{background:light-dark(#eaf6ef,#13301f);border-left-color:var(--c-brk)}
-#sheet .fastbox .btn{margin:8px 8px 0 0}
+#sheet .evs li{padding:10px 0 10px 14px;border-bottom:1px solid var(--line);position:relative}
+#sheet .evs li::before{content:"";position:absolute;left:0;top:17px;width:8px;height:8px;border-radius:50%;background:var(--c,var(--c-note))}
+#sheet .evs a,#sheet .lk{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--acc)}
+#sheet .fastbox{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:6px}
+#sheet .fastbox strong{display:block;font:600 19px var(--serif);color:var(--fastlbl)}
+#sheet .fastbox.brkbox strong{color:var(--brk-ink)}
+#sheet .fastbox .btn{margin:10px 8px 0 0;min-height:40px;font-size:13.5px}
 #sheet b{white-space:nowrap}
-#sheet .fastbox .btn.lt{color:var(--ink);border-color:var(--ink)}
 </style>
-<dialog id="sheet" aria-labelledby="sheet-title"><div class="in" id="sheet-body"></div></dialog>
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title"><div class="in" id="sheet-body"></div></dialog>
+
 <style>
-.feeds{background:var(--deep);color:#fff;padding:26px 0 30px}
-.feeds h2{font-size:26px;margin-bottom:6px}
-.feeds p{color:#c9cff0;max-width:62ch;margin:6px 0}
-.feeds .row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
-.feeds .btn{background:var(--saf);color:#1a0e04}
-.feeds button.btn{border:0}
-.feeds .btn.lt{background:transparent;color:#fff;border:2px solid #8f9be0}
-.feeds details{margin-top:12px;color:#c9cff0}
-.feeds summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:#fff;font-weight:600}
+/* ---------- calendar feeds and footer ---------- */
+.feeds{padding:6px 0 30px}
+.feeds .card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px}
+.feeds h2{font:600 22px/1.2 var(--display);margin-bottom:6px}
+.feeds p{color:var(--soft);max-width:62ch;margin:6px 0;font-size:15px}
+.feeds .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+.feeds details{margin-top:12px;color:var(--soft);font-size:14.5px}
+.feeds summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink);font-weight:600}
 .feeds ol{margin:4px 0 0;padding-left:20px}
-.feeds code{color:#fff}
-#copied{min-height:1.4em;color:#ffd2ad;font-size:14px}
+.feeds code{color:var(--ink)}
+#copied{min-height:1.4em;color:var(--acc);font-size:13.5px;margin-top:6px}
+footer{padding:4px 0 40px;font-size:13.5px;color:var(--soft)}
+footer .wrap{border-top:1px solid var(--line);padding-top:16px}
+:root[data-look=mount] .feeds .wrap,:root[data-look=mount] footer .wrap{padding-inline:16px}
+:root[data-look=mount] .feeds .card{border-radius:0;border-color:var(--gold);outline:1px solid var(--gold);outline-offset:3px;margin:4px}
 </style>
 <section class="feeds" aria-labelledby="feeds-h">
-  <div class="wrap">
+  <div class="wrap"><div class="card">
     <h2 id="feeds-h">Every fast in your calendar</h2>
     <p>Subscribe once and all the Ekādaśīs and pāraṇa times appear in your Google Calendar, updating by themselves when the Pañjikā changes.</p>
     <div class="row">
@@ -172,153 +334,197 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
       </ol>
       <p>Google doesn't send alerts for subscribed calendars. For an alert on your phone, use the “Add fast to Google Calendar” and “Add pāraṇa reminder” buttons on each fast, or subscribe with the free Android app ICSx⁵, which copies the feed into your phone's calendar where you can set a standard alert.</p>
     </details>
-  </div>
+  </div></div>
 </section>
 <footer>
   <div class="wrap">
     <p>Dates, tithis and break-fast times are from the Śrī Caitanya Pañjikā on <a href="https://www.purebhakti.com/resources/vaisnava-calendar">purebhakti.com</a>, location Hilo, Hawaiʻi (last updated there 1 December 2026). The dates are checked against purebhakti.com every week; Refresh brings the newest copy to this phone, which then works offline. The calendar team asks devotees to check the web version before major events, in case of changes after printing.</p>
     <p>Pāraṇa: if you fasted completely (even from water), you may break with caraṇāmṛta or fruit; if you took fruit or vegetables, break with grains within the window. Mahā-dvādaśī is observed like Ekādaśī.</p>
+    <p>Paintings from the <a href="https://www.clevelandart.org/open-access">Cleveland Museum of Art</a>, open access (public domain). Tap a painting's caption for its page at the museum.</p>
   </div>
 </footer>
 </div>
 
 <style>
+/* ---------- songbook ---------- */
 #view-songs{min-height:100vh;padding-bottom:20px}
-.sb-head{background:var(--deep);color:#fff;padding:22px 0 18px}
-.sb-head h1{font-size:clamp(26px,6vw,38px)}
-.sb-head p{margin:6px 0 0;color:#c9cff0;font-size:15px}
+.sb-head .ttl{padding:16px 20px 0;max-width:820px;margin:0 auto}
+.sb-head h1{font:600 clamp(25px,7vw,32px)/1.15 var(--display)}
+.sb-head .ttl p{margin:4px 0 0;color:var(--soft);font-size:13.5px}
+:root[data-look=gallery] .sb-head .ttl{text-align:center}
+:root[data-look=mount] .sb-head .ttl{display:none}
 .sb-msg{padding:24px 0;color:var(--soft)}
 #view-songs.reading .sb-head{display:none}
+#songs-body{padding-top:4px}
 .sb-tools{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
-#sb-q{width:100%;font:inherit;font-size:16px;min-height:46px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
-#sb-q:focus{border-color:var(--saf);outline:none}
-.sb-chips{display:flex;gap:8px;margin-top:8px}
-.sb-chips button,.sg-bar button{border:2px solid light-dark(var(--deep),#8f9be0);background:transparent;color:var(--ink);padding:0 14px;font-size:15px}
-.sb-chips button[aria-pressed=true],.sg-bar button[aria-pressed=true]{background:light-dark(var(--deep),#8f9be0);color:light-dark(#fff,#0f1433)}
-.sb-toc-btn{flex:1 1 auto;min-width:0;text-align:left;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
-.sb-toc-btn #sb-cur{overflow:hidden;text-overflow:ellipsis;font-weight:400}
-.sb-toc-btn .car{margin-left:6px;flex:none}
+#sb-q{width:100%;font:inherit;font-size:15.5px;min-height:46px;padding:0 18px;border-radius:23px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+#sb-q::placeholder{color:var(--soft)}
+#sb-q:focus{border-color:var(--acc);outline:none}
+.sb-chips{display:flex;gap:8px;margin-top:8px;align-items:center}
+.sb-chips button,.sg-bar button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:0 14px;font-size:14px;font-weight:500}
+.sb-chips button[aria-pressed=true],.sg-bar button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .sb-chips #sb-mylist{flex:none}
 .sb-abouts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-.sb-about{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--deep2);text-decoration:none;font-size:15px}
+.sb-about{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);text-decoration:none;font-size:14px}
 .pts{margin-top:14px;border-top:1px solid var(--line)}
 .pt{border-bottom:1px solid var(--line)}
-.pt-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 4px;cursor:pointer;background:var(--bg)}
-.pt-h:focus-visible{outline:3px solid var(--saf);outline-offset:-3px;border-radius:8px}
-.pt.open>.pt-h{position:sticky;top:var(--tools-h,112px);z-index:1;border-bottom:3px solid var(--saf)}
+.pt-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 4px;cursor:pointer;background:var(--bg)}
+.pt-h:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:8px}
+.pt.open>.pt-h{position:sticky;top:var(--tools-h,112px);z-index:1;border-bottom:2px solid var(--gold)}
 .pt-txt{flex:1;min-width:0;display:flex;flex-direction:column}
-.pt-n{font:700 18px/1.25 "Noto Serif",Georgia,serif}
-.pt-s{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
-.pt-c{flex:none;min-width:30px;height:26px;padding:0 8px;border-radius:13px;background:var(--deep2);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;color:var(--soft)}
-.pt.open .pt-c{background:var(--saf);color:#1a0e04}
-.pt-chev{flex:none;width:10px;height:10px;border-right:2.5px solid var(--soft);border-bottom:2.5px solid var(--soft);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}
-.pt.open .pt-chev{transform:rotate(-135deg);margin:4px 6px 0 0}
+.pt-n{font:600 17px/1.25 var(--serif)}
+.pt-s{font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.pt-c{flex:none;min-width:30px;font-size:12.5px;color:var(--soft);text-align:right}
+.pt.open .pt-c{color:var(--acc);font-weight:700}
+.pt-chev{flex:none;width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);margin:0 8px 4px 0;transition:transform .15s}
+.pt.open .pt-chev{transform:rotate(-135deg);margin:4px 8px 0 0}
+.pt-art{margin:12px 0 4px}
+.pt-art img{display:block;width:100%;height:150px;object-fit:cover;border-radius:10px}
+:root[data-look=mount] .pt-art img{border-radius:0;border:2px solid var(--ind)}
+:root[data-look=sandhya] .pt-art img{border-radius:0;border-block:1px solid var(--frame)}
 .pt-b{padding:0 0 12px}
 .pt-b .sb-sec{margin-top:14px}
-.sb-ch{font:700 17px "Noto Serif",Georgia,serif;margin:22px 0 0;padding:8px 12px;border-radius:10px;background:var(--deep2)}
+.sb-ch{font:600 16px var(--serif);margin:22px 0 0;padding:8px 12px;border-radius:10px;background:var(--paper);border:1px solid var(--line)}
 .sb-ch+.sb-sec{margin-top:10px}
-.pt-b .sb-row{padding-left:4px}
-#sb-fold{flex:none;display:inline-flex;align-items:center;gap:8px;border-color:var(--saf)}
+.pt-b .sb-row{padding-left:12px}
+#sb-fold{flex:none;display:inline-flex;align-items:center;gap:8px;color:var(--acc);border-color:transparent;background:transparent;font-weight:600}
 #sb-fold[hidden]{display:none}
-.fold-i{width:9px;height:9px;border-left:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg);margin-top:4px}
-.sb-chips{align-items:center}
-.sb-sec{font:600 14px "Noto Sans",sans-serif;color:light-dark(#a8480a,#ffb070);margin:16px 0 0;scroll-margin-top:130px}
-#sb-toc{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:85vh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -10px 40px #0004;overflow-y:auto;overscroll-behavior:contain}
-@media(min-width:720px){#sb-toc{margin:auto;max-width:560px;border-radius:22px}}
-#sb-toc::backdrop{background:#0008}
-.toc-in{padding:16px 18px 26px}
-.toc-in header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
-.toc-in h2{flex:1;font-size:26px}
-.toc-in h3{font-size:18px;margin:18px 0 2px}
-.toc-in .x{border:2px solid var(--line);background:transparent;color:var(--ink);width:44px;padding:0;font-size:22px}
-.toc-hint{margin:0 0 6px;font-size:13px;color:var(--soft)}
-.toc-a{display:flex;align-items:center;min-height:46px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
-.toc-p{border-bottom:1px solid var(--line)}
-.toc-p summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;font:700 16px "Noto Serif",Georgia,serif;list-style:none}
-.toc-p summary::-webkit-details-marker{display:none}
-.toc-p summary::before{content:"▸";color:var(--saf);font-size:14px;width:14px}
-.toc-p[open] summary::before{content:"▾"}
-.toc-p summary span:first-of-type{flex:1}
-.toc-p .c,.toc-p a .c{font:600 13px "Noto Sans",sans-serif;color:var(--soft)}
-.toc-p a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:42px;padding-left:22px;text-decoration:none;font-size:15px;border-top:1px dashed var(--line)}
+.fold-i{width:8px;height:8px;border-left:2px solid currentColor;border-top:2px solid currentColor;transform:rotate(45deg);margin-top:4px}
+.sb-sec{font:700 11px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--label);margin:16px 0 0;scroll-margin-top:130px}
+:root[data-look=mount] #songs-body,:root[data-look=mount] .sb-head .ttl{padding-inline:16px}
+:root[data-look=mount] .pt{border-bottom-style:dashed;border-bottom-color:#CDB88C}
+:root[data-look=mount] .pt-n{color:var(--ind)}
 .ml-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.ml-n{font:700 18px "Noto Serif",serif;color:var(--saf);text-align:center}
+.ml-n{font:600 18px var(--serif);color:var(--acc);text-align:center}
 .ml-t{text-decoration:none;min-height:44px;display:flex;flex-direction:column;justify-content:center}
-.ml-t b{font-family:"Noto Serif",Georgia,serif}
-.ml-t span{font-size:14px;color:var(--soft);font-style:italic}
+.ml-t b{font-family:var(--serif);font-weight:600}
+.ml-t span{font-size:13.5px;color:var(--soft);font-style:italic;font-family:var(--serif)}
 .ml-b{display:flex;gap:4px}
-.ml-b button{width:40px;min-height:40px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:0;font-size:16px}
+.ml-b button{width:40px;min-height:40px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:0;font-size:16px}
 .ml-b button:disabled{opacity:.3}
 .ml-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.ml-act .btn{border:0;background:light-dark(var(--deep),#8f9be0);color:light-dark(#fff,#0f1433)}
-.ml-act .btn.lt{background:transparent;color:var(--ink);border:2px solid light-dark(var(--deep),#8f9be0)}
-.sg-inlist{margin:8px 0 0;font-size:14px;font-weight:600;color:light-dark(#a8480a,#ffb070)}
-.ab p{font-family:"Noto Serif",Georgia,serif;font-size:.98em;line-height:1.65}
+.sg-inlist{margin:8px 0 0;font-size:13.5px;font-weight:600;color:var(--acc)}
+.ab p{font-family:var(--serif);font-size:.98em;line-height:1.65}
 .ab h3{font-size:1.15em;margin:22px 0 6px}
-.ab .ab-cite{font-family:"Noto Sans",sans-serif;font-size:.82em;color:var(--soft);text-align:right;margin-top:-4px}
+.ab .ab-cite{font-family:var(--sans);font-size:.82em;color:var(--soft);text-align:right;margin-top:-4px}
 .ab .ab-sign{text-align:right;font-style:italic}
 .ab hr{border:0;border-top:1px solid var(--line);margin:20px 0}
-.rel h3{font-size:19px;margin:18px 0 8px}
-.rel a.song{display:block;padding:9px 0 9px 14px;border-bottom:1px solid var(--line);border-left:4px solid var(--saf);margin-bottom:6px;text-decoration:none}
-.rel a.song b{display:block;font-family:"Noto Serif",Georgia,serif}
-.rel a.song span{font-size:13px;color:var(--soft)}
-.rel button{margin-top:8px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:0 14px}
-.sb-part{font-size:22px;margin:24px 0 4px;padding-bottom:6px;border-bottom:3px solid var(--saf);scroll-margin-top:130px}
-.sb-part span{font:600 13px "Noto Sans",sans-serif;color:var(--soft)}
-.sb-row{display:block;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line)}
-@media(hover:hover){.sb-row:hover{background:var(--deep2)}}
-.sb-t{display:block;font:700 17px/1.3 "Noto Serif",Georgia,serif}
-.sb-sub{font:400 14px "Noto Sans",sans-serif;color:var(--soft)}
-.sb-star{color:var(--saf)}
-.sb-f{display:block;font-style:italic;color:var(--soft);font-size:15px;margin-top:2px}
-.sb-m{display:block;font-size:13px;color:var(--soft);margin-top:2px}
-.sb-count{color:var(--soft);font-size:14px;margin-top:16px}
-.sb-credit{font-size:13px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+.rel h3{font-size:18px;margin:18px 0 8px}
+.rel a.song{display:block;padding:9px 0 9px 14px;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.rel a.song::before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.rel a.song b{display:block;font-family:var(--serif);font-weight:600}
+.rel a.song span{font-size:12.5px;color:var(--soft)}
+.rel button{margin-top:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 14px}
+.sb-part{font:600 19px var(--serif);margin:24px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sb-part span{font:600 12.5px var(--sans);color:var(--soft)}
+.sb-row{display:block;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
+@media(hover:hover){.sb-row:hover{background:var(--hl)}}
+.sb-t{display:block;font:600 16px/1.3 var(--serif)}
+.sb-sub{font:400 13.5px var(--sans);color:var(--soft)}
+.sb-star{color:var(--gold)}
+.sb-f{display:block;font:italic 14px/1.4 var(--serif);color:var(--soft);margin-top:2px}
+.sb-m{display:block;font-size:12.5px;color:var(--soft);margin-top:2px}
+.sb-count{color:var(--soft);font-size:13.5px;margin-top:16px}
+.sb-credit{font-size:12.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px;margin-top:28px}
+/* one song */
 .sg-bar{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}
 .sg-back{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;padding-right:8px}
 .sg-sp{flex:1}
-.sg-bar button{padding:0 11px;font-size:14px}
+.sg-bar button{padding:0 10px;font-size:13px;min-height:40px}
+#sg-minus,#sg-plus{width:40px;padding:0}
+.sg-bar{gap:5px}
 .sg{font-size:calc(17px * var(--fs,1));padding-top:10px}
-.sg-where{font-size:13px;color:var(--soft);margin:6px 0}
-.sg h2{font-size:1.75em;margin:4px 0}
-.sg-subt{margin:2px 0;font-weight:600}
-.sg-by{margin:2px 0;color:light-dark(#a8480a,#ffb070);font-weight:600;font-size:.88em}
+.sg-h{padding:10px 0 2px}
+.sg-art{margin:6px 0 16px}
+.sg-art img{display:block;width:100%;object-fit:cover}
+:root[data-look=gallery] .sg-h{text-align:center}
+:root[data-look=gallery] .sg-art{width:136px;margin:6px auto 16px;padding:4px;background:#fff;border:1px solid var(--frame);border-radius:68px 68px 6px 6px/48px 48px 6px 6px;box-shadow:0 12px 24px -18px rgba(70,45,20,.55)}
+:root[data-look=gallery] .sg-art img{height:160px;border-radius:64px 64px 3px 3px/45px 45px 3px 3px}
+:root[data-look=sandhya] .sg-art{border-block:1px solid var(--frame);padding:3px 0;background:#0C0F22}
+:root[data-look=sandhya] .sg-art img{height:120px}
+:root[data-look=mount] .sg-art{border:2px solid var(--ind)}
+:root[data-look=mount] .sg-art img{height:130px}
+.sg-where{font-size:10.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--label);margin:0 0 6px}
+.sg h2{font:600 1.75em/1.12 var(--display);letter-spacing:-.2px;margin:0}
+.sg-subt{margin:4px 0 0;font-weight:600}
+.sg-by{margin:5px 0 0;font:italic .85em var(--serif);color:var(--soft)}
+.orn{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
+.orn::before,.orn::after{content:"";flex:1;height:1px;background:var(--line)}
+:root[data-look=gallery] .orn{margin-inline:30px}
 .sg-b{padding:14px 0;border-bottom:1px solid var(--line)}
-.sg-v{font-weight:600;font-size:1.08em;line-height:1.5}
+.sg-b:last-child{border-bottom:0}
+.sg-v{font:500 1.06em/1.55 var(--serif)}
+:root[data-look=sandhya] .sg-v{color:#F3E2BC}
 .sg-v>div{padding-left:1.1em;text-indent:-1.1em}
-.sg-v .in{padding-left:2.7em}
-.sa{color:light-dark(#9a9db0,#7d84ad);font-weight:500}
-.sg-n{display:inline-block;font-size:.75em;color:var(--soft);margin-left:.3em}
+.sg-v .in{padding-left:2.4em}
+.sa{color:var(--sa);font-weight:400}
+.sg-n{display:inline-block;text-indent:0;font:700 .7em var(--sans);color:var(--acc);margin-left:.4em}
 .sg-src{font-size:.8em;color:var(--soft);margin:6px 0 0}
-.sg-tr{font-family:"Noto Serif",Georgia,serif;margin:8px 0 0;font-size:.95em}
-.sg-note{font-size:.82em;color:var(--soft);background:var(--deep2);border-radius:10px;padding:8px 10px;margin:8px 0 0}
+.sg-tr{font-family:var(--serif);margin:8px 0 0;font-size:.9em;line-height:1.6;color:var(--soft)}
+.sg-note{font-size:.82em;color:var(--soft);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0 0}
 .sg-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
-.sg-nav a{display:block;text-decoration:none;background:var(--deep2);border-radius:12px;padding:10px 12px;font-weight:600}
+.sg-nav a{display:block;text-decoration:none;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;font-family:var(--serif)}
 .sg-nav a.nx{text-align:right}
-.sg-nav small{display:block;font-weight:400;color:var(--soft)}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;background:var(--deep);padding-bottom:env(safe-area-inset-bottom)}
-.tabbar a{min-height:56px;display:flex;align-items:center;justify-content:center;gap:8px;color:#c9cff0;text-decoration:none;font-weight:600}
-.tabbar a[aria-current=page]{color:#fff;box-shadow:inset 0 -4px 0 var(--saf)}
-body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
+.sg-nav small{display:block;font:400 12px var(--sans);color:var(--soft)}
 </style>
 <div id="view-songs" hidden>
-  <header class="sb-head"><div class="wrap"><h1>Śrī Gauḍīya Gīti-guccha</h1><p>An anthology of Gauḍīya Vaiṣṇava songs · works offline</p></div></header>
+  <header class="sb-head">
+    <div class="topbar">
+      <div class="tb-l"><div class="brand"><svg class="lotus" aria-hidden="true" width="22" height="22" viewBox="0 0 40 40"><g fill="none" stroke="var(--gold)" stroke-width="1.6" stroke-linejoin="round"><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(45 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(90 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(135 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(180 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(225 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(270 20 20)"/><path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(315 20 20)"/></g><circle cx="20" cy="20" r="2.6" fill="var(--gold)"/></svg>Gīti-guccha</div><div class="inscr">Śrī Gauḍīya Gīti-guccha</div></div>
+      <button class="iconbtn look-btn" type="button" aria-label="Choose the look"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-1 .8-1.7 1.7-1.7H16a5 5 0 0 0 5-5C21 6.3 17 3 12 3z"/><circle cx="7.5" cy="11.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/></svg></button>
+    </div>
+    <figure class="art" id="art-songs"><div class="f"><img alt="" decoding="async" loading="lazy"></div><figcaption></figcaption></figure>
+    <div class="ttl"><h1>Śrī Gauḍīya Gīti-guccha</h1><p>An anthology of Gauḍīya Vaiṣṇava songs · works offline</p></div>
+  </header>
   <div class="wrap" id="songs-body"></div>
 </div>
+</div><!-- #frame -->
 
+<style>
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:10px;background:var(--tab);border-top:1px solid var(--line);padding:0 20px env(safe-area-inset-bottom)}
+.tabbar a{flex:0 1 180px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--soft);text-decoration:none;font-size:11.5px;font-weight:500;letter-spacing:.3px}
+.tabbar a[aria-current=page]{color:var(--acc);font-weight:600}
+:root[data-look=mount] .tabbar{left:9px;right:9px;bottom:9px;border:4px solid var(--ind);border-top-width:2px;box-shadow:inset 0 0 0 1px var(--gold);padding-bottom:0}
+:root[data-look=mount] .tabbar::after{content:"";position:absolute;left:-13px;right:-13px;top:100%;height:calc(13px + env(safe-area-inset-bottom));background:#E7B49F}
+@media(min-width:900px){:root[data-look=mount] body{padding-inline:calc(50vw - 440px)}:root[data-look=mount] .tabbar{left:calc(50vw - 440px);right:calc(50vw - 440px)}}
+/* ---------- choose the look ---------- */
+#lookdlg .in{padding:18px 20px 26px}
+#lookdlg h2{font:600 24px var(--display);flex:1}
+#lookdlg p{color:var(--soft);font-size:14px;margin:6px 0 14px}
+.lk-o{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer;background:var(--paper)}
+.lk-o[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.lk-o:focus-visible{outline:3px solid var(--acc)}
+.lk-o b{display:block;font:600 16px var(--serif)}
+.lk-o small{display:block;font-size:13px;color:var(--soft)}
+.sw{flex:none;width:44px;height:44px;border-radius:10px;border:1px solid #0002;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.sw i{display:block}
+</style>
 <nav class="tabbar" aria-label="App sections">
-  <a href="./" data-v="cal" aria-current="page">Calendar</a>
-  <a href="#songs" data-v="songs" aria-current="false">Songbook</a>
+  <a href="./" data-v="cal" aria-current="page"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendar</a>
+  <a href="#songs" data-v="songs" aria-current="false"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5z"/><path d="M12 6.5V20"/></svg>Songbook</a>
 </nav>
+
+<dialog id="lookdlg" class="sheet" aria-labelledby="look-title"><div class="in">
+  <header><h2 id="look-title">Look</h2><button class="x" type="button" id="look-close" aria-label="Close">×</button></header>
+  <p>Each look has its own paintings. Festival days show their own painting in any look.</p>
+  <div id="look-opts"></div>
+</div></dialog>
 
 <script>
 {
+const L=window.LOOKS;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
-const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const ymd=L.ymd;
 const nice=s=>{const d=pd(s);return `${WD[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`};
+const short=s=>{const d=pd(s);return `${WD[d.getDay()].slice(0,3)} ${d.getDate()}`};
+const ampm=t=>{const m=String(t).match(/^(\d{1,2}):(\d{2})$/);if(!m)return t;let h=+m[1];const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${m[2]} ${ap}`};
+const ampmWin=w=>{const m=w.match(/^(\d{1,2}:\d{2})-(\d{1,2}:\d{2})$/);return m?`${ampm(m[1])} – ${ampm(m[2])}`:w.replace(/(\d{1,2}:\d{2})/g,x=>ampm(x))};
+const SUN='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+const SET='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 17h16M7.5 17a4.5 4.5 0 0 1 9 0M12 6v3.5M5.3 10.3l1.5 1.5M18.7 10.3l-1.5 1.5M8 21h8"/></svg>';
 
 let days=[],meta={},filter='all';
 try{filter=localStorage.getItem('hvc-filter')||'all'}catch(e){}
@@ -334,6 +540,7 @@ const fastLink=d=>{
   return gcal(f?`${f.t} Ekādaśī fast`:fastTitle(d),gdate(d.d),gdate(next),det);
 };
 const winText=w=>w.startsWith('after')?'soon '+w:w;
+const winNice=w=>w.startsWith('after')?'soon after '+ampm(w.replace('after ','')):ampmWin(w);
 const parLink=d=>{
   let[a,b]=d.parana.w.replace('after ','').split('-');
   if(!b){const[hh,mm]=a.split(':').map(Number);b=String(hh+1).padStart(2,'0')+':'+String(mm).padStart(2,'0')}
@@ -341,36 +548,79 @@ const parLink=d=>{
   return gcal('Break fast (pāraṇa)',t(a),t(b),'Break fast '+(d.parana.w.includes('-')?'between ':'')+winText(d.parana.w)+' HST. Śrī Caitanya Pañjikā, Hilo');
 };
 
+
+// ---- the moon: each tithi is 12° of the moon's journey from new to full and back ----
+const TITHI=['pratipat','dvitiya','tritiya','caturthi','pancami','sasthi','saptami','astami','navami','dasami','ekadasi','dvadasi','trayodasi','caturdasi'];
+const tnum=t=>{const f=L.fold(t).trim();if(/purnima|amavasya/.test(f))return 15;const i=TITHI.indexOf(f.replace('trtiya','tritiya'));return i<0?0:i+1};
+const elong=d=>{const n=tnum(d.t);if(!n)return null;if(n===15)return d.p==='G'?180:0;return d.p==='G'?(n-.5)*12:180+(n-.5)*12};
+const moonSVG=(d,size)=>{
+  const e=elong(d);if(e===null)return'';
+  const r=size/2-1,c=size/2,rad=e*Math.PI/180,rx=Math.abs(Math.cos(rad))*r,lit=(1-Math.cos(rad))/2;
+  const top=`${c} ${c-r}`,bot=`${c} ${c+r}`;
+  let path;
+  if(lit>.985)path=`<circle class="lt" cx="${c}" cy="${c}" r="${r}"/>`;
+  else if(lit<.015)path='';
+  else if(e<180)path=`<path class="lt" d="M${top}A${r} ${r} 0 0 1 ${bot}A${rx.toFixed(2)} ${r} 0 0 ${e<90?0:1} ${top}Z"/>`;
+  else path=`<path class="lt" d="M${top}A${r} ${r} 0 0 0 ${bot}A${rx.toFixed(2)} ${r} 0 0 ${e>270?1:0} ${top}Z"/>`;
+  return `<svg class="moon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle class="dk" cx="${c}" cy="${c}" r="${r}"/>${path}<circle class="rim" cx="${c}" cy="${c}" r="${r}"/></svg>`;
+};
+const moonWords=d=>{const n=tnum(d.t);if(!n)return'';if(n===15)return d.p==='G'?'Full moon':'New moon';return `${d.p==='G'?'Waxing':'Waning'} moon, ${n} of 15`};
+
+// ---- the look: today's painting and colours ----
+let look=L.current();
+const setArt=(fig,id)=>{
+  const a=L.art[id],img=fig.querySelector('img');
+  if(img.dataset.id!==id){img.src=L.src(id);img.dataset.id=id}
+  img.alt=a.alt;img.style.objectPosition=a.pos;
+  fig.querySelector('figcaption').innerHTML=`<a href="https://www.clevelandart.org/art/${id}">${esc(a.title)} · ${esc(a.made)}</a>`;
+};
+const paint=()=>{
+  look=L.apply();
+  const td=days.find(d=>d.d===ymd(new Date()));
+  const first=L.pick(look,td?td.e:[]);
+  setArt(document.getElementById('art-cal'),first);
+  setArt(document.getElementById('art-songs'),L.art[first].look===look?L.second(look,first):L.list(look)[0]);
+};
+
 const draw=()=>{
-  const today=ymd(new Date());
+  paint();
+  const now=new Date(),today=ymd(now);
   const last=days.length?days[days.length-1].d:'';
-  // hero: next fast
+  // today
+  const td=days.find(d=>d.d===today);
+  const tw=document.getElementById('today');
+  document.getElementById('inscr').textContent=`${WD[now.getDay()]}, ${now.getDate()} ${MON[now.getMonth()]}`;
+  if(td){tw.dataset.d=td.d;tw.setAttribute('role','button');tw.tabIndex=0;tw.setAttribute('aria-label',"Today's details")}else{delete tw.dataset.d;tw.removeAttribute('role');tw.removeAttribute('tabindex')}
+  tw.innerHTML=`<div class="in"><div class="dnum" aria-hidden="true">${now.getDate()}</div><div>
+    <div class="cap">Today</div>
+    <h1>${WD[now.getDay()]}, <span class="dd">${now.getDate()} </span>${MON[now.getMonth()]}</h1>
+    ${td?`<div class="meta">${moonSVG(td,14)}${esc(td.t)} · ${td.p==='G'?'Gaura':'Kṛṣṇa'} pakṣa${td.m?' · '+esc(td.m)+' māsa':''}</div>
+    <div class="sunrow"><span>${SUN}<span class="vh">Sunrise</span> ${esc(ampm(td.r))}</span><span>${SET}<span class="vh">Sunset</span> ${esc(ampm(td.s))}</span></div>`
+    :`<div class="meta">Not in the saved dates. Tap Refresh while online.</div>`}
+  </div>${td&&elong(td)!==null?`<div class="bigmoon" title="${esc(moonWords(td))}">${moonSVG(td,44)}<span>${esc(moonWords(td)).replace(', ','<br>')}</span></div>`:''}</div>`;
+  // next fast
   const hero=document.getElementById('hero');
   const nf=days.find(d=>d.d>=today&&isFast(d));
   if(nf){
     const x=nf.e.find(e=>e.k==='xfast');
     const diff=Math.round((pd(nf.d)-pd(today))/864e5);
-    const away=diff===0?'Today':diff===1?'Tomorrow':`In ${diff} days`;
+    const away=diff===0?'today':diff===1?'tomorrow':`in ${diff} days`;
+    const dt=pd(nf.d);
     hero.dataset.d=nf.d;hero.setAttribute('role','button');hero.tabIndex=0;
-    hero.innerHTML=`<small>Next fast</small>
-    <h2>${esc(fastTitle(nf))}</h2>
-    <div class="when">${away} · ${esc(nice(nf.d))}</div>
-    ${x?`<div style="margin-top:6px">${esc(x.t)}</div>`:''}
-    ${nf.parana?`<div class="par">Break fast ${esc(nice(nf.parana.d))}<br><b>${esc(winText(nf.parana.w))}</b> HST</div>`:''}
-    <div class="acts"><a class="btn" href="${esc(fastLink(nf))}">Add fast to Google Calendar</a>${nf.parana?`<a class="btn lt" href="${esc(parLink(nf))}">Add pāraṇa reminder</a>`:''}</div>`;
+    hero.innerHTML=`<div class="row">
+      <div class="hdate" aria-hidden="true"><span>${WD[dt.getDay()].slice(0,3)}</span><b>${dt.getDate()}</b><span>${MON[dt.getMonth()].slice(0,3)}</span></div>
+      <div class="bar" aria-hidden="true"></div>
+      <div><div class="cap lbl">Next fast · ${away}</div>
+      <h2>${esc(fastTitle(nf))}</h2>
+      <div class="when">${esc(nice(nf.d))}</div>
+      ${x?`<div class="xt">${esc(x.t.split(/ — /).slice(1).join(' — ')||x.t)}</div>`:''}
+      ${nf.parana?`<div class="par"><span>Break fast ${esc(short(nf.parana.d))}, <b>${esc(winNice(nf.parana.w))}</b></span></div>`:''}</div>
+    </div>
+    <div class="acts"><a class="btn" href="${esc(fastLink(nf))}" aria-label="Add the fast to Google Calendar">Add to calendar</a>${nf.parana?`<a class="btn lt" href="${esc(parLink(nf))}" aria-label="Add a pāraṇa reminder to Google Calendar">Pāraṇa reminder</a>`:''}</div>`;
   }else{
-    hero.innerHTML=`<small>Next fast</small><h2>Dates needed</h2><div class="when">${last?`The saved dates end on ${esc(nice(last))}. `:''}Tap Refresh while online to get the newest calendar.</div>`;
+    delete hero.dataset.d;hero.removeAttribute('role');
+    hero.innerHTML=`<div class="cap lbl">Next fast</div><h2>Dates needed</h2><div class="xt">${last?`The saved dates end on ${esc(nice(last))}. `:''}Tap Refresh while online to get the newest calendar.</div>`;
   }
-  // today strip
-  const td=days.find(d=>d.d===today);
-  const tw=document.getElementById('today');
-  if(td){tw.dataset.d=td.d;tw.setAttribute('role','button');tw.tabIndex=0;tw.setAttribute('aria-label',"Today's details")}else{delete tw.dataset.d;tw.removeAttribute('role')}
-  tw.innerHTML=td?
-   `<div><div>Today's tithi</div><strong>${esc(td.t)}</strong></div>
-    <div><div>Pakṣa</div><strong>${td.p==='G'?'Gaura (waxing)':'Kṛṣṇa (waning)'}</strong></div>
-    <div><div>Sunrise</div><strong>${esc(td.r)}</strong></div>
-    <div><div>Sunset</div><strong>${esc(td.s)}</strong></div>`
-   :`<div><div>Today</div><strong>Not in the saved dates</strong></div>`;
   // status
   const f=meta.fetched?new Date(meta.fetched):null;
   const st=document.getElementById('status');
@@ -378,7 +628,7 @@ const draw=()=>{
   st.classList.toggle('stale',age>14);
   st.textContent=!days.length?'No dates saved yet':age>14?
     `Dates last checked ${age} days ago — tap Refresh while online. If this stays, the weekly update has stopped: ask Claude to look at it.`:
-    `Dates through ${nice(last)}${f?` · checked with purebhakti.com ${f.getDate()} ${MON[f.getMonth()].slice(0,3)}`:''}`;
+    `Dates through ${nice(last)}${f?` · checked ${f.getDate()} ${MON[f.getMonth()].slice(0,3)}`:''}`;
   // list
   document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
   const show=e=>filter==='all'||(filter==='fast'&&['fast','xfast','brk'].includes(e.k))||filter===e.k;
@@ -390,9 +640,9 @@ const draw=()=>{
     if(m!==mo){html+=`<h3 class="month">${m}</h3>`;mo=m}
     const isf=isFast(d);
     html+=`<div class="day${isf?' isfast':''}${d.d===today?' istoday':''}" data-d="${d.d}" role="button" tabindex="0" aria-label="${esc(nice(d.d))}, details">
-      <div class="date"><b>${dt.getDate()}</b><span>${WD[dt.getDay()].slice(0,3)}</span></div>
-      <div><div class="tithi">${esc(d.t)} · ${d.p==='G'?'Gaura':'Kṛṣṇa'} · sunrise ${esc(d.r)}${d.d===today?' · today':''}</div>
-      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast: ':e.k==='brk'?'Break fast ':''}${esc(e.k==='fast'?e.t+' Ekādaśī':e.k==='brk'?winText(e.t):e.t)}${e.k==='brk'?' HST':''}</li>`).join('')}</ul>
+      <div class="date"><span>${WD[dt.getDay()].slice(0,3)}</span><b>${dt.getDate()}</b></div>
+      <div><div class="tithi${tnum(d.t)===15?' pm':''}">${moonSVG(d,13)}${esc(d.t)} · ${d.p==='G'?'Gaura':'Kṛṣṇa'}${tnum(d.t)===15?' · '+(d.p==='G'?'full moon':'new moon'):''}${d.d===today?' · today':''}</div>
+      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · ':e.k==='brk'?'Break fast ':''}${esc(e.k==='fast'?e.t+' Ekādaśī':e.k==='brk'?winNice(e.t):e.t)}</li>`).join('')}</ul>
       ${d.e.some(e=>e.u)||d.h||isf?'<div class="more">Tap for details and readings</div>':''}
       </div></div>`;
   });
@@ -421,13 +671,12 @@ const load=async quiet=>{
   btn.disabled=false;
 };
 let saved=null;try{saved=JSON.parse(localStorage.getItem('hvc-data')||'null')}catch(e){}
-use(saved);
+if(!use(saved))paint();
 load(true).then(()=>{const m=location.hash.match(/^#day-(\d{4}-\d{2}-\d{2})$/);if(m&&!sheet.open){history.replaceState(null,'',location.pathname);openDay(m[1])}});
 
 // ---- day details panel ----
 const RULES='https://www.purebhakti.com/calendar-information';
-const KIND={fast:'Ekādaśī fast',xfast:'Fast',brk:'Break fast',vais:'Appearance & disappearance',fest:'Festival',note:'Note'};
-const endText=t=>!t?'':t.startsWith('--')?'runs past the next sunrise':t.startsWith('*')?`ends ${t.slice(1)} (after midnight)`:`ends ${t}`;
+const endText=t=>!t?'':t.startsWith('--')?'runs past the next sunrise':t.startsWith('*')?`ends ${ampm(t.slice(1))} (after midnight)`:`ends ${ampm(t)}`;
 const sheet=document.getElementById('sheet'),body=document.getElementById('sheet-body');
 const openDay=(ds,push=true)=>{
   const i=days.findIndex(x=>x.d===ds);if(i<0)return;
@@ -441,14 +690,15 @@ const openDay=(ds,push=true)=>{
   <dl>
     <div><dt>Tithi</dt><dd>${esc(d.t)}</dd>${d.te?`<dt>${esc(endText(d.te))}</dt>`:''}</div>
     <div><dt>Nakṣatra</dt><dd>${esc(d.n||'—')}</dd>${d.ne?`<dt>${esc(endText(d.ne))}</dt>`:''}</div>
-    <div><dt>Sunrise</dt><dd>${esc(d.r)}</dd></div>
-    <div><dt>Sunset</dt><dd>${esc(d.s)}</dd></div>
+    <div><dt>Sunrise</dt><dd>${esc(ampm(d.r))}</dd></div>
+    <div><dt>Sunset</dt><dd>${esc(ampm(d.s))}</dd></div>
+    ${elong(d)!==null?`<div style="grid-column:1/-1;display:flex;align-items:center;gap:10px">${moonSVG(d,30)}<div><dt>Moon</dt><dd>${esc(moonWords(d))}</dd></div></div>`:''}
   </dl>
   ${isf?`<div class="fastbox"><strong>${esc(fastTitle(d))}</strong>
-    ${d.parana?`<div>Break fast ${esc(nice(d.parana.d))}, <b>${esc(winText(d.parana.w))}</b> HST</div>`:''}
+    ${d.parana?`<div>Break fast ${esc(nice(d.parana.d))}, <b>${esc(winNice(d.parana.w))}</b> HST</div>`:''}
     <a class="btn" href="${esc(fastLink(d))}">Add fast to Google Calendar</a>${d.parana?`<a class="btn lt" href="${esc(parLink(d))}">Add pāraṇa reminder</a>`:''}
     <div><a class="lk" href="${RULES}">Ekādaśī and break-fast guidance (purebhakti.com)</a></div></div>`:''}
-  ${brk?`<div class="fastbox brkbox"><strong>Break fast ${esc(winText(brk.t))} HST</strong>${prevFast?`<div>After ${esc(fastTitle(prevFast))} on ${esc(nice(prevFast.d))}</div>`:''}
+  ${brk?`<div class="fastbox brkbox"><strong>Break fast ${esc(winNice(brk.t))} HST</strong>${prevFast?`<div>After ${esc(fastTitle(prevFast))} on ${esc(nice(prevFast.d))}</div>`:''}
     <div><a class="lk" href="${RULES}">Break-fast guidance (purebhakti.com)</a></div></div>`:''}
   ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li class="${e.k==='xfast'?'fast':e.k}"><div>${esc(e.t)}</div>${e.x?`<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)">${e.x.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${e.u?`<a href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
   ${d.h?`<h3>Readings for this tithi</h3><a class="lk" href="${esc(d.h)}">Tithi hari-kathā on purebhakti.com</a>`:''}
@@ -481,6 +731,27 @@ const opener=e=>{
 };
 for(const id of ['days','hero','today']){const el=document.getElementById(id);el.addEventListener('click',opener);el.addEventListener('keydown',opener)}
 
+// ---- choose the look ----
+const dlg=document.getElementById('lookdlg');
+const SW={gallery:['#FBF7EF','#A33A20'],sandhya:['#11142A','#D9B25F'],mount:['#E3B43C','#1C2040']};
+const drawLooks=()=>{
+  const c=L.choice();
+  const opt=(k,name,about,sw)=>`<button type="button" class="lk-o" data-look="${k}" aria-pressed="${c===k}"><span class="sw" aria-hidden="true">${sw}</span><span><b>${name}</b><small>${about}</small></span></button>`;
+  const sw=k=>`<i style="background:${SW[k][0]}"></i><i style="background:${SW[k][1]}"></i>`;
+  document.getElementById('look-opts').innerHTML=
+    opt('auto','Surprise me','A different look each day',`<i style="background:${SW.gallery[0]}"></i><i style="background:${SW.sandhya[0]}"></i><i style="background:${SW.mount[0]}"></i><i style="background:${SW.gallery[1]}"></i>`)+
+    Object.keys(L.names).map(k=>opt(k,L.names[k],L.about[k],sw(k))).join('');
+  dlg.querySelectorAll('.lk-o').forEach(b=>b.addEventListener('click',()=>{
+    try{localStorage.setItem('hvc-look',b.dataset.look)}catch(e){}
+    draw();drawLooks();
+    document.dispatchEvent(new Event('lookchange'));
+  }));
+};
+document.querySelectorAll('.look-btn').forEach(b=>b.addEventListener('click',()=>{drawLooks();dlg.showModal();document.documentElement.classList.add('locked')}));
+document.getElementById('look-close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>document.documentElement.classList.remove('locked'));
+
 // ---- calendar feeds ----
 const FEED={fasts:new URL('data/hilo-fasts.ics',location.href).href,all:new URL('data/hilo-all.ics',location.href).href};
 const gsub=u=>'https://calendar.google.com/calendar/render?cid='+encodeURIComponent(u.replace(/^https?:/,'webcal:'));
@@ -494,12 +765,13 @@ document.getElementById('refresh').addEventListener('click',()=>load(false));
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
   filter=b.dataset.f;try{localStorage.setItem('hvc-filter',filter)}catch(e){}draw();
 }));
-// redraw when the day changes while the app stays open
+// redraw when the day changes while the app stays open (a new day can bring a new look)
 let lastDay=ymd(new Date());
-setInterval(()=>{const t=ymd(new Date());if(t!==lastDay){lastDay=t;draw()}},60000);
+setInterval(()=>{const t=ymd(new Date());if(t!==lastDay){lastDay=t;draw();document.dispatchEvent(new Event('lookchange'))}},60000);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
+<style>.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}</style>
 <script src="songbook.js"></script>
 </body>
 </html>
