@@ -1,4 +1,17 @@
 [
-  {"id": "gvp-bg", "ext": "pdf", "title": "Śrīmad Bhagavad-gītā (4th edition), Gauḍīya Vedānta Publications",
-   "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/32-bhagavad-gita/file"}
+  {"id": "gvp-bg", "ext": "pdf", "title": "Śrīmad Bhagavad-gītā (4th edition), Gauḍīya Vedānta Publications", "url": "https://www.purebhakti.com/resources/ebooks-magazines/bhakti-books/english/32-bhagavad-gita/file"},
+  {"id": "vbo-bg", "ext": "epub", "title": "Bhagavad-gītā As It Is (1972), Vedabase Original", "url": "https://vedabase.cc/downloads/bg.epub"},
+  {"id": "vbo-cc-adi", "ext": "epub", "title": "Śrī Caitanya-caritāmṛta adi (1975), Vedabase Original", "url": "https://vedabase.cc/downloads/cc-adi.epub"},
+  {"id": "vbo-cc-madhya", "ext": "epub", "title": "Śrī Caitanya-caritāmṛta madhya (1975), Vedabase Original", "url": "https://vedabase.cc/downloads/cc-madhya.epub"},
+  {"id": "vbo-cc-antya", "ext": "epub", "title": "Śrī Caitanya-caritāmṛta antya (1975), Vedabase Original", "url": "https://vedabase.cc/downloads/cc-antya.epub"},
+  {"id": "vbo-sb-1", "ext": "epub", "title": "Śrīmad-Bhāgavatam Canto 1, Vedabase Original", "url": "https://vedabase.cc/downloads/sb-canto-1.epub"},
+  {"id": "vbo-sb-2", "ext": "epub", "title": "Śrīmad-Bhāgavatam Canto 2, Vedabase Original", "url": "https://vedabase.cc/downloads/sb-canto-2.epub"},
+  {"id": "vbo-sb-3", "ext": "epub", "title": "Śrīmad-Bhāgavatam Canto 3, Vedabase Original", "url": "https://vedabase.cc/downloads/sb-canto-3.epub"},
+  {"id": "vbo-sb-4", "ext": "epub", "title": "Śrīmad-Bhāgavatam Canto 4, Vedabase Original", "url": "https://vedabase.cc/downloads/sb-canto-4.epub"},
+  {"id": "vbo-sb-5", "ext": "epub", "title": "Śrīmad-Bhāgavatam Canto 5, Vedabase Original", "url": "https://vedabase.cc/downloads/sb-canto-5.epub"},
+  {"id": "vbo-sb-6", "ext": "epub", "title": "Śrīmad-Bhāgavatam Canto 6, Vedabase Original", "url": "https://vedabase.cc/downloads/sb-canto-6.epub"},
+  {"id": "vbo-sb-7", "ext": "epub", "title": "Śrīmad-Bhāgavatam Canto 7, Vedabase Original", "url": "https://vedabase.cc/downloads/sb-canto-7.epub"},
+  {"id": "vbo-sb-8", "ext": "epub", "title": "Śrīmad-Bhāgavatam Canto 8, Vedabase Original", "url": "https://vedabase.cc/downloads/sb-canto-8.epub"},
+  {"id": "vbo-sb-9", "ext": "epub", "title": "Śrīmad-Bhāgavatam Canto 9, Vedabase Original", "url": "https://vedabase.cc/downloads/sb-canto-9.epub"},
+  {"id": "vbo-sb-10", "ext": "epub", "title": "Śrīmad-Bhāgavatam Canto 10, Vedabase Original", "url": "https://vedabase.cc/downloads/sb-canto-10.epub"}
 ]
