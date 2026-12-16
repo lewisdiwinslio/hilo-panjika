@@ -67,6 +67,12 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   `python3 scripts/build-gvp-bg.py books-src/gvp-bg.pdf` (run it before `build-books.py`, which adds it to the index).
   The PDF's Balaram-font text is converted to Unicode; its Devanāgarī is in a legacy font, so the verse shows As It Is's
   Devanāgarī when that book is on the phone. Each Gītā verse links to the same verse in the other edition.
+- The Study page lists the library by main text (`scripts/catalog.json`, published as `data/study/catalog.json`): under
+  each, the books that translate it, comment on it, summarise it or focus on part of it, with the portion they cover
+  ("SB 10.21"). A chapter or verse of the main text lists the books on it; books not yet converted show as "coming".
+  Śrīla Prabhupāda's Śrī Īśopaniṣad and Nectar of Instruction are verse books like the Gītā (`#v-iso-1`); his books in
+  prose chapters (Nectar of Devotion, Kṛṣṇa, Teachings of Lord Caitanya, Teachings of Queen Kuntī …) open at `#b-nod`,
+  `#b-nod-6`, and each Queen Kuntī chapter links to its verse of SB 1.8.
 - Books open online as they're read. "Save offline" (or "Save everything") keeps them on the phone in their own cache,
   `panjika-study`, which app updates leave alone; the search index is kept once it's been fetched. A rebuilt file gets a
   new version in `files.json`, so phones fetch it again.

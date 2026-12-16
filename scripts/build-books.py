@@ -16,7 +16,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 VOLS = [('bg', 'vbo-bg', 'bg', 'Bhagavad-gītā As It Is', 'BG', 'Bhagavad-gītā As It Is (1972 Macmillan edition)')] + \
        [(f'sb-{n}', f'vbo-sb-{n}', 'sb', f'Śrīmad-Bhāgavatam, Canto {n}', 'SB', 'Śrīmad-Bhāgavatam (original editions)') for n in range(1, 11)] + \
        [(f'cc-{l}', f'vbo-cc-{l}', 'cc', f'Śrī Caitanya-caritāmṛta, {L}', 'CC', 'Śrī Caitanya-caritāmṛta (1975 edition)')
-        for l, L in [('adi', 'Ādi-līlā'), ('madhya', 'Madhya-līlā'), ('antya', 'Antya-līlā')]]
+        for l, L in [('adi', 'Ādi-līlā'), ('madhya', 'Madhya-līlā'), ('antya', 'Antya-līlā')]] + \
+       [('iso', 'vbo-iso', 'iso', 'Śrī Īśopaniṣad', 'Īśo', 'Śrī Īśopaniṣad (original edition)'),
+        ('noi', 'vbo-noi', 'noi', 'The Nectar of Instruction', 'NOI', 'The Nectar of Instruction (original edition)')]
+# Śrīla Prabhupāda's books in chapters of prose (and Teachings of Queen Kuntī, whose chapters each take a verse of SB 1.8)
+PROSE = [('nod', 'The Nectar of Devotion'), ('kb', 'Kṛṣṇa, the Supreme Personality of Godhead'), ('tlc', 'Teachings of Lord Caitanya'),
+         ('tqk', 'Teachings of Queen Kuntī'), ('lob', 'Light of the Bhāgavata'), ('poy', 'The Perfection of Yoga'),
+         ('pop', 'The Path of Perfection'), ('bbd', 'Beyond Birth and Death'), ('rv', 'Rāja-vidyā: The King of Knowledge'),
+         ('ttp', 'The Topmost Yoga System')]
 
 KEEP = {'em', 'i', 'strong', 'b', 'br'}
 
@@ -55,9 +62,20 @@ def section(page, cls):
     return m.group(1) if m else ''
 
 
+def spine(z):
+    """The ePub's pages in reading order (its content.opf), without the cover and the table of contents."""
+    opf_name = next(n for n in z.namelist() if n.endswith('.opf'))
+    opf = z.read(opf_name).decode('utf-8')
+    base = opf_name.rsplit('/', 1)[0] + '/' if '/' in opf_name else ''
+    items = {m.group(1): m.group(2) for m in re.finditer(r'<item\s[^>]*?id="([^"]+)"[^>]*?href="([^"]+)"', opf)}
+    items.update({m.group(2): m.group(1) for m in re.finditer(r'<item\s[^>]*?href="([^"]+)"[^>]*?id="([^"]+)"', opf)})
+    out = [base + items[i] for i in re.findall(r'<itemref\s[^>]*?idref="([^"]+)"', opf) if i in items]
+    return [n for n in out if n.endswith('.xhtml') and not re.search(r'(cover|nav|toc)\.xhtml$', n)]
+
+
 def parse(epub, book):
     z = zipfile.ZipFile(epub)
-    files = sorted([n for n in z.namelist() if re.search(r'chapter-\d+\.xhtml$', n)], key=lambda n: int(re.search(r'(\d+)\.xhtml', n).group(1)))
+    files = spine(z)
     names, verses = {}, []
     for n in files:
         t = z.read(n).decode('utf-8')
@@ -68,7 +86,7 @@ def parse(epub, book):
             if not m: continue
             nums = [int(x) for x in m.group(2).split('.')]
             if nums[-1] == 0: continue                       # SB 2.1.0 and the like: a chapter's opening, not a verse
-            ch = nums[-2]
+            ch = nums[-2] if len(nums) > 1 else 0
             if ch not in names and h:
                 names[ch] = re.sub(r'^(Chapter \d+:\s*)+', '', text(h.group(1))).strip()
             qs = re.findall(r'<blockquote class="verse">(.*?)</blockquote>', section(page, 'sanskrit-verse'), flags=re.S)
@@ -94,7 +112,7 @@ def parse(epub, book):
 ABBR = [(r'Bg\.?|Bhagavad-gītā|<i>Bhagavad-gītā</i>', 'bg'), (r'SB|<i>SB</i>|Bhāg\.?|<i>Bhāg\.</i>|Śrīmad-Bhāgavatam|<i>Śrīmad-Bhāgavatam</i>', 'sb'),
         (r'Cc\.?|<i>Cc\.</i>|Caitanya-caritāmṛta|<i>Caitanya-caritāmṛta</i>', 'cc'), (r'Bs\.?|<i>Bs\.</i>|Brahma-saṁhitā,?|<i>Brahma-saṁhitā</i>,?', 'bs'),
         (r'Īśo\.?|Śrī Īśopaniṣad|<i>Śrī Īśopaniṣad</i>|<i>Īśopaniṣad</i>', 'iso')]
-PARTS = {'bg': 2, 'sb': 3, 'cc': 2, 'bs': 2, 'iso': 1}
+PARTS = {'bg': 2, 'sb': 3, 'cc': 2, 'bs': 2, 'iso': 1, 'noi': 1}
 LILA = {'ādi': 'adi', 'madhya': 'madhya', 'antya': 'antya'}
 NUMS = r'\d+(?:\.\d+)*(?:-\d+)?(?:\s*(?:,|and|;)\s*\d+(?:\.\d+)*(?:-\d+)?)*'
 CITE = re.compile(r'[(\[]\s*(?:(' + '|'.join(a for a, _ in ABBR) + r')\s*)?(?:(Ādi|Madhya|Antya)(?:-līlā)?,?\s*)?(' + NUMS + r')\s*[)\]]')
@@ -115,7 +133,8 @@ def citations(text, here_book, here_lila):
         if lila and not book: book = 'cc'
         if not book:
             book = here_book            # bare numbers: the same book
-            if book == 'cc' and not lila: continue
+            if not book or (book == 'cc' and not lila): continue
+        if book not in PARTS: continue
         if book == 'cc':
             lila = LILA[lila.lower()] if lila else (here_lila if not ab else None)
             if not lila: continue
@@ -135,10 +154,46 @@ def plain(h):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', h))).strip()
 
 
+def parse_prose(epub):
+    """Chapters of a prose book: [{'h': title, 'p': [paragraph | {'q': verse lines} | {'h': subheading}]}]."""
+    z = zipfile.ZipFile(epub)
+    files = spine(z)
+    chapters = []
+    for n in files:
+        t = z.read(n).decode('utf-8')
+        for page in re.findall(r'<section class="verse-page">(.*?)</section>', t, flags=re.S):
+            head = text(re.search(r'<h1 class="verse-heading">(.*?)</h1>', page, flags=re.S).group(1)).strip('#* ').strip()
+            page = re.sub(r'<div class="restituido">.*?</div>', '', page, flags=re.S)
+            page = re.sub(r'<h2 class="section-label">.*?</h2>', '', page)
+            page = re.sub(r'<h1 class="verse-heading">.*?</h1>', '', page, flags=re.S)
+            tb = re.search(r'<p class="translation-body">(.*?)</p>', page, flags=re.S)
+            if tb:                                        # Teachings of Queen Kuntī: the "translation" is the chapter's title
+                head = text(tb.group(1)) if head.isdigit() else head
+                page = page.replace(tb.group(0), '')
+            items = []
+            for m in re.finditer(r'<(p|blockquote|h3|h4)[^>]*>(.*?)</\1>', page, flags=re.S):
+                tag, inner = m.group(1), m.group(2)
+                if tag == 'blockquote':
+                    items.append({'q': '<br>'.join(clean(l) for l in re.split(r'<br\s*/?>', inner) if clean(l))})
+                elif tag in ('h3', 'h4'):
+                    h = clean(inner)
+                    if h and text(h) != head: items.append({'h': h})
+                else:
+                    c = clean(inner)
+                    if c: items.append(c)
+            if len(head) > 80:                            # Light of the Bhāgavata: its pages are captions, not chapters
+                if not chapters: chapters.append({'h': '', 'p': []})
+                chapters[-1]['p'] += items or [clean(head)]
+                continue
+            if head in ('Dedication', 'Words from Apple'): continue
+            chapters.append({'h': head, 'p': items})
+    return [c for c in chapters if c['p']]
+
+
 def main(src):
     src = pathlib.Path(src)
     dest = ROOT / 'data/study'; dest.mkdir(exist_ok=True)
-    files, index, cites = [], [], {}
+    files, index, cites, prose_titles = [], [], {}, {}
     for fid, fname, book, title, abbr, edition in VOLS:
         f = src / f'{fname}.epub'
         if not f.exists():
@@ -159,6 +214,31 @@ def main(src):
             index.append([len(files) - 1, '.'.join(map(str, v['n'])), v.get('to', 0), ' '.join(v['r']), plain(v['t'])])
             for t in sorted(set(c for para in v.get('p', []) + [v['t']] for c in citations(para, book, lila))):
                 if t != key: cites.setdefault(t, []).append(key)
+    # the prose books: searched when they're on the phone, so not in the index
+    for fid, title in PROSE:
+        f = src / f'vbo-{fid}.epub'
+        if not f.exists(): print('missing', f); continue
+        chs = parse_prose(f)
+        if fid == 'lob' and chs and not chs[0]['h']: chs[0]['h'] = title
+        if fid == 'tqk':                                  # chapter N takes SB 1.8.(17 + N)
+            for c in chs:
+                m = re.match(r'(\d+)\.', c['h'])
+                if m: c['ref'] = f'sb-1.8.{17 + int(m.group(1))}'
+        for i, c in enumerate(chs):
+            if c.get('ref'): cites.setdefault(c['ref'], []).append(f'@{fid}-{i + 1}')
+        out = {'id': fid, 'book': fid, 'kind': 'prose', 'title': title,
+               'credit': f'{title}, by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda (original edition). © The Bhaktivedanta Book Trust '
+                         'International, used with permission. Text from Vedabase Original (vedabase.cc).',
+               'chapters': chs}
+        p = dest / f'{fid}.json'
+        p.write_text(json.dumps(out, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        files.append(stamp(p, {'id': fid, 'book': fid, 'kind': 'prose', 'title': title, 'count': len(chs), 'chapters': len(chs)}))
+        prose_titles[fid] = [title] + [c['h'] for c in chs]
+        # what these chapters cite counts too
+        for i, c in enumerate(chs):
+            for t in sorted(set(k for para in c['p'] for k in citations(para if isinstance(para, str) else para.get('q') or para.get('h') or '', 'bg' if fid in ('poy', 'pop', 'bbd', 'rv') else '', ''))):
+                cites.setdefault(t, []).append(f'@{fid}-{i + 1}')
+        print(f'{fid}: {len(chs)} chapters, {p.stat().st_size // 1024} KB')
     # Śrīmad Bhagavad-gītā with Sārārtha-varṣiṇī (scripts/build-gvp-bg.py), if it has been built
     g = dest / 'gbg.json'
     if g.exists():
@@ -172,10 +252,20 @@ def main(src):
                 if t != 'bg-' + '.'.join(map(str, v['n'])): cites.setdefault(t, []).append(key)
         print(f"gbg: {len(d['verses'])} verses")
     # the search index: every verse's roman text and translation, and which purports cite which verse
-    idx = {'files': files, 'v': index, 'cites': cites}
+    cites = {k: list(dict.fromkeys(v)) for k, v in cites.items()}      # each source once
+    idx = {'files': files, 'v': index, 'cites': cites, 'prose': prose_titles}
     p = dest / 'index.json'
     p.write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'index: {len(index)} verses, {len(cites)} verses cited, {sum(map(len, cites.values()))} citations, {p.stat().st_size // 1024} KB')
+    # the catalogue (scripts/catalog.json): each main text and the books under it, marked when they're in the library
+    have = {f['book'] for f in files} | {f['id'] for f in files}
+    cat = json.loads((ROOT / 'scripts/catalog.json').read_text(encoding='utf-8'))
+    for t in cat['texts']:
+        for b in t['books']:
+            b['have'] = b['id'] in have
+            b.pop('file', None)
+    cat.pop('note', None)
+    (dest / 'catalog.json').write_text(json.dumps(cat, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     # the list the app reads first: each file with a version (its content hash, so phones fetch a changed file again)
     # and its download size
     lst = {'index': stamp(p, {'id': 'index'}), 'files': files}

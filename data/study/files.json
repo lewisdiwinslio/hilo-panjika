@@ -1,8 +1,8 @@
 {
  "index": {
   "id": "index",
-  "v": "ea9a23dc",
-  "kb": 2596
+  "v": "11f7446f",
+  "kb": 2608
  },
  "files": [
   {
@@ -130,6 +130,124 @@
    "chapters": 20,
    "v": "eab79505",
    "kb": 849
+  },
+  {
+   "id": "iso",
+   "book": "iso",
+   "title": "Śrī Īśopaniṣad",
+   "count": 18,
+   "chapters": 0,
+   "v": "5483d568",
+   "kb": 52
+  },
+  {
+   "id": "noi",
+   "book": "noi",
+   "title": "The Nectar of Instruction",
+   "count": 11,
+   "chapters": 0,
+   "v": "7e99b43c",
+   "kb": 45
+  },
+  {
+   "id": "nod",
+   "book": "nod",
+   "kind": "prose",
+   "title": "The Nectar of Devotion",
+   "count": 54,
+   "chapters": 54,
+   "v": "4fadf880",
+   "kb": 258
+  },
+  {
+   "id": "kb",
+   "book": "kb",
+   "kind": "prose",
+   "title": "Kṛṣṇa, the Supreme Personality of Godhead",
+   "count": 89,
+   "chapters": 89,
+   "v": "e967d24b",
+   "kb": 598
+  },
+  {
+   "id": "tlc",
+   "book": "tlc",
+   "kind": "prose",
+   "title": "Teachings of Lord Caitanya",
+   "count": 36,
+   "chapters": 36,
+   "v": "d8c03ce4",
+   "kb": 211
+  },
+  {
+   "id": "tqk",
+   "book": "tqk",
+   "kind": "prose",
+   "title": "Teachings of Queen Kuntī",
+   "count": 27,
+   "chapters": 27,
+   "v": "87036e1e",
+   "kb": 148
+  },
+  {
+   "id": "lob",
+   "book": "lob",
+   "kind": "prose",
+   "title": "Light of the Bhāgavata",
+   "count": 1,
+   "chapters": 1,
+   "v": "9e2eb15a",
+   "kb": 34
+  },
+  {
+   "id": "poy",
+   "book": "poy",
+   "kind": "prose",
+   "title": "The Perfection of Yoga",
+   "count": 8,
+   "chapters": 8,
+   "v": "cb31d4b2",
+   "kb": 28
+  },
+  {
+   "id": "pop",
+   "book": "pop",
+   "kind": "prose",
+   "title": "The Path of Perfection",
+   "count": 11,
+   "chapters": 11,
+   "v": "f116f434",
+   "kb": 100
+  },
+  {
+   "id": "bbd",
+   "book": "bbd",
+   "kind": "prose",
+   "title": "Beyond Birth and Death",
+   "count": 5,
+   "chapters": 5,
+   "v": "e44df704",
+   "kb": 27
+  },
+  {
+   "id": "rv",
+   "book": "rv",
+   "kind": "prose",
+   "title": "Rāja-vidyā: The King of Knowledge",
+   "count": 8,
+   "chapters": 8,
+   "v": "34968fd2",
+   "kb": 54
+  },
+  {
+   "id": "ttp",
+   "book": "ttp",
+   "kind": "prose",
+   "title": "The Topmost Yoga System",
+   "count": 9,
+   "chapters": 9,
+   "v": "9032e957",
+   "kb": 46
   },
   {
    "id": "gbg",
