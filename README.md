@@ -170,6 +170,15 @@ original works, talks in book form, lectures). A verse page gathers everything o
 verse" list: lectures, chapters on it, books on its chapter, cited in, verses quoted, the songbook, similar
 verses. Saving offline and backup have their own page, `#off`.
 
+## Hari-kathā of Śrīla Nārāyaṇa Gosvāmī Mahārāja
+
+734 talks from purebhakti.com (Teachers › Bhakti Discourses), used with permission. The "Fetch purebhakti"
+action keeps them on the `pb-src` branch with the Rays of the Harmonist PDFs; `scripts/build-harikatha.py
+discourses.json` writes the `hk*` books, a year (or a few) each. Each talk keeps its place and date, its
+purebhakti page, and the verses it quotes (`refs`); `build-books.py` turns those into `hk` in index.json, so a
+verse page lists the talks that quote it. In the library they're under Nārāyaṇa Mahārāja (By teacher) and
+Hari-kathā (By kind), and saved offline with their own button.
+
 ## Śrīla Prabhupāda's lectures
 
 2,121 lecture transcripts from Vanisource (vanisource.org, part of Vanipedia), used with permission. The

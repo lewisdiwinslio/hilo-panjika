@@ -1,13 +1,13 @@
 {
  "index": {
   "id": "index",
-  "v": "5d7212d6",
-  "kb": 2726
+  "v": "44b311fc",
+  "kb": 2748
  },
  "titles": {
   "id": "titles",
-  "v": "29f1247b",
-  "kb": 35
+  "v": "4646b62c",
+  "kb": 51
  },
  "files": [
   {
@@ -471,6 +471,136 @@
    "chapters": 9,
    "v": "4caad2e6",
    "kb": 35
+  },
+  {
+   "id": "hk1990xa",
+   "book": "hk1990xa",
+   "kind": "prose",
+   "title": "Hari-kathā, Before 2000 (1 of 2)",
+   "count": 120,
+   "chapters": 120,
+   "v": "2954b05f",
+   "kb": 730
+  },
+  {
+   "id": "hk1990xb",
+   "book": "hk1990xb",
+   "kind": "prose",
+   "title": "Hari-kathā, Before 2000 (2 of 2)",
+   "count": 4,
+   "chapters": 4,
+   "v": "fd6ca1b0",
+   "kb": 47
+  },
+  {
+   "id": "hk2000",
+   "book": "hk2000",
+   "kind": "prose",
+   "title": "Hari-kathā, 2000",
+   "count": 78,
+   "chapters": 78,
+   "v": "e9265a84",
+   "kb": 399
+  },
+  {
+   "id": "hk2001",
+   "book": "hk2001",
+   "kind": "prose",
+   "title": "Hari-kathā, 2001",
+   "count": 81,
+   "chapters": 81,
+   "v": "8758c541",
+   "kb": 424
+  },
+  {
+   "id": "hk2002",
+   "book": "hk2002",
+   "kind": "prose",
+   "title": "Hari-kathā, 2002",
+   "count": 82,
+   "chapters": 82,
+   "v": "a9a6f6dc",
+   "kb": 373
+  },
+  {
+   "id": "hk2003",
+   "book": "hk2003",
+   "kind": "prose",
+   "title": "Hari-kathā, 2003",
+   "count": 91,
+   "chapters": 91,
+   "v": "3b4abaf5",
+   "kb": 456
+  },
+  {
+   "id": "hk2004",
+   "book": "hk2004",
+   "kind": "prose",
+   "title": "Hari-kathā, 2004",
+   "count": 51,
+   "chapters": 51,
+   "v": "01246e97",
+   "kb": 233
+  },
+  {
+   "id": "hk2005",
+   "book": "hk2005",
+   "kind": "prose",
+   "title": "Hari-kathā, 2005",
+   "count": 62,
+   "chapters": 62,
+   "v": "577c599b",
+   "kb": 273
+  },
+  {
+   "id": "hk2006",
+   "book": "hk2006",
+   "kind": "prose",
+   "title": "Hari-kathā, 2006",
+   "count": 36,
+   "chapters": 36,
+   "v": "82761c5b",
+   "kb": 157
+  },
+  {
+   "id": "hk2007",
+   "book": "hk2007",
+   "kind": "prose",
+   "title": "Hari-kathā, 2007",
+   "count": 34,
+   "chapters": 34,
+   "v": "457bef07",
+   "kb": 197
+  },
+  {
+   "id": "hk2008",
+   "book": "hk2008",
+   "kind": "prose",
+   "title": "Hari-kathā, 2008",
+   "count": 36,
+   "chapters": 36,
+   "v": "a22ad2aa",
+   "kb": 205
+  },
+  {
+   "id": "hk2009",
+   "book": "hk2009",
+   "kind": "prose",
+   "title": "Hari-kathā, 2009",
+   "count": 18,
+   "chapters": 18,
+   "v": "26f937b0",
+   "kb": 102
+  },
+  {
+   "id": "hk2010",
+   "book": "hk2010",
+   "kind": "prose",
+   "title": "Hari-kathā, 2010",
+   "count": 40,
+   "chapters": 40,
+   "v": "967b7475",
+   "kb": 233
   },
   {
    "id": "if",
