@@ -166,10 +166,10 @@
     {
       "id": "2015.435",
       "crop": [
-        0.0,
-        0.0,
-        1.0,
-        1.0
+        0.135,
+        0.095,
+        0.93,
+        0.89
       ],
       "url": "https://images.metmuseum.org/CRDImages/as/original/DP702155.jpg",
       "refetch": true
