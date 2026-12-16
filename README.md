@@ -89,6 +89,15 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   the GVP Upadeśāmṛta, Essence of All Advice and Brahma-saṁhitā link to their verses too. Two SCS books are scans
   (Brahma-saṁhitā; Loving Search for the Lost Servant, whose text layer is poor OCR) and wait for a better source.
   run these before `build-books.py`, which adds what they made to the index and the catalogue.
+- Readings for today: on a festival or a Vaiṣṇava's day the calendar's Today page shows "Readings for today" under
+  "Songs for today", and each day's panel has "From the library". Festivals and the Lord's appearances have chosen
+  chapters (`READINGS` in study.js: Janmāṣṭamī → SB 10.3 and Kṛṣṇa book's chapter 3, Gaura Pūrṇimā → CC Ādi 13 …);
+  for a Vaiṣṇava, a few of the books they wrote (`AUTHORS`: the calendar's name for them → the catalogue's) and the
+  chapters whose titles name them. It reads `data/study/titles.json` (every chapter title, 17 KB), not the index.
+- Saved: the bookmark in a verse's or chapter's bar saves it with a note (and the passage selected, if any; a chapter
+  keeps the place read). "Saved" on the Study page lists them, opens each where it was saved, and "Copy all, with
+  notes" puts them on the clipboard for a class. They're kept on this phone (`gg-st-marks`), so copy them out now and
+  then.
 - Reading: the phone keeps your place in each chapter (`st-pos`) and the last page read (`st-last`), shown as
   "Continue reading" at the top of the Study page; a chapter opens where you left it. "Aa" in the reading bar steps the
   text size (`st-size`); a chapter with four or more sections has "In this chapter" to jump between them. A verse that

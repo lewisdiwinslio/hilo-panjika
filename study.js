@@ -338,6 +338,50 @@ function wireSize() {
     if (f) scrollTo(0, f * (document.documentElement.scrollHeight - innerHeight));      // keep the place
   });
 }
+// ---------- saved: verses and places in chapters, each with a note (kept on this phone) ----------
+const marks = () => store.get('st-marks', []);
+const MARK_SVG = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
+const markBtn = k => `<button type="button" id="st-mark" class="st-mark" aria-pressed="${marks().some(m => m.k === k)}" aria-label="Save this, with a note">${MARK_SVG}</button>`;
+// info: { k, h, t, s } of the page on screen; a chapter's mark keeps the place read (f) and any text selected (q)
+function wireMark(info) {
+  const b = $('st-mark'); if (!b) return;
+  b.addEventListener('click', () => {
+    let ms = marks(), m = ms.find(x => x.k === info.k);
+    if (!m) {
+      const sel = String(getSelection ? getSelection() : '').trim();
+      m = { ...info, at: Date.now(), note: '', f: info.h.startsWith('#b-') ? Math.round(readFrac() * 1000) / 1000 : 0, q: sel.slice(0, 600) };
+      ms.unshift(m); store.set('st-marks', ms); b.setAttribute('aria-pressed', 'true');
+    }
+    noteEditor(info.k);
+  });
+}
+function noteEditor(k) {
+  const old = $('st-note-ed'); if (old) { old.remove(); return; }
+  const m = marks().find(x => x.k === k); if (!m) return;
+  const ed = document.createElement('div'); ed.id = 'st-note-ed'; ed.className = 'st-note-ed';
+  ed.innerHTML = `<p class="st-note-h">Saved${m.q ? ' · with the passage you selected' : ''}</p>
+    <textarea rows="3" placeholder="A note (optional)" aria-label="Note">${esc(m.note || '')}</textarea>
+    <div class="st-note-b"><button type="button" data-a="del">Remove</button><span></span><button type="button" data-a="done">Done</button></div>`;
+  const bar = body().querySelector('.sg-bar'); bar.after(ed);
+  const ta = ed.querySelector('textarea');
+  const keep = () => { const ms = marks(), x = ms.find(y => y.k === k); if (x) { x.note = ta.value.trim(); store.set('st-marks', ms); } };
+  ta.addEventListener('input', keep);
+  ed.addEventListener('click', e => {
+    const a = e.target.closest('button'); if (!a) return;
+    if (a.dataset.a === 'del') { store.set('st-marks', marks().filter(x => x.k !== k)); const mb = $('st-mark'); if (mb) mb.setAttribute('aria-pressed', 'false'); }
+    else keep();
+    ed.remove();
+  });
+  if (!m.note) ta.focus({ preventScroll: true });
+}
+const quoted = q => /^[“"‘']/.test(q) ? q : `“${q}”`;
+const markText = m => `${m.t}${m.x ? '\n' + m.x : m.s ? ' — ' + m.s : ''}${m.q ? '\n' + quoted(m.q) : ''}${m.note ? '\nNote: ' + m.note : ''}`;
+function savedHTML() {
+  const ms = marks(); if (!ms.length) return '';
+  const row = m => `<a class="sb-row st-mk" href="${esc(m.h)}" data-k="${esc(m.k)}"><span class="sb-t">${esc(m.t)}</span>${m.s ? `<span class="sb-m">${esc(m.s)}</span>` : ''}${m.q ? `<span class="sb-f st-tr">${esc(quoted(m.q.length > 160 ? m.q.slice(0, 160) + '…' : m.q))}</span>` : ''}${m.note ? `<span class="st-mk-n">${esc(m.note)}</span>` : ''}</a>`;
+  return `<details class="st-off st-saved"${store.get('st-saved-open', true) ? ' open' : ''}><summary><span class="st-off-t">Saved</span><span class="st-off-s">${ms.length}</span><span class="pt-chev" aria-hidden="true"></span></summary>
+    ${ms.map(row).join('')}<button type="button" class="st-dl st-copy-all">Copy all, with notes</button></details>`;
+}
 let reading = null;                                     // the chapter on screen: { key, h, t, s }
 const readFrac = () => { const m = document.documentElement.scrollHeight - innerHeight; return m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0; };
 function setReading(r) {
@@ -490,6 +534,7 @@ async function homeHTML() {
   const last = store.get('st-last', null);
   const cont = last && last.h ? `<a class="st-cont" href="${esc(last.h)}"><small>Continue reading${last.f > 0.02 ? ` · ${Math.round(last.f * 100)}%` : ''}</small><b>${esc(last.t)}</b><span>${esc(last.s || '')}</span></a>` : '';
   return cont + `<div class="st-ex" aria-label="Examples">${ex.map(x => `<button type="button" data-q="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+    ${savedHTML()}
     <h3 class="sb-part">Books</h3>
     ${books}
     <a class="sb-row st-gg" href="#songs"><span class="sb-t">Śrī Gauḍīya Gīti-guccha</span><span class="sb-m">Searched together with the books · in the Songbook tab</span></a>
@@ -675,7 +720,7 @@ async function showProseChapter(id, n) {
   const heads = c.p.map((x, i) => typeof x !== 'string' && x.h && plainText(x.h).length < 80 && !/^[“"‘']/.test(plainText(x.h)) ? { i, h: x.h } : null).filter(Boolean);
   const toc = heads.length >= 4 ? `<details class="st-toc"><summary>In this chapter <span>${heads.length} sections</span></summary>${heads.map(x => `<button type="button" data-to="st-h${x.i}">${rich(x.h)}</button>`).join('')}</details>` : '';
   const para2 = (x, i) => typeof x !== 'string' && x.h ? `<h4 class="st-sub" id="st-h${i}">${rich(x.h)}</h4>` : para(x);
-  body().innerHTML = bar(`#b-${id}`, d.title.length > 26 ? 'Contents' : d.title, sizeBtn() + '<button type="button" id="st-copy">Copy</button>') + `
+  body().innerHTML = bar(`#b-${id}`, d.title.length > 26 ? 'Contents' : d.title, markBtn(`${id}-${n}`) + sizeBtn() + '<button type="button" id="st-copy">Copy</button>') + `
     <article class="sg st-verse st-prose">
       <header class="sg-h"><p class="sg-where">${esc(d.title)}</p><h2>${esc(c.h)}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
       ${ref}${toc}
@@ -689,6 +734,7 @@ async function showProseChapter(id, n) {
     setTimeout(() => { e.target.textContent = 'Copy'; }, 1600);
   });
   wireSize();
+  wireMark({ k: `${id}-${n}`, h: `#b-${id}-${n}`, t: c.h.replace(/^\d+\.\s*/, ''), s: d.title });
   const tc = body().querySelector('.st-toc');
   if (tc) tc.addEventListener('click', e => { const b = e.target.closest('button[data-to]'); if (b) { tc.open = false; $(b.dataset.to).scrollIntoView({ behavior: 'smooth' }); } });
   const dx = lastCh && lastCh.id === id ? (n > lastCh.n ? 40 : -40) : 0;
@@ -791,7 +837,7 @@ async function showVerse(d, v) {
   // this edition has no Devanāgarī of its own: borrow As It Is's when it's on the phone
   if (r.b === 'gbg' && !v.o && books.bg) { const w = findIn(books.bg, v.n); if (w && w.n[1] === v.n[1] && (w.to || 0) === (v.to || 0)) { v.o = w.o; v.os = w.os; } }
   body().innerHTML = bar(`#v-${chKey}`, flat ? BOOKS[r.b].short : `Chapter ${ch}`,
-    (v.o ? `<button type="button" id="st-dev" aria-pressed="${origOn}" aria-label="Show the ${v.os === 'bn' ? 'Bengali' : 'Devanāgarī'}">${v.os === 'bn' ? 'বাং' : 'देव'}</button>` : '') + sizeBtn() + '<button type="button" id="st-copy">Copy</button>') + `
+    (v.o ? `<button type="button" id="st-dev" aria-pressed="${origOn}" aria-label="Show the ${v.os === 'bn' ? 'Bengali' : 'Devanāgarī'}">${v.os === 'bn' ? 'বাং' : 'देव'}</button>` : '') + markBtn(r.key) + sizeBtn() + '<button type="button" id="st-copy">Copy</button>') + `
     <article class="sg st-verse">
       <header class="sg-h"><p class="sg-where">${esc(where)}${d.names[ch] ? ' · ' + esc(d.names[ch]) : ''}</p>
       <h2>${r.b === 'iso' ? 'Mantra' : 'Text'}${v.to ? `s ${last}–${v.to}` : ` ${last}`}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
@@ -812,6 +858,7 @@ async function showVerse(d, v) {
     <nav class="sg-nav">${prev ? `<a href="${vhref(prev.ref)}"><small>Previous</small>${esc(refShort(prev.ref))}</a>` : '<span></span>'}${next ? `<a class="nx" href="${vhref(next.ref)}"><small>Next</small>${esc(refShort(next.ref))}</a>` : '<span></span>'}</nav>
     <p class="sb-credit">${esc(d.credit)}</p>`;
   wireSize();
+  wireMark({ k: r.key, h: vhref(r), t: refName(r), s: plainText(v.t).slice(0, 90) + (plainText(v.t).length > 90 ? '…' : ''), x: plainText(v.t) });
   setReading({ key: r.key, h: vhref(r), t: refName(r), s: (d.names[ch] || '') });
   const dv = $('st-dev');
   if (dv) dv.addEventListener('click', () => {
@@ -895,7 +942,15 @@ async function route(h) {
 }
 
 // the Offline section opens and closes; it starts closed, and the phone remembers
-body().addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('st-off')) store.set('st-off', e.target.open); }, true);
+body().addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('st-off')) store.set(e.target.classList.contains('st-saved') ? 'st-saved-open' : 'st-off', e.target.open); }, true);
+// a saved place opens where it was saved; "Copy all" puts every saved thing, with its note, on the clipboard
+body().addEventListener('click', async e => {
+  const mk = e.target.closest('.st-mk');
+  if (mk) { const m = marks().find(x => x.k === mk.dataset.k); if (m && m.f) { const pos = store.get('st-pos', {}); pos[m.k] = m.f; store.set('st-pos', pos); } return; }
+  const ca = e.target.closest('.st-copy-all'); if (!ca) return;
+  try { await navigator.clipboard.writeText(marks().map(markText).join('\n\n')); ca.textContent = 'Copied'; } catch (x) { ca.textContent = 'Couldn\'t copy'; }
+  setTimeout(() => { ca.textContent = 'Copy all, with notes'; }, 1600);
+});
 body().addEventListener('click', e => {
   const si = e.target.closest('.st-in');
   if (si) {
@@ -923,7 +978,98 @@ let warmed = false;
 const warm = () => { if (warmed) return; warmed = true;
   getList().then(l => Promise.all(l.files.map(async f => { if (await isSaved(f)) loadFile(f.id).catch(() => {}); }))).catch(() => {}); };
 
-window.Study = { route, refOf: src => { const r = parseRef(String(src).replace(/<[^>]+>/g, ''), false, true); return r ? r.key : null; }, parseRef };
+// ---------- readings for a calendar day (the calendar's "Readings for today") ----------
+// for the festivals and the Lord's appearances, chosen; for a Vaiṣṇava's day, the books they wrote and the chapters
+// about them, found by name. 'v:' a verse, chapter or book of the verse books; 'b:id:words' the chapter whose title
+// has those words ('b:id' the book).
+const READINGS = [
+  [/janmastami/, ['v:sb-10.3', 'b:kb:birth of lord krsna', 'v:sb-10.2']],
+  [/nandotsava/, ['v:sb-10.5', 'b:kb:meeting of nanda']],
+  [/radhastami/, ['b:rrs:radha-tattva', 'v:cc-adi-4', 'b:gupa:who is sri krsna']],
+  [/gaura purnima/, ['v:cc-adi-13', 'b:gvolcano:a mysterious incarnation', 'b:cmlp:his life', 'v:cc-adi-3']],
+  [/nityananda trayodasi/, ['v:cc-adi-5']],
+  [/advaita acarya appearance/, ['v:cc-adi-6']],
+  [/appearance of lord balarama/, ['v:cc-adi-5', 'b:kb:lord balarama visits vrndavana']],
+  [/nrsimha ?caturdasi/, ['v:sb-7.8', 'v:sb-7.9']],
+  [/rama ?navami/, ['v:sb-9.10', 'v:sb-9.11']],
+  [/vamana dvadasi/, ['v:sb-8.18', 'v:sb-8.19', 'v:sb-8.20']],
+  [/varaha dvadasi/, ['v:sb-3.13']],
+  [/advent of srimad bhagavad ?gita/, ['v:bg', 'b:ebg', 'b:gbg']],
+  [/govardhana ?puja/, ['b:kb:worshiping govardhana hill']],
+  [/rasa ?yatra|vasanta ?rasa/, ['b:kb:the rasa dance: introduction', 'b:kb:description of the rasa dance', 'b:gopi']],
+  [/beginning of urja ?vrata|damodara masa begins/, ['b:dam', 'v:sb-10.9', 'b:butter']],
+  [/bahulastami|appearance of sri radha kunda/, ['b:gupa:the glories of sri radha-kunda', 'v:noi-9', 'v:noi-11']],
+  [/vyasa purnima/, ['v:sb-1.7', 'v:sb-1.4', 'b:sgg']],
+  [/ratha ?yatra chariot/, ['v:cc-madhya-13', 'v:cc-madhya-14']],
+  [/return journey/, ['v:cc-madhya-14']],
+  [/gundica ?marjana/, ['v:cc-madhya-12']],
+  [/hera pancami/, ['v:cc-madhya-14']],
+  [/cida ?dahi/, ['v:cc-antya-6']],
+  [/gopastami|gostastami/, ['b:kb:killing of dhenukasura']],
+  [/katyayani ?vrata begins/, ['b:kb:stealing the garments']],
+  [/sannyasa ?lila/, ['v:cc-adi-17', 'b:gvolcano:a tragedy of separation']],
+  [/siva ?ratri/, ['v:sb-8.7']],
+  [/festival of jagannatha misra/, ['v:cc-adi-14']],
+  [/visvarupa ?mahotsava/, ['v:cc-adi-15']],
+];
+// how the calendar names an author, and how the catalogue does
+const AUTHORS = [
+  [/bhaktivedanta swami/, /prabhupada/], [/bhaktivedanta narayana|narayana gosvami/, /narayana gosvami/],
+  [/raksaka sridhara|raksak sridhar/, /sridhara maharaja/], [/sarvasva govinda/, /govinda maharaja/],
+  [/bhaktivinoda/, /bhaktivinoda/], [/visvanatha cakravarti/, /visvanatha/], [/rupa gosvami/, /rupa gosvami/],
+  [/sanatana gosvami/, /sanatana gosvami/], [/raghunatha dasa gosvami/, /raghunatha dasa/], [/jayadeva/, /jayadeva/],
+  [/krsnadasa kaviraja/, /krsnadasa kaviraja/],
+];
+const HONOR = new Set('sri srila srimad srimati tridandisvami jagad guru namacarya nitya lila pravista appearance disappearance festival of the and consort maha visnu avatara day'.split(' '));
+let titlesP = null;
+const getTitles = () => titlesP || (titlesP = getList().then(l => l.titles ? fetchJSON(l.titles, true) : { prose: {}, names: {} }).catch(e => { titlesP = null; throw e; }));
+async function readingsFor(day) {
+  const [t, cat] = await Promise.all([getTitles(), getCatalog()]);
+  const out = [], seen = new Set();
+  const bookTitle = id => { for (const x of cat.texts) for (const b of x.books) if (b.id === id) return b; return null; };
+  const add = (h, title, why) => { if (h && !seen.has(h)) { seen.add(h); out.push({ h, t: title, s: why }); } };
+  const verseName = key => {
+    const r = keyRef(key); if (!r) return null;
+    if (!r.n.length) return BOOKS[r.b].n;
+    const fid = r.b === 'sb' ? `sb-${r.n[0]}` : r.b === 'cc' ? `cc-${r.lila}` : r.b;
+    const ch = r.n.length >= (r.b === 'sb' ? 2 : 1) ? (t.names[fid] || {})[r.n[r.b === 'sb' ? 1 : 0]] : '';
+    return refName(r) + (ch && r.n.length === BOOKS[r.b].parts - 1 ? ' · ' + ch : '');
+  };
+  const pick = (spec, why) => {
+    const [kind, id, words] = spec.split(':');
+    if (kind === 'v') { const r = keyRef(id); if (r) add(vhref(r), verseName(id), why); return; }
+    const b = bookTitle(id); if (!b || !b.have) return;
+    if (!words) { add(`#b-${id}`, b.title, why); return; }
+    const ts = t.prose[id] || [], i = ts.findIndex((h, j) => j && fold(h).includes(fold(words)));
+    if (i > 0) add(`#b-${id}-${i}`, `${b.title} · ${ts[i].replace(/^\d+\.\s*/, '')}`, why);
+  };
+  for (const e of day.e) {
+    if (!['fest', 'vais', 'xfast'].includes(e.k)) continue;
+    const ft = fold(e.t), name = e.t.replace(/\s*\((?!.*\)\s*$)[^)]*\)/g, '').split(/ ~ | — |\(|:|,|’s |'s /)[0].replace(/^Appearance of /i, '').replace(/^(Tridaṇḍisvāmī|Jagad-guru|Nāmācārya|Mahā-viṣṇu-avatāra|Maha-viṣṇu-avatāra)\s+/i, '').replace(/^Śrī Śrīmad /, 'Śrīla ').trim();
+    for (const [re, specs] of READINGS) if (re.test(ft)) specs.forEach(x => pick(x, 'for ' + name));
+    if (e.k !== 'vais') continue;
+    // the books they wrote
+    for (const [re, by] of AUTHORS) if (re.test(ft)) {
+      let n = 0;                                          // a few of their books: the rest are a tap away in Study
+      for (const x of cat.texts) for (const b of x.books)
+        if (n < 4 && b.have && (by.test(fold(b.by || '')) || (by.test(fold(x.by || '')) && x.books[0] === b)) && !seen.has(bookHref(b.id))) { add(bookHref(b.id), b.title, 'by ' + name); n++; }
+    }
+    // chapters about them: every word of their name in the chapter's title
+    const ws = fold(name).split(/[\s-]+/).filter(w => w.length > 2 && !HONOR.has(w));
+    if (ws.length < 2 && !(ws.length === 1 && ws[0].length >= 7)) continue;
+    const has = h => { const f = ' ' + fold(h).replace(/[^a-z0-9 ]/g, ' ') + ' '; return ws.every(w => f.includes(' ' + w + ' ')); };
+    for (const [fid, ns] of Object.entries(t.names)) {
+      if (fid === 'gbg' || fid === 'sgita') continue;
+      for (const [c, h] of Object.entries(ns)) if (has(h)) {
+        const key = fid.startsWith('sb-') ? `sb-${fid.slice(3)}.${c}` : fid.startsWith('cc-') ? `${fid}-${c}` : `${fid}-${c}`;
+        add(`#v-${key}`, `${verseName(key)}`, 'about ' + name);
+      }
+    }
+    for (const [id, ts] of Object.entries(t.prose)) ts.forEach((h, i) => { if (i && has(h)) add(`#b-${id}-${i}`, `${ts[0]} · ${h.replace(/^\d+\.\s*/, '')}`, 'about ' + name); });
+  }
+  return out;
+}
+window.Study = { readingsFor,  route, refOf: src => { const r = parseRef(String(src).replace(/<[^>]+>/g, ''), false, true); return r ? r.key : null; }, parseRef };
 if (/^#(study|v-|b-)/.test(location.hash)) route(location.hash);
 // a song opened before this file loaded: draw it again, now with its "Look up ›" links (songbook.js redraws on lookchange)
 else if (/^#song-/.test(location.hash)) document.dispatchEvent(new Event('lookchange'));

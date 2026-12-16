@@ -304,7 +304,7 @@ def main(src):
                 if t != 'bg-' + '.'.join(map(str, v['n'])): cites.setdefault(t, []).append(key)
         print(f"{bid}: {len(d['verses'])} verses")
     for g in sorted(dest.glob('*.json')):
-        if g.stem in {f['id'] for f in files} or g.stem in ('index', 'files', 'catalog'): continue
+        if g.stem in {f['id'] for f in files} or g.stem in ('index', 'files', 'catalog', 'titles', 'readings'): continue
         d = json.loads(g.read_text(encoding='utf-8'))
         if d.get('kind') != 'prose': continue
         t = tidy_book(d)
@@ -348,7 +348,15 @@ def main(src):
     (dest / 'catalog.json').write_text(json.dumps(cat, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     # the list the app reads first: each file with a version (its content hash, so phones fetch a changed file again)
     # and its download size
-    lst = {'index': stamp(p, {'id': 'index'}), 'files': files}
+    # every chapter's title, small enough for the calendar's readings for today (study.js readingsFor)
+    names = {}
+    for f in files:
+        if f.get('kind') == 'prose': continue
+        d = json.loads((dest / f'{f["id"]}.json').read_text(encoding='utf-8'))
+        if d.get('names'): names[f['id']] = d['names']
+    tp = dest / 'titles.json'
+    tp.write_text(json.dumps({'prose': prose_titles, 'names': names}, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+    lst = {'index': stamp(p, {'id': 'index'}), 'titles': stamp(tp, {'id': 'titles'}), 'files': files}
     (dest / 'files.json').write_text(json.dumps(lst, ensure_ascii=False, indent=1), encoding='utf-8')
 
 

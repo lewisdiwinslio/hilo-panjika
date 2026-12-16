@@ -269,6 +269,7 @@ dialog.sheet.closing::backdrop{animation:fade-out .28s ease-in forwards}
 
 <section class="wrap daytop" id="today" aria-label="Today" aria-live="polite"></section>
 <section class="wrap" id="tsongs" aria-label="Songs for today"></section>
+<section class="wrap" id="treads" aria-label="Readings for today"></section>
 <div class="wrap" id="cu-h"><h2 class="orn"><span>Coming up</span></h2></div>
 <section class="wrap herobox"><div class="hero" id="hero" aria-live="polite"><span class="cap lbl">Next fast</span><h2>Loading…</h2></div></section>
 <section class="wrap" id="soon" aria-label="Next two weeks"></section>
@@ -825,6 +826,18 @@ html,body{overscroll-behavior-x:none}
 .st-toc summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:600;font-size:14px;display:flex;justify-content:space-between;gap:10px}
 .st-toc summary::-webkit-details-marker{display:none}
 .st-toc summary span{color:var(--soft);font-weight:500}
+/* saved, with a note */
+.sg-bar .st-mark{display:inline-flex;align-items:center;justify-content:center;padding:0 10px}
+.sg-bar .st-mark[aria-pressed=true] svg{fill:currentColor}
+.st-note-ed{margin:10px 0 6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.st-note-h{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--acc)}
+.st-note-ed textarea{width:100%;box-sizing:border-box;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:9px 11px;font:400 15px/1.45 var(--serif);resize:vertical}
+.st-note-b{display:flex;gap:8px;margin-top:8px}.st-note-b span{flex:1}
+.st-note-b button{min-height:38px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:13.5px;font-weight:600}
+.st-note-b button[data-a=done]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.st-mk-n{display:block;margin-top:3px;font-size:13.5px;color:var(--ink);font-style:italic}
+.st-saved{margin-bottom:6px}
+.st-copy-all{display:block;width:100%;margin:10px 0 6px;min-height:40px;border-radius:999px}
 .st-toc button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);padding:10px 14px;font:400 14.5px/1.35 var(--serif);cursor:pointer}
 .st-focus{margin-top:4px}
 .st-pp .st-q{font:italic .95em/1.65 var(--serif);text-align:center;margin:14px 0 6px;color:var(--ink)}
@@ -1207,6 +1220,18 @@ const drawTodaySongs=()=>{
     const m=el.querySelector('.ts-more');if(m)m.addEventListener('click',()=>openDay(td.d));
   }).catch(()=>{el.innerHTML=''});
 };
+// ---- readings for today: chapters and books from the Study library ----
+const drawTodayReads=()=>{
+  const el=document.getElementById('treads'),td=days.find(d=>d.d===ymd(new Date()));
+  if(!td||!td.e.some(e=>['fest','vais','xfast'].includes(e.k))){el.innerHTML='';return}
+  if(!window.Study||!Study.readingsFor){addEventListener('load',drawTodayReads,{once:true});return}
+  Study.readingsFor(td).then(r=>{
+    if(!r.length){el.innerHTML='';return}
+    el.innerHTML=`<div class="tsongs"><h2 class="cap">Readings for today <span>${r.length}</span></h2>${r.slice(0,4).map(x=>`<a class="ts" href="${esc(x.h)}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></a>`).join('')}${r.length>4?`<button type="button" class="ts-more">All ${r.length} readings for today</button>`:''}</div>`;
+    const m=el.querySelector('.ts-more');if(m)m.addEventListener('click',()=>openDay(td.d));
+    el.querySelectorAll('a.ts').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toRead(a.getAttribute('href'))}));
+  }).catch(()=>{el.innerHTML=''});
+};
 // ---- the next two weeks at a glance ----
 const SKIP=/masa begins|sun enters|up to|naksatra/;
 const drawSoon=()=>{
@@ -1272,7 +1297,7 @@ const draw=()=>{
   }
   drawPeriods();
   drawSoon();
-  drawTodaySongs();
+  drawTodaySongs();drawTodayReads();
   // status
   const f=meta.fetched?new Date(meta.fetched):null;
   const st=document.getElementById('status');
@@ -1368,6 +1393,16 @@ const openDay=(ds,push=true)=>{
   ${d.e.some(e=>e.u)||d.h?'<p class="more">Readings open on purebhakti.com and need internet.</p>':''}`;
   document.getElementById('sheet-close').addEventListener('click',()=>closeDay());
   bindSheet();
+  if(window.Study&&Study.readingsFor){
+    const rb=document.createElement('div');rb.className='rel';body.appendChild(rb);
+    Study.readingsFor(d).then(r=>{
+      if(!r.length||!rb.isConnected)return;
+      const row=x=>`<a class="song" href="${esc(x.h)}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></a>`;
+      rb.innerHTML=`<h3>From the library</h3>${r.slice(0,6).map(row).join('')}${r.length>6?`<div class="more-songs" hidden>${r.slice(6).map(row).join('')}</div><button type="button">Show all ${r.length} readings</button>`:''}`;
+      const b=rb.querySelector('button');if(b)b.addEventListener('click',()=>{rb.querySelector('.more-songs').hidden=false;b.remove()});
+      rb.querySelectorAll('a.song').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toRead(a.getAttribute('href'))}));
+    }).catch(()=>{});
+  }
   if(window.Songbook){
     const box=document.createElement('div');box.className='rel';body.appendChild(box);
     Songbook.related(d).then(r=>{
@@ -1385,6 +1420,8 @@ const openDay=(ds,push=true)=>{
 // from a day's panel to a song: the panel's place in history becomes the song list, so Back from the song
 // goes to the list, then to the calendar
 const toSong=h=>{sheet.close();history.replaceState(null,'',(history.state&&(history.state.day||history.state.sheet))?'#songs':location.pathname+location.search);if(window.SBGo)SBGo(h);else location.hash=h.slice(1)};
+// the same, to a reading in the Study library (Back goes to the Study page, then the calendar)
+const toRead=h=>{if(sheet.open)sheet.close();history.replaceState(null,'',(history.state&&(history.state.day||history.state.sheet))?'#study':location.pathname+location.search);if(window.SBGo)SBGo(h);else location.hash=h.slice(1)};
 // in a day's details, swipe sideways for the next or previous day (Back still closes the panel)
 swipe(sheet,()=>sheet.open&&history.state&&history.state.day?body:null,k=>{
   if(!(history.state&&history.state.day))return false;

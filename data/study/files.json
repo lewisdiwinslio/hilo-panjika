@@ -1,8 +1,13 @@
 {
  "index": {
   "id": "index",
-  "v": "e8e57f2e",
+  "v": "863ffa73",
   "kb": 2697
+ },
+ "titles": {
+  "id": "titles",
+  "v": "aaeb22a4",
+  "kb": 17
  },
  "files": [
   {
@@ -534,7 +539,7 @@
    "title": "Subjective Evolution of Consciousness",
    "count": 14,
    "chapters": 14,
-   "v": "18cd3063",
+   "v": "cd933e7a",
    "kb": 78
   },
   {
