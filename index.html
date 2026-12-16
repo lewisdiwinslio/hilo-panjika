@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hilo Vaiṣṇava Calendar</title>
+<title>Hilo Pañjikā</title>
 <meta name="theme-color" content="#FBF7EF">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
@@ -14,19 +14,23 @@
 // Each look has its own paintings. "Surprise me" (the default) gives a new look each day.
 window.LOOKS = {
   names: { gallery: 'Gallery', sandhya: 'Sandhyā', mount: 'Pahari mount' },
-  about: { gallery: 'Light paper, an arched frame', sandhya: 'Deep indigo and gold, easy on the eyes', mount: 'Mounted like a hill painting' },
-  theme: { gallery: '#FBF7EF', sandhya: '#11142A', mount: '#E3B43C' },
+  about: { gallery: 'Light paper, an arched frame', sandhya: 'Deep indigo and gold, easy on the eyes', mount: 'Maroon and gold, like a hill painting' },
+  theme: { gallery: '#FBF7EF', sandhya: '#11142A', mount: '#6E1A1A' },
   // Paintings: Cleveland Museum of Art, open access (CC0, public domain). Files are fetched by scripts/fetch-art.py.
   art: {
     '1989.339': { look: 'gallery', title: 'Kṛṣṇa calls the cows', made: 'Pahari, c. 1780–90', pos: '50% 60%', alt: 'Kṛṣṇa plays His flute among the forest trees as cows of every colour gather to Him beside the Yamunā' },
     '1971.80':  { look: 'gallery', title: 'Kṛṣṇa reaches for the moon', made: 'Pahari, c. 1820', pos: '50% 56%', alt: 'Mother Yaśodā holds baby Kṛṣṇa, who reaches for the moon reflected in a basin of water, as cows rest in the courtyard' },
-    '2003.154': { look: 'gallery', title: 'Nitāi and Gaura', made: 'Kalighat, Kolkata, c. 1890', pos: '50% 5%', alt: 'Śrī Nityānanda Prabhu and Śrī Caitanya Mahāprabhu standing side by side, arms raised in kīrtana' },
+    '2003.154': { look: 'gallery', title: 'Nitāi and Gaura', made: 'Kalighat, Kolkata, c. 1890', pos: '50% 0%', alt: 'Śrī Nityānanda Prabhu and Śrī Caitanya Mahāprabhu standing side by side, arms raised in kīrtana' },
     '2013.352': { look: 'sandhya', title: 'Rādhā and Kṛṣṇa meet in the forest as a storm gathers', made: 'Bengal, c. 1770', pos: '50% 62%', alt: 'Kṛṣṇa with the gopīs, cows and peacocks in a deep green forest under dark storm clouds' },
     '1988.120': { look: 'sandhya', title: 'Rādhā and Kṛṣṇa in the rain', made: 'Bundi, c. 1780', pos: '50% 46%', alt: 'Rādhā and Kṛṣṇa walk together under a leaf umbrella, with leaping white cows and a lotus pond' },
     '2001.45':  { look: 'sandhya', title: 'Kṛṣṇa lifts Govardhana', made: 'Kangra, c. 1780–90', pos: '50% 44%', alt: 'Kṛṣṇa holds up Govardhana Hill as the Vrajavāsīs and their cows shelter from the storm beneath it' },
     '1971.301': { look: 'mount', title: 'Kṛṣṇa and the cowherd boys return to Braj', made: 'Pahari, c. 1830', pos: '50% 72%', alt: 'Kṛṣṇa and the cowherd boys eat on banana leaves in the forest, then drive the cows home along the river' },
     '2018.157': { look: 'mount', title: 'Kṛṣṇa plays the flute', made: 'Bundi, c. 1675–1700', pos: '50% 30%', alt: 'Blue Kṛṣṇa, crowned with lotuses, plays the flute on a red ground beside a cow and a banana tree' },
-    '1988.70':  { look: 'mount', title: 'Nanda celebrates Kṛṣṇa’s birth', made: 'Pahari, c. 1725–30', pos: '50% 26%', alt: 'Nanda Mahārāja gives gifts as musicians play horn and drums to celebrate the birth of Kṛṣṇa' },
+    '1988.70':  { look: 'mount', title: 'Nanda celebrates Kṛṣṇa’s birth', made: 'Pahari, c. 1725–30', pos: '50% 6%', alt: 'Nanda Mahārāja gives gifts as musicians play horn and drums to celebrate the birth of Kṛṣṇa' },
+    '1989.332': { look: 'sandhya', title: 'Rāma, Sītā and Lakṣmaṇa in the forest', made: 'Kangra, c. 1830', pos: '50% 46%', alt: 'Lord Rāma and Sītā sit by their forest hermitage at sunset as Lakṣmaṇa tends the fire, with a peacock and a deer' },
+    '2003.168': { look: 'gallery', title: 'Balarāma and Kṛṣṇa', made: 'Kalighat, Kolkata, c. 1890', pos: '50% 18%', alt: 'Balarāma and Kṛṣṇa stand side by side, arms around each other, crowned with peacock feathers' },
+    '1973.102.b': { look: 'mount', title: 'Jagannātha, Subhadrā and Balarāma', made: 'South India, 1700s', pos: '50% 42%', alt: 'Lord Jagannātha, Subhadrā and Baladeva beneath an arch hung with lotuses' },
+    '2003.114.b': { look: 'festival', title: 'Lord Nṛsiṁha', made: 'Kalighat, Kolkata, c. 1890', pos: '50% 4%', alt: 'Lord Nṛsiṁhadeva, the man-lion, protecting Prahlāda by slaying Hiraṇyakaśipu' },
   },
   // Festival days always open with their own painting.
   festivals: [
@@ -34,6 +38,10 @@ window.LOOKS = {
     [/gaura purnima|nityananda trayodasi/, '2003.154'],
     [/janmastami|nandotsava/, '1988.70'],
     [/radhastami/, '1988.120'],
+    [/rama navami/, '1989.332'],
+    [/appearance of lord balarama|balarama rasa yatra/, '2003.168'],
+    [/ratha yatra|snana yatra\s+bathing|candana yatra|return journey/, '1973.102.b'],
+    [/nrsimha caturdasi/, '2003.114.b'],
   ],
   // Songs in these parts of the book open with a painting.
   parts: { 'Śrī Kṛṣṇa': '1989.339', 'Śrī Rādhā': '1988.120', 'Śrī Gaurāṅga': '2003.154', 'Pañca-tattva': '2003.154', 'Śrī Nāma-kīrtana': '2003.154', 'Śrī Śikṣāṣṭaka': '2003.154' },
@@ -56,9 +64,9 @@ window.LOOKS = {
   L.list = look => Object.keys(L.art).filter(k => L.art[k].look === look);
   L.fold = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ');
   // today's painting: a festival's own, else one of the look's paintings
+  L.festival = events => { const t = L.fold((events || []).map(e => e.t).join(' ')); for (const [re, id] of L.festivals) if (re.test(t)) return id; return null; };
   L.pick = (look, events) => {
-    const t = L.fold((events || []).map(e => e.t).join(' '));
-    for (const [re, id] of L.festivals) if (re.test(t)) return id;
+    const f = L.festival(events); if (f) return f;
     const list = L.list(look);
     return list[h(L.ymd(new Date()) + 'p') % list.length];
   };
@@ -86,8 +94,8 @@ window.LOOKS = {
   --fastlbl:#F2A365;--brk-ink:#B9DBAE;--hl:#23254A;--tab:#0C0F22;--frame:#8C7440;--sa:#6E6A8A;
   --c-fast:#F08A3C;--c-brk:#8FC27F;--c-fest:#7FA6E6;--c-vais:#E8829D;--c-note:#8A8FA8;--moon-dk:#262A4C;--moon-lt:#F3E2BC;--moon-rim:#6F6A8F}
 :root[data-look=mount]{
-  --bg:#F7EEDB;--paper:#FFF9EE;--ink:#2A1D16;--soft:#6B5646;--line:#E2D2AE;--acc:#9B2F1A;--acc-ink:#FFFFFF;--gold:#C9A24A;--label:#6E1A0E;
-  --fastlbl:#A84E14;--brk-ink:#2E6528;--hl:#F6E2C4;--tab:#F1E4C8;--frame:#1C2040;--sa:#A89886;--ind:#1C2040;--ochre:#E3B43C;--moon-dk:#D6C3A0;--moon-rim:#8E7650}
+  --bg:#F6DC8C;--paper:#FFF6DA;--ink:#2A1A10;--soft:#5E4426;--line:#D9B65C;--acc:#8E1B1B;--acc-ink:#FFF3D6;--gold:#B8862A;--label:#6E1A0E;
+  --fastlbl:#9A3F0C;--brk-ink:#2A5A24;--hl:#F1C96A;--tab:#5A1414;--frame:#3A0F12;--sa:#9C7E52;--ind:#3A0F12;--ochre:#7A1E1E;--maroon:#6E1A1A;--moon-dk:#D3B26A;--moon-lt:#FFF6DA;--moon-rim:#7E5A22}
 
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -103,8 +111,8 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 .cap{font-size:10.5px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}
 
 /* the Pahari mount: the whole app sits in a painting's mount */
-:root[data-look=mount] body{background-color:#E7B49F;background-image:radial-gradient(circle at 30% 40%,rgba(160,70,45,.28) 0 .9px,transparent 1.3px),radial-gradient(circle at 70% 80%,rgba(255,245,230,.55) 0 .8px,transparent 1.2px);background-size:7px 7px,11px 11px;padding:9px 9px calc(78px + env(safe-area-inset-bottom))}
-:root[data-look=mount] #frame{background:var(--bg);border:4px solid var(--ind);box-shadow:inset 0 0 0 1px var(--gold);min-height:calc(100vh - 18px);overflow:clip}
+:root[data-look=mount] body{background-color:var(--maroon);background-image:radial-gradient(circle at 30% 40%,rgba(20,0,0,.35) 0 .9px,transparent 1.3px),radial-gradient(circle at 70% 80%,rgba(255,200,150,.18) 0 .8px,transparent 1.2px);background-size:7px 7px,11px 11px;padding:12px 12px calc(84px + env(safe-area-inset-bottom))}
+:root[data-look=mount] #frame{background:var(--bg);border:3px solid var(--ind);box-shadow:inset 0 0 0 1px var(--gold);min-height:calc(100vh - 24px);overflow:clip}
 </style>
 </head>
 <body>
@@ -132,10 +140,10 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 /* Pahari mount: an ochre inscription band, then the painting */
 :root[data-look=mount] .topbar{background:var(--ochre);border-bottom:2px solid var(--ind);min-height:64px;padding:8px 8px 8px 16px;max-width:none}
 :root[data-look=mount] .topbar .lotus{display:none}
-:root[data-look=mount] .brand{font-size:10px;letter-spacing:2px;color:#5A1509;font-weight:700}
+:root[data-look=mount] .brand{font-size:10px;letter-spacing:2px;color:#F6D77A;font-weight:700}
 :root[data-look=mount] .tb-l{display:flex;flex-direction:column}
-:root[data-look=mount] .inscr{display:block;font:600 21px/1.15 var(--display);color:#5A1509;margin-top:1px}
-:root[data-look=mount] .topbar .iconbtn{color:#5A1509}
+:root[data-look=mount] .inscr{display:block;font:600 21px/1.15 var(--display);color:#FBE3A0;margin-top:1px}
+:root[data-look=mount] .topbar .iconbtn{color:#F6D77A}
 :root[data-look=mount] .art{max-width:none}
 :root[data-look=mount] .art .f{border-bottom:2px solid var(--ind)}
 :root[data-look=mount] .art img{height:clamp(190px,54vw,340px)}
@@ -154,8 +162,8 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 .daytop .cap{color:var(--label)}
 .daytop h1{font:600 clamp(24px,6.3vw,34px)/1.15 var(--display);letter-spacing:-.2px;margin-top:3px}
 .daytop .meta{font-size:13px;color:var(--soft);margin-top:5px}
-.sunrow{display:flex;gap:16px;font-size:12.5px;color:var(--soft);margin-top:5px}
-.sunrow span{display:flex;align-items:center;gap:5px}
+.sunrow{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--soft);margin-top:5px}
+.sunrow>span{display:flex;align-items:center;gap:5px;white-space:nowrap}
 :root[data-look=sandhya] .daytop{padding-top:14px}
 :root[data-look=sandhya] .dnum{display:block}
 :root[data-look=sandhya] .daytop .cap,:root[data-look=sandhya] .daytop .dd{display:none}
@@ -199,6 +207,7 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 :root[data-look=mount] .hero h2{font:600 25px/1.15 var(--display);color:var(--acc);margin-top:4px}
 :root[data-look=mount] .hero .when{display:block}
 :root[data-look=mount] .hero .par{justify-content:center}
+:root[data-look=mount] .hero .row{justify-content:center}
 :root[data-look=mount] .hero .acts{justify-content:center}
 
 /* ---------- status and refresh ---------- */
@@ -250,6 +259,13 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 .day.isfast{background:var(--hl);border-radius:12px;padding-inline:10px;margin-inline:-10px;border-bottom-color:transparent}
 .day.istoday .date b{color:var(--acc)}
 .more{font-size:12.5px;color:var(--soft);margin-top:4px}
+.day{position:relative;padding-right:18px}
+.day::after{content:"";position:absolute;right:4px;top:50%;width:7px;height:7px;border-right:1.5px solid var(--soft);border-top:1.5px solid var(--soft);transform:translateY(-50%) rotate(45deg);opacity:.6}
+.day.isfast{padding-right:28px}
+.day.isfast::after{right:14px}
+.sh-art{margin:-18px -20px 14px}
+.sh-art img{display:block;width:100%;height:190px;object-fit:cover;border-radius:22px 22px 0 0}
+.sh-art figcaption{font:italic 12px var(--serif);color:var(--soft);padding:6px 20px 0}
 .empty{color:var(--soft);padding:20px 0}
 @media(hover:hover){.day:hover{background:var(--hl)}}
 :root[data-look=mount] .list .wrap{padding-inline:16px}
@@ -359,6 +375,9 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 .sb-tools{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 0 8px;border-bottom:1px solid var(--line)}
 #sb-q{width:100%;font:inherit;font-size:15.5px;min-height:46px;padding:0 18px;border-radius:23px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
 #sb-q::placeholder{color:var(--soft)}
+#sb-q::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:18px;height:18px;cursor:pointer;background:var(--soft);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 6l12 12M18 6L6 18' stroke='black' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+/* searching, my list and shared lists: just the top bar, so results start near the top */
+#view-songs.compact .sb-head .art,#view-songs.compact .sb-head .ttl{display:none}
 #sb-q:focus{border-color:var(--acc);outline:none}
 .sb-chips{display:flex;gap:8px;margin-top:8px;align-items:center}
 .sb-chips button,.sg-bar button{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);padding:0 14px;font-size:14px;font-weight:500}
@@ -409,6 +428,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 .ab .ab-cite{font-family:var(--sans);font-size:.82em;color:var(--soft);text-align:right;margin-top:-4px}
 .ab .ab-sign{text-align:right;font-style:italic}
 .ab hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.ab .sg-where{font:700 10.5px var(--sans);letter-spacing:1.4px;line-height:1.5}
 .rel h3{font-size:18px;margin:18px 0 8px}
 .rel a.song{display:block;padding:9px 0 9px 14px;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
 .rel a.song::before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
@@ -431,7 +451,8 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 .sg-back{min-height:44px;display:inline-flex;align-items:center;font-weight:600;text-decoration:none;padding-right:8px}
 .sg-sp{flex:1}
 .sg-bar button{padding:0 10px;font-size:13px;min-height:40px}
-#sg-minus,#sg-plus{width:40px;padding:0}
+#sg-minus,#sg-plus,#sg-save{width:40px;padding:0;display:inline-grid;place-items:center}
+#sg-save[aria-pressed=true] svg{fill-opacity:1}
 .sg-bar{gap:5px}
 .sg{font-size:calc(17px * var(--fs,1));padding-top:10px}
 .sg-h{padding:10px 0 2px}
@@ -485,9 +506,12 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:center;gap:10px;background:var(--tab);border-top:1px solid var(--line);padding:0 20px env(safe-area-inset-bottom)}
 .tabbar a{flex:0 1 180px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--soft);text-decoration:none;font-size:11.5px;font-weight:500;letter-spacing:.3px}
 .tabbar a[aria-current=page]{color:var(--acc);font-weight:600}
-:root[data-look=mount] .tabbar{left:9px;right:9px;bottom:9px;border:4px solid var(--ind);border-top-width:2px;box-shadow:inset 0 0 0 1px var(--gold);padding-bottom:0}
-:root[data-look=mount] .tabbar::after{content:"";position:absolute;left:-13px;right:-13px;top:100%;height:calc(13px + env(safe-area-inset-bottom));background:#E7B49F}
+:root[data-look=mount] .tabbar{left:12px;right:12px;bottom:12px;border:3px solid var(--ind);box-shadow:inset 0 0 0 1px var(--gold);padding-bottom:0}
+:root[data-look=mount] .tabbar a{color:#E9C98A}
+:root[data-look=mount] .tabbar a[aria-current=page]{color:#FFE08A}
+:root[data-look=mount] .tabbar::after{content:"";position:absolute;left:-15px;right:-15px;top:100%;height:calc(15px + env(safe-area-inset-bottom));background:var(--maroon)}
 @media(min-width:900px){:root[data-look=mount] body{padding-inline:calc(50vw - 440px)}:root[data-look=mount] .tabbar{left:calc(50vw - 440px);right:calc(50vw - 440px)}}
+:root[data-look=mount] .chips button[aria-pressed=true],:root[data-look=mount] .sb-chips button[aria-pressed=true],:root[data-look=mount] .sg-bar button[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:#FFE9B0}
 /* ---------- choose the look ---------- */
 #lookdlg .in{padding:18px 20px 26px}
 #lookdlg h2{font:600 24px var(--display);flex:1}
@@ -511,6 +535,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
   <div id="look-opts"></div>
 </div></dialog>
 
+<script src="moon.js"></script>
 <script>
 {
 const L=window.LOOKS;
@@ -521,9 +546,15 @@ const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const ymd=L.ymd;
 const nice=s=>{const d=pd(s);return `${WD[d.getDay()]}, ${d.getDate()} ${MON[d.getMonth()]}`};
 const short=s=>{const d=pd(s);return `${WD[d.getDay()].slice(0,3)} ${d.getDate()}`};
+const niceY=s=>{const d=pd(s);return nice(s)+(d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():'')};
+// the Pañjikā separates names and occasions with "~"; show a middle dot instead
+const tx=t=>String(t).replace(/\s*~\s*/g,' · ').replace(/\s*·\s*$/,'');
+const moonrise=d=>window.Moon?Moon.hilo(d.d):{};
+const tillMoon=d=>d.e.some(e=>/moonrise/i.test(e.t));
 const ampm=t=>{const m=String(t).match(/^(\d{1,2}):(\d{2})$/);if(!m)return t;let h=+m[1];const ap=h>=12?'pm':'am';h=h%12||12;return `${h}:${m[2]} ${ap}`};
 const ampmWin=w=>{const m=w.match(/^(\d{1,2}:\d{2})-(\d{1,2}:\d{2})$/);return m?`${ampm(m[1])} – ${ampm(m[2])}`:w.replace(/(\d{1,2}:\d{2})/g,x=>ampm(x))};
 const SUN='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
+const MOONI='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14.5A7.5 7.5 0 1 1 9.5 5a6 6 0 0 0 9.5 9.5z"/><path d="M4 21h16"/></svg>';
 const SET='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 17h16M7.5 17a4.5 4.5 0 0 1 9 0M12 6v3.5M5.3 10.3l1.5 1.5M18.7 10.3l-1.5 1.5M8 21h8"/></svg>';
 
 let days=[],meta={},filter='all';
@@ -595,7 +626,7 @@ const draw=()=>{
     <div class="cap">Today</div>
     <h1>${WD[now.getDay()]}, <span class="dd">${now.getDate()} </span>${MON[now.getMonth()]}</h1>
     ${td?`<div class="meta">${moonSVG(td,14)}${esc(td.t)} · ${td.p==='G'?'Gaura':'Kṛṣṇa'} pakṣa${td.m?' · '+esc(td.m)+' māsa':''}</div>
-    <div class="sunrow"><span>${SUN}<span class="vh">Sunrise</span> ${esc(ampm(td.r))}</span><span>${SET}<span class="vh">Sunset</span> ${esc(ampm(td.s))}</span></div>`
+    <div class="sunrow"><span>${SUN}<span class="vh">Sunrise</span> ${esc(ampm(td.r))}</span><span>${SET}<span class="vh">Sunset</span> ${esc(ampm(td.s))}</span>${(()=>{const m=moonrise(td);return m.rise?`<span>${MOONI}moonrise ${esc(m.rise)}</span>`:''})()}</div>`
     :`<div class="meta">Not in the saved dates. Tap Refresh while online.</div>`}
   </div>${td&&elong(td)!==null?`<div class="bigmoon" title="${esc(moonWords(td))}">${moonSVG(td,44)}<span>${esc(moonWords(td)).replace(', ','<br>')}</span></div>`:''}</div>`;
   // next fast
@@ -613,13 +644,13 @@ const draw=()=>{
       <div><div class="cap lbl">Next fast · ${away}</div>
       <h2>${esc(fastTitle(nf))}</h2>
       <div class="when">${esc(nice(nf.d))}</div>
-      ${x?`<div class="xt">${esc(x.t.split(/ — /).slice(1).join(' — ')||x.t)}</div>`:''}
+      ${x?`<div class="xt">${esc(tx(x.t.split(/ — /).slice(1).join(' — ')||x.t))}${tillMoon(nf)&&moonrise(nf).rise?` · moonrise ${esc(moonrise(nf).rise)}`:''}</div>`:''}
       ${nf.parana?`<div class="par"><span>Break fast ${esc(short(nf.parana.d))}, <b>${esc(winNice(nf.parana.w))}</b></span></div>`:''}</div>
     </div>
     <div class="acts"><a class="btn" href="${esc(fastLink(nf))}" aria-label="Add the fast to Google Calendar">Add to calendar</a>${nf.parana?`<a class="btn lt" href="${esc(parLink(nf))}" aria-label="Add a pāraṇa reminder to Google Calendar">Pāraṇa reminder</a>`:''}</div>`;
   }else{
     delete hero.dataset.d;hero.removeAttribute('role');
-    hero.innerHTML=`<div class="cap lbl">Next fast</div><h2>Dates needed</h2><div class="xt">${last?`The saved dates end on ${esc(nice(last))}. `:''}Tap Refresh while online to get the newest calendar.</div>`;
+    hero.innerHTML=`<div class="cap lbl">Next fast</div><h2>Dates needed</h2><div class="xt">${last?`The saved dates end on ${esc(niceY(last))}. `:''}Tap Refresh while online to get the newest calendar.</div>`;
   }
   // status
   const f=meta.fetched?new Date(meta.fetched):null;
@@ -628,7 +659,7 @@ const draw=()=>{
   st.classList.toggle('stale',age>14);
   st.textContent=!days.length?'No dates saved yet':age>14?
     `Dates last checked ${age} days ago — tap Refresh while online. If this stays, the weekly update has stopped: ask Claude to look at it.`:
-    `Dates through ${nice(last)}${f?` · checked ${f.getDate()} ${MON[f.getMonth()].slice(0,3)}`:''}`;
+    `Dates through ${niceY(last)}${f?` · checked ${f.getDate()} ${MON[f.getMonth()].slice(0,3)}`:''}`;
   // list
   document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
   const show=e=>filter==='all'||(filter==='fast'&&['fast','xfast','brk'].includes(e.k))||filter===e.k;
@@ -642,8 +673,8 @@ const draw=()=>{
     html+=`<div class="day${isf?' isfast':''}${d.d===today?' istoday':''}" data-d="${d.d}" role="button" tabindex="0" aria-label="${esc(nice(d.d))}, details">
       <div class="date"><span>${WD[dt.getDay()].slice(0,3)}</span><b>${dt.getDate()}</b></div>
       <div><div class="tithi${tnum(d.t)===15?' pm':''}">${moonSVG(d,13)}${esc(d.t)} · ${d.p==='G'?'Gaura':'Kṛṣṇa'}${tnum(d.t)===15?' · '+(d.p==='G'?'full moon':'new moon'):''}${d.d===today?' · today':''}</div>
-      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · ':e.k==='brk'?'Break fast ':''}${esc(e.k==='fast'?e.t+' Ekādaśī':e.k==='brk'?winNice(e.t):e.t)}</li>`).join('')}</ul>
-      ${d.e.some(e=>e.u)||d.h||isf?'<div class="more">Tap for details and readings</div>':''}
+      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · ':e.k==='brk'?'Break fast ':''}${esc(e.k==='fast'?e.t+' Ekādaśī':e.k==='brk'?winNice(e.t):tx(e.t))}</li>`).join('')}</ul>
+      ${tillMoon(d)&&moonrise(d).rise?`<div class="more">Moonrise in Hilo ${esc(moonrise(d).rise)}</div>`:''}
       </div></div>`;
   });
   document.getElementById('days').innerHTML=html||'<p class="empty">Nothing ahead in the saved dates. Tap Refresh while online.</p>';
@@ -685,22 +716,26 @@ const openDay=(ds,push=true)=>{
   const brk=d.e.find(e=>e.k==='brk');
   const prevFast=brk&&days.slice(Math.max(0,i-4),i).reverse().find(isFast);
   const isf=isFast(d);
-  body.innerHTML=`<header><h2 id="sheet-title">${esc(nice(d.d))}</h2><button class="x" type="button" id="sheet-close" aria-label="Close">×</button></header>
+  const fa=L.festival(d.e);
+  const mr=moonrise(d);
+  body.innerHTML=`${fa?`<figure class="sh-art"><img src="${L.src(fa)}" alt="${esc(L.art[fa].alt)}" style="object-position:${L.art[fa].pos}"><figcaption>${esc(L.art[fa].title)} · ${esc(L.art[fa].made)}</figcaption></figure>`:''}<header><h2 id="sheet-title">${esc(niceY(d.d))}</h2><button class="x" type="button" id="sheet-close" aria-label="Close">×</button></header>
   <p class="sub">${d.m?esc(d.m)+' Māsa · ':''}${d.p==='G'?'Gaura':'Kṛṣṇa'} pakṣa</p>
   <dl>
     <div><dt>Tithi</dt><dd>${esc(d.t)}</dd>${d.te?`<dt>${esc(endText(d.te))}</dt>`:''}</div>
     <div><dt>Nakṣatra</dt><dd>${esc(d.n||'—')}</dd>${d.ne?`<dt>${esc(endText(d.ne))}</dt>`:''}</div>
     <div><dt>Sunrise</dt><dd>${esc(ampm(d.r))}</dd></div>
     <div><dt>Sunset</dt><dd>${esc(ampm(d.s))}</dd></div>
+    <div><dt>Moonrise</dt><dd>${esc(mr.rise||'none this day')}</dd></div>
+    <div><dt>Moonset</dt><dd>${esc(mr.set||'none this day')}</dd></div>
     ${elong(d)!==null?`<div style="grid-column:1/-1;display:flex;align-items:center;gap:10px">${moonSVG(d,30)}<div><dt>Moon</dt><dd>${esc(moonWords(d))}</dd></div></div>`:''}
   </dl>
-  ${isf?`<div class="fastbox"><strong>${esc(fastTitle(d))}</strong>
+  ${isf?`<div class="fastbox"><strong>${esc(tx(fastTitle(d)))}</strong>${tillMoon(d)&&mr.rise?`<div>Fast until moonrise in Hilo, <b>${esc(mr.rise)}</b></div>`:''}
     ${d.parana?`<div>Break fast ${esc(nice(d.parana.d))}, <b>${esc(winNice(d.parana.w))}</b> HST</div>`:''}
     <a class="btn" href="${esc(fastLink(d))}">Add fast to Google Calendar</a>${d.parana?`<a class="btn lt" href="${esc(parLink(d))}">Add pāraṇa reminder</a>`:''}
     <div><a class="lk" href="${RULES}">Ekādaśī and break-fast guidance (purebhakti.com)</a></div></div>`:''}
-  ${brk?`<div class="fastbox brkbox"><strong>Break fast ${esc(winNice(brk.t))} HST</strong>${prevFast?`<div>After ${esc(fastTitle(prevFast))} on ${esc(nice(prevFast.d))}</div>`:''}
+  ${brk?`<div class="fastbox brkbox"><strong>Break fast ${esc(winNice(brk.t))} HST</strong>${prevFast?`<div>After ${esc(tx(fastTitle(prevFast)))} on ${esc(nice(prevFast.d))}</div>`:''}
     <div><a class="lk" href="${RULES}">Break-fast guidance (purebhakti.com)</a></div></div>`:''}
-  ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li class="${e.k==='xfast'?'fast':e.k}"><div>${esc(e.t)}</div>${e.x?`<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)">${e.x.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${e.u?`<a href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
+  ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li class="${e.k==='xfast'?'fast':e.k}"><div>${esc(tx(e.t))}</div>${e.x?`<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)">${e.x.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${e.u?`<a href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
   ${d.h?`<h3>Readings for this tithi</h3><a class="lk" href="${esc(d.h)}">Tithi hari-kathā on purebhakti.com</a>`:''}
   ${d.e.some(e=>e.u)||d.h?'<p class="more">Readings open on purebhakti.com and need internet.</p>':''}`;
   document.getElementById('sheet-close').addEventListener('click',()=>closeDay());
@@ -733,7 +768,7 @@ for(const id of ['days','hero','today']){const el=document.getElementById(id);el
 
 // ---- choose the look ----
 const dlg=document.getElementById('lookdlg');
-const SW={gallery:['#FBF7EF','#A33A20'],sandhya:['#11142A','#D9B25F'],mount:['#E3B43C','#1C2040']};
+const SW={gallery:['#FBF7EF','#A33A20'],sandhya:['#11142A','#D9B25F'],mount:['#F6DC8C','#6E1A1A']};
 const drawLooks=()=>{
   const c=L.choice();
   const opt=(k,name,about,sw)=>`<button type="button" class="lk-o" data-look="${k}" aria-pressed="${c===k}"><span class="sw" aria-hidden="true">${sw}</span><span><b>${name}</b><small>${about}</small></span></button>`;

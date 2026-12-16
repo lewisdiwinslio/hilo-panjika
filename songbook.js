@@ -25,6 +25,7 @@ const artFor = (part, cls = 'sg-art') => {
   const a = L.art[id];
   return `<figure class="${cls}"><img src="${L.src(id)}" alt="${esc(a.alt)}" style="object-position:${a.pos}" loading="lazy" decoding="async"></figure>`;
 };
+const STAR = '<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" fill-opacity="0" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.2l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.6l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg>';
 const LOTUS = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 40 40" style="flex:none"><g fill="none" stroke="var(--gold)" stroke-width="1.8" stroke-linejoin="round">' +
   [0, 45, 90, 135, 180, 225, 270, 315].map(r => `<path d="M20 3.5C23.6 8.5 23.6 14.5 20 19C16.4 14.5 16.4 8.5 20 3.5Z" transform="rotate(${r} 20 20)"/>`).join('') +
   '</g><circle cx="20" cy="20" r="2.6" fill="var(--gold)"/></svg>';
@@ -80,7 +81,7 @@ const route = async () => {
   const inSongs = h === '#songs' || h === '#list' || !!(m || shared || about);
   views.cal.hidden = inSongs; views.songs.hidden = !inSongs;
   tabs.forEach(a => a.setAttribute('aria-current', (a.dataset.v === 'songs') === inSongs ? 'page' : 'false'));
-  document.title = inSongs ? 'Gīti-guccha · Hilo Vaiṣṇava Calendar' : 'Hilo Vaiṣṇava Calendar';
+  document.title = inSongs ? 'Gīti-guccha · Hilo Pañjikā' : 'Hilo Pañjikā';
   if (!inSongs) { wake(false); stopPartWatch(); return; }
   const out = $('songs-body');
   if (!book) {
@@ -121,7 +122,7 @@ function rowHTML(s, extra = '') {
 }
 function tools() {
   return `<div class="sb-tools" id="sb-tools">
-    <input id="sb-q" type="search" placeholder="Search titles, first lines, authors, verses" value="${esc(query)}" aria-label="Search the songbook" autocomplete="off">
+    <input id="sb-q" type="search" placeholder="Search songs, lines, authors" value="${esc(query)}" aria-label="Search the songbook" autocomplete="off">
     <div class="sb-chips">
       <button type="button" id="sb-mylist" aria-pressed="${mode === 'list'}">★ My list (${list.length})</button>
       ${mode === 'all' && !query ? `<button type="button" id="sb-fold" ${open.size ? '' : 'hidden'}><span class="fold-i" aria-hidden="true"></span>Close all</button>` : ''}
@@ -169,6 +170,7 @@ function partHTML(p, i) {
 function showList() {
   store.set('lastView', mode === 'list' ? '#list' : '#songs');
   views.songs.classList.remove('reading');
+  views.songs.classList.toggle('compact', mode === 'list' || !!query);
   const out = $('songs-body');
   if (mode === 'list') return showMyList();
   const q = fold(query), qJ = q.replace(/ /g, '');
@@ -233,7 +235,7 @@ function showMyList() {
         <button type="button" class="btn" id="ml-start">Start with song 1</button>
         <button type="button" class="btn lt" id="ml-share">Copy link to share</button>
         <button type="button" class="btn lt" id="ml-clear">Clear list</button></div><p id="ml-msg" class="sb-msg" role="status"></p>`
-      : '<p class="sb-msg">Your list is empty. Open a song and tap ☆ Add to list. Songs stay in the order you add them, and you can move them up or down here. Next and Previous on a song then follow your list.</p>'}` + credit();
+      : '<p class="sb-msg">Your list is empty. Open a song and tap the ☆ star. Songs stay in the order you add them, and you can move them up or down here. Next and Previous on a song then follow your list.</p>'}` + credit();
   bindTools();
   const redraw = () => { saveList(); showMyList(); };
   out.querySelectorAll('[data-up]').forEach(b => b.addEventListener('click', () => { const k = +b.dataset.up; [list[k - 1], list[k]] = [list[k], list[k - 1]]; redraw(); }));
@@ -256,6 +258,8 @@ function showMyList() {
 }
 function showShared(ids) {
   views.songs.classList.remove('reading');
+  views.songs.classList.add('compact');
+  scrollTo(0, 0);
   const out = $('songs-body');
   out.innerHTML = `<div class="sg-bar"><a class="sg-back" href="#songs">‹ Songs</a></div>
     <h3 class="sb-part">Shared kīrtana list <span>${ids.length}</span></h3>
@@ -298,7 +302,7 @@ function showSong(s) {
     <div class="sg-bar">
       <a class="sg-back" href="${inList ? '#list' : '#songs'}" aria-label="Back">‹ ${inList ? 'My list' : 'Songs'}</a>
       <span class="sg-sp"></span>
-      <button type="button" id="sg-save" aria-pressed="${pos >= 0}">${pos >= 0 ? '★ In list' : '☆ Add to list'}</button>
+      <button type="button" id="sg-save" class="ic" aria-pressed="${pos >= 0}" aria-label="${pos >= 0 ? 'In my list (tap to remove)' : 'Add to my list'}">${STAR}</button>
       ${anyTr ? `<button type="button" id="sg-tr" aria-pressed="${showTr}">English</button>` : ''}
       <button type="button" id="sg-minus" aria-label="Smaller text">A−</button>
       <button type="button" id="sg-plus" aria-label="Larger text">A+</button>
@@ -331,8 +335,9 @@ function showSong(s) {
     if (k >= 0) list.splice(k, 1); else list.push(s.id);
     saveList();
     const on = list.includes(s.id);
-    e.target.setAttribute('aria-pressed', on);
-    e.target.textContent = on ? '★ In list' : '☆ Add to list';
+    const b = $('sg-save');
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', on ? 'In my list (tap to remove)' : 'Add to my list');
   });
   if (anyTr) $('sg-tr').addEventListener('click', e => {
     showTr = !showTr; store.set('tr', showTr);

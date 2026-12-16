@@ -1,4 +1,4 @@
-# Hilo Vaiṣṇava Calendar (hilo-panjika)
+# Hilo Pañjikā (hilo-panjika)
 
 An offline phone app for the Śrī Caitanya Pañjikā (purebhakti.com) dates for Hilo, Hawaiʻi: the next Ekādaśī with its
 pāraṇa (break-fast) window, today's tithi with sunrise and sunset, and the coming festivals and appearance and
@@ -49,3 +49,9 @@ number and crop in `scripts/art.json` and push — the "Fetch paintings" Action 
 `window.LOOKS.art` and to the file list in `sw.js` (and change `CACHE`). Fonts are bundled in `fonts/` (Noto, SIL Open Font License).
 
 The moon on each day is drawn from its tithi: each tithi is 12° of the moon's journey, Pūrṇimā is full and Amāvasyā new.
+
+## Moonrise
+
+`moon.js` works out moonrise and moonset for Hilo on the phone (Meeus lunar theory, SunCalc-style stepping). It matched
+timeanddate.com's Hilo table for March 2027 to the minute. Days whose fast ends at moonrise (Gaura Pūrṇimā) show the time,
+and every day's details show moonrise and moonset.
