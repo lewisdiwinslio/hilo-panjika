@@ -74,7 +74,9 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   prose chapters (Nectar of Devotion, Kṛṣṇa, Teachings of Lord Caitanya, Teachings of Queen Kuntī …) open at `#b-nod`,
   `#b-nod-6`, and each Queen Kuntī chapter links to its verse of SB 1.8.
 - The Books list folds like the songbook's parts: tap a main text to open its books (one at a time; the phone
-  remembers which). Three editions of the Gītā are linked verse by verse: As It Is, the Sārārtha-varṣiṇī edition, and
+  remembers which). Search results fold the same way, one part per book (verses and translations; purports, commentaries
+  and chapters of the books on the phone; the songbook), and so do a verse's citations (cited in, verses quoted, verses
+  with the same words). Three editions of the Gītā are linked verse by verse: As It Is, the Sārārtha-varṣiṇī edition, and
   Śrīla Śrīdhara Mahārāja's The Hidden Treasure of the Sweet Absolute (`data/study/sgita.json`, from its ePub by
   `scripts/build-scs-gita.py`; © Śrī Chaitanya Sāraswat Maṭh, used with permission). Prose books from PDFs (Essence of
   Bhagavad-gītā …) are made by `scripts/build-pdf-prose.py <id> <pdf>`, with each book's settings in its BOOKS table;

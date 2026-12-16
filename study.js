@@ -328,6 +328,8 @@ async function showHome() {
 }
 
 let searchRun = 0;
+// "Show all" inside an open part of the results
+const moreClick = e => { const b = e.target.closest('.st-more'); if (b) { showAll = b.dataset.all; results(true); } };
 async function results(typing) {
   const res = $('st-res'); if (!res) return;
   $('view-study').classList.toggle('compact', !!query.trim());
@@ -344,18 +346,35 @@ async function results(typing) {
   const found = await search(q);
   if (run !== searchRun) return;     // a newer search started
   const cap = (arr, id, row) => {
-    const n = showAll === id ? arr.length : 20;
+    const n = showAll === id ? arr.length : 30;
     return arr.slice(0, n).map(row).join('') + (arr.length > n ? `<button type="button" class="st-more" data-all="${id}">Show all ${arr.length}</button>` : '');
   };
+  // one part per book: the translations of each verse book, then the purports and chapters of the books on the phone,
+  // then the songbook
+  const groups = [];
+  const NAME = { bg: 'Bhagavad-gītā As It Is', gbg: 'Bhagavad-gītā with Sārārtha-varṣiṇī', sgita: 'Bhagavad-gītā: The Hidden Treasure' };
   for (const b of ['bg', 'gbg', 'sgita', 'sb', 'cc', 'iso', 'noi']) if (found[b].length)
-    html += `<h3 class="sb-part">${esc(b === 'gbg' ? 'Bhagavad-gītā with Sārārtha-varṣiṇī' : b === 'sgita' ? 'Bhagavad-gītā: The Hidden Treasure' : BOOKS[b].n)} <span>${found[b].length}</span></h3>` + cap(found[b], b, x => verseRow(x.v.ref, x.text, x.sanskrit ? '' : ' st-tr'));
-  if (found.purports.length) html += `<h3 class="sb-part">In the purports <span>${found.purports.length}</span></h3><p class="st-note">Books saved on this phone, or opened today.</p>` + cap(found.purports, 'pp', x => verseRow(x.v.ref, x.text, ' st-tr'));
-  if (found.books.length) html += `<h3 class="sb-part">In the other books <span>${found.books.length}</span></h3><p class="st-note">Books saved on this phone, or opened today.</p>` + cap(found.books, 'bk', x => `<a class="sb-row" href="#b-${x.id}-${x.n}"><span class="sb-t">${esc(x.title)}</span><span class="sb-m">${esc(x.ch)}</span><span class="sb-f st-tr">${esc(x.text)}</span></a>`);
-  if (found.songs.length) html += `<h3 class="sb-part">Śrī Gauḍīya Gīti-guccha <span>${found.songs.length}</span></h3>` + cap(found.songs, 'songs', songRow);
+    groups.push({ key: b, title: NAME[b] || BOOKS[b].n, sub: 'Verses and translations', n: found[b].length, rows: () => cap(found[b], b, x => verseRow(x.v.ref, x.text, x.sanskrit ? '' : ' st-tr')) });
+  const byBook = new Map();
+  for (const x of found.purports) { const k = x.v.ref.b; if (!byBook.has(k)) byBook.set(k, []); byBook.get(k).push(x); }
+  for (const [k, arr] of byBook)
+    groups.push({ key: 'pp-' + k, title: NAME[k] || BOOKS[k].n, sub: k === 'gbg' || k === 'sgita' ? 'In the commentaries' : 'In the purports', n: arr.length, rows: () => cap(arr, 'pp-' + k, x => verseRow(x.v.ref, x.text, ' st-tr')) });
+  const byProse = new Map();
+  for (const x of found.books) { if (!byProse.has(x.id)) byProse.set(x.id, []); byProse.get(x.id).push(x); }
+  for (const [k, arr] of byProse)
+    groups.push({ key: 'bk-' + k, title: arr[0].title, sub: 'In its chapters', n: arr.length, rows: () => cap(arr, 'bk-' + k, x => `<a class="sb-row" href="#b-${x.id}-${x.n}"><span class="sb-t">${esc(x.ch)}</span><span class="sb-f st-tr">${esc(x.text)}</span></a>`) });
+  if (found.songs.length) groups.push({ key: 'songs', title: 'Śrī Gauḍīya Gīti-guccha', sub: 'Songs', n: found.songs.length, rows: () => cap(found.songs, 'songs', songRow) });
+  // the first part is open, unless one the reader opened is still there
+  if (!groups.some(g => g.key === openPart.results)) openPart.results = groups.length ? groups[0].key : null;
+  if (groups.length) {
+    const total = groups.reduce((a, g) => a + g.n, 0);
+    html += `<p class="st-count">${total} found in ${groups.length} book${groups.length > 1 ? 's' : ''}${found.purports.length || found.books.length ? '' : ' · purports and chapters are searched in the books saved on this phone'}</p>`
+      + partsHTML('results', groups.map(g => partHTML('results', g.key, g.title, g.sub, g.n, g.rows())));
+  }
   if (found.offline) html = `<p class="st-note">The books' search index isn't on this phone yet, so only the songbook was searched. Connect once to search the books.</p>` + html;
   if (!html) html = `<p class="sb-msg">Nothing found for “${esc(q)}”. Sanskrit can be typed without diacritics (karmany evadhikaras te); English words search the translations and the songbook.</p>`;
   res.innerHTML = html;
-  res.querySelectorAll('.st-more').forEach(b => b.addEventListener('click', () => { showAll = b.dataset.all; results(true); }));
+  res.onclick = moreClick;
   if (!typing) enter(res);
 }
 
@@ -368,7 +387,7 @@ async function homeHTML() {
     bg: 'Original edition, 1972', gbg: 'Gauḍīya Vedānta Publications, 2015', sb: 'Cantos 1–10 · original editions', cc: 'Original edition, 1975',
   };
   // Books: each main text folds open (one at a time) to its translations, commentaries, summaries and focus books
-  const books = `<div class="pts st-pts">${cat.texts.map(textHTML).join('')}</div>`;
+  const books = partsHTML('texts', cat.texts.map(textHTML));
   // Offline: the files, in the catalogue's order
   let rows = '', saved = 0, total = 0;
   if (l) {
@@ -401,9 +420,26 @@ async function homeHTML() {
     </details>
     <p class="sb-credit">Books by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda, © The Bhaktivedanta Book Trust International, used with permission; text of the original editions from Vedabase Original (vedabase.cc). Books of Gauḍīya Vedānta Publications, CC BY-ND 4.0, used unchanged and with permission.</p>`;
 }
-// ---------- the Books list: each main text a part that opens like the songbook's ----------
+// ---------- folding lists (the Books list, search results, a verse's citations): each part opens like the songbook's ----------
+// A list is <div class="pts st-pts" data-kind="…">, its parts <section class="pt" data-key="…">. One part of a list is
+// open at a time. Rows are drawn when a part opens; partRows keeps them from when the list was drawn.
+const partRows = new Map();
+const openPart = { texts: store.get('st-open', null) };
+const remembered = { texts: v => store.set('st-open', v) };
+function partHTML(kind, key, title, sub, count, rows) {
+  partRows.set(kind + '|' + key, rows);
+  const isOpen = openPart[kind] === key;
+  return `<section class="pt${isOpen ? ' open' : ''}" data-key="${esc(key)}">
+    <button type="button" class="pt-h" aria-expanded="${isOpen}">
+      <span class="pt-txt"><span class="pt-n">${esc(title)}</span>${sub ? `<span class="pt-s">${esc(sub)}</span>` : ''}</span>
+      <span class="pt-c">${count}</span><span class="pt-chev" aria-hidden="true"></span>
+    </button>
+    <div class="pt-b">${isOpen ? rows : ''}</div>
+  </section>`;
+}
+const partsHTML = (kind, items) => `<div class="pts st-pts" data-kind="${kind}">${items.join('')}</div>`;
+// the Books list: each main text with its translations, commentaries, summaries and focus books
 const BOOK_META = { bg: 'Original edition, 1972', gbg: 'Gauḍīya Vedānta Publications, 2015', sgita: 'Śrī Chaitanya Sāraswat Maṭh', sb: 'Cantos 1–10 · original editions', cc: 'Original edition, 1975' };
-let openText = store.get('st-open', null);
 function textRows(t) {
   return t.books.map(b => {
     const sub = [b.by, BOOK_META[b.id] || '', b.covers ? coversText(b.covers) : ''].filter(Boolean).join(' · ');
@@ -412,26 +448,24 @@ function textRows(t) {
   }).join('');
 }
 function textHTML(t) {
-  const isOpen = openText === t.id, have = t.books.filter(b => b.have).length;
-  return `<section class="pt${isOpen ? ' open' : ''}" data-text="${esc(t.id)}">
-    <button type="button" class="pt-h" aria-expanded="${isOpen}">
-      <span class="pt-txt"><span class="pt-n">${esc(t.title)}</span><span class="pt-s">${esc(t.by || '')}${t.by ? ' · ' : ''}${have === t.books.length ? 'all ready' : have + ' of ' + t.books.length + ' ready'}</span></span>
-      <span class="pt-c">${t.books.length}</span><span class="pt-chev" aria-hidden="true"></span>
-    </button>
-    <div class="pt-b">${isOpen ? textRows(t) : ''}</div>
-  </section>`;
+  const have = t.books.filter(b => b.have).length;
+  return partHTML('texts', t.id, t.title, `${t.by || ''}${t.by ? ' · ' : ''}${have === t.books.length ? 'all ready' : have + ' of ' + t.books.length + ' ready'}`, t.books.length, textRows(t));
 }
 // Nothing animates height: rows fade, and the headings below glide to their new places, while the tapped heading
 // stays where it was on screen (as in the songbook).
 const MOVE = 380, OPEN = 420;
 const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-function glide(change) {
-  const secs = [...body().querySelectorAll('.st-pts > .pt')].filter(onScreen);
+function glide(list, change) {
+  const secs = [...list.querySelectorAll(':scope > .pt')].filter(onScreen);
   const was = new Map(secs.map(x => [x, x.getBoundingClientRect().top]));
+  // whatever follows the list on the page glides too
+  const after = [];
+  for (let n = list.nextElementSibling; n && after.length < 6; n = n.nextElementSibling) if (onScreen(n)) after.push(n);
+  const wasAfter = new Map(after.map(x => [x, x.getBoundingClientRect().top]));
   change();
   if (RM()) return [];
   const out = [];
-  for (const [x, y] of was) {
+  for (const [x, y] of [...was, ...wasAfter]) {
     const dy = y - x.getBoundingClientRect().top;
     if (Math.abs(dy) > 1 && Math.abs(dy) < innerHeight * 1.5) out.push(x.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: MOVE, easing: EASE }));
   }
@@ -439,36 +473,36 @@ function glide(change) {
 }
 const fadeRows = el => RM() || !onScreen(el) || !el.children.length ? Promise.resolve()
   : el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
-let textBusy = false;
-async function toggleText(sec) {
-  if (textBusy || !catalog) return;
-  textBusy = true;
+let partBusy = false;
+async function togglePart(sec) {
+  if (partBusy) return;
+  partBusy = true;
   try {
-    const id = sec.dataset.text, t = catalog.texts.find(x => x.id === id), wasOpen = openText === id;
-    const th = ($('st-tools') || { offsetHeight: 0 }).offsetHeight;
+    const list = sec.parentElement, kind = list.dataset.kind, key = sec.dataset.key, wasOpen = openPart[kind] === key;
+    const sticky = $('st-tools') && !$('st-tools').closest('[hidden]') ? $('st-tools').offsetHeight : 0;
+    const th = body().querySelector('.sg-bar') ? body().querySelector('.sg-bar').offsetHeight : sticky;
     const pinned = wasOpen && sec.getBoundingClientRect().top < th;
     const before = sec.getBoundingClientRect().top;
     const keep = () => { const want = pinned ? th : Math.max(before, th), top = sec.getBoundingClientRect().top; if (Math.abs(top - want) > .5) scrollTo(0, scrollY + top - want); };
-    const other = !wasOpen && openText ? body().querySelector(`.st-pts .pt[data-text="${CSS.escape(openText)}"]`) : null;
-    openText = wasOpen ? null : id; store.set('st-open', openText);
+    const other = !wasOpen && openPart[kind] != null ? [...list.children].find(x => x.dataset.key === openPart[kind]) : null;
+    openPart[kind] = wasOpen ? null : key;
+    if (remembered[kind]) remembered[kind](openPart[kind]);
     const btn = sec.querySelector('.pt-h'), b = sec.querySelector('.pt-b');
+    const empty = el => { el.innerHTML = ''; el.getAnimations().forEach(a => a.cancel()); };
     if (wasOpen) {
       sec.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
-      if (pinned) { b.innerHTML = ''; keep(); return; }
+      if (pinned) { empty(b); keep(); return; }
       await fadeRows(b);
-      await Promise.all(glide(() => { b.innerHTML = ''; b.getAnimations().forEach(a => a.cancel()); keep(); }).map(a => a.finished.catch(() => {})));
+      await Promise.all(glide(list, () => { empty(b); keep(); }).map(a => a.finished.catch(() => {})));
       return;
     }
     if (other) { other.classList.remove('open'); other.querySelector('.pt-h').setAttribute('aria-expanded', 'false'); }
     sec.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
     if (other) await fadeRows(other.querySelector('.pt-b'));
-    const moves = glide(() => {
-      if (other) { const ob = other.querySelector('.pt-b'); ob.innerHTML = ''; ob.getAnimations().forEach(a => a.cancel()); }
-      b.innerHTML = textRows(t); keep();
-    });
+    const moves = glide(list, () => { if (other) empty(other.querySelector('.pt-b')); b.innerHTML = partRows.get(kind + '|' + key) || ''; keep(); });
     if (!RM()) moves.push(b.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: OPEN, easing: EASE }));
     await Promise.all(moves.map(a => a.finished.catch(() => {})));
-  } finally { textBusy = false; }
+  } finally { partBusy = false; }
 }
 const mb = kb => kb >= 1000 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
 
@@ -637,6 +671,7 @@ let lastVerse = null, origOn = store.get('st-dev', true);
 // one verse
 async function showVerse(d, v) {
   const r = v.ref;
+  openPart.verse = null;
   remember(vhref(r));
   const prev = d.verses[v.i - 1], next = d.verses[v.i + 1];
   const flat = v.n.length === 1;
@@ -652,6 +687,12 @@ async function showVerse(d, v) {
   const by = (citedBy && citedBy[r.key]) || [], out = (cites && cites[r.key]) || [];
   const rel = related(d, v);
   const font = v.os === 'bn' ? 'bn' : 'sa';
+  // what cites this verse, what its purport cites, and verses like it: folding parts, closed until opened
+  const vp = [];
+  if (by.length) vp.push(partHTML('verse', 'by', `Cited in ${by.length > 1 ? by.length + ' places' : 'one place'}`, 'Purports, commentaries and chapters that quote this verse', by.length, `<div class="rel">${by.map(k => refRow(k)).join('')}</div>`));
+  if (out.length) vp.push(partHTML('verse', 'out', 'Verses quoted here', 'Cited in this verse\'s purport or commentary', out.length, `<div class="rel">${out.map(k => refRow(k)).join('')}</div>`));
+  if (rel.length) vp.push(partHTML('verse', 'rel', 'Verses with the same words', 'Sharing this verse\'s rarer words', rel.length, `<div class="rel">${rel.map(x => `<a class="song" href="${vhref(x.x.ref)}"><b>${esc(refShort(x.x.ref))}</b><span>${esc(x.x.r[0] || '')}</span></a>`).join('')}</div>`));
+  const verseParts = vp.length ? partsHTML('verse', vp) : '';
   // the same verse in the other editions of the Gītā
   const others = GITAS.includes(r.b) ? GITAS.filter(g => g !== r.b && fileMeta(g)).map(g => mkRef(g, '', v.n)) : [];
   // this edition has no Devanāgarī of its own: borrow As It Is's when it's on the phone
@@ -669,11 +710,9 @@ async function showVerse(d, v) {
       ${v.p ? `<h3 class="st-lbl">Purport</h3><div class="st-pp">${v.p.map(p => `<p>${rich(p)}</p>`).join('')}</div>` : ''}
       ${(v.c || []).map(c => `<h3 class="st-lbl">${esc(c.h)}</h3><div class="st-pp">${c.p.map(p => typeof p === 'string' ? `<p>${rich(p)}</p>` : p.q ? `<p class="st-q">${rich(p.q)}</p>` : `<p class="st-qt">${rich(p.qt)}</p>`).join('')}</div>`).join('')}
       ${others.length ? `<section class="rel st-read"><h3>This verse in the other editions</h3>${others.map(o => `<a class="song" href="${vhref(o)}"><b>${esc(GITA_ED[o.b][0])} ›</b><span>${esc(GITA_ED[o.b][1])}</span></a>`).join('')}</section>` : ''}
-      ${by.length ? `<section class="rel"><h3>Cited in ${by.length > 1 ? by.length + ' purports' : 'a purport'}</h3>${by.slice(0, 12).map(k => refRow(k)).join('')}${by.length > 12 ? `<button type="button" class="st-more" id="st-by">Show all ${by.length}</button>` : ''}</section>` : ''}
-      ${out.length ? `<section class="rel"><h3>Verses this purport cites</h3>${out.map(k => refRow(k)).join('')}</section>` : ''}
+      ${verseParts}
       ${focus.length ? `<section class="rel"><h3>Books on this ${r.b === 'sb' && focus.every(b => (b.covers || []).some(c => /^sb-\d+$/.test(c))) ? 'canto' : 'chapter'}</h3>${focusRows(focus)}</section>` : ''}
       ${sc.length ? `<section class="rel"><h3>In the songbook</h3>${sc.map(c => `<a class="song" href="#song-${c.id}"><b>${esc(book.songs[c.id].title)}</b><span>${SB().rich(c.src)}</span></a>`).join('')}</section>` : ''}
-      ${rel.length ? `<section class="rel"><h3>Verses with the same words</h3>${rel.map(x => `<a class="song" href="${vhref(x.x.ref)}"><b>${esc(refShort(x.x.ref))}</b><span>${esc(x.x.r[0] || '')}</span></a>`).join('')}</section>` : ''}
       ${r.b === 'gbg' || r.b === 'sgita' ? '' : `<section class="rel st-read"><a class="song" href="${online(r)}"><b>On Vedabase Original ↗</b><span>This verse online</span></a></section>`}
     </article>
     <nav class="sg-nav">${prev ? `<a href="${vhref(prev.ref)}"><small>Previous</small>${esc(refShort(prev.ref))}</a>` : '<span></span>'}${next ? `<a class="nx" href="${vhref(next.ref)}"><small>Next</small>${esc(refShort(next.ref))}</a>` : '<span></span>'}</nav>
@@ -683,13 +722,13 @@ async function showVerse(d, v) {
     origOn = !origOn; store.set('st-dev', origOn);
     dv.setAttribute('aria-pressed', origOn); body().querySelector('.st-dev').hidden = !origOn;
   });
-  const sa = $('st-by');
-  if (sa) sa.addEventListener('click', () => { sa.insertAdjacentHTML('beforebegin', by.slice(12).map(k => refRow(k)).join('')); sa.remove(); });
   $('st-copy').addEventListener('click', async e => {
     const t = `${v.r.join('\n')}\n\n${plainText(v.t)}\n(${refName(r)})`;
     try { await navigator.clipboard.writeText(t); e.target.textContent = 'Copied'; } catch (x) { e.target.textContent = 'Couldn\'t copy'; }
     setTimeout(() => { e.target.textContent = 'Copy'; }, 1600);
   });
+  const sb = body().querySelector('.sg-bar');
+  if (sb) document.documentElement.style.setProperty('--bar-h', sb.offsetHeight + 'px');
   const dx = lastVerse && lastVerse.f === v.file ? (v.i > lastVerse.i ? 40 : v.i < lastVerse.i ? -40 : 0) : 0;
   lastVerse = { f: v.file, i: v.i };
   scrollTo(0, 0); enter(body().querySelector('.st-verse'), dx);
@@ -697,6 +736,7 @@ async function showVerse(d, v) {
 
 // a reference to a verse that isn't in the library (or doesn't exist)
 async function showRef(r, inLib) {
+  openPart.verse = null;
   remember(vhref(r));
   const sc = (await songCitations())[r.key] || [];
   try { await loadIndex(); } catch (e) {}
@@ -710,7 +750,7 @@ async function showRef(r, inLib) {
     <p class="st-note">${beyond || !inLib ? esc(where) : 'There is no such verse in this book. Check the numbers.'}</p>
     ${focus.length ? `<section class="rel"><h3>Books on this ${r.n.length === BOOKS[r.b].parts ? 'verse\'s chapter' : 'chapter'}</h3>${focusRows(focus)}</section>` : ''}
     ${inLib && !beyond ? '' : `<section class="rel st-read"><h3>Read it</h3><a class="song" href="${beyond ? online(r).replace('vedabase.cc', 'vedabase.io') : online(r)}"><b>${beyond ? 'Vedabase' : 'Vedabase Original'} ↗</b><span>${r.n.length === BOOKS[r.b].parts ? 'This verse' : 'This chapter'} online</span></a></section>`}
-    ${by.length ? `<section class="rel"><h3>Cited in ${by.length > 1 ? by.length + ' purports' : 'a purport'}</h3>${by.map(k => refRow(k)).join('')}</section>` : ''}
+    ${by.length ? partsHTML('verse', [partHTML('verse', 'by', `Cited in ${by.length > 1 ? by.length + ' places' : 'one place'}`, 'Purports, commentaries and chapters that quote this verse', by.length, `<div class="rel">${by.map(k => refRow(k)).join('')}</div>`)]) : ''}
     ${sc.length ? `<section class="rel"><h3>Cited in the songbook</h3>${sc.map(c => `<a class="song" href="#song-${c.id}"><b>${esc(c.title)}</b><span>${SB().rich(c.src)}</span></a>`).join('')}</section>` : ''}
   </article>`;
   scrollTo(0, 0); enter(body().querySelector('.st-verse'));
@@ -757,7 +797,7 @@ async function route(h) {
 body().addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('st-off')) store.set('st-off', e.target.open); }, true);
 body().addEventListener('click', e => {
   const ph = e.target.closest('.st-pts .pt-h');
-  if (ph) { toggleText(ph.closest('.pt')); return; }
+  if (ph) { togglePart(ph.closest('.pt')); return; }
   const ex = e.target.closest('.st-ex button');
   if (ex) { query = ex.dataset.q; store.set('st-q', query); $('st-q').value = query; results(false); return; }
   const dl = e.target.closest('.st-dl');
