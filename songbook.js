@@ -170,7 +170,8 @@ tabs.forEach(a => a.addEventListener('click', e => {
 // ---------- song list ----------
 // The book's 29 parts are collapsible rows; an open part's header stays pinned under the search bar.
 let listScroll = 0;
-let open = new Set(store.get('open', []));
+// only one part is open at a time
+let open = new Set(store.get('open', []).slice(-1));
 const saveOpen = () => store.set('open', [...open]);
 const stopPartWatch = () => {};
 function rowHTML(s, extra = '') {
@@ -184,7 +185,7 @@ function tools() {
     <input id="sb-q" type="search" placeholder="Search songs, lines, authors, page" value="${esc(query)}" aria-label="Search the songbook" autocomplete="off">
     <div class="sb-chips">
       <button type="button" id="sb-mylist" aria-pressed="${mode === 'list'}">★ My list (${list.length})</button>
-      ${mode === 'all' && !query ? `<button type="button" id="sb-fold" ${open.size ? '' : 'hidden'}><span class="fold-i" aria-hidden="true"></span>Close all</button>` : ''}
+      ${mode === 'all' && !query ? `<button type="button" id="sb-fold" ${open.size ? '' : 'hidden'}><span class="fold-i" aria-hidden="true"></span>Close</button>` : ''}
     </div>
   </div>`;
 }
@@ -287,14 +288,27 @@ function bindPart(sec) {
     const wasOpen = open.has(i);
     const th = ($('sb-tools') || { offsetHeight: 0 }).offsetHeight;
     const pinned = wasOpen && sec.getBoundingClientRect().top < th;   // closing from inside a part scrolled under the search bar
-    wasOpen ? open.delete(i) : open.add(i);
+    const before = btn.getBoundingClientRect().top;
+    const redraw = (el, k) => {
+      const tmp = document.createElement('div'); tmp.innerHTML = partHTML(book.parts[k], k);
+      const n = tmp.firstElementChild; el.replaceWith(n);
+      n.querySelectorAll('.sb-row').forEach(a => a.addEventListener('click', () => { listScroll = scrollY; fromList = false; }));
+      bindPart(n);
+      return n;
+    };
+    // opening one part closes whichever other part was open
+    const others = wasOpen ? [] : [...open].filter(k => k !== i);
+    wasOpen ? open.delete(i) : (open.clear(), open.add(i));
     saveOpen();
-    const tmp = document.createElement('div'); tmp.innerHTML = partHTML(book.parts[i], i);
-    const now = tmp.firstElementChild; sec.replaceWith(now);
-    now.querySelectorAll('.sb-row').forEach(a => a.addEventListener('click', () => { listScroll = scrollY; fromList = false; }));
-    bindPart(now);
+    others.forEach(k => { const el = document.querySelector(`.pt[data-part="${k}"]`); if (el) redraw(el, k); });
+    const now = redraw(sec, i);
     const f = $('sb-fold'); if (f) f.hidden = !open.size;
     if (pinned) scrollTo(0, now.getBoundingClientRect().top + scrollY - th);
+    else if (others.length) {
+      // keep the tapped heading where it was on screen (or just under the search bar if the closed part pulled it above)
+      const top = now.getBoundingClientRect().top;
+      scrollTo(0, scrollY + top - Math.max(before, th));
+    }
     now.querySelector('.pt-h').focus({ preventScroll: true });
   }, { once: true });
 }
