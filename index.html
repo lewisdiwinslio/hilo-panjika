@@ -110,8 +110,7 @@ footer{border-top:1px solid var(--line);padding:20px 0 40px;font-size:14px;color
 
 <style>
 .day,.hero[data-d]{cursor:pointer}
-.day:hover{background:var(--deep2)}
-.day.isfast:hover{background:var(--saf2)}
+@media(hover:hover){.day:hover{background:var(--deep2)}.day.isfast:hover{background:var(--saf2)}}
 .more{font-size:13px;color:var(--soft);margin-top:4px}
 #sheet{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:88vh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -10px 40px #0004}
 @media(min-width:720px){#sheet{margin:auto;max-width:640px;border-radius:22px}}
@@ -196,14 +195,57 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 .sb-chips{display:flex;gap:8px;margin-top:8px}
 .sb-chips button,.sg-bar button{border:2px solid light-dark(var(--deep),#8f9be0);background:transparent;color:var(--ink);padding:0 14px;font-size:15px}
 .sb-chips button[aria-pressed=true],.sg-bar button[aria-pressed=true]{background:light-dark(var(--deep),#8f9be0);color:light-dark(#fff,#0f1433)}
-.sb-parts{display:flex;gap:6px;padding:10px 0;white-space:nowrap;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.sb-parts::-webkit-scrollbar{display:none}
-.sb-parts a{min-height:36px;display:inline-flex;align-items:center}
-.sb-parts a{flex:none;font-size:14px;padding:6px 12px;border-radius:999px;background:var(--deep2);text-decoration:none}
+.sb-toc-btn{flex:1 1 auto;min-width:0;text-align:left;display:flex;align-items:center;overflow:hidden;white-space:nowrap}
+.sb-toc-btn #sb-cur{overflow:hidden;text-overflow:ellipsis;font-weight:400}
+.sb-toc-btn .car{margin-left:6px;flex:none}
+.sb-chips #sb-mylist{flex:none}
+.sb-abouts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.sb-about{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--deep2);text-decoration:none;font-size:15px}
+.sb-sec{font:600 14px "Noto Sans",sans-serif;color:light-dark(#a8480a,#ffb070);margin:16px 0 0;scroll-margin-top:130px}
+#sb-toc{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:85vh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -10px 40px #0004;overflow-y:auto;overscroll-behavior:contain}
+@media(min-width:720px){#sb-toc{margin:auto;max-width:560px;border-radius:22px}}
+#sb-toc::backdrop{background:#0008}
+.toc-in{padding:16px 18px 26px}
+.toc-in header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.toc-in h2{flex:1;font-size:26px}
+.toc-in h3{font-size:18px;margin:18px 0 2px}
+.toc-in .x{border:2px solid var(--line);background:transparent;color:var(--ink);width:44px;padding:0;font-size:22px}
+.toc-hint{margin:0 0 6px;font-size:13px;color:var(--soft)}
+.toc-a{display:flex;align-items:center;min-height:46px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+.toc-p{border-bottom:1px solid var(--line)}
+.toc-p summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;font:700 16px "Noto Serif",Georgia,serif;list-style:none}
+.toc-p summary::-webkit-details-marker{display:none}
+.toc-p summary::before{content:"▸";color:var(--saf);font-size:14px;width:14px}
+.toc-p[open] summary::before{content:"▾"}
+.toc-p summary span:first-of-type{flex:1}
+.toc-p .c,.toc-p a .c{font:600 13px "Noto Sans",sans-serif;color:var(--soft)}
+.toc-p a{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:42px;padding-left:22px;text-decoration:none;font-size:15px;border-top:1px dashed var(--line)}
+.ml-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.ml-n{font:700 18px "Noto Serif",serif;color:var(--saf);text-align:center}
+.ml-t{text-decoration:none;min-height:44px;display:flex;flex-direction:column;justify-content:center}
+.ml-t b{font-family:"Noto Serif",Georgia,serif}
+.ml-t span{font-size:14px;color:var(--soft);font-style:italic}
+.ml-b{display:flex;gap:4px}
+.ml-b button{width:40px;min-height:40px;border:2px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;padding:0;font-size:16px}
+.ml-b button:disabled{opacity:.3}
+.ml-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.ml-act .btn{border:0;background:light-dark(var(--deep),#8f9be0);color:light-dark(#fff,#0f1433)}
+.ml-act .btn.lt{background:transparent;color:var(--ink);border:2px solid light-dark(var(--deep),#8f9be0)}
+.sg-inlist{margin:8px 0 0;font-size:14px;font-weight:600;color:light-dark(#a8480a,#ffb070)}
+.ab p{font-family:"Noto Serif",Georgia,serif;font-size:.98em;line-height:1.65}
+.ab h3{font-size:1.15em;margin:22px 0 6px}
+.ab .ab-cite{font-family:"Noto Sans",sans-serif;font-size:.82em;color:var(--soft);text-align:right;margin-top:-4px}
+.ab .ab-sign{text-align:right;font-style:italic}
+.ab hr{border:0;border-top:1px solid var(--line);margin:20px 0}
+.rel h3{font-size:19px;margin:18px 0 8px}
+.rel a.song{display:block;padding:9px 0 9px 14px;border-bottom:1px solid var(--line);border-left:4px solid var(--saf);margin-bottom:6px;text-decoration:none}
+.rel a.song b{display:block;font-family:"Noto Serif",Georgia,serif}
+.rel a.song span{font-size:13px;color:var(--soft)}
+.rel button{margin-top:8px;border:2px solid var(--line);background:transparent;color:var(--ink);padding:0 14px}
 .sb-part{font-size:22px;margin:24px 0 4px;padding-bottom:6px;border-bottom:3px solid var(--saf);scroll-margin-top:130px}
 .sb-part span{font:600 13px "Noto Sans",sans-serif;color:var(--soft)}
 .sb-row{display:block;text-decoration:none;padding:11px 0;border-bottom:1px solid var(--line)}
-.sb-row:hover{background:var(--deep2)}
+@media(hover:hover){.sb-row:hover{background:var(--deep2)}}
 .sb-t{display:block;font:700 17px/1.3 "Noto Serif",Georgia,serif}
 .sb-sub{font:400 14px "Noto Sans",sans-serif;color:var(--soft)}
 .sb-star{color:var(--saf)}
@@ -242,6 +284,7 @@ body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
   <header class="sb-head"><div class="wrap"><h1>Śrī Gauḍīya Gīti-guccha</h1><p>An anthology of Gauḍīya Vaiṣṇava songs · works offline</p></div></header>
   <div class="wrap" id="songs-body"></div>
 </div>
+<dialog id="sb-toc" aria-label="Contents"></dialog>
 <nav class="tabbar" aria-label="App sections">
   <a href="./" data-v="cal" aria-current="page">Calendar</a>
   <a href="#songs" data-v="songs" aria-current="false">Songbook</a>
@@ -390,6 +433,16 @@ const openDay=(ds,push=true)=>{
   ${d.h?`<h3>Readings for this tithi</h3><a class="lk" href="${esc(d.h)}">Tithi hari-kathā on purebhakti.com</a>`:''}
   ${d.e.some(e=>e.u)||d.h?'<p class="more">Readings open on purebhakti.com and need internet.</p>':''}`;
   document.getElementById('sheet-close').addEventListener('click',()=>closeDay());
+  if(window.Songbook){
+    const box=document.createElement('div');box.className='rel';body.appendChild(box);
+    Songbook.related(d).then(r=>{
+      if(!r.length||!box.isConnected)return;
+      const row=x=>`<a class="song" href="#song-${x.id}" data-id="${x.id}"><b>${esc(x.title)}</b><span>${esc(x.why)}${x.by&&!x.why.startsWith('by ')?' · '+esc(x.by):''}</span></a>`;
+      box.innerHTML=`<h3>Songs for this day</h3>${r.slice(0,8).map(row).join('')}${r.length>8?`<div class="more-songs" hidden>${r.slice(8).map(row).join('')}</div><button type="button">Show all ${r.length} songs</button>`:''}`;
+      const b=box.querySelector('button');if(b)b.addEventListener('click',()=>{box.querySelector('.more-songs').hidden=false;b.remove()});
+      box.querySelectorAll('a.song').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();sheet.close();history.replaceState(null,'',location.pathname);location.hash='song-'+a.dataset.id}));
+    }).catch(()=>{});
+  }
   if(!sheet.open){sheet.showModal();document.documentElement.classList.add('locked')}
   body.scrollTop=0;sheet.scrollTop=0;
   if(push)history.pushState({day:d.d},'','#day-'+d.d);

@@ -24,6 +24,11 @@ GitHub Pages serves it at https://lewisdiwinslio.github.io/hilo-panjika/. In Chr
 The Songbook tab holds all 299 songs and prayers of *Śrī Gauḍīya Gīti-guccha*, 7th edition (2016): verses with the book's
 indentation, English translations, notes and source references, with search (diacritics and hyphens ignored), saved songs,
 text size and an English on/off switch. It works offline and keeps the screen awake while a song is open.
+- Contents: the button by the search box names the part you're in and opens the book's parts and sections.
+- My kīrtana list: songs in your own order; Next and Previous follow it; "Copy link to share" makes a `#list-…` link
+  that opens the same list on someone else's phone.
+- The book's Introduction (with the pronunciation guide) and "How to Perform Kīrtana" (`scripts/extract-front.py`).
+- On the calendar, a day's panel lists songs by or about that day's personality, or for the festival.
 
 `data/songs.json` is made from the book's PDF (free from purebhakti.com) by `scripts/extract-songs.py`, which reads the
 book's fonts to tell titles, verses and translations apart: `python3 scripts/extract-songs.py Gaudiya-Giti-guccha.pdf`.
