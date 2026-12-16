@@ -98,7 +98,7 @@ const wake = async on => {
 const route = async () => {
   const h = location.hash;
   const fm = h.match(/^#find-(.+)$/);
-  if (fm) { try { await load(); } catch (e) {} const id = findSong(decodeURIComponent(fm[1])); history.replaceState(null, '', id >= 0 ? '#song-' + id : '#songs'); return route(); }
+  if (fm) { try { await load(); } catch (e) {} const id = findSong(decodeURIComponent(fm[1])); history.replaceState(history.state, '', id >= 0 ? '#song-' + id : '#songs'); return route(); }
   const m = h.match(/^#song-(\d+)$/), shared = h.match(/^#list-([\d-]+)$/), about = h.match(/^#about-(\d+)(?:-([a-z-]+))?$/);
   const inSongs = h === '#songs' || h === '#list' || !!(m || shared || about);
   views.cal.hidden = inSongs; views.songs.hidden = !inSongs;
@@ -118,6 +118,42 @@ const route = async () => {
   mode = h === '#list' ? 'list' : 'all';
   showList();
 };
+// ---------- going back ----------
+// The songbook stacks like a book: the song list (or my list) underneath, a song or reading on top. The phone's
+// Back and "‹ Songs" both return to that list, never past it to the calendar; Next and Previous turn the page
+// in place, so Back doesn't step through every song read.
+const isList = h => h === '#songs' || h === '#list';
+const isPage = h => /^#(song-|about-|list-|find-)/.test(h);
+function go(h) {
+  const cur = location.hash;
+  if (cur === h) return route();
+  if (isPage(h)) {
+    if (isPage(cur)) history.replaceState(history.state, '', h);
+    else {
+      if (!isList(cur)) history.pushState(null, '', '#songs');      // from the calendar: the list goes underneath
+      history.pushState({ under: isList(cur) ? cur : '#songs' }, '', h);
+    }
+  } else history.pushState(null, '', h);
+  route();
+}
+function back(target) {
+  const st = history.state;
+  if (st && st.under === target) history.back();
+  else { history.replaceState(null, '', target); route(); }
+}
+window.SBGo = go;
+document.addEventListener('click', e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest('a[href^="#"]'); if (!a) return;
+  const h = a.getAttribute('href');
+  if (isPage(h)) { e.preventDefault(); go(h); }
+  else if (isList(h) && isPage(location.hash)) { e.preventDefault(); back(h); }
+  else if (isList(h)) { e.preventDefault(); go(h); }
+});
+// opened straight at a song (a shared link, or reopening the app there): put the list underneath
+if (isPage(location.hash) && !(history.state && history.state.under)) {
+  const h = location.hash; history.replaceState(null, '', '#songs'); history.pushState({ under: '#songs' }, '', h);
+}
 addEventListener('hashchange', route);
 document.addEventListener('lookchange', () => { if (!views.songs.hidden && book) route(); });
 addEventListener('popstate', route);
@@ -125,7 +161,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 tabs.forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
   const target = a.dataset.v === 'songs' ? store.get('lastView', '#songs') : '';
-  if (target) { if (location.hash !== target) location.hash = target; else route(); }
+  if (target) go(target);
   else { history.pushState(null, '', location.pathname); route(); }
   scrollTo(0, 0);
 }));
@@ -158,7 +194,7 @@ function bindTools() {
     if (mode === 'list' && query) { mode = 'all'; history.replaceState(null, '', '#songs'); }
     const pos = qi.selectionStart; listScroll = 0; showList(); const n = $('sb-q'); n.focus(); n.setSelectionRange(pos, pos);
   });
-  $('sb-mylist').addEventListener('click', () => { query = ''; location.hash = mode === 'list' ? '#songs' : '#list'; });
+  $('sb-mylist').addEventListener('click', () => { query = ''; go(mode === 'list' ? '#songs' : '#list'); });
   const fold = $('sb-fold');
   if (fold) fold.addEventListener('click', () => { open.clear(); saveOpen(); listScroll = 0; showList(); });
   // pinned part headers sit just under the search bar
@@ -290,7 +326,7 @@ function showMyList() {
   out.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { list.splice(+b.dataset.rm, 1); redraw(); }));
   out.querySelectorAll('.ml-t').forEach(a => a.addEventListener('click', () => { fromList = true; }));
   if (!list.length) return;
-  $('ml-start').addEventListener('click', () => { fromList = true; location.hash = '#song-' + list[0]; });
+  $('ml-start').addEventListener('click', () => { fromList = true; go('#song-' + list[0]); });
   $('ml-share').addEventListener('click', async () => {
     const u = shareURL(list), msg = $('ml-msg');
     try { await navigator.clipboard.writeText(u); msg.textContent = 'Link copied. Anyone who opens it sees this list in the app.'; }

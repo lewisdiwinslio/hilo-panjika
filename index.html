@@ -816,7 +816,7 @@ const RULES='https://www.purebhakti.com/calendar-information';
 const showSheet=(html,hash,push=true)=>{
   body.innerHTML=html;
   document.getElementById('sheet-close').addEventListener('click',()=>closeDay());
-  body.querySelectorAll('a.song-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();sheet.close();history.replaceState(null,'',location.pathname);location.hash=a.getAttribute('href').slice(1)}));
+  body.querySelectorAll('a.song-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toSong(a.getAttribute('href'))}));
   bindSheet();
   if(!sheet.open){sheet.showModal();document.documentElement.classList.add('locked')}body.focus({preventScroll:true});
   body.scrollTop=0;sheet.scrollTop=0;
@@ -1179,13 +1179,16 @@ const openDay=(ds,push=true)=>{
       const row=x=>`<a class="song" href="#song-${x.id}" data-id="${x.id}"><b>${esc(x.title)}</b><span>${esc(x.why)}${x.by&&!x.why.startsWith('by ')?' · '+esc(x.by):''}</span></a>`;
       box.innerHTML=`<h3>Songs for this day</h3>${r.slice(0,8).map(row).join('')}${r.length>8?`<div class="more-songs" hidden>${r.slice(8).map(row).join('')}</div><button type="button">Show all ${r.length} songs</button>`:''}`;
       const b=box.querySelector('button');if(b)b.addEventListener('click',()=>{box.querySelector('.more-songs').hidden=false;b.remove()});
-      box.querySelectorAll('a.song').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();sheet.close();history.replaceState(null,'',location.pathname);location.hash='song-'+a.dataset.id}));
+      box.querySelectorAll('a.song').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toSong('#song-'+a.dataset.id)}));
     }).catch(()=>{});
   }
   if(!sheet.open){sheet.showModal();document.documentElement.classList.add('locked')}body.focus({preventScroll:true});
   body.scrollTop=0;sheet.scrollTop=0;
   if(push)history.pushState({day:d.d},'','#day-'+d.d);
 };
+// from a day's panel to a song: the panel's place in history becomes the song list, so Back from the song
+// goes to the list, then to the calendar
+const toSong=h=>{sheet.close();history.replaceState(null,'',(history.state&&(history.state.day||history.state.sheet))?'#songs':location.pathname+location.search);if(window.SBGo)SBGo(h);else location.hash=h.slice(1)};
 const closeDay=()=>{if(history.state&&(history.state.day||history.state.sheet))history.back();else if(sheet.open)sheet.close()};
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeDay()});
 sheet.addEventListener('close',()=>{document.documentElement.classList.remove('locked');if(/^#(day-|guide-|period-)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
