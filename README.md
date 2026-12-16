@@ -17,7 +17,7 @@ GitHub Pages serves it at https://lewisdiwinslio.github.io/hilo-panjika/. In Chr
 - If the dates haven't been checked for 14 days, the app says so.
 
 ## Files
-`index.html` the app · `sw.js` offline · `manifest.webmanifest` + `icons/` home-screen install ·
+`index.html` the app · `songbook.js` and `study.js` its tabs · `sw.js` offline · `manifest.webmanifest` + `icons/` home-screen install ·
 `scripts/` the weekly fetch · `test/parse.test.mjs` parser tests (`npm test`).
 
 ## Songbook
@@ -43,6 +43,22 @@ every listed song and first line is in the app.
 
 Text © 2013 Gauḍīya Vedānta Publications, used under the Creative Commons Attribution-NoDerivatives 4.0 license
 (https://creativecommons.org/licenses/by-nd/4.0/), unchanged. The book's design, photos and art are not included.
+
+## Study
+
+The Study tab (`study.js`) looks up verses and searches the library together with the songbook.
+- Type a reference (BG 2.47, Gita 18.66, SB 10.31.1, CC Ādi 1.7; Enter opens it) or words. Sanskrit can be typed with or
+  without diacritics or hyphens (karmany evadhikaras te), or in Devanāgarī; English searches the songbook's translations.
+- A verse shows its Devanāgarī (the देव button hides it) and roman text, a link to its translation and purport on
+  Vedabase, the songs that quote or cite it, and verses that share its rarer words. Swipe for the next verse.
+- A reference to a book not yet in the library shows its Vedabase link and the songbook songs that cite it. Source
+  references under the songbook's verses have a "Look up ›" link to the same page.
+- Books are files in `data/study/`, listed in `LIB` at the top of `study.js`. "Save offline" keeps one on the phone
+  (in its own cache, `panjika-study`, which app updates leave alone); change its `v` when the file is rebuilt.
+- `data/study/bg.json`: the Sanskrit of the Bhagavad-gītā, from the public-domain [gita/gita](https://github.com/gita/gita)
+  dataset (Unlicense; its translations are not used), made by `scripts/build-study.py`, which also writes the
+  transliteration and regroups chapter 1 from 1.20 on to the numbering of the Gauḍīya editions (1.21–22, 1.32–35,
+  1.37–38, ending at 1.46). Fonts: Noto Serif Devanagari (SIL Open Font License).
 
 ## Looks
 

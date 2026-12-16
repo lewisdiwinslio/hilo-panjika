@@ -2,6 +2,7 @@
 // Views: #songs (list and search), #song-N (one song), #list (my kīrtana list), #list-3-17-45 (a shared list),
 // #about-N (the book's introduction and "How to Perform Kīrtana"). Anything else shows the calendar.
 // window.Songbook.related(day) gives songs for a calendar day (used by the day panel).
+// It also routes the Study tab (#study, #v-…): study.js draws it, through window.Study.
 {
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -79,7 +80,8 @@ const load = () => loading || (loading = fetch('data/songs.json').then(r => { if
 }).catch(e => { loading = null; throw e; }));
 
 // ---------- views ----------
-const views = { cal: $('view-cal'), songs: $('view-songs') };
+const views = { cal: $('view-cal'), songs: $('view-songs'), study: $('view-study') };
+const isStudy = h => /^#(study|v-)/.test(h);
 // a song by its title (or the title as the book's lists spell it): its number, or -1
 const key = t => fold(plain(String(t))).replace(/\(.*?\)/g, '').replace(/\b(sri|srila)\b/g, '').replace(/[^a-z]/g, '').replace(/j/g, 'y').replace(/w/g, 'v').replace(/a(?=[^aeiou]|$)/g, '');
 function findSong(t) {
@@ -105,13 +107,15 @@ const route = async () => {
   if (fm) { try { await load(); } catch (e) {} const id = findSong(decodeURIComponent(fm[1])); history.replaceState(history.state, '', id >= 0 ? '#song-' + id : '#songs'); return route(); }
   const m = h.match(/^#song-(\d+)$/), shared = h.match(/^#list-([\d-]+)$/), about = h.match(/^#about-(\d+)(?:-([a-z-]+))?$/);
   const inSongs = h === '#songs' || h === '#list' || !!(m || shared || about);
-  const switching = views.songs.hidden === inSongs;
-  views.cal.hidden = inSongs; views.songs.hidden = !inSongs;
+  const inStudy = isStudy(h) && !!views.study;
+  const tab = inSongs ? 'songs' : inStudy ? 'study' : 'cal';
+  const shown = views[tab], switching = shown.hidden;
+  for (const k in views) if (views[k]) views[k].hidden = k !== tab;
   // switching tabs: the new page fades in
-  if (switching && !RM()) (inSongs ? views.songs : views.cal).animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
-  tabs.forEach(a => a.setAttribute('aria-current', (a.dataset.v === 'songs') === inSongs ? 'page' : 'false'));
-  document.title = inSongs ? 'Gīti-guccha · Hilo Pañjikā' : 'Hilo Pañjikā';
-  if (!inSongs) { wake(false); stopPartWatch(); return; }
+  if (switching && !RM()) shown.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+  tabs.forEach(a => a.setAttribute('aria-current', a.dataset.v === tab ? 'page' : 'false'));
+  document.title = inSongs ? 'Gīti-guccha · Hilo Pañjikā' : inStudy ? 'Study · Hilo Pañjikā' : 'Hilo Pañjikā';
+  if (!inSongs) { wake(false); stopPartWatch(); if (inStudy && window.Study) window.Study.route(h); return; }
   const out = $('songs-body');
   if (!book) {
     out.innerHTML = '<p class="sb-msg">Opening the songbook…</p>';
@@ -129,16 +133,18 @@ const route = async () => {
 // The songbook stacks like a book: the song list (or my list) underneath, a song or reading on top. The phone's
 // Back and "‹ Songs" both return to that list, never past it to the calendar; Next and Previous turn the page
 // in place, so Back doesn't step through every song read.
-const isList = h => h === '#songs' || h === '#list';
-const isPage = h => /^#(song-|about-|list-|find-)/.test(h);
+const isList = h => h === '#songs' || h === '#list' || h === '#study';
+const isPage = h => /^#(song-|about-|list-|find-|v-)/.test(h);
+const home = h => isStudy(h) ? '#study' : '#songs';      // the list a page sits on
 function go(h) {
   const cur = location.hash;
   if (cur === h) return route();
   if (isPage(h)) {
     if (isPage(cur)) history.replaceState(history.state, '', h);
     else {
-      if (!isList(cur)) history.pushState(null, '', '#songs');      // from the calendar: the list goes underneath
-      history.pushState({ under: isList(cur) ? cur : '#songs' }, '', h);
+      const under = isList(cur) && home(cur) === home(h) ? cur : home(h);
+      if (under !== cur) history.pushState(null, '', under);      // from another tab: its list goes underneath
+      history.pushState({ under }, '', h);
     }
   } else history.pushState(null, '', h);
   route();
@@ -159,7 +165,7 @@ document.addEventListener('click', e => {
 });
 // opened straight at a song (a shared link, or reopening the app there): put the list underneath
 if (isPage(location.hash) && !(history.state && history.state.under)) {
-  const h = location.hash; history.replaceState(null, '', '#songs'); history.pushState({ under: '#songs' }, '', h);
+  const h = location.hash; history.replaceState(null, '', home(h)); history.pushState({ under: home(h) }, '', h);
 }
 addEventListener('hashchange', route);
 document.addEventListener('lookchange', () => { if (!views.songs.hidden && book) route(); });
@@ -167,7 +173,7 @@ addEventListener('popstate', route);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && /^#song-/.test(location.hash)) wake(true); });
 tabs.forEach(a => a.addEventListener('click', e => {
   e.preventDefault();
-  const target = a.dataset.v === 'songs' ? store.get('lastView', '#songs') : '';
+  const target = a.dataset.v === 'songs' ? store.get('lastView', '#songs') : a.dataset.v === 'study' ? store.get('studyView', '#study') : '';
   if (target) go(target);
   else { history.pushState(null, '', location.pathname); route(); }
   scrollTo(0, 0);
@@ -484,7 +490,7 @@ function showSong(s) {
         ${b.h ? `<h3 class="sg-hd">${rich(b.h)}</h3>` : ''}
         ${b.pre ? b.pre.map(n => `<p class="sg-note sg-pre">${rich(n)}</p>`).join('') : ''}
         ${b.v ? `<div class="sg-v">${b.v.map((l, i) => `<div${l.startsWith('\t') ? ' class="in"' : ''}>${verse(l.replace(/^\t/, ''))}${b.n && i === b.v.length - 1 ? ` <span class="sg-n">(${esc(b.n)})</span>` : ''}</div>`).join('')}</div>` : ''}
-        ${b.src ? `<p class="sg-src">${rich(b.src)}</p>` : ''}
+        ${b.src ? `<p class="sg-src">${rich(b.src)}${window.Study && window.Study.refOf(b.src) ? ` <a class="sg-look" href="#v-${window.Study.refOf(b.src)}">Look up ›</a>` : ''}</p>` : ''}
         ${b.tr ? `<p class="sg-tr"${showTr ? '' : ' hidden'}>${rich(b.tr)}</p>` : ''}
         ${b.notes ? b.notes.map(n => `<p class="sg-note">${rich(n)}</p>`).join('') : ''}
       </section>`).join('')}
@@ -574,7 +580,7 @@ if (window.swipe) window.swipe(views.songs, () => /^#song-/.test(location.hash) 
   if (!a || !/^#song-/.test(a.getAttribute('href'))) return false;
   go(a.getAttribute('href'));
 });
-window.Songbook = { related };
+window.Songbook = { related, load, go, back, fold, verse: verse, rich, plain };
 
 route();
 }
