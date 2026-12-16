@@ -239,18 +239,31 @@ def main(src):
             for t in sorted(set(k for para in c['p'] for k in citations(para if isinstance(para, str) else para.get('q') or para.get('h') or '', 'bg' if fid in ('poy', 'pop', 'bbd', 'rv') else '', ''))):
                 cites.setdefault(t, []).append(f'@{fid}-{i + 1}')
         print(f'{fid}: {len(chs)} chapters, {p.stat().st_size // 1024} KB')
-    # Śrīmad Bhagavad-gītā with Sārārtha-varṣiṇī (scripts/build-gvp-bg.py), if it has been built
-    g = dest / 'gbg.json'
-    if g.exists():
+    # books built by their own scripts, if they have been: other editions of the Gītā (build-gvp-bg.py, build-scs-gita.py)
+    # and prose books from PDFs (build-pdf-prose.py)
+    for bid in ['gbg', 'sgita']:
+        g = dest / f'{bid}.json'
+        if not g.exists(): continue
         d = json.loads(g.read_text(encoding='utf-8'))
-        files.append(stamp(g, {'id': 'gbg', 'book': 'gbg', 'title': d['title'], 'count': len(d['verses']), 'chapters': len(d['names'])}))
+        files.append(stamp(g, {'id': bid, 'book': bid, 'title': d['title'], 'count': len(d['verses']), 'chapters': len(d['names'])}))
         for v in d['verses']:
-            key = 'gbg-' + '.'.join(map(str, v['n']))
+            key = f"{bid}-" + '.'.join(map(str, v['n']))
             index.append([len(files) - 1, '.'.join(map(str, v['n'])), v.get('to', 0), ' '.join(v['r']), plain(v['t'])])
             paras = [x if isinstance(x, str) else x.get('q') or x.get('qt') or '' for c in v.get('c', []) for x in c['p']]
             for t in sorted(set(c for para in paras for c in citations(para, 'bg', ''))):
                 if t != 'bg-' + '.'.join(map(str, v['n'])): cites.setdefault(t, []).append(key)
-        print(f"gbg: {len(d['verses'])} verses")
+        print(f"{bid}: {len(d['verses'])} verses")
+    for g in sorted(dest.glob('*.json')):
+        if g.stem in {f['id'] for f in files} or g.stem in ('index', 'files', 'catalog'): continue
+        d = json.loads(g.read_text(encoding='utf-8'))
+        if d.get('kind') != 'prose': continue
+        fid, chs = d['id'], d['chapters']
+        files.append(stamp(g, {'id': fid, 'book': fid, 'kind': 'prose', 'title': d['title'], 'count': len(chs), 'chapters': len(chs)}))
+        prose_titles[fid] = [d['title']] + [c['h'] for c in chs]
+        for i, c in enumerate(chs):
+            for t in sorted(set(k for para in c['p'] for k in citations(para if isinstance(para, str) else para.get('q') or para.get('qt') or para.get('h') or '', '', ''))):
+                cites.setdefault(t, []).append(f'@{fid}-{i + 1}')
+        print(f'{fid}: {len(chs)} chapters (from its PDF)')
     # the search index: every verse's roman text and translation, and which purports cite which verse
     cites = {k: list(dict.fromkeys(v)) for k, v in cites.items()}      # each source once
     idx = {'files': files, 'v': index, 'cites': cites, 'prose': prose_titles}

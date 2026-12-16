@@ -1,8 +1,8 @@
 {
  "index": {
   "id": "index",
-  "v": "11f7446f",
-  "kb": 2608
+  "v": "84aa4230",
+  "kb": 2683
  },
  "files": [
   {
@@ -257,6 +257,25 @@
    "chapters": 18,
    "v": "689366ba",
    "kb": 623
+  },
+  {
+   "id": "sgita",
+   "book": "sgita",
+   "title": "Śrīmad Bhagavad-gītā: The Hidden Treasure of the Sweet Absolute",
+   "count": 651,
+   "chapters": 18,
+   "v": "3af281a2",
+   "kb": 229
+  },
+  {
+   "id": "ebg",
+   "book": "ebg",
+   "kind": "prose",
+   "title": "Essence of Bhagavad-gītā",
+   "count": 4,
+   "chapters": 4,
+   "v": "24f3ca16",
+   "kb": 25
   }
  ]
 }

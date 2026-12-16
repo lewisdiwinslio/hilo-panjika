@@ -73,6 +73,12 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   Śrīla Prabhupāda's Śrī Īśopaniṣad and Nectar of Instruction are verse books like the Gītā (`#v-iso-1`); his books in
   prose chapters (Nectar of Devotion, Kṛṣṇa, Teachings of Lord Caitanya, Teachings of Queen Kuntī …) open at `#b-nod`,
   `#b-nod-6`, and each Queen Kuntī chapter links to its verse of SB 1.8.
+- The Books list folds like the songbook's parts: tap a main text to open its books (one at a time; the phone
+  remembers which). Three editions of the Gītā are linked verse by verse: As It Is, the Sārārtha-varṣiṇī edition, and
+  Śrīla Śrīdhara Mahārāja's The Hidden Treasure of the Sweet Absolute (`data/study/sgita.json`, from its ePub by
+  `scripts/build-scs-gita.py`; © Śrī Chaitanya Sāraswat Maṭh, used with permission). Prose books from PDFs (Essence of
+  Bhagavad-gītā …) are made by `scripts/build-pdf-prose.py <id> <pdf>`, with each book's settings in its BOOKS table;
+  run these before `build-books.py`, which adds what they made to the index and the catalogue.
 - Books open online as they're read. "Save offline" (or "Save everything") keeps them on the phone in their own cache,
   `panjika-study`, which app updates leave alone; the search index is kept once it's been fetched. A rebuilt file gets a
   new version in `files.json`, so phones fetch it again.
