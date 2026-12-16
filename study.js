@@ -363,6 +363,41 @@ function glossify(root) {
     }
   }).catch(() => {});
 }
+// #gl: every term, A to Z, with a filter
+let glLetter = '';
+async function showGlossary() {
+  remember('#gl');
+  body().innerHTML = bar('#study', 'Study') + '<div class="st-page"><p class="sb-msg">Opening the glossary…</p></div>';
+  try { await getGlossary(); } catch (e) { body().querySelector('.st-page').innerHTML = '<p class="st-note">The glossary isn\'t on this phone yet. Connect once to fetch it.</p>'; return; }
+  const all = Object.entries(gloss).map(([k, e]) => ({ k, t: e[0], d: e[1][0][0], n: e[1].length })).sort((a, b) => a.k.localeCompare(b.k));
+  const letters = [...new Set(all.map(x => x.k[0].toUpperCase()))].filter(c => /[A-Z]/.test(c));
+  body().innerHTML = bar('#study', 'Study') + `<div class="st-page"><p class="sg-where">Study</p><h2 class="st-h">Glossary</h2><div class="orn" aria-hidden="true">${LOTUS}</div>
+    <p class="st-note">${all.length} terms from the glossaries of the Gauḍīya Vedānta Publications books. Tap one for its meanings, the chapters on it, and where the books take it up. In the books, terms like these are underlined: tap them as you read.</p>
+    <input class="st-glq" id="st-glq" type="search" placeholder="Filter: a term or a word of its meaning" aria-label="Filter the glossary" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <div class="st-az">${letters.map(c => `<button type="button" data-l="${c}" aria-pressed="${glLetter === c}">${c}</button>`).join('')}</div>
+    <div id="st-gll"></div></div>`;
+  const list = $('st-gll'), q = $('st-glq');
+  const draw = () => {
+    const f = fold(q.value), ws = f.split(' ').filter(Boolean);
+    let xs = all;
+    if (ws.length) xs = all.filter(x => x.k.includes(f) || ws.every(w => (' ' + fold(x.d) + ' ').includes(' ' + w)))
+      .sort((a, b) => (b.k.startsWith(f) - a.k.startsWith(f)) || (b.k.includes(f) - a.k.includes(f)) || a.k.localeCompare(b.k));
+    else if (glLetter) xs = all.filter(x => x.k[0].toUpperCase() === glLetter);
+    else xs = all.filter(x => x.k[0].toUpperCase() === (letters[0] || 'A'));
+    list.innerHTML = xs.slice(0, 300).map(x => `<button type="button" class="st-gli gl" data-g="${esc(x.k)}"><b>${esc(x.t)}</b><span>${esc(x.d)}</span></button>`).join('')
+      + (xs.length > 300 ? `<p class="st-note">${xs.length - 300} more: type a little more to narrow it.</p>` : '') + (xs.length ? '' : '<p class="sb-msg">No term or meaning has those words.</p>');
+  };
+  q.addEventListener('input', draw);
+  body().querySelector('.st-az').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    glLetter = b.dataset.l; q.value = '';
+    body().querySelectorAll('.st-az button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    draw();
+  });
+  if (!glLetter) { glLetter = letters[0]; body().querySelector('.st-az button').setAttribute('aria-pressed', 'true'); }
+  draw();
+  scrollTo(0, 0); enter(body().querySelector('.st-page'));
+}
 async function showGloss(k) {
   await getGlossary().catch(() => {});
   const e = gloss && gloss[k]; if (!e) return;
@@ -747,6 +782,7 @@ async function homeHTML() {
     ${savedHTML()}
     <h3 class="sb-part">Books</h3>
     ${books}
+    <a class="sb-row st-gg" href="#gl"><span class="sb-t">Glossary</span><span class="sb-m">Sanskrit and Bengali terms, from the glossaries of the Gauḍīya Vedānta Publications books</span></a>
     <a class="sb-row st-gg" href="#songs"><span class="sb-t">Śrī Gauḍīya Gīti-guccha</span><span class="sb-m">Searched together with the books · in the Songbook tab</span></a>
     <details class="st-off"${store.get('st-off', false) ? ' open' : ''}><summary><span class="st-off-t">Offline</span><span class="st-off-s">${saved} of ${total} saved</span><span class="pt-chev" aria-hidden="true"></span></summary>
     <p class="st-note">Books open online as you read. Save them here to read and search them with no connection; a saved book's purports and chapters are searched too.</p>
@@ -1119,6 +1155,7 @@ async function route(h) {
   reading = null;                                       // a reading page sets it again
   warm();
   if (h === '#study') return showHome();
+  if (h === '#gl') return showGlossary();
   const pb = h.match(/^#b-([a-z0-9]+)(?:-(\d+))?$/);
   if (pb) {
     try {

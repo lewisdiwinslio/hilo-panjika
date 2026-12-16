@@ -839,6 +839,14 @@ html,body{overscroll-behavior-x:none}
 .st-gl-d{margin:6px 0;font:400 15px/1.5 var(--serif)}.st-gl-d small{color:var(--soft);font-size:12.5px;font-family:var(--sans)}
 .st-gl-more{border:0;background:none;color:var(--acc);font-weight:600;font-size:13.5px;padding:6px 0}
 .st-gl-row.gl{text-decoration:none}
+/* the glossary page */
+.st-glq{width:100%;box-sizing:border-box;margin:6px 0 10px;min-height:44px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);color:var(--ink);font-size:16px}
+.st-az{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 8px}
+.st-az button{min-width:34px;min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-weight:600;font-size:13.5px}
+.st-az button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.st-gli.gl{text-decoration:none}
+.st-gli{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);padding:10px 0;cursor:pointer}
+.st-gli b{display:block;font:600 16px/1.3 var(--serif)}.st-gli span{display:block;font-size:13.5px;color:var(--soft);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .st-gl-l{margin:12px 0 2px;font-size:11px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--acc)}
 .st-gl-ch{display:block;padding:7px 0;border-top:1px solid var(--line);text-decoration:none;color:var(--ink)}
 .st-gl-ch b{display:block;font:600 15px/1.3 var(--serif)}.st-gl-ch span{font-size:12.5px;color:var(--soft)}
@@ -1535,7 +1543,7 @@ if('serviceWorker' in navigator){
 // On a song, a verse or a day's details, a swipe turns to the next one of those instead (songbook.js, study.js).
 {
 const TABS=['cal','songs','study'];
-const top=()=>{const h=location.hash;return !/^#(song-|about-|list-|v-|b-|day-|guide-|period-)/.test(h)&&!document.querySelector('dialog[open]')};
+const top=()=>{const h=location.hash;return !/^#(song-|about-|list-|v-|b-|gl|day-|guide-|period-)/.test(h)&&!document.querySelector('dialog[open]')};
 const cur=()=>TABS.find(v=>{const el=document.getElementById('view-'+v);return el&&!el.hidden});
 for(const v of TABS){const el=document.getElementById('view-'+v);if(!el||!window.swipe)continue;
   window.swipe(el,()=>top()&&cur()===v?el:null,k=>{if(!top())return false;const i=TABS.indexOf(cur())+k;if(i<0||i>=TABS.length)return false;

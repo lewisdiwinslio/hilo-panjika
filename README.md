@@ -100,7 +100,7 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
 - Glossary: `scripts/build-glossary.py books-src` gathers the glossaries of the GVP books (1,597 terms from 13 books)
   into `data/study/glossary.json`. In a verse or chapter, a term in italics that's in it is underlined (its first time
   on the page); tapping it shows each book's definition, the chapters named for it and "Find … in the books".
-  Searching a term shows its entry first. (Prabhupāda's purports from vedabase.cc have no italics, so their terms
+  Searching a term shows its entry first; "Glossary" on the Study page (`#gl`) lists every term A–Z with a filter. (Prabhupāda's purports from vedabase.cc have no italics, so their terms
   aren't marked.)
 - Backup (foot of the Study page): one file with everything kept on the phone (`gg-…` and `hvc-…` in localStorage:
   saved things and notes, places, kīrtana lists, settings), shared or saved to Downloads; restoring joins it with
