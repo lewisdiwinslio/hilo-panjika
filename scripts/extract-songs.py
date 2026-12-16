@@ -113,7 +113,7 @@ def role(line):
 
 # ---------- Contents: part / section / title / page ----------
 toc = []
-part = section = ""
+part = chapter = section = ""
 for pno in range(6, 20):
     for line in lines_of(pno):
         f, z = line[0]["f"], line[0]["z"]
@@ -121,8 +121,11 @@ for pno in range(6, 20):
         nums = [s["t"].strip() for s in line if s["f"] in ("Calibri", "AGaramondPro-Regular") and re.fullmatch(r"[\divxl]+", s["t"].strip())]
         if f.startswith("NouveauFLF") or (f == "Aver-Bold" and z >= 11.5):
             p = fix_part(text)
-            if p and p != "Contents":
-                part, section = p, ""
+            if p and p != "Contents" and re.search(r"\w{2}", p):
+                if f.startswith("NouveauFLF"):
+                    part, chapter, section = p, "", ""     # big decorative heading: a part of the book
+                else:
+                    chapter, section = text.strip(), ""   # smaller heading: a chapter within the part
         elif f == "Calibri-Bold" and z <= 8.1 and line[0]["y"] > 32 and line[0]["x0"] < 60:
             if toc and toc[-1].get("_sec_cont") and False:
                 pass
@@ -136,7 +139,7 @@ for pno in range(6, 20):
         elif f.startswith("Aver-Bold") and nums:
             n = nums[0]
             if re.fullmatch(r"\d+", n):
-                toc.append(dict(part=part, section=section, title=text, page=int(n)))
+                toc.append(dict(part=part, chapter=chapter, section=section, title=text, page=int(n)))
         prev_was_section = False
 print("contents entries:", len(toc), file=sys.stderr)
 
@@ -296,7 +299,7 @@ for s in songs:
         if a and (a in b or b in a or a[:12] == b[:12]):
             best = e; break
     if best:
-        used.add(id(best)); s["part"], s["section"] = best["part"], best["section"]; s["toc"] = best["title"]
+        used.add(id(best)); s["part"], s["chapter"], s["section"] = best["part"], best["chapter"], best["section"]; s["toc"] = best["title"]
 for s in songs:
     if s["page"] < 1:
         s["part"], s["section"] = "Jaya-dhvani", ""
@@ -319,7 +322,7 @@ for s in songs:
 last = {}
 for s in songs:
     if "part" in s:
-        last = dict(part=s["part"], section=s["section"])
+        last = dict(part=s["part"], chapter=s.get("chapter", ""), section=s["section"])
     else:
         s.update(last); s["unlisted"] = True
 

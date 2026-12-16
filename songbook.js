@@ -36,16 +36,16 @@ const load = () => loading || (loading = fetch('data/songs.json').then(r => { if
     s.key = fold([s.title, s.sub, s.by.join(' '), s.group || '', s.first].join(' '));
     s.all = fold(s.blocks.map(b => (b.v || []).join(' ')).join(' '));
     s.keyJ = s.key.replace(/ /g, ''); s.allJ = s.all.replace(/ /g, '');
-    s.ctx = fold([s.part, s.section, s.group || '', s.title].join(' '));
-    s.secw = fold([s.part, s.section, s.group || ''].join(' ')).split(' ');
+    s.ctx = fold([s.part, s.chapter || '', s.section, s.group || '', s.title].join(' '));
     s.auth = fold(s.by.join(' '));
   });
   // contents: parts, each with its sections
   d.parts = [];
   for (const s of d.songs) {
     let p = d.parts.at(-1);
-    if (!p || p.name !== s.part) d.parts.push(p = { name: s.part, first: s.id, count: 0, sections: [] });
+    if (!p || p.name !== s.part) d.parts.push(p = { name: s.part, first: s.id, count: 0, sections: [], chapters: [] });
     p.count++;
+    if (s.chapter && !p.chapters.includes(s.chapter)) p.chapters.push(s.chapter);
     const sec = s.section && s.section !== s.part ? s.section : '';
     let q = p.sections.at(-1);
     if (sec && (!q || q.name !== sec)) p.sections.push(q = { name: sec, first: s.id, count: 0 });
@@ -97,8 +97,11 @@ tabs.forEach(a => a.addEventListener('click', e => {
 }));
 
 // ---------- song list ----------
-let listScroll = 0, partWatch = null;
-const stopPartWatch = () => { if (partWatch) { removeEventListener('scroll', partWatch); partWatch = null; } };
+// The book's 29 parts are collapsible rows; an open part's header stays pinned under the search bar.
+let listScroll = 0;
+let open = new Set(store.get('open', []));
+const saveOpen = () => store.set('open', [...open]);
+const stopPartWatch = () => {};
 function rowHTML(s, extra = '') {
   return `<a class="sb-row" href="#song-${s.id}" data-id="${s.id}">
     <span class="sb-t">${list.includes(s.id) ? '<span class="sb-star" aria-label="In my list">★</span> ' : ''}${esc(s.title)}${s.sub ? ` <span class="sb-sub">${esc(s.sub)}</span>` : ''}</span>
@@ -106,11 +109,11 @@ function rowHTML(s, extra = '') {
     <span class="sb-m">${esc(s.by[0] || '')}${s.by[0] ? ' · ' : ''}p. ${pageText(s.page)}${extra ? ' · ' + extra : ''}</span></a>`;
 }
 function tools() {
-  return `<div class="sb-tools">
+  return `<div class="sb-tools" id="sb-tools">
     <input id="sb-q" type="search" placeholder="Search titles, first lines, authors, verses" value="${esc(query)}" aria-label="Search the songbook" autocomplete="off">
     <div class="sb-chips">
-      <button type="button" id="sb-toc-btn" class="sb-toc-btn" aria-haspopup="dialog"><span class="lbl">Contents</span><span id="sb-cur"></span><span aria-hidden="true" class="car">▾</span></button>
       <button type="button" id="sb-mylist" aria-pressed="${mode === 'list'}">★ My list (${list.length})</button>
+      ${mode === 'all' && !query ? `<button type="button" id="sb-fold" ${open.size ? '' : 'hidden'}><span class="fold-i" aria-hidden="true"></span>Close all</button>` : ''}
     </div>
   </div>`;
 }
@@ -121,13 +124,39 @@ function bindTools() {
     if (mode === 'list' && query) { mode = 'all'; history.replaceState(null, '', '#songs'); }
     const pos = qi.selectionStart; listScroll = 0; showList(); const n = $('sb-q'); n.focus(); n.setSelectionRange(pos, pos);
   });
-  $('sb-toc-btn').addEventListener('click', openToc);
   $('sb-mylist').addEventListener('click', () => { query = ''; location.hash = mode === 'list' ? '#songs' : '#list'; });
+  const fold = $('sb-fold');
+  if (fold) fold.addEventListener('click', () => { open.clear(); saveOpen(); listScroll = 0; showList(); });
+  // pinned part headers sit just under the search bar
+  const t = $('sb-tools');
+  if (t) document.documentElement.style.setProperty('--tools-h', t.offsetHeight + 'px');
+}
+function partHTML(p, i) {
+  const isOpen = open.has(i);
+  const secNames = p.chapters.length ? p.chapters : p.sections.map(s => s.name);
+  const hint = secNames.length ? secNames.slice(0, 3).join(' · ') + (secNames.length > 3 ? ' · …' : '') : '';
+  let rows = '';
+  if (isOpen) {
+    let sec = '', ch = '';
+    for (let id = p.first; id < p.first + p.count; id++) {
+      const s = book.songs[id];
+      if ((s.chapter || '') !== ch) { ch = s.chapter || ''; sec = ''; if (ch) rows += `<h4 class="sb-ch">${esc(ch)}</h4>`; }
+      const sn = s.section && s.section !== s.part && s.section !== s.chapter ? s.section : '';
+      if (sn && sn !== sec) { sec = sn; rows += `<h5 class="sb-sec">${esc(sn)}</h5>`; }
+      rows += rowHTML(s);
+    }
+  }
+  return `<section class="pt${isOpen ? ' open' : ''}" data-part="${i}">
+    <button type="button" class="pt-h" aria-expanded="${isOpen}" aria-controls="pt-b-${i}">
+      <span class="pt-txt"><span class="pt-n">${esc(p.name)}</span>${hint && !isOpen ? `<span class="pt-s">${esc(hint)}</span>` : ''}</span>
+      <span class="pt-c">${p.count}</span><span class="pt-chev" aria-hidden="true"></span>
+    </button>
+    <div class="pt-b" id="pt-b-${i}">${rows}</div>
+  </section>`;
 }
 function showList() {
   store.set('lastView', mode === 'list' ? '#list' : '#songs');
   views.songs.classList.remove('reading');
-  stopPartWatch();
   const out = $('songs-body');
   if (mode === 'list') return showMyList();
   const q = fold(query), qJ = q.replace(/ /g, '');
@@ -144,60 +173,36 @@ function showList() {
     if (top.length) html += `<h3 class="sb-part">Titles, first lines and authors <span>${top.length}</span></h3>${top.join('')}`;
     if (inText.length) html += `<h3 class="sb-part">Found in the verses <span>${inText.length}</span></h3>${inText.join('')}`;
     if (!hits) html = '<p class="sb-msg">No songs match that search.</p>';
+    html += `<p class="sb-count">${hits} of ${book.songs.length}</p>`;
   } else {
-    hits = book.songs.length;
-    html = `<div class="sb-abouts"><a class="sb-about" href="#about-0">About the book · pronunciation guide</a><a class="sb-about" href="#about-1">How to perform kīrtana</a></div>`;
-    book.parts.forEach((p, i) => {
-      html += `<h3 class="sb-part" id="sb-part-${i}" data-part="${i}">${esc(p.name)} <span>${p.count}</span></h3>`;
-      let sec = '';
-      for (let id = p.first; id < p.first + p.count; id++) {
-        const s = book.songs[id];
-        const sn = s.section && s.section !== s.part ? s.section : '';
-        if (sn && sn !== sec) { sec = sn; html += `<h4 class="sb-sec" id="sb-sec-${id}">${esc(sn)}</h4>`; }
-        html += rowHTML(s);
-      }
-    });
+    html = `<div class="sb-abouts"><a class="sb-about" href="#about-0">About the book · pronunciation</a><a class="sb-about" href="#about-1">How to perform kīrtana</a></div>
+      <div class="pts">${book.parts.map(partHTML).join('')}</div>`;
   }
-  out.innerHTML = tools() + html + `<p class="sb-count">${hits} of ${book.songs.length}</p>` + credit();
+  out.innerHTML = tools() + html + credit();
   bindTools();
   out.querySelectorAll('.sb-row').forEach(a => a.addEventListener('click', () => { listScroll = scrollY; fromList = false; }));
-  // the Contents button names the part you're scrolling through
-  const cur = $('sb-cur');
-  const heads = [...out.querySelectorAll('.sb-part[data-part]')];
-  const update = () => {
-    let name = '';
-    for (const h of heads) { if (h.getBoundingClientRect().top < 150) name = book.parts[h.dataset.part].name; else break; }
-    cur.textContent = name ? ': ' + name : '';
-  };
-  if (heads.length) { partWatch = update; addEventListener('scroll', update, { passive: true }); }
-  requestAnimationFrame(() => { scrollTo(0, listScroll); update(); });
+  out.querySelectorAll('.pt').forEach(bindPart);
+  requestAnimationFrame(() => scrollTo(0, listScroll));
 }
-
-// ---------- contents sheet ----------
-const toc = $('sb-toc');
-function openToc() {
-  const parts = book.parts.map((p, i) => `<details class="toc-p"><summary><span>${esc(p.name)}</span><span class="c">${p.count}</span></summary>
-      <a href="#songs" data-go="sb-part-${i}">All of ${esc(p.name)}</a>
-      ${p.sections.map(s => `<a href="#songs" data-go="sb-sec-${s.first}">${esc(s.name)} <span class="c">${s.count}</span></a>`).join('')}
-    </details>`).join('');
-  toc.innerHTML = `<div class="toc-in"><header><h2>Contents</h2><button type="button" class="x" id="toc-close" aria-label="Close">×</button></header>
-    <a class="toc-a" href="#about-0" data-about>About the book · pronunciation guide</a>
-    <a class="toc-a" href="#about-1" data-about>How to perform kīrtana</a>
-    <a class="toc-a" href="#list" data-about>★ My kīrtana list (${list.length})</a>
-    <h3>Parts of the book</h3><p class="toc-hint">Tap a part to see its sections.</p>${parts}</div>`;
-  toc.showModal(); document.documentElement.classList.add('locked');
-  $('toc-close').addEventListener('click', () => toc.close());
-  toc.querySelectorAll('[data-go]').forEach(a => a.addEventListener('click', e => {
-    e.preventDefault(); toc.close(); query = '';
-    const go = () => { const el = $(a.dataset.go); if (el) el.scrollIntoView({ block: 'start' }); };
-    if (location.hash !== '#songs' || mode !== 'all') { mode = 'all'; listScroll = 0; history.pushState(null, '', '#songs'); showList(); }
-    else if ($('sb-q').value) { listScroll = 0; showList(); }
-    requestAnimationFrame(() => requestAnimationFrame(go));
-  }));
-  toc.querySelectorAll('[data-about]').forEach(a => a.addEventListener('click', () => toc.close()));
+// open or close a part; it is redrawn in place
+function bindPart(sec) {
+  const btn = sec.querySelector('.pt-h');
+  btn.addEventListener('click', () => {
+    const i = +sec.dataset.part;
+    const wasOpen = open.has(i);
+    const th = ($('sb-tools') || { offsetHeight: 0 }).offsetHeight;
+    const pinned = wasOpen && sec.getBoundingClientRect().top < th;   // closing from inside a part scrolled under the search bar
+    wasOpen ? open.delete(i) : open.add(i);
+    saveOpen();
+    const tmp = document.createElement('div'); tmp.innerHTML = partHTML(book.parts[i], i);
+    const now = tmp.firstElementChild; sec.replaceWith(now);
+    now.querySelectorAll('.sb-row').forEach(a => a.addEventListener('click', () => { listScroll = scrollY; fromList = false; }));
+    bindPart(now);
+    const f = $('sb-fold'); if (f) f.hidden = !open.size;
+    if (pinned) scrollTo(0, now.getBoundingClientRect().top + scrollY - th);
+    now.querySelector('.pt-h').focus({ preventScroll: true });
+  }, { once: true });
 }
-toc.addEventListener('click', e => { if (e.target === toc) toc.close(); });
-toc.addEventListener('close', () => document.documentElement.classList.remove('locked'));
 
 // ---------- my kīrtana list ----------
 const shareURL = ids => location.origin + location.pathname + '#list-' + ids.join('-');
@@ -288,7 +293,7 @@ function showSong(s) {
     </div>
     ${inList ? `<p class="sg-inlist">Song ${pos + 1} of ${list.length} in my list</p>` : ''}
     <article class="sg" style="--fs:${size}">
-      <p class="sg-where">${esc(s.part)}${s.section ? ' › ' + esc(s.section) : ''}${s.group ? ' › ' + esc(s.group.replace(/^\(|\)$/g, '')) : ''} · page ${pageText(s.page)}</p>
+      <p class="sg-where">${esc(s.part)}${s.chapter ? ' › ' + esc(s.chapter) : ''}${s.section && s.section !== s.chapter ? ' › ' + esc(s.section) : ''}${s.group ? ' › ' + esc(s.group.replace(/^\(|\)$/g, '')) : ''} · page ${pageText(s.page)}</p>
       <h2>${esc(s.title)}</h2>
       ${s.sub ? `<p class="sg-subt">${esc(s.sub)}</p>` : ''}
       ${s.by.map(b => `<p class="sg-by">${esc(b)}</p>`).join('')}

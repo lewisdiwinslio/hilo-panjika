@@ -201,6 +201,27 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 .sb-chips #sb-mylist{flex:none}
 .sb-abouts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
 .sb-about{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;background:var(--deep2);text-decoration:none;font-size:15px}
+.pts{margin-top:14px;border-top:1px solid var(--line)}
+.pt{border-bottom:1px solid var(--line)}
+.pt-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 4px;cursor:pointer;background:var(--bg)}
+.pt-h:focus-visible{outline:3px solid var(--saf);outline-offset:-3px;border-radius:8px}
+.pt.open>.pt-h{position:sticky;top:var(--tools-h,112px);z-index:1;border-bottom:3px solid var(--saf)}
+.pt-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.pt-n{font:700 18px/1.25 "Noto Serif",Georgia,serif}
+.pt-s{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.pt-c{flex:none;min-width:30px;height:26px;padding:0 8px;border-radius:13px;background:var(--deep2);font-size:13px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;color:var(--soft)}
+.pt.open .pt-c{background:var(--saf);color:#1a0e04}
+.pt-chev{flex:none;width:10px;height:10px;border-right:2.5px solid var(--soft);border-bottom:2.5px solid var(--soft);transform:rotate(45deg);margin:0 6px 4px 0;transition:transform .15s}
+.pt.open .pt-chev{transform:rotate(-135deg);margin:4px 6px 0 0}
+.pt-b{padding:0 0 12px}
+.pt-b .sb-sec{margin-top:14px}
+.sb-ch{font:700 17px "Noto Serif",Georgia,serif;margin:22px 0 0;padding:8px 12px;border-radius:10px;background:var(--deep2)}
+.sb-ch+.sb-sec{margin-top:10px}
+.pt-b .sb-row{padding-left:4px}
+#sb-fold{flex:none;display:inline-flex;align-items:center;gap:8px;border-color:var(--saf)}
+#sb-fold[hidden]{display:none}
+.fold-i{width:9px;height:9px;border-left:2.5px solid currentColor;border-top:2.5px solid currentColor;transform:rotate(45deg);margin-top:4px}
+.sb-chips{align-items:center}
 .sb-sec{font:600 14px "Noto Sans",sans-serif;color:light-dark(#a8480a,#ffb070);margin:16px 0 0;scroll-margin-top:130px}
 #sb-toc{border:0;padding:0;margin:auto 0 0;width:100%;max-width:100%;max-height:85vh;border-radius:22px 22px 0 0;background:var(--bg);color:var(--ink);box-shadow:0 -10px 40px #0004;overflow-y:auto;overscroll-behavior:contain}
 @media(min-width:720px){#sb-toc{margin:auto;max-width:560px;border-radius:22px}}
@@ -284,7 +305,7 @@ body{padding-bottom:calc(56px + env(safe-area-inset-bottom))}
   <header class="sb-head"><div class="wrap"><h1>Śrī Gauḍīya Gīti-guccha</h1><p>An anthology of Gauḍīya Vaiṣṇava songs · works offline</p></div></header>
   <div class="wrap" id="songs-body"></div>
 </div>
-<dialog id="sb-toc" aria-label="Contents"></dialog>
+
 <nav class="tabbar" aria-label="App sections">
   <a href="./" data-v="cal" aria-current="page">Calendar</a>
   <a href="#songs" data-v="songs" aria-current="false">Songbook</a>
