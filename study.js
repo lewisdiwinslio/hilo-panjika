@@ -338,6 +338,67 @@ function wireSize() {
     if (f) scrollTo(0, f * (document.documentElement.scrollHeight - innerHeight));      // keep the place
   });
 }
+// ---------- the glossary: tap a Sanskrit term (in italics) to see what it means ----------
+let glossP = null, gloss = null;
+const getGlossary = () => glossP || (glossP = getList().then(l => l.glossary ? fetchJSON(l.glossary, true) : { terms: {} })
+  .then(d => (gloss = d.terms, d)).catch(e => { glossP = null; throw e; }));
+// the entry for a word as the books write it: "jīvas" → jīva, "rasa-" → rasa, "bhakti-latā-bīja" whole or not at all
+function glossKey(w) {
+  if (!gloss) return null;
+  const k = fold(w).replace(/^(the|a|an) /, '');
+  if (!k || k.length < 3) return null;
+  for (const c of [k, k.replace(/s$/, ''), k.replace(/es$/, ''), k.replace(/as$/, 'a'), k.replace(/is$/, 'i')]) if (gloss[c]) return c;
+  return null;
+}
+function glossify(root) {
+  if (!root) return;
+  getGlossary().then(() => {
+    if (!root.isConnected) return;
+    const done = new Set();                       // each term once on a page: its first appearance
+    for (const el of root.querySelectorAll('.st-pp i, .st-trans i, .st-pp em')) {
+      if (el.classList.contains('gl') || el.closest('.st-q') || el.textContent.length > 40) continue;
+      const k = glossKey(el.textContent); if (!k || done.has(k)) continue;
+      done.add(k);
+      el.classList.add('gl'); el.dataset.g = k; el.setAttribute('role', 'button'); el.tabIndex = 0;
+    }
+  }).catch(() => {});
+}
+async function showGloss(k) {
+  await getGlossary().catch(() => {});
+  const e = gloss && gloss[k]; if (!e) return;
+  const cat = await getCatalog();
+  const title = id => { for (const t of cat.texts) for (const b of t.books) if (b.id === id) return b.title; return id; };
+  let pn = $('st-gl');
+  if (!pn) {
+    pn = document.createElement('div'); pn.id = 'st-gl'; pn.className = 'st-gl'; pn.setAttribute('role', 'dialog'); document.body.appendChild(pn);
+    pn.addEventListener('click', ev => {
+      if (ev.target.closest('.st-gl-x') || ev.target.closest('.st-gl-ch')) { pn.hidden = true; return; }
+      const f = ev.target.closest('.st-gl-find');
+      if (f) { pn.hidden = true; query = f.dataset.q; store.set('st-q', query); setScope(null); showAll = ''; SB().go('#study'); if ($('st-q')) { $('st-q').value = query; results(false); } return; }
+      const m = ev.target.closest('.st-gl-more'); if (m) { pn.querySelectorAll('.st-gl-d[hidden]').forEach(x => { x.hidden = false; }); m.remove(); }
+    });
+    document.addEventListener('click', ev => { if (!pn.hidden && !ev.target.closest('#st-gl') && !ev.target.closest('.gl')) pn.hidden = true; }, true);
+  }
+  const ds = e[1];
+  // where the books take it up: chapters named for it, and a search of every book
+  let chs = [];
+  try {
+    const t = await getTitles(), w = ' ' + k + ' ';
+    for (const [id, ts] of Object.entries(t.prose)) ts.forEach((h, i) => { if (i && (' ' + fold(h) + ' ').includes(w)) chs.push({ h: `#b-${id}-${i}`, t: h.replace(/^\d+\.\s*/, ''), s: ts[0] }); });
+    for (const [fid, ns] of Object.entries(t.names)) for (const [c, h] of Object.entries(ns)) if ((' ' + fold(h) + ' ').includes(w)) {
+      const key = fid.startsWith('sb-') ? `sb-${fid.slice(3)}.${c}` : `${fid}-${c}`; const r = keyRef(key);
+      if (r) chs.push({ h: vhref(r), t: h, s: refName(r) });
+    }
+  } catch (x) {}
+  pn.innerHTML = `<div class="st-gl-h"><b>${esc(e[0])}</b><button type="button" class="st-gl-x" aria-label="Close">✕</button></div>
+    ${ds.map((d, i) => `<p class="st-gl-d"${i > 1 ? ' hidden' : ''}>${esc(d[0])}<small> — ${esc(title(d[1]))}</small></p>`).join('')}
+    ${ds.length > 2 ? `<button type="button" class="st-gl-more">${ds.length - 2} more from other books</button>` : ''}
+    ${chs.length ? `<p class="st-gl-l">Chapters on it</p>${chs.slice(0, 6).map(c => `<a class="st-gl-ch" href="${esc(c.h)}"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('')}` : ''}
+    <button type="button" class="st-gl-find" data-q="${esc(e[0])}">Find “${esc(e[0])}” in the books ›</button>`;
+  pn.hidden = false; pn.scrollTop = 0;
+}
+document.addEventListener('click', ev => { const g = ev.target.closest('.gl'); if (g) { ev.preventDefault(); showGloss(g.dataset.g); } });
+document.addEventListener('keydown', ev => { const g = ev.target.closest && ev.target.closest('.gl'); if (g && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); showGloss(g.dataset.g); } });
 // ---------- sharing: a card image of a verse or a passage, its link, its text ----------
 const pageLink = h => location.origin + location.pathname + h;
 // info: { label, title, lines (the verse, may be empty), text, foot, link, copy (all of the text), name (file name) }
@@ -441,6 +502,47 @@ function sharePanel(info) {
   });
 }
 const shareBtn = () => `<button type="button" id="st-share" aria-label="Share: an image, the link or the text">Share</button>`;
+// ---------- backup: everything kept on this phone (saved, notes, places, kīrtana lists, settings) in one file ----------
+const BAK_SKIP = /^(hvc-data|gg-bookver)$/;          // the calendar's dates come back by themselves
+function backupData() {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(gg-|hvc-)/.test(k) && !BAK_SKIP.test(k)) data[k] = localStorage.getItem(k); }
+  return { app: 'hilo-panjika', v: 1, at: new Date().toISOString(), data };
+}
+async function backupFile(btn) {
+  const d = backupData(), day = d.at.slice(0, 10);
+  const file = new File([JSON.stringify(d, null, 1)], `hilo-panjika-backup-${day}.json`, { type: 'application/json' });
+  store.set('st-bak-at', d.at);
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { try { await navigator.share({ files: [file], title: 'Hilo Pañjikā backup' }); return; } catch (x) { if (x.name === 'AbortError') return; } }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; document.body.appendChild(a); a.click(); a.remove();
+  if (btn) { btn.textContent = 'Saved to Downloads'; setTimeout(() => { btn.textContent = 'Back up now'; }, 2200); }
+}
+// restore: saved things and lists are joined with what's here, places kept for both; settings come from the file
+function restoreData(d) {
+  if (!d || d.app !== 'hilo-panjika' || !d.data) throw new Error('not a Hilo Pañjikā backup');
+  let n = 0;
+  for (const [k, raw] of Object.entries(d.data)) {
+    if (!/^(gg-|hvc-)/.test(k) || BAK_SKIP.test(k)) continue;
+    let val = raw;
+    try {
+      const a = JSON.parse(raw), b = JSON.parse(localStorage.getItem(k));
+      if (Array.isArray(a) && Array.isArray(b)) {
+        const key = x => x && typeof x === 'object' ? (x.k || x.id || JSON.stringify(x)) : JSON.stringify(x);
+        const seen = new Set(b.map(key)); val = JSON.stringify([...b, ...a.filter(x => !seen.has(key(x)))]);
+      } else if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(a)) val = JSON.stringify({ ...a, ...b });
+    } catch (e) {}
+    localStorage.setItem(k, val); n++;
+  }
+  return n;
+}
+function backupHTML() {
+  const at = store.get('st-bak-at', ''), n = marks().length;
+  return `<details class="st-off st-bak"${store.get('st-bak-open', false) ? ' open' : ''}><summary><span class="st-off-t">Backup</span><span class="st-off-s">${at ? 'last ' + new Date(at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : 'not yet'}</span><span class="pt-chev" aria-hidden="true"></span></summary>
+    <p class="st-note">Your saved things${n ? ` (${n})` : ''} and their notes, your places in the books, your kīrtana lists and your settings live only in this phone's browser. A backup puts them in one small file: keep it in Drive or email it to yourself. Restoring adds it to what's here, on this phone or a new one.</p>
+    <div class="st-share-b"><button type="button" class="st-bak-go" data-a="img">Back up now</button><button type="button" class="st-bak-in">Restore from a file</button></div>
+    <input type="file" class="st-bak-file" accept=".json,application/json,text/plain" hidden>
+  </details>`;
+}
 // ---------- saved: verses and places in chapters, each with a note (kept on this phone) ----------
 const marks = () => store.get('st-marks', []);
 const MARK_SVG = '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>';
@@ -483,7 +585,8 @@ function savedHTML() {
   const ms = marks(); if (!ms.length) return '';
   const row = m => `<a class="sb-row st-mk" href="${esc(m.h)}" data-k="${esc(m.k)}"><span class="sb-t">${esc(m.t)}</span>${m.s ? `<span class="sb-m">${esc(m.s)}</span>` : ''}${m.q ? `<span class="sb-f st-tr">${esc(quoted(m.q.length > 160 ? m.q.slice(0, 160) + '…' : m.q))}</span>` : ''}${m.note ? `<span class="st-mk-n">${esc(m.note)}</span>` : ''}</a>`;
   return `<details class="st-off st-saved"${store.get('st-saved-open', true) ? ' open' : ''}><summary><span class="st-off-t">Saved</span><span class="st-off-s">${ms.length}</span><span class="pt-chev" aria-hidden="true"></span></summary>
-    ${ms.map(row).join('')}<button type="button" class="st-dl st-copy-all">Copy all, with notes</button></details>`;
+    ${ms.map(row).join('')}<button type="button" class="st-dl st-copy-all">Copy all, with notes</button>
+    <p class="st-note st-bak-hint">Kept on this phone only: <b>Backup</b>, at the foot of this page, keeps a copy.</p></details>`;
 }
 let reading = null;                                     // the chapter on screen: { key, h, t, s }
 const readFrac = () => { const m = document.documentElement.scrollHeight - innerHeight; return m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0; };
@@ -575,6 +678,10 @@ async function results(typing) {
   // one part per book: the translations of each verse book, then the purports and chapters of the books on the phone,
   // then the songbook
   const groups = [];
+  try { await getGlossary(); } catch (e) {}
+  const gk = !scope && glossKey(q);
+  if (gk) groups.push({ key: 'gloss', title: 'Glossary', sub: gloss[gk][0], n: 1,
+    rows: () => `<button type="button" class="sb-row gl st-gl-row" data-g="${esc(gk)}"><span class="sb-t">${esc(gloss[gk][0])}</span><span class="sb-f">${esc(gloss[gk][1][0][0].slice(0, 160))}${gloss[gk][1][0][0].length > 160 ? '…' : ''}</span><span class="sb-m">Tap for ${gloss[gk][1].length > 1 ? 'all ' + gloss[gk][1].length + ' definitions' : 'the definition'}</span></button>` });
   if (found.titles.length) groups.push({ key: 'titles', title: 'Books and chapters', sub: 'Titles that match', n: found.titles.length,
     rows: () => cap(found.titles, 'titles', x => `<a class="sb-row" href="${x.href}"><span class="sb-t">${esc(x.t)}</span><span class="sb-m">${esc(x.sub)}</span></a>`) });
   const NAME = { bg: 'Bhagavad-gītā As It Is', gbg: 'Bhagavad-gītā with Sārārtha-varṣiṇī', sgita: 'Bhagavad-gītā: The Hidden Treasure' };
@@ -646,6 +753,7 @@ async function homeHTML() {
     <button type="button" class="st-dl st-all" data-id="all">Save everything</button>
     ${l ? rows : '<p class="st-note">Connect to the internet to see the library.</p>'}
     </details>
+    ${backupHTML()}
     <p class="sb-credit">Books by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda, © The Bhaktivedanta Book Trust International, used with permission; text of the original editions from Vedabase Original (vedabase.cc). Books of Gauḍīya Vedānta Publications, CC BY-ND 4.0, used unchanged and with permission.</p>`;
 }
 // ---------- folding lists (the Books list, search results, a verse's citations): each part opens like the songbook's ----------
@@ -838,6 +946,7 @@ async function showProseChapter(id, n) {
       foot: d.credit.split(/(?<![A-Z])\.\s/)[0], link: pageLink(`#b-${id}-${n}`), copy: (sel || all) + `\n\n(${d.title}, ${c.h})`, name: `${id}-${n}` });
   });
   wireSize();
+  glossify(body().querySelector('.st-prose'));
   wireMark({ k: `${id}-${n}`, h: `#b-${id}-${n}`, t: c.h.replace(/^\d+\.\s*/, ''), s: d.title });
   const tc = body().querySelector('.st-toc');
   if (tc) tc.addEventListener('click', e => { const b = e.target.closest('button[data-to]'); if (b) { tc.open = false; $(b.dataset.to).scrollIntoView({ behavior: 'smooth' }); } });
@@ -962,6 +1071,7 @@ async function showVerse(d, v) {
     <nav class="sg-nav">${prev ? `<a href="${vhref(prev.ref)}"><small>Previous</small>${esc(refShort(prev.ref))}</a>` : '<span></span>'}${next ? `<a class="nx" href="${vhref(next.ref)}"><small>Next</small>${esc(refShort(next.ref))}</a>` : '<span></span>'}</nav>
     <p class="sb-credit">${esc(d.credit)}</p>`;
   wireSize();
+  glossify(body().querySelector('.st-verse'));
   wireMark({ k: r.key, h: vhref(r), t: refName(r), s: plainText(v.t).slice(0, 90) + (plainText(v.t).length > 90 ? '…' : ''), x: plainText(v.t) });
   setReading({ key: r.key, h: vhref(r), t: refName(r), s: (d.names[ch] || '') });
   const dv = $('st-dev');
@@ -1043,7 +1153,20 @@ async function route(h) {
 }
 
 // the Offline section opens and closes; it starts closed, and the phone remembers
-body().addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('st-off')) store.set(e.target.classList.contains('st-saved') ? 'st-saved-open' : 'st-off', e.target.open); }, true);
+body().addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('st-off')) store.set(e.target.classList.contains('st-saved') ? 'st-saved-open' : e.target.classList.contains('st-bak') ? 'st-bak-open' : 'st-off', e.target.open); }, true);
+body().addEventListener('click', e => {
+  const go = e.target.closest('.st-bak-go'); if (go) { backupFile(go); return; }
+  const inb = e.target.closest('.st-bak-in'); if (inb) body().querySelector('.st-bak-file').click();
+});
+body().addEventListener('change', async e => {
+  if (!e.target.classList.contains('st-bak-file') || !e.target.files[0]) return;
+  const btn = body().querySelector('.st-bak-in');
+  try {
+    const n = restoreData(JSON.parse(await e.target.files[0].text()));
+    btn.textContent = `Restored ${n} items · reloading`; setTimeout(() => location.reload(), 900);
+  } catch (x) { btn.textContent = 'That isn\'t a Hilo Pañjikā backup'; setTimeout(() => { btn.textContent = 'Restore from a file'; }, 2600); }
+  e.target.value = '';
+});
 // a saved place opens where it was saved; "Copy all" puts every saved thing, with its note, on the clipboard
 body().addEventListener('click', async e => {
   const mk = e.target.closest('.st-mk');

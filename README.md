@@ -97,6 +97,14 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
 - Share (in a verse's or chapter's bar): a card image of the verse (its reference, the roman verse, the translation
   and the book's credit, in the look in use) to share or save, the page's link (it opens straight to that verse or
   chapter), or the text. In a chapter, select a passage first and the card is made of it.
+- Glossary: `scripts/build-glossary.py books-src` gathers the glossaries of the GVP books (1,597 terms from 13 books)
+  into `data/study/glossary.json`. In a verse or chapter, a term in italics that's in it is underlined (its first time
+  on the page); tapping it shows each book's definition, the chapters named for it and "Find … in the books".
+  Searching a term shows its entry first. (Prabhupāda's purports from vedabase.cc have no italics, so their terms
+  aren't marked.)
+- Backup (foot of the Study page): one file with everything kept on the phone (`gg-…` and `hvc-…` in localStorage:
+  saved things and notes, places, kīrtana lists, settings), shared or saved to Downloads; restoring joins it with
+  what's there and reloads.
 - Saved: the bookmark in a verse's or chapter's bar saves it with a note (and the passage selected, if any; a chapter
   keeps the place read). "Saved" on the Study page lists them, opens each where it was saved, and "Copy all, with
   notes" puts them on the clipboard for a class. They're kept on this phone (`gg-st-marks`), so copy them out now and
