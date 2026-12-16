@@ -231,6 +231,7 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 
 <section class="wrap daytop" id="today" aria-label="Today" aria-live="polite"></section>
 <section class="wrap herobox"><div class="hero" id="hero" aria-live="polite"><span class="cap lbl">Next fast</span><h2>Loading…</h2></div></section>
+<section class="wrap" id="periods" aria-label="Vows and festival periods"></section>
 <section class="status"><div class="wrap"><span id="status">Loading the calendar…</span><button id="refresh" type="button">Refresh dates</button><span id="msg" role="status"></span></div></section>
 
 <style>
@@ -274,6 +275,7 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 </style>
 <main class="list">
   <div class="wrap">
+    <div class="viewbar"><div class="seg" role="group" aria-label="View"><button type="button" data-v="list" aria-pressed="true">List</button><button type="button" data-v="month" aria-pressed="false">Month</button></div></div>
     <div class="chips" role="group" aria-label="Show">
       <button id="f-all" data-f="all" aria-pressed="true">Everything</button>
       <button id="f-fast" data-f="fast" aria-pressed="false"><span class="k fast"></span><span class="k brk"></span>Fasts &amp; pāraṇa</button>
@@ -281,6 +283,7 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
       <button id="f-vais" data-f="vais" aria-pressed="false"><span class="k vais"></span>Appearance &amp; disappearance</button>
     </div>
     <div id="days"></div>
+    <div id="month" hidden></div>
   </div>
 </main>
 
@@ -310,6 +313,63 @@ html.locked,html.locked body{overflow:hidden;overscroll-behavior:none}
 #sheet .fastbox b,#sheet dd{white-space:nowrap}
 #sheet .in{overflow-wrap:anywhere}
 dialog.sheet{overflow-x:hidden}
+
+/* ---------- vows and periods ---------- */
+#periods:empty{display:none}
+.pers{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin:12px 0 0}
+.per{text-align:left;display:flex;flex-direction:column;gap:2px;background:var(--paper);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:10px 14px;color:var(--ink);min-height:44px;font:inherit;overflow-wrap:break-word}
+.per .cap{color:var(--label)}
+.per b{font:600 17px/1.25 var(--serif)}
+.per .pl{font-size:13px;line-height:1.4;color:var(--soft)}
+.pers.inl{grid-template-columns:minmax(0,1fr);margin:0}
+#sheet .about{font-size:15.5px;line-height:1.55;margin:4px 0 6px}
+#sheet p{line-height:1.5}
+#sheet .pr{padding-left:18px;margin:0}
+#sheet .pr li{margin:7px 0;line-height:1.45}
+#sheet .pm{list-style:none;margin:0;padding:0}
+#sheet .pm li{padding:8px 10px;border-radius:12px;line-height:1.45;margin:2px -10px}
+#sheet .pm li b{display:block;font:600 15.5px var(--serif);color:var(--label)}
+#sheet .pm li.cur{background:var(--hl)}
+#sheet .pm li.cur b::after{content:" · now";font:700 11px var(--sans,inherit);letter-spacing:1px;text-transform:uppercase;color:var(--acc)}
+#sheet button.lk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--acc);text-align:left;border-radius:0}
+#sheet .song-link{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--acc);margin-top:8px}
+/* ---------- month view ---------- */
+.viewbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
+.seg button{border:0;background:none;min-height:40px;padding:0 18px;font-size:13.5px;font-weight:600;color:var(--ink);border-radius:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:root[data-look=mount] .seg button[aria-pressed=true]{background:var(--ind);color:#FFE9B0}
+.mnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:14px 0 8px}
+.mnav h3{font:600 20px var(--serif);margin:0;text-align:center;flex:1}
+.mnav button{width:44px;height:44px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;line-height:1;padding:0}
+.mnav button:disabled{opacity:.35;cursor:default}
+.mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.mwd{font-size:10.5px;font-weight:700;letter-spacing:1px;color:var(--soft);text-align:center;padding:2px 0 4px}
+.mc{min-height:50px;border-radius:10px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 0 6px;cursor:pointer;position:relative}
+.mc.x{background:transparent;border-color:transparent;cursor:default}
+.mc .n{font:600 15px/1.1 var(--serif)}
+.mc.f{background:var(--hl);border:1.5px solid var(--c-fast)}
+.mc.f .n{color:var(--fastlbl)}
+.mc.t{box-shadow:0 0 0 2px var(--acc)}
+.mc.t .n{color:var(--acc)}
+.mc.past{opacity:.5}
+.mc .moon{position:absolute;top:3px;right:3px}
+.mc .dots{display:flex;gap:2px;height:6px}
+.mc .dots i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.mc.vow::after{content:"";position:absolute;left:6px;right:6px;bottom:2px;height:2px;border-radius:2px;background:var(--gold);opacity:.7}
+.mleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--soft);margin:10px 0 4px}
+.mleg span{display:inline-flex;align-items:center;gap:6px}
+.mleg i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c)}
+.mleg .vl{width:14px;height:2px;border-radius:2px;background:var(--gold)}
+.mrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:14.5px;line-height:1.4;overflow-wrap:break-word}
+.mrow .dw{font-size:12px;font-weight:700;letter-spacing:.8px;color:var(--soft);text-transform:uppercase}
+.mrow .dw b{display:block;font:600 17px/1.1 var(--serif);color:var(--ink);letter-spacing:0}
+.mrow ul{margin:0;padding:0;list-style:none}
+.mrow li{padding-left:15px;position:relative}
+.mrow li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--c,var(--c-note))}
+.mrow .fast{font-weight:600}.mrow .brk{color:var(--brk-ink)}
+.mrow.past{opacity:.6}
+@media(hover:hover){.mc:not(.x):hover,.mrow:hover{background:var(--hl)}}
 </style>
 <dialog id="sheet" class="sheet" aria-labelledby="sheet-title"><div class="in" id="sheet-body"></div></dialog>
 
@@ -616,6 +676,184 @@ const paint=()=>{
   setArt(document.getElementById('art-songs'),L.art[first].look===look?L.second(look,first):L.list(look)[0]);
 };
 
+const RULES='https://www.purebhakti.com/calendar-information';
+// ---- any panel in the bottom sheet (guide, vow) ----
+const showSheet=(html,hash,push=true)=>{
+  body.innerHTML=html;
+  document.getElementById('sheet-close').addEventListener('click',()=>closeDay());
+  body.querySelectorAll('a.song-link').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();sheet.close();history.replaceState(null,'',location.pathname);location.hash=a.getAttribute('href').slice(1)}));
+  bindSheet();
+  if(!sheet.open){sheet.showModal();document.documentElement.classList.add('locked')}
+  body.scrollTop=0;sheet.scrollTop=0;
+  if(push)history.pushState({sheet:hash},'',hash);
+};
+// buttons inside panels that open other panels
+const bindSheet=()=>{
+  body.querySelectorAll('[data-guide]').forEach(b=>b.addEventListener('click',()=>openGuide()));
+  body.querySelectorAll('[data-per]').forEach(b=>b.addEventListener('click',()=>openPeriod(b.dataset.per,b.dataset.start)));
+};
+// ---- periods: vows and festivals that last more than a day ----
+// Found from the Pañjikā's own "begins"/"ends" lines, so they follow the calendar each year.
+// Food rules: summarised from purebhakti.com/calendar-information (link in each panel).
+const ALLC='All four months: no eggplant, tomatoes (if possible), lauki, parmal, urad dāl or honey.';
+const PERIODS=[
+ {key:'caturmasya',title:'Cāturmāsya',start:/first month of caturmasya vrata begins/,end:/end of caturmasya vrata/,
+  about:'The four months of the rainy season, when Lord Viṣṇu rests. Devotees take vows of simplicity and austerity to deepen their bhajana, and each month a particular food is given up.',
+  months:[[/first month of caturmasya/,'Month 1','No leafy vegetables (spinach, salads, cabbages, kale), no leafy herbs (coriander, mint, parsley, curry leaves) and no herbal teas.'],
+          [/2nd month of caturmasya/,'Month 2','No yoghurt. If it is needed for health, it may be taken mixed with some water.'],
+          [/3rd month of caturmasya/,'Month 3','No milk. If it is needed, it may be taken with a drop of lemon juice.'],
+          [/4th month of caturmasya/,'Month 4','No urad dāl or masūra dāl, no mustard seeds or mustard oil, and no sesame seeds or sesame oil.']],
+  rules:[ALLC]},
+ {key:'kartika',title:'Kārtika · Ūrjā-vrata',start:/beginning of urja vrata/,end:/end of urja vrata/,song:235,
+  about:'Kārtika, also called Dāmodara-māsa and Ūrjā-vrata after Śrī Rādhā, is the dearest month to Her. Every evening devotees offer a ghee lamp to Śrī Dāmodara while singing the Dāmodarāṣṭakam, and take up extra vows of hearing, chanting and service (niyama-sevā).'},
+ {key:'bhisma',title:'Bhīṣma-pañcaka',start:/bhisma pancaka begins/,days:5,
+  about:'The last five days of Kārtika, from Utthāna Ekādaśī to Rāsa-pūrṇimā, named after Grandfather Bhīṣma, who observed them. Devotees who are able keep a stricter fast for these five days, as their guru advises.'},
+ {key:'akasa',title:'Ākāśa-dīpikā',start:/akasa dipika begins/,end:/end of akasa dipika/,song:235,
+  about:'For one solar month around Kārtika, a lamp is raised high on a pole each evening and offered to the sky for the pleasure of Śrī Dāmodara.'},
+ {key:'katyayani',title:'Kātyāyanī-vrata',start:/katyayani vrata begins/,end:/katyayani vrata ends/,
+  about:'In this month the young gopīs of Vraja bathed in the Yamunā at dawn and worshipped Kātyāyanī-devī (Yogamāyā), praying for Śrī Kṛṣṇa to be their husband (Śrīmad-Bhāgavatam 10.22). Devotees remember their vow during the month.'},
+ {key:'kesava',title:'Keśava-vrata · Tulasī-jala-dāna',start:/kesava vrata\s+constant|beginning of salagrama and tulasi jala dana/,end:/kesava vrata ends/,song:213,
+  about:'In the hot season a pot with a small hole is hung over Tulasī-devī so that water drips on her all day, and water is offered to Śālagrāma, until the vow ends.'},
+ {key:'candana',title:'Candana-yātrā',start:/candana yatra .*starts/,days:21,song:239,
+  about:'For 21 days in summer, Lord Jagannātha\'s festival Deities are anointed with cooling sandalwood paste (candana) and taken out on the waters in Purī.'},
+ {key:'salila',title:'Salila-vihāra · Phula-dolā',start:/salila vihara/,days:21,song:239,
+  about:'For 21 days Śrī Jagannātha and Madana-mohana are taken on a boat at Narendra-sarovara in Jagannātha Purī, and Śrī Kṛṣṇa is swung among flowers (Phula-dolā).'},
+ {key:'ratha',title:'Ratha-yātrā',start:/^ratha yatra chariot/,end:/return journey/,song:239,
+  about:'Lord Jagannātha, Baladeva and Subhadrā ride their chariots from the temple to the Guṇḍicā temple, where they stay until the return journey. Śrī Caitanya Mahāprabhu and His associates danced and sang before the chariots.'},
+ {key:'jhulana',title:'Jhūlana-yātrā',start:/jhulana yatra begins/,end:/jhulana yatra ends/,song:285,
+  about:'The swing festival of Śrī Śrī Rādhā-Govinda in the rainy month of Śrāvaṇa. The Deities are placed on a decorated swing and gently swung while devotees sing.'},
+];
+const PURU={key:'purusottama',title:'Puruṣottama-māsa',about:'An extra lunar month that comes every few years to keep the lunar calendar in step with the seasons. Śrī Kṛṣṇa accepted it as His own month, so it is a time for extra devotion.',
+  rules:['No urad dāl, mustard seeds, mustard oil, sesame seeds or sesame oil.','If it falls during Cāturmāsya, also keep that month\'s rules.']};
+let PER=[];
+const addDays=(s,n)=>ymd(new Date(pd(s).getTime()+n*864e5));
+const findPeriods=()=>{
+  const out=[],F=days.map(d=>({d:d.d,t:d.e.map(e=>fl(e.t)),raw:d.e}));
+  for(const p of PERIODS){
+    let open=null;
+    // a period already under way when the saved dates begin (e.g. Kātyāyanī-vrata in December)
+    const firstStart=F.findIndex(x=>x.t.some(t=>p.start.test(t))),firstEnd=p.end?F.findIndex(x=>x.t.some(t=>p.end.test(t))):-1;
+    if(firstEnd>=0&&(firstStart<0||firstEnd<firstStart))out.push({p,start:null,end:F[firstEnd].d});
+    F.forEach((x,i)=>{
+      if(x.t.some(t=>p.start.test(t))&&!open){open={p,start:x.d};if(p.days){open.end=addDays(x.d,p.days-1);out.push(open);open=null}}
+      else if(open&&p.end&&x.t.some(t=>p.end.test(t))){open.end=x.d;out.push(open);open=null}
+    });
+    if(open){open.end=null;out.push(open)}
+  }
+  // Puruṣottama-māsa: the days whose month is Puruṣottama
+  const pm=days.filter(d=>/puru/i.test(L.fold(d.m||'')));
+  if(pm.length)out.push({p:PURU,start:pm[0].d,end:pm[pm.length-1].d});
+  PER=out.sort((a,b)=>(a.start||'')<(b.start||'')?-1:1);
+};
+const inPer=(x,ds)=>(!x.start||x.start<=ds)&&(!x.end||ds<=x.end);
+const fl=t=>L.fold(t).replace(/\s+/g,' ').trim();
+const subMonth=(x,ds)=>{ // which Cāturmāsya month a date is in
+  if(!x.p.months)return null;
+  let cur=null;
+  for(const d of days){if(d.d>ds)break;if(x.start&&d.d<x.start)continue;const t=d.e.map(e=>fl(e.t));x.p.months.forEach((m,i)=>{if(t.some(s=>m[0].test(s)))cur={i,d:d.d}})}
+  return cur;
+};
+const fmtD=s=>{const d=pd(s);return `${WD[d.getDay()].slice(0,3)} ${d.getDate()} ${MON[d.getMonth()].slice(0,3)}`};
+const perLine=(x,ds)=>{
+  const sm=subMonth(x,ds);
+  if(sm){const m=x.p.months[sm.i];return `${m[1]} of 4 · ${m[2].split('.')[0].replace(/^No /,'no ')}`}
+  return x.end?`Until ${fmtD(x.end)}`:'Under way';
+};
+const perCard=(x,today)=>{
+  const now=inPer(x,today);
+  const n=x.start&&now?Math.round((pd(today)-pd(x.start))/864e5)+1:0,len=x.start&&x.end?Math.round((pd(x.end)-pd(x.start))/864e5)+1:0;
+  const lbl=now?(n&&len?`Now · day ${n} of ${len}`:'Now'):`Begins ${fmtD(x.start)}`;
+  return `<button type="button" class="per" data-per="${x.p.key}" data-start="${x.start||''}"><span class="cap">${lbl}</span><b>${esc(x.p.title)}</b><span class="pl">${esc(now?perLine(x,today):(x.end?`${fmtD(x.start)} – ${fmtD(x.end)}`:''))}</span></button>`;
+};
+const drawPeriods=()=>{
+  const today=ymd(new Date()),soon=addDays(today,14);
+  const list=PER.filter(x=>inPer(x,today)||(x.start&&x.start>today&&x.start<=soon));
+  const el=document.getElementById('periods');
+  el.innerHTML=list.length?`<div class="pers">${list.map(x=>perCard(x,today)).join('')}</div>`:'';
+};
+const openPeriod=(key,start,push=true)=>{
+  const x=PER.find(y=>y.p.key===key&&(y.start||'')===(start||''))||PER.find(y=>y.p.key===key);if(!x)return;
+  const today=ymd(new Date()),p=x.p;
+  const when=x.start&&x.end?`${niceY(x.start)} – ${niceY(x.end)}`:x.end?`Until ${niceY(x.end)}`:`From ${niceY(x.start)}`;
+  let rules='';
+  if(p.months){const sm=subMonth(x,inPer(x,today)?today:(x.start||today));
+    const starts=p.months.map(m=>{const d=days.find(d=>d.d>=(x.start||'')&&d.e.some(e=>m[0].test(fl(e.t))));return d?d.d:null});
+    rules=`<h3>The four months</h3><ol class="pm">${p.months.map((m,i)=>`<li${sm&&sm.i===i&&inPer(x,today)?' class="cur"':''}><b>${m[1]}${starts[i]?` · from ${fmtD(starts[i])}`:''}</b>${esc(m[2])}</li>`).join('')}</ol>`;}
+  if(p.rules)rules+=`<h3>${p.months?'Through all four months':'Food'}</h3><ul class="pr">${p.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`;
+  showSheet(`<header><h2 id="sheet-title">${esc(p.title)}</h2><button class="x" type="button" id="sheet-close" aria-label="Close">×</button></header>
+    <p class="sub">${esc(when)}</p>
+    <p class="about">${esc(p.about)}</p>${rules}
+    ${p.song!=null?`<a class="song-link" href="#song-${p.song}">Open the song in the songbook</a>`:''}
+    ${p.rules||p.months?`<p class="more">Food rules from the Pañjikā's guidance on <a href="${RULES}">purebhakti.com</a>, which has the full lists. Follow your guru's instructions where they differ.</p>`:''}`,`#period-${key}${x.start?'-'+x.start:''}`,push);
+};
+// ---- Ekādaśī guide ----
+const GUIDE=`<header><h2 id="sheet-title">Ekādaśī</h2><button class="x" type="button" id="sheet-close" aria-label="Close">×</button></header>
+<p class="sub">What to eat, what to avoid, and how to break the fast</p>
+<p class="about">The heart of Ekādaśī is to spend as much of the day as possible hearing, chanting and remembering Śrī Śrī Rādhā-Kṛṣṇa, eating simply, once or twice. Grains and beans are given up.</p>
+<h3>Never, on any day</h3><p>Meat, fish, eggs, onions, garlic, carrots, masūra (red) dāl and flat green lentils, and mushrooms.</p>
+<h3>Not on Ekādaśī</h3><ul class="pr">
+<li><b>Grains</b>: rice, wheat (farina, pasta), corn, millet, barley, quinoa, and flours made from grains or beans. Buckwheat is allowed.</li>
+<li><b>Beans and peas</b>: chickpeas, all beans, and products made from them, such as tofu, tempeh, soy products and papadams.</li>
+<li><b>Leafy vegetables and leafy herbs</b>: spinach, salads, cabbages, coriander leaves, parsley, celery, curry leaves.</li>
+<li><b>Some vegetables</b>: tomatoes, eggplant, cauliflower, broccoli, bell peppers, beets, bitter melon, okra, lauki, parmal, drumsticks, banana flowers.</li>
+<li><b>Starches</b> from corn or grains and foods containing them, such as baking soda, baking powder, corn syrup, custards, and some yoghurts, creams, cottage cheese and sweets. Check labels.</li>
+<li><b>Oils</b> from grains or seeds (corn, soy, mustard, sesame, general vegetable oil) and anything fried in them, such as chips and fried nuts.</li>
+<li><b>Honey</b>, and sweets made with starch.</li></ul>
+<h3>Spices</h3><p>Only fresh ginger, fresh turmeric, black pepper, and pure salt (rock salt is best) from a new, clean packet. No other spices: no hing, cumin, fenugreek, mustard seed, tamarind, fennel, cardamom or nutmeg.</p>
+<h3>Always fine</h3><p>All fruits, fresh and dried; all nuts and nut oils; potatoes, pumpkin, cucumber, radish, squash, lemon, avocado, olives, coconut, buckwheat; all sugars; pure milk products.</p>
+<h3>Breaking the fast (pāraṇa)</h3><p>Break the fast the next morning within the time the calendar gives for Hilo. If you kept a complete fast, without even water, you may break it with caraṇāmṛta or fruit. If you took fruit or vegetables on Ekādaśī, break it with grains.</p>
+<h3>Why the fast is sometimes on Dvādaśī</h3><p>An Ekādaśī is pure only if it begins at least 96 minutes before sunrise; otherwise the fast moves to the next day, and the calendar shows the Ekādaśī tithi as “not suitable for fasting”. Under eight special conditions Dvādaśī becomes Mahā-dvādaśī and is fasted like Ekādaśī. The app always shows the fast on the right day for Hilo.</p>
+<h3>Fasting till noon, dusk or moonrise</h3><p>On the appearance days of Śrī Advaita Ācārya, Nityānanda Prabhu, Caitanya Mahāprabhu, Rāmacandra, Nṛsiṁhadeva, Balarāma and Kṛṣṇa, devotees fast from grains, often taking nothing until noon, dusk, midnight or moonrise as the calendar says, and then eat only Ekādaśī food.</p>
+<a class="song-link" href="#song-221">Song for Ekādaśī: Śrī Hari-vāsare Hari-kīrtana-vidhāna</a>
+<p class="more">Summarised from the Pañjikā's guidance on <a href="${RULES}">purebhakti.com</a>, which has the complete lists. Follow your guru's instructions where they differ.</p>`;
+const openGuide=(push=true)=>showSheet(GUIDE,'#guide-ekadasi',push);
+
+
+// ---- month view ----
+let view='list',mview=null;
+try{view=localStorage.getItem('hvc-view')||'list'}catch(e){}
+const show=e=>filter==='all'||(filter==='fast'&&['fast','xfast','brk'].includes(e.k))||filter===e.k;
+const drawMonth=()=>{
+  const el=document.getElementById('month');
+  if(!days.length){el.innerHTML='';return}
+  const today=ymd(new Date()),first=days[0].d.slice(0,7),last=days[days.length-1].d.slice(0,7);
+  if(!mview)mview=today.slice(0,7);
+  if(mview<first)mview=first;if(mview>last)mview=last;
+  const[y,m]=mview.split('-').map(Number),dow=new Date(y,m-1,1).getDay(),n=new Date(y,m,0).getDate();
+  const byD={};days.forEach(d=>{if(d.d.startsWith(mview))byD[d.d]=d});
+  const vowOn=ds=>PER.some(x=>inPer(x,ds));
+  let cells=['S','M','T','W','T','F','S'].map(w=>`<div class="mwd" aria-hidden="true">${w}</div>`).join('');
+  for(let i=0;i<dow;i++)cells+='<div class="mc x" aria-hidden="true"></div>';
+  const rows=[];
+  for(let i=1;i<=n;i++){
+    const ds=`${mview}-${String(i).padStart(2,'0')}`,d=byD[ds];
+    if(!d){cells+=`<div class="mc x"><span class="n">${i}</span></div>`;continue}
+    const ev=d.e.filter(e=>e.k!=='note'&&show(e)),ks=[...new Set(ev.map(e=>e.k==='xfast'?'fast':e.k))];
+    const order=['fast','brk','fest','vais'].filter(k=>ks.includes(k));
+    const fast=isFast(d)&&show({k:'fast'}),pm=tnum(d.t)===15;
+    const words=[order.includes('fast')?'fast day':'',order.includes('brk')?'break fast':'',order.includes('fest')?'festival':'',order.includes('vais')?'appearance or disappearance day':'',pm?(d.p==='G'?'full moon':'new moon'):''].filter(Boolean).join(', ');
+    cells+=`<div class="mc${fast?' f':''}${ds===today?' t':''}${ds<today?' past':''}${vowOn(ds)?' vow':''}" data-d="${ds}" role="button" tabindex="0" aria-label="${i} ${MON[m-1]}${words?', '+words:''}">${pm?moonSVG(d,11):''}<span class="n">${i}</span><span class="dots">${order.map(k=>`<i class="${k}"></i>`).join('')}</span></div>`;
+    if(ev.length){const dt=pd(ds);rows.push(`<div class="mrow${ds<today?' past':''}" data-d="${ds}" role="button" tabindex="0"><div class="dw">${WD[dt.getDay()].slice(0,3)}<b>${i}</b></div><ul>${ev.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · '+esc(e.t)+' Ekādaśī':e.k==='brk'?'Break fast '+esc(winNice(e.t)):esc(tx(e.t))}</li>`).join('')}</ul></div>`)}
+  }
+  const mstart=`${mview}-01`,mend=`${mview}-${String(n).padStart(2,'0')}`;
+  const pers=PER.filter(x=>(!x.start||x.start<=mend)&&(!x.end||x.end>=mstart));
+  el.innerHTML=`<div class="mnav"><button type="button" id="m-prev" aria-label="Previous month"${mview<=first?' disabled':''}>‹</button><h3 aria-live="polite">${MON[m-1]} ${y}</h3><button type="button" id="m-next" aria-label="Next month"${mview>=last?' disabled':''}>›</button></div>
+    <div class="mgrid">${cells}</div>
+    <div class="mleg" aria-hidden="true"><span><i class="fast"></i>Fast</span><span><i class="brk"></i>Break fast</span><span><i class="fest"></i>Festival</span><span><i class="vais"></i>Appearance · disappearance</span><span><i class="vl"></i>Vow period</span></div>
+    ${pers.length?`<div class="pers">${pers.map(x=>`<button type="button" class="per" data-per="${x.p.key}" data-start="${x.start||''}"><b>${esc(x.p.title)}</b><span class="pl">${x.start&&x.end?`${fmtD(x.start)} – ${fmtD(x.end)}`:x.end?'Until '+fmtD(x.end):'From '+fmtD(x.start)}</span></button>`).join('')}</div>`:''}
+    <div class="mlist">${rows.join('')||'<p class="empty">Nothing to show this month with this filter.</p>'}</div>`;
+  const go=k=>{const[yy,mm]=mview.split('-').map(Number),dd=new Date(yy,mm-1+k,1);mview=ymd(dd).slice(0,7);drawMonth()};
+  document.getElementById('m-prev').addEventListener('click',()=>go(-1));
+  document.getElementById('m-next').addEventListener('click',()=>go(1));
+  el.querySelectorAll('[data-per]').forEach(b=>b.addEventListener('click',()=>openPeriod(b.dataset.per,b.dataset.start)));
+  el.go=go;
+};
+const setView=v=>{
+  view=v;try{localStorage.setItem('hvc-view',v)}catch(e){}
+  document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+  document.getElementById('days').hidden=v!=='list';document.getElementById('month').hidden=v!=='month';
+  if(v==='month')drawMonth();
+};
 const draw=()=>{
   paint();
   const now=new Date(),today=ymd(now);
@@ -650,11 +888,13 @@ const draw=()=>{
       ${x?`<div class="xt">${esc(tx(x.t.split(/ — /).slice(1).join(' — ')||x.t))}${tillMoon(nf)&&moonrise(nf).rise?` · moonrise ${esc(moonrise(nf).rise)}`:''}</div>`:''}
       ${nf.parana?`<div class="par"><span>Break fast ${esc(short(nf.parana.d))}, <b>${esc(winNice(nf.parana.w))}</b></span></div>`:''}</div>
     </div>
-    <div class="acts"><a class="btn" href="${esc(fastLink(nf))}" aria-label="Add the fast to Google Calendar">Add to calendar</a>${nf.parana?`<a class="btn lt" href="${esc(parLink(nf))}" aria-label="Add a pāraṇa reminder to Google Calendar">Pāraṇa reminder</a>`:''}</div>`;
+    <div class="acts"><a class="btn" href="${esc(fastLink(nf))}" aria-label="Add the fast to Google Calendar">Add to calendar</a>${nf.parana?`<a class="btn lt" href="${esc(parLink(nf))}" aria-label="Add a pāraṇa reminder to Google Calendar">Pāraṇa reminder</a>`:''}<button type="button" class="btn lt" id="hero-guide">What to eat</button></div>`;
+    document.getElementById('hero-guide').addEventListener('click',()=>openGuide());
   }else{
     delete hero.dataset.d;hero.removeAttribute('role');
     hero.innerHTML=`<div class="cap lbl">Next fast</div><h2>Dates needed</h2><div class="xt">${last?`The saved dates end on ${esc(niceY(last))}. `:''}Tap Refresh while online to get the newest calendar.</div>`;
   }
+  drawPeriods();
   // status
   const f=meta.fetched?new Date(meta.fetched):null;
   const st=document.getElementById('status');
@@ -665,7 +905,6 @@ const draw=()=>{
     `Dates through ${niceY(last)}${f?` · checked ${f.getDate()} ${MON[f.getMonth()].slice(0,3)}`:''}`;
   // list
   document.querySelectorAll('.chips button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===filter));
-  const show=e=>filter==='all'||(filter==='fast'&&['fast','xfast','brk'].includes(e.k))||filter===e.k;
   let html='',mo='';
   days.filter(d=>d.d>=today).forEach(d=>{
     const evs=d.e.filter(e=>e.k==='note'?filter==='all':show(e));
@@ -681,12 +920,14 @@ const draw=()=>{
       </div></div>`;
   });
   document.getElementById('days').innerHTML=html||'<p class="empty">Nothing ahead in the saved dates. Tap Refresh while online.</p>';
+  setView(view);
 };
 
 // data: the copy saved on this phone first, then the newest copy from the site
 const use=data=>{
   if(!data||!Array.isArray(data.days)||!data.days.length)return false;
   meta=data;days=data.days;
+  findPeriods();
   days.forEach((d,i)=>{if(isFast(d)){const n=days.slice(i+1,i+5).find(x=>x.e.some(e=>e.k==='brk'));if(n)d.parana={d:n.d,w:n.e.find(e=>e.k==='brk').t}}});
   draw();return true;
 };
@@ -706,10 +947,9 @@ const load=async quiet=>{
 };
 let saved=null;try{saved=JSON.parse(localStorage.getItem('hvc-data')||'null')}catch(e){}
 if(!use(saved))paint();
-load(true).then(()=>{const m=location.hash.match(/^#day-(\d{4}-\d{2}-\d{2})$/);if(m&&!sheet.open){history.replaceState(null,'',location.pathname);openDay(m[1])}});
+load(true).then(()=>{if(/^#(day-|guide-|period-)/.test(location.hash)&&!sheet.open){const h=location.hash;history.replaceState(null,'',location.pathname);route(true,h)}});
 
 // ---- day details panel ----
-const RULES='https://www.purebhakti.com/calendar-information';
 const endText=t=>!t?'':t.startsWith('--')?'runs past the next sunrise':t.startsWith('*')?`ends ${ampm(t.slice(1))} (after midnight)`:`ends ${ampm(t)}`;
 const sheet=document.getElementById('sheet'),body=document.getElementById('sheet-body');
 const openDay=(ds,push=true)=>{
@@ -735,13 +975,15 @@ const openDay=(ds,push=true)=>{
   ${isf?`<div class="fastbox"><strong>${esc(tx(fastTitle(d)))}</strong>${tillMoon(d)&&mr.rise?`<div>Fast until moonrise in Hilo, <b>${esc(mr.rise)}</b></div>`:''}
     ${d.parana?`<div>Break fast ${esc(nice(d.parana.d))}, <b>${esc(winNice(d.parana.w))}</b> HST</div>`:''}
     <a class="btn" href="${esc(fastLink(d))}">Add fast to Google Calendar</a>${d.parana?`<a class="btn lt" href="${esc(parLink(d))}">Add pāraṇa reminder</a>`:''}
-    <div><a class="lk" href="${RULES}">Ekādaśī and break-fast guidance (purebhakti.com)</a></div></div>`:''}
+    <div><button type="button" class="lk" data-guide>What to eat and avoid · how to break the fast</button></div></div>`:''}
   ${brk?`<div class="fastbox brkbox"><strong>Break fast ${esc(winNice(brk.t))} HST</strong>${prevFast?`<div>After ${esc(tx(fastTitle(prevFast)))} on ${esc(nice(prevFast.d))}</div>`:''}
-    <div><a class="lk" href="${RULES}">Break-fast guidance (purebhakti.com)</a></div></div>`:''}
+    <div><button type="button" class="lk" data-guide>How to break the fast</button></div></div>`:''}
   ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li class="${e.k==='xfast'?'fast':e.k}"><div>${esc(tx(e.t))}</div>${e.x?`<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)">${e.x.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${e.u?`<a href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
+  ${(()=>{const v=PER.filter(x=>inPer(x,d.d));return v.length?`<h3>Vows and periods</h3><div class="pers inl">${v.map(x=>`<button type="button" class="per" data-per="${x.p.key}" data-start="${x.start||''}"><b>${esc(x.p.title)}</b><span class="pl">${esc(perLine(x,d.d))}</span></button>`).join('')}</div>`:''})()}
   ${d.h?`<h3>Readings for this tithi</h3><a class="lk" href="${esc(d.h)}">Tithi hari-kathā on purebhakti.com</a>`:''}
   ${d.e.some(e=>e.u)||d.h?'<p class="more">Readings open on purebhakti.com and need internet.</p>':''}`;
   document.getElementById('sheet-close').addEventListener('click',()=>closeDay());
+  bindSheet();
   if(window.Songbook){
     const box=document.createElement('div');box.className='rel';body.appendChild(box);
     Songbook.related(d).then(r=>{
@@ -756,18 +998,20 @@ const openDay=(ds,push=true)=>{
   body.scrollTop=0;sheet.scrollTop=0;
   if(push)history.pushState({day:d.d},'','#day-'+d.d);
 };
-const closeDay=()=>{if(history.state&&history.state.day)history.back();else if(sheet.open)sheet.close()};
+const closeDay=()=>{if(history.state&&(history.state.day||history.state.sheet))history.back();else if(sheet.open)sheet.close()};
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeDay()});
 sheet.addEventListener('close',()=>document.documentElement.classList.remove('locked'));
 sheet.addEventListener('cancel',e=>{e.preventDefault();closeDay()});
-addEventListener('popstate',()=>{const m=location.hash.match(/^#day-(\d{4}-\d{2}-\d{2})$/);if(m)openDay(m[1],false);else if(sheet.open)sheet.close()});
+const route=(push,h=location.hash)=>{const m=h.match(/^#day-(\d{4}-\d{2}-\d{2})$/),p=h.match(/^#period-([a-z]+)(?:-(\d{4}-\d{2}-\d{2}))?$/);
+  if(m)openDay(m[1],push);else if(h==='#guide-ekadasi')openGuide(push);else if(p)openPeriod(p[1],p[2]||'',push);else{if(sheet.open)sheet.close();return false}return true};
+addEventListener('popstate',()=>route(false));
 const opener=e=>{
   if(e.target.closest('a,button'))return;
   const el=e.target.closest('[data-d]');if(!el)return;
   if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;
   e.preventDefault();openDay(el.dataset.d);
 };
-for(const id of ['days','hero','today']){const el=document.getElementById(id);el.addEventListener('click',opener);el.addEventListener('keydown',opener)}
+for(const id of ['days','hero','today','month']){const el=document.getElementById(id);el.addEventListener('click',opener);el.addEventListener('keydown',opener)}
 
 // ---- choose the look ----
 const dlg=document.getElementById('lookdlg');
@@ -800,6 +1044,11 @@ document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',a
   try{await navigator.clipboard.writeText(u);out.textContent='Link copied: '+u}catch(e){out.textContent='Copy this link: '+u}
 }));
 document.getElementById('refresh').addEventListener('click',()=>load(false));
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.v)));
+document.getElementById('periods').addEventListener('click',e=>{const b=e.target.closest('[data-per]');if(b)openPeriod(b.dataset.per,b.dataset.start)});
+{let sx=0,sy=0;const mo=document.getElementById('month');
+ mo.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+ mo.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(dy)&&e.target.closest('.mgrid')&&mo.go)mo.go(dx<0?1:-1)});}
 document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
   filter=b.dataset.f;try{localStorage.setItem('hvc-filter',filter)}catch(e){}draw();
 }));
