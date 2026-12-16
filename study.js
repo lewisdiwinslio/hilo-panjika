@@ -302,17 +302,18 @@ async function homeHTML() {
   const ex = ['BG 2.47', 'SB 1.2.6', 'CC Madhya 22.1', 'Bs 5.1', 'kṛṣṇa-prema', 'surrender', 'holy name'];
   let l = null;
   try { l = await getList(); } catch (e) {}
-  let rows = '';
+  let rows = '', saved = 0, total = 0;
   if (l) {
     const groups = [['bg', 'Bhagavad-gītā As It Is'], ['sb', 'Śrīmad-Bhāgavatam'], ['cc', 'Śrī Caitanya-caritāmṛta']];
     const idxSaved = await isSaved(l.index);
+    total = l.files.length + 1; saved += idxSaved;
     rows += `<div class="st-lib"><div><b>Search index</b><small>Every verse and translation · ${mb(l.index.kb)}</small></div>
       <button type="button" class="st-dl" data-id="index" aria-pressed="${idxSaved}">${idxSaved ? 'Saved ✓' : 'Save offline'}</button></div>`;
     for (const [b, name] of groups) {
       const fs = l.files.filter(f => f.book === b);
       rows += `<h4 class="st-grp">${esc(name)}</h4>`;
       for (const f of fs) {
-        const on = await isSaved(f);
+        const on = await isSaved(f); saved += on;
         const label = b === 'bg' ? '1972 edition' : f.title.replace(/^.*?, /, '');
         rows += `<div class="st-lib"><div><b>${esc(label)}</b><small>${f.count} verses · ${mb(f.kb)}</small></div>
           <button type="button" class="st-dl" data-id="${f.id}" aria-pressed="${on}">${on ? 'Saved ✓' : 'Save offline'}</button></div>`;
@@ -325,10 +326,11 @@ async function homeHTML() {
     <a class="sb-row" href="#v-sb"><span class="sb-t">Śrīmad-Bhāgavatam</span><span class="sb-f">Cantos 1–10, as Śrīla Prabhupāda left them</span><span class="sb-m">Original editions</span></a>
     <a class="sb-row" href="#v-cc"><span class="sb-t">Śrī Caitanya-caritāmṛta</span><span class="sb-f">Ādi-, Madhya- and Antya-līlā</span><span class="sb-m">Original edition, 1975</span></a>
     <a class="sb-row" href="#songs"><span class="sb-t">Śrī Gauḍīya Gīti-guccha</span><span class="sb-f">Searched together with the books</span><span class="sb-m">In the Songbook tab</span></a>
-    <h3 class="sb-part">Offline</h3>
+    <details class="st-off"${store.get('st-off', false) ? ' open' : ''}><summary><span class="st-off-t">Offline</span><span class="st-off-s">${saved} of ${total} saved</span><span class="pt-chev" aria-hidden="true"></span></summary>
     <p class="st-note">Books open online as you read. Save them here to read and search them with no connection; a saved book's purports are searched too.</p>
     <button type="button" class="st-dl st-all" data-id="all">Save everything</button>
     ${l ? rows : '<p class="st-note">Connect to the internet to see the library.</p>'}
+    </details>
     <p class="sb-credit">Books by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda, © The Bhaktivedanta Book Trust International, used with permission; text of the original editions from Vedabase Original (vedabase.cc).</p>`;
 }
 const mb = kb => kb >= 1000 ? (kb / 1024).toFixed(1) + ' MB' : kb + ' KB';
@@ -527,6 +529,8 @@ async function route(h) {
   } catch (e) { fail(); }
 }
 
+// the Offline section opens and closes; it starts closed, and the phone remembers
+body().addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('st-off')) store.set('st-off', e.target.open); }, true);
 body().addEventListener('click', e => {
   const ex = e.target.closest('.st-ex button');
   if (ex) { query = ex.dataset.q; store.set('st-q', query); $('st-q').value = query; results(false); return; }

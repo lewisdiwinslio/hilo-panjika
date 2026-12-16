@@ -769,6 +769,14 @@ html,body{overscroll-behavior-x:none}
 .st-bn{font-family:'Noto Serif Bengali',var(--serif)}
 .st-grp{font:700 11px var(--sans);letter-spacing:1.4px;text-transform:uppercase;color:var(--label);margin:18px 0 0}
 .st-all{display:block;margin:4px 0 6px}
+.st-off{margin:24px 0 0}
+.st-off summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:58px;cursor:pointer;border-bottom:1px solid var(--line)}
+.st-off summary::-webkit-details-marker{display:none}
+.st-off summary:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:8px}
+.st-off-t{flex:1;font:600 19px var(--serif)}
+.st-off-s{font-size:12.5px;color:var(--soft)}
+.st-off[open] .pt-chev{transform:rotate(-135deg);margin:4px 8px 0 0}
+.st-off[open]{padding-bottom:12px}
 .st-syn{margin:14px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:0 12px}
 .st-syn summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font:600 .8em var(--sans);letter-spacing:1.2px;text-transform:uppercase;color:var(--label)}
 .st-syn p{font-size:.86em;line-height:1.65;margin:0 0 12px}
