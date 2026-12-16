@@ -95,7 +95,7 @@ window.LOOKS = {
   --c-fast:#F08A3C;--c-brk:#8FC27F;--c-fest:#7FA6E6;--c-vais:#E8829D;--c-note:#8A8FA8;--moon-dk:#262A4C;--moon-lt:#F3E2BC;--moon-rim:#6F6A8F}
 :root[data-look=mount]{
   --bg:#F6DC8C;--paper:#FFF6DA;--ink:#2A1A10;--soft:#5E4426;--line:#D9B65C;--acc:#8E1B1B;--acc-ink:#FFF3D6;--gold:#B8862A;--label:#6E1A0E;
-  --fastlbl:#9A3F0C;--brk-ink:#2A5A24;--hl:#F1C96A;--tab:#5A1414;--frame:#3A0F12;--sa:#9C7E52;--ind:#3A0F12;--ochre:#7A1E1E;--maroon:#6E1A1A;--moon-dk:#D3B26A;--moon-lt:#FFF6DA;--moon-rim:#7E5A22}
+  --fastlbl:#9A3F0C;--brk-ink:#2A5A24;--hl:#F1C96A;--tab:#5A1414;--frame:#3A0F12;--sa:#9C7E52;--ind:#3A0F12;--ochre:#7A1E1E;--maroon:#6E1A1A;--moon-dk:#D3B26A;--moon-lt:#FFFFFF;--moon-rim:#7E5A22}
 
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip;padding-bottom:calc(64px + env(safe-area-inset-bottom))}
@@ -331,7 +331,7 @@ dialog.sheet{overflow-x:hidden}
 #sheet .pm li b{display:block;font:600 15.5px var(--serif);color:var(--label)}
 #sheet .pm li.cur{background:var(--hl)}
 #sheet .pm li.cur b::after{content:" · now";font:700 11px var(--sans,inherit);letter-spacing:1px;text-transform:uppercase;color:var(--acc)}
-#sheet button.lk{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--acc);text-align:left;border-radius:0}
+#sheet button.lk{background:none;border:0;padding:0;font:inherit;font-size:15px;font-weight:600;color:var(--acc);text-align:left;border-radius:0}
 #sheet .song-link{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--acc);margin-top:8px}
 /* ---------- month view ---------- */
 .viewbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -343,6 +343,9 @@ dialog.sheet{overflow-x:hidden}
 .mnav h3{font:600 20px var(--serif);margin:0;text-align:center;flex:1}
 .mnav button{width:44px;height:44px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;line-height:1;padding:0}
 .mnav button:disabled{opacity:.35;cursor:default}
+.mnav .mtoday{width:auto;height:32px;min-height:32px;padding:0 12px;font:600 12.5px var(--sans,inherit);vertical-align:middle;margin-left:6px;color:var(--acc)}
+.nw{white-space:nowrap}
+:root[data-look=mount] .sg h2{font-size:1.55em}
 .mgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
 .mwd{font-size:10.5px;font-weight:700;letter-spacing:1px;color:var(--soft);text-align:center;padding:2px 0 4px}
 .mc{min-height:50px;border-radius:10px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5px 0 6px;cursor:pointer;position:relative}
@@ -844,11 +847,11 @@ const drawMonth=()=>{
     const fast=isFast(d)&&show({k:'fast'}),pm=tnum(d.t)===15;
     const words=[order.includes('fast')?'fast day':'',order.includes('brk')?'break fast':'',order.includes('fest')?'festival':'',order.includes('vais')?'appearance or disappearance day':'',pm?(d.p==='G'?'full moon':'new moon'):''].filter(Boolean).join(', ');
     cells+=`<div class="mc${fast?' f':''}${ds===today?' t':''}${ds<today?' past':''}${vowOn(ds)?' vow':''}" data-d="${ds}" role="button" tabindex="0" aria-label="${i} ${MON[m-1]}${words?', '+words:''}">${pm?moonSVG(d,11):''}<span class="n">${i}</span><span class="dots">${order.map(k=>`<i class="${k}"></i>`).join('')}</span></div>`;
-    if(ev.length){const dt=pd(ds);rows.push(`<div class="mrow${ds<today?' past':''}" data-d="${ds}" role="button" tabindex="0"><div class="dw">${WD[dt.getDay()].slice(0,3)}<b>${i}</b></div><ul>${ev.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · '+esc(e.t)+' Ekādaśī':e.k==='brk'?'Break fast '+esc(winNice(e.t)):esc(tx(e.t))}</li>`).join('')}</ul></div>`)}
+    if(ev.length){const dt=pd(ds);rows.push(`<div class="mrow${ds<today?' past':''}" data-d="${ds}" role="button" tabindex="0"><div class="dw">${WD[dt.getDay()].slice(0,3)}<b>${i}</b></div><ul>${ev.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · '+esc(e.t)+' Ekādaśī':e.k==='brk'?'Break fast <span class="nw">'+esc(winNice(e.t))+'</span>':esc(tx(e.t))}</li>`).join('')}</ul></div>`)}
   }
   const mstart=`${mview}-01`,mend=`${mview}-${String(n).padStart(2,'0')}`;
   const pers=PER.filter(x=>(!x.start||x.start<=mend)&&(!x.end||x.end>=mstart));
-  el.innerHTML=`<div class="mnav"><button type="button" id="m-prev" aria-label="Previous month"${mview<=first?' disabled':''}>‹</button><h3 aria-live="polite">${MON[m-1]} ${y}</h3><button type="button" id="m-next" aria-label="Next month"${mview>=last?' disabled':''}>›</button></div>
+  el.innerHTML=`<div class="mnav"><button type="button" id="m-prev" aria-label="Previous month"${mview<=first?' disabled':''}>‹</button><h3 aria-live="polite">${MON[m-1]} ${y}${mview!==today.slice(0,7)?' <button type="button" id="m-today" class="mtoday">Today</button>':''}</h3><button type="button" id="m-next" aria-label="Next month"${mview>=last?' disabled':''}>›</button></div>
     <div class="mgrid">${cells}</div>
     <div class="mleg" aria-hidden="true"><span><i class="fast"></i>Fast</span><span><i class="brk"></i>Break fast</span><span><i class="fest"></i>Festival</span><span><i class="vais"></i>Appearance · disappearance</span><span><i class="vl"></i>Vow period</span></div>
     ${pers.length?`<div class="pers">${pers.map(x=>`<button type="button" class="per" data-per="${x.p.key}" data-start="${x.start||''}"><b>${esc(x.p.title)}</b><span class="pl">${x.start&&x.end?`${fmtD(x.start)} – ${fmtD(x.end)}`:x.end?'Until '+fmtD(x.end):'From '+fmtD(x.start)}</span></button>`).join('')}</div>`:''}
@@ -856,6 +859,7 @@ const drawMonth=()=>{
   const go=k=>{const[yy,mm]=mview.split('-').map(Number),dd=new Date(yy,mm-1+k,1);mview=ymd(dd).slice(0,7);drawMonth()};
   document.getElementById('m-prev').addEventListener('click',()=>go(-1));
   document.getElementById('m-next').addEventListener('click',()=>go(1));
+  const mt=document.getElementById('m-today');if(mt)mt.addEventListener('click',()=>{mview=today.slice(0,7);drawMonth()});
   el.querySelectorAll('[data-per]').forEach(b=>b.addEventListener('click',()=>openPeriod(b.dataset.per,b.dataset.start)));
   el.go=go;
 };
@@ -926,7 +930,7 @@ const draw=()=>{
     html+=`<div class="day${isf?' isfast':''}${d.d===today?' istoday':''}" data-d="${d.d}" role="button" tabindex="0" aria-label="${esc(nice(d.d))}, details">
       <div class="date"><span>${WD[dt.getDay()].slice(0,3)}</span><b>${dt.getDate()}</b></div>
       <div><div class="tithi${tnum(d.t)===15?' pm':''}">${moonSVG(d,13)}${esc(d.t)} · ${d.p==='G'?'Gaura':'Kṛṣṇa'}${tnum(d.t)===15?' · '+(d.p==='G'?'full moon':'new moon'):''}${d.d===today?' · today':''}</div>
-      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · ':e.k==='brk'?'Break fast ':''}${esc(e.k==='fast'?e.t+' Ekādaśī':e.k==='brk'?winNice(e.t):tx(e.t))}</li>`).join('')}</ul>
+      <ul class="ev">${evs.map(e=>`<li class="${e.k==='xfast'?'fast':e.k}">${e.k==='fast'?'Fast · ':e.k==='brk'?'Break fast ':''}${e.k==='brk'?`<span class="nw">${esc(winNice(e.t))}</span>`:esc(e.k==='fast'?e.t+' Ekādaśī':tx(e.t))}</li>`).join('')}</ul>
       ${tillMoon(d)&&moonrise(d).rise?`<div class="more">Moonrise in Hilo ${esc(moonrise(d).rise)}</div>`:''}
       </div></div>`;
   });
@@ -1011,7 +1015,7 @@ const openDay=(ds,push=true)=>{
 };
 const closeDay=()=>{if(history.state&&(history.state.day||history.state.sheet))history.back();else if(sheet.open)sheet.close()};
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeDay()});
-sheet.addEventListener('close',()=>document.documentElement.classList.remove('locked'));
+sheet.addEventListener('close',()=>{document.documentElement.classList.remove('locked');if(/^#(day-|guide-|period-)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
 sheet.addEventListener('cancel',e=>{e.preventDefault();closeDay()});
 const route=(push,h=location.hash)=>{const m=h.match(/^#day-(\d{4}-\d{2}-\d{2})$/),p=h.match(/^#period-([a-z]+)(?:-(\d{4}-\d{2}-\d{2}))?$/);
   if(m)openDay(m[1],push);else if(h==='#guide-ekadasi')openGuide(push);else if(p)openPeriod(p[1],p[2]||'',push);else{if(sheet.open)sheet.close();return false}return true};
