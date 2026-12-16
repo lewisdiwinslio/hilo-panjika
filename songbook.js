@@ -190,7 +190,7 @@ function showList() {
     html += `<p class="sb-count">${hits} of ${book.songs.length}</p>`;
   } else {
     const rec = store.get('recent', []).filter(id => book.songs[id]).slice(0, 6);
-    html = `<div id="sb-today"></div>${rec.length ? `<h3 class="sb-hl">Recently opened</h3><div class="sb-recent">${rec.map(id => `<a href="#song-${id}">${esc(book.songs[id].title)}</a>`).join('')}</div>` : ''}<div class="sb-abouts"><a class="sb-about" href="#about-0">About the book · pronunciation</a><a class="sb-about" href="#about-1">How to perform kīrtana</a></div>
+    html = `<div id="sb-today"></div>${rec.length ? `<h3 class="sb-hl">Recently opened</h3><div class="sb-recent">${rec.map(id => `<a href="#song-${id}">${esc(book.songs[id].title)}</a>`).join('')}</div>` : ''}<div class="sb-abouts"><a class="sb-about" href="#about-0">About the book</a><a class="sb-about" href="#about-1">Performing kīrtana</a></div>
       <div class="pts">${book.parts.map(partHTML).join('')}</div>`;
   }
   out.innerHTML = tools() + html + credit();
