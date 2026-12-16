@@ -143,7 +143,7 @@ function loadFile(id) {
     return d;
   }).catch(e => { delete loading[id]; throw e; }));
 }
-let index = null, indexing = null, citedBy = null, cites = null, onVerse = {};
+let index = null, indexing = null, citedBy = null, cites = null, onVerse = {}, lecOn = {};
 function loadIndex() {
   return indexing || (indexing = getList().then(l => fetchJSON(l.index, true)).then(d => {
     const fs = d.files;
@@ -153,7 +153,7 @@ function loadIndex() {
     });
     d.byKey = {};
     for (const v of d.v) d.byKey[v.ref.key] = v;
-    citedBy = d.cites; onVerse = d.ch || {};
+    citedBy = d.cites; onVerse = d.ch || {}; lecOn = d.lec || {};
     cites = {};
     for (const [t, srcs] of Object.entries(citedBy)) for (const s of srcs) (cites[s] = cites[s] || []).push(t);
     index = d;
@@ -811,11 +811,12 @@ async function homeHTML() {
     <a class="sb-row st-gg" href="#songs"><span class="sb-t">Śrī Gauḍīya Gīti-guccha</span><span class="sb-m">Searched together with the books · in the Songbook tab</span></a>
     <details class="st-off"${store.get('st-off', false) ? ' open' : ''}><summary><span class="st-off-t">Offline</span><span class="st-off-s">${saved} of ${total} saved</span><span class="pt-chev" aria-hidden="true"></span></summary>
     <p class="st-note">Books open online as you read. Save them here to read and search them with no connection; a saved book's purports and chapters are searched too.</p>
-    <button type="button" class="st-dl st-all" data-id="all">Save everything</button>
+    <button type="button" class="st-dl st-all" data-id="all">Save every book</button>
+    ${l && l.files.some(isLec) ? `<button type="button" class="st-dl st-all" data-id="lec">Save Śrīla Prabhupāda's lectures too (${Math.round(l.files.filter(isLec).reduce((a, f) => a + (f.kb || 0), 0) / 1024)} MB)</button>` : ''}
     ${l ? rows : '<p class="st-note">Connect to the internet to see the library.</p>'}
     </details>
     ${backupHTML()}
-    <p class="sb-credit">Books by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda, © The Bhaktivedanta Book Trust International, used with permission; text of the original editions from Vedabase Original (vedabase.cc). Books of Gauḍīya Vedānta Publications, CC BY-ND 4.0, used unchanged and with permission.</p>`;
+    <p class="sb-credit">Books by His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda, © The Bhaktivedanta Book Trust International, used with permission; text of the original editions from Vedabase Original (vedabase.cc); his lectures transcribed by Vanisource (vanisource.org), used with permission. Books of Gauḍīya Vedānta Publications, CC BY-ND 4.0, used unchanged and with permission.</p>`;
 }
 // ---------- folding lists (the Books list, search results, a verse's citations): each part opens like the songbook's ----------
 // A list is <div class="pts st-pts" data-kind="…">, its parts <section class="pt" data-key="…">. One part of a list is
@@ -920,8 +921,9 @@ async function save(btn) {
   } catch (e) { btn.textContent = 'Couldn\'t save, try again'; }
   btn.disabled = false;
 }
+const isLec = f => /^lec/.test(f.id);
 async function saveAll(btn) {
-  const l = await getList(), all = [l.index, ...l.files];
+  const l = await getList(), lec = btn.dataset.id === 'lec', all = lec ? l.files.filter(isLec) : [l.index, ...l.files.filter(f => !isLec(f))];
   btn.disabled = true;
   let n = 0;
   for (const f of all) {
@@ -930,7 +932,7 @@ async function saveAll(btn) {
     const b = body().querySelector(`.st-dl[data-id="${f.id}"]`);
     if (b) { b.setAttribute('aria-pressed', 'true'); b.textContent = 'Saved ✓'; }
   }
-  btn.textContent = 'Everything saved ✓';
+  btn.textContent = lec ? 'Lectures saved ✓' : 'Every book saved ✓';
 }
 
 // #v-bg, #v-sb, #v-cc: the book's parts
@@ -986,7 +988,9 @@ async function showProseChapter(id, n) {
   const prev = d.chapters[n - 2], next = d.chapters[n];
   const para = x => typeof x === 'string' ? `<p>${rich(x)}</p>` : x.q ? `<p class="st-q">${rich(x.q)}</p>` : x.qt ? `<p class="st-qt">${rich(x.qt)}</p>` : `<h4 class="st-sub">${rich(x.h)}</h4>`;
   let ref = '';
-  if (c.ref) { const r = keyRef(c.ref); if (r) ref = `<section class="rel st-read"><a class="song" href="${vhref(r)}"><b>${esc(refName(r))} ›</b><span>The verse this chapter takes up</span></a></section>`; }
+  if (c.ref) { const r = keyRef(c.ref); if (r) ref = `<section class="rel st-read"><a class="song" href="${vhref(r)}"><b>${esc(refName(r))}${c.to ? '–' + c.to : ''} ›</b><span>${d.lectures ? 'The verse this lecture is on' : 'The verse this chapter takes up'}</span></a></section>`; }
+  if (c.audio) ref += `<section class="st-audio"><p class="st-gl-l">Listen</p><audio controls preload="none" src="${esc(c.audio)}"></audio><p class="st-note">The recording plays online.</p></section>`;
+  if (c.src) ref += `<section class="rel st-read"><a class="song" href="${esc(c.src)}"><b>On Vanisource ↗</b><span>This lecture online</span></a></section>`;
   // a long chapter's sections, to jump to
   let hi = 0;
   const heads = c.p.map((x, i) => typeof x !== 'string' && x.h && plainText(x.h).length < 80 && !/^[“"‘']/.test(plainText(x.h)) ? { i, h: x.h } : null).filter(Boolean);
@@ -1068,6 +1072,12 @@ function related(d, v) {
   }
   return score.sort((a, b) => b.s - a.s).filter(r => r.s >= Math.log(N) * 1.1).slice(0, 4);
 }
+// a lecture in a list: where and when, then what it's on
+const lecRow = k => {
+  const m = k.match(/^@([a-z0-9]+)-(\d+)$/), t = m && index && index.prose && index.prose[m[1]], h = t ? t[+m[2]] : k;
+  const [what, where] = String(h).split(' · ');
+  return `<a class="song" href="#b-${m ? m[1] + '-' + m[2] : ''}"><b>${esc(where || what)}</b><span>${esc(where ? what : '')}</span></a>`;
+};
 const refRow = (key, extra) => {
   const pm = key.match(/^@([a-z]+)-(\d+)$/);
   if (pm) {
@@ -1102,6 +1112,8 @@ async function showVerse(d, v) {
   const font = v.os === 'bn' ? 'bn' : 'sa';
   // what cites this verse, what its purport cites, and verses like it: folding parts, closed until opened
   const vp = [];
+  const lecs = lecOn[r.key] || [];
+  if (lecs.length) vp.push(partHTML('verse', 'lec', 'Śrīla Prabhupāda\'s lectures', `On this verse${lecs.length > 1 ? ', ' + lecs.length + ' of them' : ''} · transcripts and recordings`, lecs.length, `<div class="rel">${lecs.map(lecRow).join('')}</div>`));
   if (by.length) vp.push(partHTML('verse', 'by', `Cited in ${by.length > 1 ? by.length + ' places' : 'one place'}`, 'Purports, commentaries and chapters that quote this verse', by.length, `<div class="rel">${by.map(k => refRow(k)).join('')}</div>`));
   if (out.length) vp.push(partHTML('verse', 'out', 'Verses quoted here', 'Cited in this verse\'s purport or commentary', out.length, `<div class="rel">${out.map(k => refRow(k)).join('')}</div>`));
   if (rel.length) vp.push(partHTML('verse', 'rel', 'Verses with the same words', 'Sharing this verse\'s rarer words', rel.length, `<div class="rel">${rel.map(x => `<a class="song" href="${vhref(x.x.ref)}"><b>${esc(refShort(x.x.ref))}</b><span>${esc(x.x.r[0] || '')}</span></a>`).join('')}</div>`));
@@ -1167,6 +1179,7 @@ async function showRef(r, inLib) {
     ${on.length ? `<section class="rel st-read"><h3>Chapters on this verse</h3>${on.map(k => refRow(k)).join('')}</section>` : ''}
     ${focus.length ? `<section class="rel"><h3>Books on this ${r.n.length === BOOKS[r.b].parts ? 'verse\'s chapter' : 'chapter'}</h3>${focusRows(focus)}</section>` : ''}
     ${inLib && !beyond ? '' : `<section class="rel st-read"><h3>Read it</h3><a class="song" href="${beyond ? online(r).replace('vedabase.cc', 'vedabase.io') : online(r)}"><b>${beyond ? 'Vedabase' : 'Vedabase Original'} ↗</b><span>${r.n.length === BOOKS[r.b].parts ? 'This verse' : 'This chapter'} online</span></a></section>`}
+    ${(lecOn[r.key] || []).length ? `<section class="rel"><h3>Śrīla Prabhupāda's lectures on this verse</h3>${lecOn[r.key].map(lecRow).join('')}</section>` : ''}
     ${by.length ? partsHTML('verse', [partHTML('verse', 'by', `Cited in ${by.length > 1 ? by.length + ' places' : 'one place'}`, 'Purports, commentaries and chapters that quote this verse', by.length, `<div class="rel">${by.map(k => refRow(k)).join('')}</div>`)]) : ''}
     ${sc.length ? `<section class="rel"><h3>Cited in the songbook</h3>${sc.map(c => `<a class="song" href="#song-${c.id}"><b>${esc(c.title)}</b><span>${SB().rich(c.src)}</span></a>`).join('')}</section>` : ''}
   </article>`;
@@ -1252,7 +1265,7 @@ body().addEventListener('click', e => {
   const ex = e.target.closest('.st-ex button');
   if (ex) { query = ex.dataset.q; store.set('st-q', query); $('st-q').value = query; results(false); return; }
   const dl = e.target.closest('.st-dl');
-  if (dl) dl.dataset.id === 'all' ? saveAll(dl) : save(dl);
+  if (dl) /^(all|lec)$/.test(dl.dataset.id) ? saveAll(dl) : save(dl);
 });
 // on a verse, swipe sideways for the next or previous verse
 if (window.swipe) window.swipe($('view-study'), () => body().querySelector('.st-verse'), k => {

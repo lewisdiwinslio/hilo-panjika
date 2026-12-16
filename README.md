@@ -161,6 +161,21 @@ artists' and owners' permission. The photographs make the reading "Our guru-varg
 Swipe sideways on a tab's main page (the calendar, the song list, the Study page) for the next or previous tab;
 on a song, a verse or a day's details, for the next or previous song, verse or day.
 
+## Śrīla Prabhupāda's lectures
+
+2,121 lecture transcripts from Vanisource (vanisource.org, part of Vanipedia), used with permission. The
+"Fetch Vanisource" action (scripts/fetch-vanisource.py) keeps the pages on the `vani-src` branch, and
+`scripts/build-lectures.py vanisource-lectures.json.gz` turns them into the `lec*` books: the Gītā in three
+parts, the Bhāgavatam by canto (small cantos share a book), the Caitanya-caritāmṛta, The Nectar of Devotion,
+Īśopaniṣad and Brahma-saṁhitā, and the other talks (festivals, initiations, arrivals) by year.
+
+- Each lecture keeps its verse (and range), its recording and its Vanisource page. A lecture page shows the
+  verse, a Listen player (online) and a link to Vanisource.
+- `build-books.py` records the lectures in `index.json` as `lec` (a verse → the lectures on it), so every
+  verse page has a "Śrīla Prabhupāda's lectures" part. Lectures are not counted in "Cited in".
+- They are listed in the library under their own heading, and saved offline with their own button
+  ("Save every book" leaves them out: they're about 14 MB).
+
 ## Open items
 
 - **Ekādaśī readings:** link each named Ekādaśī fast to its own chapter. Candidates: *Ekādaśī-māhātmya: The Glories

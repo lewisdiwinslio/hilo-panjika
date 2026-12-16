@@ -244,6 +244,7 @@ def main(src):
     dest = ROOT / 'data/study'; dest.mkdir(exist_ok=True)
     files, index, cites, prose_titles = [], [], {}, {}
     onv = {}                                              # a verse → the chapters written on it
+    lec = {}                                              # a verse → Śrīla Prabhupāda's lectures on it
     for fid, fname, book, title, abbr, edition in VOLS:
         f = src / f'{fname}.epub'
         if not f.exists():
@@ -312,6 +313,12 @@ def main(src):
         fid, chs = d['id'], d['chapters']
         files.append(stamp(g, {'id': fid, 'book': fid, 'kind': 'prose', 'title': d['title'], 'count': len(chs), 'chapters': len(chs)}))
         prose_titles[fid] = [d['title']] + [c['h'] for c in chs]
+        if d.get('lectures'):                             # Śrīla Prabhupāda's lectures (build-lectures.py): each on its verses
+            for i, c in enumerate(chs):
+                if not c.get('ref'): continue
+                head, last = re.match(r'(.*?)(\d+)$', c['ref']).groups()
+                for n in range(int(last), (c.get('to') or int(last)) + 1): lec.setdefault(f'{head}{n}', []).append(f'@{fid}-{i + 1}')
+            print(f'{fid}: {len(chs)} lectures'); continue
         for i, c in enumerate(chs):                       # a chapter on one verse (Veṇu-gīta, Gopī-gīta …)
             if c.get('ref'):
                 head, last = re.match(r'(.*?)(\d+)$', c['ref']).groups()          # sb-10.21.5, noi-5
@@ -333,13 +340,19 @@ def main(src):
     whole = re.compile(r'(bg|cc-adi|cc-madhya|cc-antya|iso|noi|sb-[1-9]\.|sb-10\.([1-9]|1[0-3])\.)')
     for t in [t for t in cites if whole.match(t) and t not in have]: del cites[t]
     for t in cites: cites[t] = [x for x in cites[t] if x.startswith('@') or not whole.match(x) or x in have]
-    idx = {'files': files, 'v': index, 'cites': cites, 'prose': prose_titles, 'ch': onv}
+    idx = {'files': files, 'v': index, 'cites': cites, 'prose': prose_titles, 'ch': onv, 'lec': lec}
     p = dest / 'index.json'
     p.write_text(json.dumps(idx, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f'index: {len(index)} verses, {len(cites)} verses cited, {sum(map(len, cites.values()))} citations, {p.stat().st_size // 1024} KB')
     # the catalogue (scripts/catalog.json): each main text and the books under it, marked when they're in the library
     have = {f['book'] for f in files} | {f['id'] for f in files}
     cat = json.loads((ROOT / 'scripts/catalog.json').read_text(encoding='utf-8'))
+    lp = ROOT / 'scripts/lectures.json'                   # the lecture books, under their own heading
+    if lp.exists():
+        ls = json.loads(lp.read_text(encoding='utf-8'))
+        at = next((i for i, t in enumerate(cat['texts']) if t['id'] == 'orig'), len(cat['texts']))
+        cat['texts'].insert(at, {'id': 'lec', 'title': 'Lectures of Śrīla Prabhupāda', 'by': 'Transcripts from Vanisource',
+                                 'books': [{'id': x['id'], 'title': x['title'], 'by': f"{x['count']} lectures", 'kind': 'lectures'} for x in ls]})
     for t in cat['texts']:
         for b in t['books']:
             b['have'] = b['id'] in have

@@ -1,13 +1,13 @@
 {
  "index": {
   "id": "index",
-  "v": "f57c9ae8",
-  "kb": 2698
+  "v": "5d7212d6",
+  "kb": 2726
  },
  "titles": {
   "id": "titles",
-  "v": "431a586a",
-  "kb": 18
+  "v": "29f1247b",
+  "kb": 35
  },
  "files": [
   {
@@ -491,6 +491,276 @@
    "chapters": 43,
    "v": "c894b5b3",
    "kb": 516
+  },
+  {
+   "id": "lecbg1a",
+   "book": "lecbg1a",
+   "kind": "prose",
+   "title": "Lectures on the Bhagavad-gītā, chapters 1–6 (1.1 – 2.25)",
+   "count": 93,
+   "chapters": 93,
+   "v": "8d9c40e2",
+   "kb": 704
+  },
+  {
+   "id": "lecbg1b",
+   "book": "lecbg1b",
+   "kind": "prose",
+   "title": "Lectures on the Bhagavad-gītā, chapters 1–6 (2.26 – 4.11)",
+   "count": 75,
+   "chapters": 75,
+   "v": "7629a697",
+   "kb": 699
+  },
+  {
+   "id": "lecbg1c",
+   "book": "lecbg1c",
+   "kind": "prose",
+   "title": "Lectures on the Bhagavad-gītā, chapters 1–6 (4.11 – 6.47)",
+   "count": 67,
+   "chapters": 67,
+   "v": "5dac0abf",
+   "kb": 553
+  },
+  {
+   "id": "lecbg2a",
+   "book": "lecbg2a",
+   "kind": "prose",
+   "title": "Lectures on the Bhagavad-gītā, chapters 7–12 (7.1 – 7.10)",
+   "count": 76,
+   "chapters": 76,
+   "v": "e13f6f4c",
+   "kb": 663
+  },
+  {
+   "id": "lecbg2b",
+   "book": "lecbg2b",
+   "kind": "prose",
+   "title": "Lectures on the Bhagavad-gītā, chapters 7–12 (7.10 – 12.13)",
+   "count": 66,
+   "chapters": 66,
+   "v": "85eb00d7",
+   "kb": 477
+  },
+  {
+   "id": "lecbg3",
+   "book": "lecbg3",
+   "kind": "prose",
+   "title": "Lectures on the Bhagavad-gītā, chapters 13–18",
+   "count": 73,
+   "chapters": 73,
+   "v": "31496fc7",
+   "kb": 539
+  },
+  {
+   "id": "leccca",
+   "book": "leccca",
+   "kind": "prose",
+   "title": "Lectures on the Caitanya-caritāmṛta (Ādi 1.1 – Madhya 22.6)",
+   "count": 118,
+   "chapters": 118,
+   "v": "41e40f2e",
+   "kb": 692
+  },
+  {
+   "id": "lecccb",
+   "book": "lecccb",
+   "kind": "prose",
+   "title": "Lectures on the Caitanya-caritāmṛta (Madhya 22.11 – Madhya 25.40)",
+   "count": 10,
+   "chapters": 10,
+   "v": "6dc9580a",
+   "kb": 51
+  },
+  {
+   "id": "lecisobs",
+   "book": "lecisobs",
+   "kind": "prose",
+   "title": "Lectures on Śrī Īśopaniṣad and Brahma-saṁhitā",
+   "count": 38,
+   "chapters": 38,
+   "v": "abc43f7d",
+   "kb": 141
+  },
+  {
+   "id": "lecnod",
+   "book": "lecnod",
+   "kind": "prose",
+   "title": "Lectures on The Nectar of Devotion",
+   "count": 48,
+   "chapters": 48,
+   "v": "c130aaae",
+   "kb": 376
+  },
+  {
+   "id": "lecsb10x12",
+   "book": "lecsb10x12",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Cantos 10–12",
+   "count": 5,
+   "chapters": 5,
+   "v": "aec32b87",
+   "kb": 34
+  },
+  {
+   "id": "lecsb1a",
+   "book": "lecsb1a",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.1.1 – 1.2.10)",
+   "count": 76,
+   "chapters": 76,
+   "v": "238d0fde",
+   "kb": 669
+  },
+  {
+   "id": "lecsb1b",
+   "book": "lecsb1b",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.2.10 – 1.7.5)",
+   "count": 109,
+   "chapters": 109,
+   "v": "66b0ca34",
+   "kb": 695
+  },
+  {
+   "id": "lecsb1c",
+   "book": "lecsb1c",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.7.5 – 1.13.10)",
+   "count": 124,
+   "chapters": 124,
+   "v": "b5c52bd7",
+   "kb": 715
+  },
+  {
+   "id": "lecsb1d",
+   "book": "lecsb1d",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.13.11 – 1.16.36)",
+   "count": 66,
+   "chapters": 66,
+   "v": "54a76334",
+   "kb": 437
+  },
+  {
+   "id": "lecsb2",
+   "book": "lecsb2",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 2",
+   "count": 77,
+   "chapters": 77,
+   "v": "84fc0210",
+   "kb": 505
+  },
+  {
+   "id": "lecsb3",
+   "book": "lecsb3",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 3",
+   "count": 93,
+   "chapters": 93,
+   "v": "21f711c5",
+   "kb": 631
+  },
+  {
+   "id": "lecsb4x5",
+   "book": "lecsb4x5",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Cantos 4–5",
+   "count": 76,
+   "chapters": 76,
+   "v": "69b26592",
+   "kb": 559
+  },
+  {
+   "id": "lecsb6a",
+   "book": "lecsb6a",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 6 (6.1.1 – 6.1.44)",
+   "count": 111,
+   "chapters": 111,
+   "v": "453b7cf3",
+   "kb": 718
+  },
+  {
+   "id": "lecsb6b",
+   "book": "lecsb6b",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 6 (6.1.45 – 6.3.32)",
+   "count": 61,
+   "chapters": 61,
+   "v": "544a5917",
+   "kb": 385
+  },
+  {
+   "id": "lecsb7a",
+   "book": "lecsb7a",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 7 (7.5.1 – 7.9.12)",
+   "count": 104,
+   "chapters": 104,
+   "v": "202ad4ea",
+   "kb": 712
+  },
+  {
+   "id": "lecsb7b",
+   "book": "lecsb7b",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 7 (7.9.12 – 7.12.6)",
+   "count": 52,
+   "chapters": 52,
+   "v": "b9cb914b",
+   "kb": 257
+  },
+  {
+   "id": "lectalksa",
+   "book": "lectalksa",
+   "kind": "prose",
+   "title": "Festivals, initiations, arrivals and other talks (1966–1969)",
+   "count": 110,
+   "chapters": 110,
+   "v": "9464a044",
+   "kb": 703
+  },
+  {
+   "id": "lectalksb",
+   "book": "lectalksb",
+   "kind": "prose",
+   "title": "Festivals, initiations, arrivals and other talks (1969–1971)",
+   "count": 117,
+   "chapters": 117,
+   "v": "1b7a3bf2",
+   "kb": 666
+  },
+  {
+   "id": "lectalksc",
+   "book": "lectalksc",
+   "kind": "prose",
+   "title": "Festivals, initiations, arrivals and other talks (1971–1973)",
+   "count": 102,
+   "chapters": 102,
+   "v": "4790fd5c",
+   "kb": 681
+  },
+  {
+   "id": "lectalksd",
+   "book": "lectalksd",
+   "kind": "prose",
+   "title": "Festivals, initiations, arrivals and other talks (1973–1976)",
+   "count": 140,
+   "chapters": 140,
+   "v": "12d2380c",
+   "kb": 694
+  },
+  {
+   "id": "lectalkse",
+   "book": "lectalkse",
+   "kind": "prose",
+   "title": "Festivals, initiations, arrivals and other talks (1976–1977)",
+   "count": 34,
+   "chapters": 34,
+   "v": "fd161627",
+   "kb": 196
   },
   {
    "id": "mana",
