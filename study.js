@@ -256,30 +256,50 @@ function snippet(t, ws, max = 180) {
   const c = best.trim();
   return c.length > max ? c.slice(0, max - 2).replace(/\s+\S*$/, '') + ' …' : c;
 }
+// ---------- searching within one book, or one main text with its books ----------
+// scope: null (everything), { kind: 'file', id: 'sb-1', label } (a canto, a līlā, a prose book …),
+// { kind: 'book', id: 'sb', label } (all of a verse book's files) or { kind: 'text', id: 'sb', label } (a main text and
+// the books under it in the catalogue)
+let scope = store.get('st-scope', null);
+const setScope = sc => { scope = sc; store.set('st-scope', sc); };
+// the files a scope covers (null: all)
+function scopeFiles() {
+  if (!scope || !list) return null;
+  const all = list.files;
+  if (scope.kind === 'file') return all.filter(f => f.id === scope.id).map(f => f.id);
+  if (scope.kind === 'book') return all.filter(f => f.book === scope.id).map(f => f.id);
+  const t = catalog && catalog.texts.find(x => x.id === scope.id);
+  const ids = new Set(t ? t.books.map(b => b.id) : []);
+  return all.filter(f => ids.has(f.book) || ids.has(f.id)).map(f => f.id);
+}
 async function search(q) {
   const out = { bg: [], gbg: [], sgita: [], sb: [], cc: [], iso: [], noi: [], purports: [], books: [], songs: [] };
+  const inScope = scopeFiles(), okFile = id => !inScope || inScope.includes(id);
+  // a small scope is searched whole, purports and chapters too: bring its files in
+  if (inScope && inScope.length <= 4) await Promise.all(inScope.map(id => loadFile(id).catch(() => {})));
   const k = skey(q), ws = words(q), phrase = ' ' + fold(q);
   if (k.length < 3 && ws.join('').length < 3) return out;
   try { await loadIndex(); } catch (e) { out.offline = true; }
   if (index) for (const v of index.v) {
+    if (!okFile(v.file)) continue;
     const inR = k.length >= 4 && v.rk.includes(k), inT = ws.length && hasAll(v.tf, ws);
     if (!inR && !inT) continue;
     out[v.ref.b].push({ v, text: inT ? snippet(v.tr, ws) : v.rom, sanskrit: !inT, rank: inT && v.tf.includes(phrase) ? 0 : 1 });
   }
   for (const b of ['bg', 'gbg', 'sgita', 'sb', 'cc']) out[b].sort((x, y) => x.rank - y.rank);
   // purports: in the books on this phone (saved, or opened today)
-  if (ws.length) for (const id of Object.keys(books)) if (books[id].chapters) books[id].chapters.forEach((c, i) => {
+  if (ws.length) for (const id of Object.keys(books)) if (books[id].chapters && okFile(id)) books[id].chapters.forEach((c, i) => {
     const ps = c.p.map(x => typeof x === 'string' ? x : x.q || x.qt || x.h || '');
     const j = ps.findIndex(p => hasAll(' ' + fold(plainText(p)) + ' ', ws));
     if (j >= 0) out.books.push({ id, n: i + 1, title: books[id].title, ch: c.h, text: snippet(ps[j], ws) });
   });
-  if (ws.length) for (const id of Object.keys(books)) for (const v of books[id].verses || []) {
+  if (ws.length) for (const id of Object.keys(books)) if (okFile(id)) for (const v of books[id].verses || []) {
     const ps = v.p || (v.c ? v.c.flatMap(c => c.p.map(x => typeof x === 'string' ? x : x.q || x.qt)) : null);
     if (!ps) continue;
     const i = ps.findIndex(p => hasAll(' ' + fold(plainText(p)) + ' ', ws));
     if (i >= 0) out.purports.push({ v, text: snippet(ps[i], ws) });
   }
-  for (const p of await songPassages()) {
+  if (!inScope) for (const p of await songPassages()) {
     const inV = k.length >= 4 && p.key.includes(k);
     const inTr = ws.length && hasAll(p.tf, ws);
     if (!inV && !inTr) continue;
@@ -303,13 +323,24 @@ function songRow(r) {
   return `<a class="sb-row" href="#song-${s.id}"><span class="sb-t">${esc(s.title)}</span><span class="sb-f${r.verse ? '' : ' st-tr'}">${esc(r.text)}</span><span class="sb-m">Gīti-guccha · ${esc(s.by[0] || s.part)} · p. ${s.page}</span></a>`;
 }
 
+function drawScope() {
+  const el = $('st-scope'); if (!el) return;
+  el.hidden = !scope;
+  el.innerHTML = scope ? `<span>Searching in <b>${esc(scope.label)}</b></span><button type="button" aria-label="Search all the books">All books ✕</button>` : '';
+  const q = $('st-q'); if (q) q.placeholder = scope ? 'Words to search in ' + scope.label : 'A verse (SB 1.2.6) or words to search';
+  const t = $('st-tools'); if (t) document.documentElement.style.setProperty('--tools-h', t.offsetHeight + 'px');
+}
+// a "Search in …" link on a book's pages: opens the Study page searching only there
+const scopeLink = (kind, id, label) => `<button type="button" class="st-in" data-kind="${kind}" data-id="${esc(id)}" data-label="${esc(label)}"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>Search in ${esc(label)}</button>`;
 async function showHome() {
   remember('#study');
   const out = body();
   if (!$('st-tools')) {
     out.innerHTML = `<div class="sb-tools" id="st-tools">
       <input id="st-q" type="search" enterkeyhint="search" placeholder="A verse (SB 1.2.6) or words to search" aria-label="Look up a verse or search" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <div class="st-scope" id="st-scope"></div>
     </div><div id="st-res"></div>`;
+    $('st-scope').addEventListener('click', e => { if (e.target.closest('button')) { setScope(null); drawScope(); results(false); $('st-q').focus(); } });
     const qi = $('st-q');
     qi.value = query;
     qi.addEventListener('input', () => {
@@ -322,6 +353,7 @@ async function showHome() {
       if (r) { e.preventDefault(); qi.blur(); SB().go(vhref(r)); }
     });
   }
+  drawScope();
   await results(false);
   const t = $('st-tools');
   if (t) document.documentElement.style.setProperty('--tools-h', t.offsetHeight + 'px');
@@ -334,10 +366,11 @@ async function results(typing) {
   const res = $('st-res'); if (!res) return;
   $('view-study').classList.toggle('compact', !!query.trim());
   const q = query.trim(), run = ++searchRun;
+  if (!q && scope) { res.innerHTML = `<p class="sb-msg">Type words to search in ${esc(scope.label)}: its translations${scopeFiles() && scopeFiles().length <= 4 ? ', purports and chapters' : ', and the purports of its books saved on this phone'}.</p>`; return; }
   if (!q) { res.innerHTML = await homeHTML(); return; }
   const r = parseRef(q, true);
   let html = '';
-  if (r) {
+  if (r && !scope) {
     html += `<h3 class="sb-part">Verse</h3><a class="sb-row" href="${vhref(r)}"><span class="sb-t">${esc(refName(r))}</span><span class="sb-m">${fileOf(r) ? 'Open the verse' : 'Where to read it, and what cites it'}</span></a>`;
     res.innerHTML = html;
     return;
@@ -441,7 +474,7 @@ const partsHTML = (kind, items) => `<div class="pts st-pts" data-kind="${kind}">
 // the Books list: each main text with its translations, commentaries, summaries and focus books
 const BOOK_META = { bg: 'Original edition, 1972', gbg: 'Gauḍīya Vedānta Publications, 2015', sgita: 'Śrī Chaitanya Sāraswat Maṭh', sb: 'Cantos 1–10 · original editions', cc: 'Original edition, 1975' };
 function textRows(t) {
-  return t.books.map(b => {
+  return (t.books.some(b => b.have) ? scopeLink('text', t.id, t.title) : '') + t.books.map(b => {
     const sub = [b.by, BOOK_META[b.id] || '', b.covers ? coversText(b.covers) : ''].filter(Boolean).join(' · ');
     return b.have ? `<a class="sb-row st-bk" href="${bookHref(b.id)}"><span class="sb-t">${esc(b.title)}</span><span class="sb-m">${esc(sub)}</span></a>`
       : `<div class="sb-row st-bk st-soon"><span class="sb-t">${esc(b.title)}</span><span class="sb-m">${esc(sub)} · coming</span></div>`;
@@ -550,7 +583,7 @@ async function showBook(b) {
     rows = LILA.map((x, i) => { const f = fileMeta('cc-' + x); return chRow(`#v-cc-${x}`, i + 1, LILA_NAME[x], `${f.chapters} chapters · ${f.count} verses`); }).join('');
   }
   body().innerHTML = bar('#study', 'Study') + `<div class="st-page"><p class="sg-where">The library</p><h2 class="st-h">${esc(BOOKS[b].n)}</h2>
-    <div class="orn" aria-hidden="true">${LOTUS}</div>${rows}</div>`;
+    <div class="orn" aria-hidden="true">${LOTUS}</div>${scopeLink(GITAS.includes(b) ? 'file' : 'book', b, BOOKS[b].short)}${rows}</div>`;
   scrollTo(0, 0); enter(body().querySelector('.st-page'));
 }
 const chRow = (href, num, name, meta) => `<a class="sb-row st-ch" href="${href}"><span class="st-num">${esc(num)}</span><span><span class="sb-t">${esc(name)}</span><span class="sb-m">${esc(meta)}</span></span></a>`;
@@ -559,7 +592,7 @@ async function showFlat(b) {
   const d = await loadFile(b);
   remember('#v-' + b);
   body().innerHTML = bar('#study', 'Study') + `<div class="st-page"><p class="sg-where">The library</p><h2 class="st-h">${esc(BOOKS[b].n)}</h2>
-    <div class="orn" aria-hidden="true">${LOTUS}</div>
+    <div class="orn" aria-hidden="true">${LOTUS}</div>${scopeLink('file', b, BOOKS[b].short)}
     ${d.verses.map(v => `<a class="sb-row" href="${vhref(v.ref)}"><span class="sb-t">${b === 'iso' ? 'Mantra' : 'Text'} ${v.n[0]}</span><span class="sb-f">${esc(v.r[0] || '')}</span><span class="sb-m st-trm">${esc(snippet(v.t, [], 120))}</span></a>`).join('')}
     <p class="sb-credit">${esc(d.credit)}</p></div>`;
   scrollTo(0, 0); enter(body().querySelector('.st-page'));
@@ -574,7 +607,7 @@ async function showProse(id) {
   const e = catEntry(id);
   body().innerHTML = bar('#study', 'Study') + `<div class="st-page"><p class="sg-where">${e ? esc(e.t.title) : 'The library'}${e && e.b.covers ? ' · ' + esc(coversText(e.b.covers)) : ''}</p><h2 class="st-h">${esc(d.title)}</h2>
     <p class="st-by">${esc(e ? e.b.by : '')}</p>
-    <div class="orn" aria-hidden="true">${LOTUS}</div>
+    <div class="orn" aria-hidden="true">${LOTUS}</div>${scopeLink('file', id, d.title)}
     ${d.chapters.map((c, i) => `<a class="sb-row" href="#b-${id}-${i + 1}"><span class="sb-t">${esc(c.h)}</span>${c.ref ? `<span class="sb-m">${esc(coversName(c.ref))}</span>` : ''}</a>`).join('')}
     <p class="sb-credit">${esc(d.credit)}</p></div>`;
   scrollTo(0, 0); enter(body().querySelector('.st-page'));
@@ -615,7 +648,7 @@ async function showPart(r, fid) {
   const pre = r.b === 'sb' ? `sb-${r.n[0]}.` : `${r.key}-`;
   const count = c => d.verses.filter(v => v.n[v.n.length - 2] === +c).length;
   body().innerHTML = bar(`#v-${r.b}`, BOOKS[r.b].short) + `<div class="st-page"><p class="sg-where">${esc(BOOKS[r.b].n)}</p><h2 class="st-h">${esc(r.b === 'sb' ? 'Canto ' + r.n[0] : LILA_NAME[r.lila])}</h2>
-    <div class="orn" aria-hidden="true">${LOTUS}</div>
+    <div class="orn" aria-hidden="true">${LOTUS}</div>${scopeLink('file', fid, r.b === 'sb' ? 'SB Canto ' + r.n[0] : 'CC ' + LILA_NAME[r.lila])}
     ${Object.entries(d.names).map(([c, n]) => chRow(`#v-${pre}${c}`, c, n, count(c) + ' verses')).join('')}
     <p class="sb-credit">${esc(d.credit)}</p></div>`;
   scrollTo(0, 0); enter(body().querySelector('.st-page'));
@@ -796,6 +829,14 @@ async function route(h) {
 // the Offline section opens and closes; it starts closed, and the phone remembers
 body().addEventListener('toggle', e => { if (e.target.classList && e.target.classList.contains('st-off')) store.set('st-off', e.target.open); }, true);
 body().addEventListener('click', e => {
+  const si = e.target.closest('.st-in');
+  if (si) {
+    setScope({ kind: si.dataset.kind, id: si.dataset.id, label: si.dataset.label });
+    query = ''; store.set('st-q', '');
+    SB().go('#study');
+    setTimeout(() => { const q = $('st-q'); if (q) { q.value = ''; q.focus(); } }, 80);
+    return;
+  }
   const ph = e.target.closest('.st-pts .pt-h');
   if (ph) { togglePart(ph.closest('.pt')); return; }
   const ex = e.target.closest('.st-ex button');

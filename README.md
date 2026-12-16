@@ -81,6 +81,9 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   `scripts/build-scs-gita.py`; © Śrī Chaitanya Sāraswat Maṭh, used with permission). Prose books from PDFs (Essence of
   Bhagavad-gītā …) are made by `scripts/build-pdf-prose.py <id> <pdf>`, with each book's settings in its BOOKS table;
   run these before `build-books.py`, which adds what they made to the index and the catalogue.
+- Search within one book or one main text: a book, canto or līlā page has "Search in …", and so does each main text in
+  the Books list (searching it with all the books under it). The search box then says where it's searching, with
+  "All books ✕" to widen it again. A scope of up to four files is searched whole, purports and chapters included.
 - Books open online as they're read. "Save offline" (or "Save everything") keeps them on the phone in their own cache,
   `panjika-study`, which app updates leave alone; the search index is kept once it's been fetched. A rebuilt file gets a
   new version in `files.json`, so phones fetch it again.
