@@ -83,7 +83,8 @@ The Study tab (`study.js`) looks up verses and searches Śrīla Prabhupāda's bo
   SCS Math's ePubs are made by `scripts/build-epub-prose.py <id> <epub>`. The PDF converter reads three old font
   encodings (Balaram, GaraScsm, the Phyllis heading fonts) as well as Unicode, joins drop caps to their words, and
   takes chapters titled "Verse One" … as the verses of a Bhāgavatam chapter (`'verses': 'sb-10.21'`), so Veṇu-gīta and
-  Gopī-gīta link verse by verse to SB 10.21 and 10.31–32.
+  Gopī-gīta link verse by verse to SB 10.21 and 10.31–32. Śikṣāṣṭaka and Part Two of The Golden Volcano link verse by
+  verse to CC Antya 20, and each chapter of Rāya Rāmānanda Saṁvāda to the stretch of CC Madhya 8 it explains.
   run these before `build-books.py`, which adds what they made to the index and the catalogue.
 - Search within one book or one main text: a book, canto or līlā page has "Search in …", and so does each main text in
   the Books list (searching it with all the books under it). The search box then says where it's searching, with

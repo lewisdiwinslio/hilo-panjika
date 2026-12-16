@@ -1,8 +1,8 @@
 {
  "index": {
   "id": "index",
-  "v": "43c313a7",
-  "kb": 2685
+  "v": "e6e6e397",
+  "kb": 2688
  },
  "files": [
   {
@@ -288,6 +288,16 @@
    "kb": 38
   },
   {
+   "id": "bhr",
+   "book": "bhr",
+   "kind": "prose",
+   "title": "Bhajana-rahasya",
+   "count": 16,
+   "chapters": 16,
+   "v": "1b9e0968",
+   "kb": 258
+  },
+  {
    "id": "bhrs",
    "book": "bhrs",
    "kind": "prose",
@@ -308,6 +318,16 @@
    "kb": 29
   },
   {
+   "id": "cmlp",
+   "book": "cmlp",
+   "kind": "prose",
+   "title": "Śrī Chaitanya Mahāprabhu: His Life and Precepts",
+   "count": 4,
+   "chapters": 4,
+   "v": "63c80cda",
+   "kb": 26
+  },
+  {
    "id": "ebg",
    "book": "ebg",
    "kind": "prose",
@@ -326,6 +346,36 @@
    "chapters": 30,
    "v": "cd8aacab",
    "kb": 173
+  },
+  {
+   "id": "gvolcano",
+   "book": "gvolcano",
+   "kind": "prose",
+   "title": "The Golden Volcano of Divine Love",
+   "count": 17,
+   "chapters": 17,
+   "v": "4591ef40",
+   "kb": 88
+  },
+  {
+   "id": "rrs",
+   "book": "rrs",
+   "kind": "prose",
+   "title": "Rāya Rāmānanda Saṁvāda",
+   "count": 16,
+   "chapters": 16,
+   "v": "e56c5701",
+   "kb": 152
+  },
+  {
+   "id": "sik",
+   "book": "sik",
+   "kind": "prose",
+   "title": "Śikṣāṣṭaka",
+   "count": 11,
+   "chapters": 11,
+   "v": "0f2d698b",
+   "kb": 94
   },
   {
    "id": "stb",

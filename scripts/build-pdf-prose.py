@@ -20,10 +20,11 @@ BAL = str.maketrans({'ä': 'ā', 'Ä': 'Ā', 'é': 'ī', 'É': 'Ī', 'ü': 'ū',
                      ' ': ' ', ' ': ' ', ' ': ' ', '\xa0': ' ', ' ': ' '})
 # a second old encoding (the GaraScsm fonts of some books): å for ā, √ for ṇ, ß for ṣ, ® for ṛ …
 GARA = str.maketrans({'å': 'ā', 'Å': 'Ā', 'î': 'ī', 'Î': 'Ī', 'ü': 'ū', 'Ü': 'Ū', '®': 'ṛ', '√': 'ṇ', 'ß': 'ṣ', 'ç': 'ś', 'Ç': 'Ś',
-                      '†': 'ṭ', 'ˇ': 'Ṭ', '∫': 'ṅ', 'μ': 'ṁ', '∂': 'ḍ', '˙': 'ḥ', '‰': 'Ṛ', '\xad': '', '\u200a': ' ', '\u2009': ' ', '\xa0': ' '})
+                      '†': 'ṭ', 'ˇ': 'Ṭ', '∫': 'ṅ', 'μ': 'ṁ', '∂': 'ḍ', '˙': 'ḥ', '‰': 'Ṛ', 'Í': 'Ṣ', 'ˆ': 'Ī', '\xad': '', '\u200a': ' ', '\u2009': ' ', '\xa0': ' '})
 UNICODE_FONTS = ('AGaramond', 'Trajan', 'Optima', 'Times', 'Arial', 'Helvetica', 'Minion', 'AJenson', 'Cambria', 'Cochin', 'Didot',
-                 'Hoefler', 'Georgia', 'Palatino-Roman', 'Calibri')
-SKIP_FONTS = ('P22Corinthia', 'ZapfDingbats', 'Wingdings')       # ornaments
+                 'Hoefler', 'Georgia', 'Palatino-Roman', 'Calibri', 'Aver', 'BB-AJenson', 'RamaGaramond')
+SKIP_FONTS = ('P22Corinthia', 'ZapfDingbats', 'Wingdings', 'LDecoration',      # ornaments
+              'Devanagari', 'ScaMahadev')                                       # verses in Devanāgarī or Bengali letters
 # the Phyllis heading fonts' own letters: "Kíîìa" for Kṛṣṇa, "gèta" for gīta
 PHYL = str.maketrans({'ì': 'ṇ', 'è': 'ī', 'í': 'ṛ', 'î': 'ṣ', 'é': 'ā', 'ä': 'ā', 'ë': 'ṇ', 'ç': 'ś', 'Ç': 'Ś', 'Ã': 'Ā', 'ğ': 'ī', 'Ğ': 'ā',
                        '\u200a': ''})
@@ -40,6 +41,7 @@ def norm_title(t):
     t = re.sub(r'\b(' + '|'.join(TENS) + r') (one|two|three|four|five|six|seven|eight|nine)\b', lambda m: str(TENS[m.group(1)] + NUMWORDS[m.group(2)]), t)
     return ' '.join(str(NUMWORDS.get(w, TENS.get(w, w))) for w in t.split())
 GVP = 'Gauḍīya Vedānta Publications'
+SIKSASTAKA = ['cc-antya-20.12', 'cc-antya-20.16', 'cc-antya-20.21', 'cc-antya-20.29', 'cc-antya-20.32', 'cc-antya-20.36', 'cc-antya-20.39', 'cc-antya-20.47']      # the eight verses in CC Antya 20
 BOOKS = {
     'ebg': {'title': 'Essence of Bhagavad-gītā', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja', 'pub': GVP,
             'start': 'Introduction', 'stop': ['worldwide', 'centres and contacts'], 'stop_text': ['readers are invited to correspond', 'your comments and feedback', 'gvpbookdistribution', 'please visit our websites']},
@@ -53,6 +55,12 @@ BOOKS = {
              'start': 'Publisher', 'stop': ['glossary', 'verse index', 'worldwide', 'centres']},
     'stb': {'title': 'Secret Truths of the Bhāgavatam', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja', 'pub': GVP,
             'start': 'The Śrīmad', 'stop': ['glossary', 'worldwide', 'centres']},
+    'rrs': {'title': 'Rāya Rāmānanda Saṁvāda', 'by': 'Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja', 'pub': GVP,
+            'start': 'Introduction', 'stop': ['glossary', 'verse index', 'worldwide', 'centres'], 'marks': 'cc-madhya'},
+    'sik': {'title': 'Śikṣāṣṭaka', 'by': 'Śrī Caitanya Mahāprabhu, with the Sanmodana-bhāṣya of Śrīla Bhaktivinoda Ṭhākura', 'pub': GVP,
+            'start': 'Preface', 'stop': ['glossary', 'verse index', 'worldwide', 'centres'], 'verse_refs': SIKSASTAKA},
+    'bhr': {'title': 'Bhajana-rahasya', 'by': 'Śrīla Bhaktivinoda Ṭhākura, with commentary by Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja', 'pub': GVP,
+            'start': 'Introduction to the', 'stop': ['glossary', 'verse index', 'worldwide', 'centres'], 'sub': r'Text \d+'},
 }
 
 
@@ -63,7 +71,7 @@ def is_it(f):
 def dec(s):
     t = s['text']
     if s['font'].startswith(UNICODE_FONTS): return t
-    if s['font'].startswith('Gara'): return t.translate(GARA)
+    if s['font'].startswith(('Gara', 'Gaudiya')): return t.translate(GARA)
     if s['font'].startswith('Phyllis'): return t.translate(PHYL)
     return t.translate(BAL)
 
@@ -166,6 +174,8 @@ def main(bid, pdf):
                 if not started and cfg.get('start') and not text.startswith(cfg['start']): continue
                 started = True
                 end_para()
+                if chapters and cfg.get('sub') and re.match(cfg['sub'], text):         # "Text 12": a heading inside the chapter
+                    para = ['h', esc(text)]; end_para(); last_y = y; continue
                 if chapters and norm_title(text) == norm_title(chapters[-1]['h']): pass          # "Verse One" … "Verse 1": the same
                 elif chapters and not chapters[-1]['p'] and y - last_y < 90:              # a title on two lines, or its subtitle
                     chapters[-1]['h'] += (' · ' if italic or text[:1].islower() else ' ') + text
@@ -219,8 +229,22 @@ def main(bid, pdf):
         else: merged.append(c)
     chapters = [c for c in merged if c['p']]
     for c in chapters:
+        c['p'] = [{'h': re.sub(r'</?b>', '', x['qt'])} if isinstance(x, dict) and re.fullmatch(r'<b>[^<]{1,40}</b>', x.get('qt', '')) else x for x in c['p']]
         c['h'] = re.sub(r'\s+', ' ', c['h']).strip()
         c['h'] = re.sub(r'\b(Four|Six|Seven|Eight|Nine)tee$', r'\1teen', c['h'])
+        if not re.search(r'\b(chapter|part|text|verse|canto)\s+\d+$', c['h'], re.I):
+            c['h'] = re.sub(r'\s+\d+$', '', c['h'])                    # a page number set beside the title
+    if cfg.get('marks'):                       # passages headed by their verse ("8.61"): the chapter covers those verses
+        for c in chapters:
+            ns = [m.group(1) for x in c['p'] if isinstance(x, str) for m in [re.match(r'<b>\s*(\d+\.\d+)\b', x)] if m]
+            ns = [n for n in ns if n.split('.')[0] == ns[0].split('.')[0]] if ns else []
+            if ns:
+                c['ref'] = f"{cfg['marks']}-{ns[0]}"
+                if int(ns[-1].split('.')[1]) > int(ns[0].split('.')[1]): c['to'] = int(ns[-1].split('.')[1])
+    if cfg.get('verse_refs'):                                # verses gathered from across a book (Śikṣāṣṭaka in CC Antya 20)
+        for c in chapters:
+            m = re.search(r'verse (\d+)', norm_title(c['h']))
+            if m and int(m.group(1)) <= len(cfg['verse_refs']): c['ref'] = cfg['verse_refs'][int(m.group(1)) - 1]
     if cfg.get('verses'):                                    # a book on a chapter of the Bhāgavatam, a verse at a time
         base = cfg['verses']
         for c in chapters:

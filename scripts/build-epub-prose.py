@@ -15,7 +15,9 @@ SM, GM, BV = 'Śrīla Bhakti Rakṣak Śrīdhar Dev-Goswāmī Mahārāja', 'Śr�
 BOOKS = {
     'bhagavat': {'title': 'The Bhāgavat', 'by': BV},
     'bdarshan': {'title': 'Bhāgavat Darśan', 'by': GM},
-    'gvolcano': {'title': 'The Golden Volcano of Divine Love', 'by': SM},
+    'gvolcano': {'title': 'The Golden Volcano of Divine Love', 'by': SM,        # Part Two: the Śikṣāṣṭaka, a verse a chapter
+                 'refs': ['Part Two', 'Unlimited Names', 'Humbler Than', 'Unalloyed Devotion', 'King of the Land', 'Hankering for',
+                          'Forever Without', 'Union in Separation']},
     'cmlp': {'title': 'Śrī Chaitanya Mahāprabhu: His Life and Precepts', 'by': BV},
     'sgg': {'title': 'Śrī Guru and His Grace', 'by': SM},
     'pj': {'title': 'Śrī Śrī Prapanna-jīvanāmṛtam', 'by': SM},
@@ -69,6 +71,12 @@ def main(bid, epub):
             else:
                 ps.append(c)
     # the title page and the back cover are not chapters
+    for c in chapters:
+        c['h'] = re.sub(r'\s*·\s*', ' · ', re.sub(r':\s*·', ':', c['h'])).strip()
+    sik = ['cc-antya-20.12', 'cc-antya-20.16', 'cc-antya-20.21', 'cc-antya-20.29', 'cc-antya-20.32', 'cc-antya-20.36', 'cc-antya-20.39', 'cc-antya-20.47']
+    for i, t in enumerate(cfg.get('refs', [])):
+        for c in chapters:
+            if c['h'].startswith(t): c['ref'] = sik[i + cfg.get('first_ref', 0)]
     chapters = [c for c in chapters if c['p'] and c['h'].lower() not in ('back cover', 'front cover')
                 and not (len(c['p']) <= 3 and sum(len(str(x)) for x in c['p']) < 120)]
     out = {'id': bid, 'book': bid, 'kind': 'prose', 'title': cfg['title'],
