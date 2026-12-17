@@ -21,7 +21,7 @@ const fold = s => plain(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(
   .replace(/ĵ/g, 'j').replace(/ŵ/g, 'w').replace(/[’'‘“”]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 // motion: unhurried and smooth (an ease-out curve); everything here moves only transform and opacity
-const EASE = 'cubic-bezier(.22,.61,.36,1)', MOVE = 380, OPEN = 420;
+const EASE = MOTION.ease, MOVE = MOTION.fold, OPEN = MOTION.fold;
 const pageText = p => p > 0 ? p : 'xxxix';
 // paintings for parts of the book (see window.LOOKS in index.html)
 const artFor = (part, cls = 'sg-art') => {
@@ -116,7 +116,7 @@ const route = async ev => {
   const shown = views[tab], switching = shown.hidden;
   for (const k in views) if (views[k]) views[k].hidden = k !== tab;
   // switching tabs: the new page fades in
-  if (switching && !RM()) shown.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' });
+  if (switching && !RM()) shown.animate([{ opacity: 0 }, { opacity: 1 }], { duration: MOTION.page, easing: MOTION.ease });
   tabs.forEach(a => a.setAttribute('aria-current', a.dataset.v === tab ? 'page' : 'false'));
   document.title = inSongs ? 'Gīti-guccha · Hilo Pañjikā' : inStudy ? 'Study · Hilo Pañjikā' : 'Hilo Pañjikā';
   if (!inSongs) { wake(false); stopPartWatch(); if (inStudy && window.Study) window.Study.route(h); return; }
@@ -345,7 +345,7 @@ function glide(change) {
   return out;
 }
 const fadeRows = body => RM() || !onScreen(body) ? Promise.resolve()
-  : body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
+  : body.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: MOTION.out, easing: MOTION.easeOut }).finished.catch(() => {});
 function bindPart(sec) {
   if (sec.dataset.bound) return; sec.dataset.bound = '1';
   const btn = sec.querySelector('.pt-h');
@@ -465,7 +465,7 @@ function showAbout(i, anchor) {
 // a line drawing from the book: the lines are a mask, printed in the look's ink colour
 const drawing = a => `<figure class="bk-art"><div class="bk-m" role="img" aria-label="Line drawing from the book" style="--m:url('images/book/${a.f}');aspect-ratio:${a.w}/${a.h};width:min(100%,${Math.round(a.w * 0.9)}px)"></div>${a.by ? `<figcaption>Drawing by ${esc(a.by)} · used with permission</figcaption>` : ''}</figure>`;
 let lastShown = null;   // the song on screen before this one, to slide Next/Previous the right way
-const enter = (el, dx = 0) => { if (el && !RM()) el.animate([{ opacity: 0, transform: dx ? `translateX(${dx}px)` : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: EASE }); };
+const enter = (el, dx = 0) => { if (el && !RM()) el.animate([{ opacity: 0, transform: dx ? `translateX(${dx}px)` : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: MOTION.page, easing: EASE }); };
 function showSong(s) {
   store.set('lastView', '#song-' + s.id);
   store.set('recent', [s.id, ...store.get('recent', []).filter(i => i !== s.id)].slice(0, 6));

@@ -10,6 +10,9 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <script>
+// One motion scale for the whole app: leaving 240 ms, a page arriving 360, a group opening 380, a sheet rising 420,
+// small controls 300; one easing in (settling), one out (leaving).
+window.MOTION={out:240,page:360,fold:380,sheet:420,ui:300,ease:'cubic-bezier(.22,.61,.36,1)',easeOut:'cubic-bezier(.55,0,.75,.2)'};
 // Choose today's look before anything is drawn, so the page never flashes the wrong colours.
 // Each look has its own paintings. "Surprise me" (the default) gives a new look each day.
 window.LOOKS = {
@@ -104,7 +107,7 @@ window.LOOKS = {
 </script>
 <style>
 /* ---------- the three looks ---------- */
-:root{color-scheme:light;
+:root{--t-out:.24s;--t-page:.36s;--t-fold:.38s;--t-sheet:.42s;--t-ui:.3s;--ease:cubic-bezier(.22,.61,.36,1);--ease-out:cubic-bezier(.55,0,.75,.2);color-scheme:light;
   --bg:#FBF7EF;--paper:#FFFFFF;--ink:#211A15;--soft:#6B5C4F;--line:#E6DAC3;--acc:#A33A20;--acc-ink:#FFFFFF;--gold:#A9843A;--label:#8E6B26;
   --fastlbl:#A84E14;--brk-ink:#2E6528;--hl:#FBEBD9;--tab:#FFFDF8;--frame:#E2D3B4;--sa:#A89886;
   --c-fast:#E8731A;--c-brk:#3F7A35;--c-fest:#2C5AA0;--c-vais:#B3405E;--c-note:#8A8FA8;
@@ -132,12 +135,12 @@ button,a.btn{font:inherit;min-height:44px;border-radius:999px;cursor:pointer}
 @keyframes fade-out{to{opacity:0}}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 @keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.35)}100%{transform:scale(1)}}
-dialog.sheet[open]{animation:sheet-up .42s cubic-bezier(.22,.61,.36,1)}
-dialog.sheet[open]::backdrop{animation:fade .42s ease}
-dialog.sheet.closing{animation:sheet-down .28s cubic-bezier(.55,0,.75,.2) forwards}
-dialog.sheet.closing::backdrop{animation:fade-out .28s ease-in forwards}
-.rise{animation:rise .36s cubic-bezier(.22,.61,.36,1)}
-#sg-save[aria-pressed=true] svg{animation:pop .34s ease}
+dialog.sheet[open]{animation:sheet-up var(--t-sheet) var(--ease)}
+dialog.sheet[open]::backdrop{animation:fade var(--t-sheet) var(--ease)}
+dialog.sheet.closing{animation:sheet-down var(--t-out) var(--ease-out) forwards}
+dialog.sheet.closing::backdrop{animation:fade-out var(--t-out) var(--ease-out) forwards}
+.rise{animation:rise var(--t-page) var(--ease)}
+#sg-save[aria-pressed=true] svg{animation:pop var(--t-ui) var(--ease)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .lotus{display:block;flex:none}
 .moon{display:inline-block;vertical-align:-2px;flex:none}
@@ -587,7 +590,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 .pt-go{flex:none;width:30px;text-align:right;font-size:22px;color:var(--soft)}
 .pt-c{flex:none;min-width:30px;font-size:12.5px;color:var(--soft);text-align:right}
 .pt.open .pt-c{color:var(--acc);font-weight:700}
-.pt-chev{flex:none;width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);margin:0 8px 4px 0;transition:transform .38s cubic-bezier(.22,.61,.36,1),margin .38s cubic-bezier(.22,.61,.36,1)}
+.pt-chev{flex:none;width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);margin:0 8px 4px 0;transition:transform var(--t-fold) var(--ease),margin var(--t-fold) var(--ease)}
 .pt.open .pt-chev{transform:rotate(-135deg);margin:4px 8px 0 0}
 .pt-art{margin:12px 0 4px}
 .pt-art img{display:block;width:100%;height:150px;object-fit:cover;object-position:var(--pos);border-radius:10px}
@@ -745,7 +748,7 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 html,body{overscroll-behavior-x:none}
 #sheet-body,#view-songs{touch-action:pan-y pinch-zoom}
 /* back to the top: appears after scrolling well down */
-#totop{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;box-shadow:0 8px 20px -10px #0007;opacity:0;transform:translateY(12px);transition:opacity .3s,transform .3s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+#totop{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:4;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;box-shadow:0 8px 20px -10px #0007;opacity:0;transform:translateY(12px);transition:opacity var(--t-ui) var(--ease),transform var(--t-ui) var(--ease);pointer-events:none}
 #totop.show{opacity:1;transform:none;pointer-events:auto}
 :root[data-look=mount] #totop{bottom:calc(92px + env(safe-area-inset-bottom));right:24px;border-color:var(--gold)}
 /* ---------- study ---------- */
@@ -935,12 +938,12 @@ window.swipe=(el,target,go)=>{
     if(lock===null&&(Math.abs(dx)>10||Math.abs(dy)>10))lock=Math.abs(dx)>Math.abs(dy)*1.6;
     if(lock&&!RM()){const c=target();if(c){c.style.transition='none';c.style.transform=`translateX(${dx*.35}px)`;c.style.opacity=String(1-Math.min(.35,Math.abs(dx)/900))}}},{passive:true});
   el.addEventListener('touchend',()=>{if(!on)return;on=false;const c=target();
-    const reset=()=>{if(!c)return;if(RM()){c.style.transform='';c.style.opacity='';return}c.style.transition='transform .32s cubic-bezier(.22,.61,.36,1),opacity .32s';c.style.transform='';c.style.opacity='';setTimeout(()=>{c.style.transition=''},340)};
+    const reset=()=>{if(!c)return;if(RM()){c.style.transform='';c.style.opacity='';return}c.style.transition=`transform ${MOTION.page}ms ${MOTION.ease},opacity ${MOTION.page}ms ${MOTION.ease}`;c.style.transform='';c.style.opacity='';setTimeout(()=>{c.style.transition=''},MOTION.page+20)};
     if(lock&&Math.abs(dx)>70){if(c){c.style.transition='none';c.style.transform='';c.style.opacity=''}if(go(dx<0?1:-1)===false)reset()}else reset()});
   el.addEventListener('touchcancel',()=>{on=false;const c=target();if(c){c.style.transform='';c.style.opacity=''}});
 };
 // close a bottom sheet with a short slide down
-const shut=d=>{if(!d.open)return;if(RM()){d.close();return}d.classList.add('closing');setTimeout(()=>{if(d.classList.contains('closing')){d.classList.remove('closing');d.close()}},270)};
+const shut=d=>{if(!d.open)return;if(RM()){d.close();return}d.classList.add('closing');setTimeout(()=>{if(d.classList.contains('closing')){d.classList.remove('closing');d.close()}},MOTION.out-10)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
@@ -1237,7 +1240,7 @@ const drawMonth=()=>{
     })()}</div>`;
   const go=k=>{const[yy,mm]=mview.split('-').map(Number),dd=new Date(yy,mm-1+k,1);mview=ymd(dd).slice(0,7);drawMonth();
     // the new month slides in from the side it came from
-    if(!RM())document.querySelectorAll('#month .mgrid,#month .mlist,#month h3').forEach(x=>x.animate([{opacity:0,transform:`translateX(${k*28}px)`},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.22,.61,.36,1)'}))};
+    if(!RM())document.querySelectorAll('#month .mgrid,#month .mlist,#month h3').forEach(x=>x.animate([{opacity:0,transform:`translateX(${k*28}px)`},{opacity:1,transform:'none'}],{duration:MOTION.page,easing:MOTION.ease}))};
   document.getElementById('m-prev').addEventListener('click',()=>go(-1));
   document.getElementById('m-next').addEventListener('click',()=>go(1));
   const me=document.getElementById('m-earlier');if(me)me.addEventListener('click',()=>{document.getElementById('m-past').hidden=false;me.remove()});
@@ -1470,7 +1473,7 @@ swipe(sheet,()=>sheet.open&&history.state&&history.state.day?body:null,k=>{
   if(!(history.state&&history.state.day))return false;
   const i=days.findIndex(x=>x.d===history.state.day),n=days[i+k];if(!n)return false;
   openDay(n.d,false);history.replaceState({day:n.d},'','#day-'+n.d);sheet.scrollTop=0;
-  if(!RM())body.animate([{opacity:0,transform:`translateX(${k*40}px)`},{opacity:1,transform:'none'}],{duration:340,easing:'cubic-bezier(.22,.61,.36,1)'});
+  if(!RM())body.animate([{opacity:0,transform:`translateX(${k*40}px)`},{opacity:1,transform:'none'}],{duration:MOTION.page,easing:MOTION.ease});
 });
 const closeDay=()=>{if(history.state&&(history.state.day||history.state.sheet))history.back();else shut(sheet)};
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeDay()});

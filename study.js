@@ -17,8 +17,8 @@ const store = {
   set(k, v) { try { localStorage.setItem('gg-' + k, JSON.stringify(v)); } catch (e) {} },
 };
 const RM = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const EASE = 'cubic-bezier(.22,.61,.36,1)';
-const enter = (el, dx = 0) => { if (el && !RM()) el.animate([{ opacity: 0, transform: dx ? `translateX(${dx}px)` : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: 360, easing: EASE }); };
+const EASE = MOTION.ease;
+const enter = (el, dx = 0) => { if (el && !RM()) el.animate([{ opacity: 0, transform: dx ? `translateX(${dx}px)` : 'translateY(10px)' }, { opacity: 1, transform: 'none' }], { duration: MOTION.page, easing: EASE }); };
 const SB = () => window.Songbook;
 const fold = s => String(s).replace(/_a/g, 'a').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
   .replace(/[’'‘“”]/g, '').replace(/[^a-z0-9ऀ-৿ ]+/g, ' ').replace(/\s+/g, ' ').trim();
@@ -974,7 +974,7 @@ function textRows(t) {
 }
 // Nothing animates height: rows fade, and the headings below glide to their new places, while the tapped heading
 // stays where it was on screen (as in the songbook).
-const MOVE = 380, OPEN = 420;
+const MOVE = MOTION.fold, OPEN = MOTION.fold;
 const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 function glide(list, change) {
   const secs = [...list.querySelectorAll(':scope > .pt')].filter(onScreen);
@@ -993,7 +993,7 @@ function glide(list, change) {
   return out;
 }
 const fadeRows = el => RM() || !onScreen(el) || !el.children.length ? Promise.resolve()
-  : el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).finished.catch(() => {});
+  : el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: MOTION.out, easing: MOTION.easeOut }).finished.catch(() => {});
 let partBusy = false;
 async function togglePart(sec) {
   if (partBusy) return;
