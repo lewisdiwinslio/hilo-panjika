@@ -81,7 +81,7 @@ const load = () => loading || (loading = fetch('data/songs.json').then(r => { if
 
 // ---------- views ----------
 const views = { cal: $('view-cal'), songs: $('view-songs'), study: $('view-study') };
-const isStudy = h => /^#(study|v-|b-|gl|off)/.test(h);
+const isStudy = h => /^#(study|v-|b-|gl|off|vq-)/.test(h);
 // a song by its title (or the title as the book's lists spell it): its number, or -1
 const key = t => fold(plain(String(t))).replace(/\(.*?\)/g, '').replace(/\b(sri|srila)\b/g, '').replace(/[^a-z]/g, '').replace(/j/g, 'y').replace(/w/g, 'v').replace(/a(?=[^aeiou]|$)/g, '');
 function findSong(t) {
@@ -138,7 +138,7 @@ const route = async ev => {
 // Back and "‹ Songs" both return to that list, never past it to the calendar; Next and Previous turn the page
 // in place, so Back doesn't step through every song read.
 const isList = h => h === '#songs' || h === '#list' || h === '#study';
-const isPage = h => /^#(song-|about-|list-|find-|v-|b-|gl|off)/.test(h);
+const isPage = h => /^#(song-|about-|list-|find-|v-|b-|gl|off|vq-)/.test(h);
 const home = h => isStudy(h) ? '#study' : '#songs';      // the list a page sits on
 const sibling = (a, b) => a.replace(/\d+$/, '') === b.replace(/\d+$/, '') && /\d$/.test(a) && /\d$/.test(b);
 function go(h) {

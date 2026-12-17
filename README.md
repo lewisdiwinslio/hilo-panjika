@@ -241,3 +241,11 @@ A festival's "Read hari-kathā" (and a tithi's readings) on the calendar link to
 `scripts/build-topics.py <pb-src>/tags.json` turns it into data/study/topics.json, and the day panel opens the list in
 place: the talks that are in the Study library open there and work offline, the others open on purebhakti.com.
 
+
+### Śrīla Prabhupāda on a topic (Vaniquotes)
+
+Vaniquotes (vaniquotes.org, Vanipedia; used with permission) gathers Śrīla Prabhupāda's words by topic. The "Fetch
+Vaniquotes" action saves every page to the vq-src branch; `scripts/build-vaniquotes.py <vq-src>/vaniquotes.json.gz` writes
+data/vq (topics, and the quotes in files of 250, each with where its source opens in the app: a verse, or a lecture,
+conversation or letter matched by its date). Study search lists the topics that match; a topic's page shows its quotes,
+25 at a time. Online only: about 30 MB in all.

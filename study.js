@@ -757,6 +757,10 @@ async function results(typing) {
   const gk = !scope && glossKey(q);
   if (gk) groups.push({ key: 'gloss', title: 'Glossary', sub: gloss[gk][0], n: 1,
     rows: () => `<button type="button" class="sb-row gl st-gl-row" data-g="${esc(gk)}"><span class="sb-t">${esc(gloss[gk][0])}</span><span class="sb-f">${esc(gloss[gk][1][0][0].slice(0, 160))}${gloss[gk][1][0][0].length > 160 ? '…' : ''}</span><span class="sb-m">Tap for ${gloss[gk][1].length > 1 ? 'all ' + gloss[gk][1].length + ' definitions' : 'the definition'}</span></button>` });
+  const vqs = scope ? [] : await vqTopics(q);
+  if (run !== searchRun) return;
+  if (vqs.length) groups.push({ key: 'vq', title: 'Śrīla Prabhupāda on this topic', sub: 'From Vaniquotes', n: vqs.length,
+    rows: () => cap(vqs, 'vq', ([i, t, n]) => `<a class="sb-row" href="#vq-${i}"><span class="sb-t">${esc(t)}</span><span class="sb-m">${n} quote${n > 1 ? 's' : ''}</span></a>`) });
   if (found.titles.length) groups.push({ key: 'titles', title: 'Books and chapters', sub: 'Titles that match', n: found.titles.length,
     rows: () => cap(found.titles, 'titles', x => `<a class="sb-row" href="${x.href}"><span class="sb-t">${esc(x.t)}</span><span class="sb-m">${esc(x.sub)}</span></a>`) });
   const NAME = { bg: 'Bhagavad-gītā As It Is', gbg: 'Bhagavad-gītā with Sārārtha-varṣiṇī', sgita: 'Bhagavad-gītā: The Hidden Treasure' };
@@ -1400,6 +1404,8 @@ async function route1(h) {
   if (h === '#study') return showHome();
   if (h === '#gl') return showGlossary();
   if (h === '#off') return showOffline();
+  const vq = h.match(/^#vq-(\d+)$/);
+  if (vq) return showTopic(+vq[1]);
   const pb = h.match(/^#b-([a-z0-9]+)(?:-(\d+))?$/);
   if (pb) {
     try {
@@ -1600,6 +1606,57 @@ async function readingsFor(day) {
   }
   return out;
 }
+// ---------- Vaniquotes: Śrīla Prabhupāda's words by topic (data/vq, from scripts/build-vaniquotes.py; online only) ----------
+let vqIndex = null;
+async function vqLoad() {
+  if (!vqIndex) {
+    const r = await fetch('data/vq/topics.json'); if (!r.ok) throw new Error(r.status);
+    vqIndex = (await r.json()).map(([t, n, k], i) => ({ i, t, n, k, f: ' ' + fold(t) + ' ' }));
+  }
+  return vqIndex;
+}
+// the topics whose name holds every word typed: the name itself first, then the shortest, then the largest
+async function vqTopics(q) {
+  const ws = words(q);
+  if (!ws.length || ws.join('').length < 3) return [];
+  let ix; try { ix = await vqLoad(); } catch (e) { return []; }
+  const f = ' ' + fold(q).trim() + ' ';
+  return ix.filter(x => hasAll(x.f, ws))
+    .sort((a, b) => (a.f === f ? 0 : 1) - (b.f === f ? 0 : 1) || a.t.length - b.t.length || b.n - a.n)
+    .slice(0, 60).map(x => [x.i, x.t, x.n]);
+}
+const vqShard = {}, vqQ = {};
+const vqJSON = (u, m) => m[u] || (m[u] = fetch(u).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { delete m[u]; throw e; }));
+async function showTopic(i) {
+  const out = body();
+  out.innerHTML = bar('#study', 'Study') + '<p class="sb-msg">Opening…</p>';
+  let x, ids;
+  try { x = (await vqLoad())[i]; ids = (await vqJSON(`data/vq/t/${x.k}.json`, vqShard))[x.t]; }
+  catch (e) { out.innerHTML = bar('#study', 'Study') + '<p class="sb-msg">Śrīla Prabhupāda\'s words by topic come from Vaniquotes and need the internet.</p>'; return; }
+  if (location.hash !== `#vq-${i}`) return;
+  const page = `<div class="st-page"><p class="sg-where">Śrīla Prabhupāda on this topic</p><h2 class="st-h">${esc(x.t)}</h2>
+    <p class="vq-sub">${x.n} quote${x.n > 1 ? 's' : ''} from his books, lectures, conversations and letters, gathered by Vaniquotes</p>
+    <div id="vq-list"></div><button type="button" class="st-more" id="vq-more" hidden>Show more</button>
+    <p class="st-note">From <a href="https://vaniquotes.org/wiki/Category:${encodeURIComponent(x.t.replace(/ /g, '_'))}" target="_blank" rel="noopener">Vaniquotes</a>, used with permission.</p></div>`;
+  out.innerHTML = bar(cameFrom[`#vq-${i}`] || '#study', 'Back') + page;
+  let shown = 0;
+  const more = async () => {
+    const part = ids.slice(shown, shown + 25); shown += part.length;
+    const rows = await Promise.all(part.map(async q => (await vqJSON(`data/vq/q/${Math.floor(q / 250)}.json`, vqQ))[q % 250]));
+    const list = $('vq-list'); if (!list) return;
+    list.insertAdjacentHTML('beforeend', rows.map(([t, src, h]) => {
+      const r = !h && parseRef(src.replace(/\s*\(19\d\d\)\s*$/, ''), false, true);
+      const href = h || (r ? vhref(r) : '');
+      const link = href ? `<a href="${href}">${esc(src)}</a>` : `<a href="https://vanisource.org/wiki/${encodeURIComponent(src.replace(/ /g, '_'))}" target="_blank" rel="noopener">${esc(src)} ↗</a>`;
+      return `<div class="vq-q"><p>${esc(t)}</p><span class="sb-m">${link}</span></div>`;
+    }).join(''));
+    $('vq-more').hidden = shown >= ids.length;
+    $('vq-more').textContent = `Show more (${ids.length - shown} left)`;
+  };
+  $('vq-more').onclick = () => more().catch(() => {});
+  await more().catch(() => { const l = $('vq-list'); if (l) l.innerHTML = '<p class="sb-msg">These quotes need the internet.</p>'; });
+}
+
 // the hari-kathā a purebhakti.com topic page lists (data/study/topics.json): the talks in the library open here, the rest online
 let topics = null;
 async function topicTalks(n) {
