@@ -245,8 +245,9 @@ def page_caps(pg, body):
         for l in b.get('lines', []):
             for sp in l['spans']:
                 t = sp['text'].strip()
-                if sp['font'].startswith(SKIP_FONTS) and sp['size'] > 1.6 * body and len(t) == 1 and t.isalpha():
-                    out.append({'r': pymupdf.Rect(sp['bbox']), 'ch': t.upper()})
+                if sp['size'] > 1.6 * body and len(t) == 1 and t.isalpha() and len([x for x in l['spans'] if x['text'].strip()]) <= 2:
+                    q = next((x['text'].strip() for x in l['spans'] if x['text'].strip() in ('“', '"') and -3 <= sp['bbox'][0] - x['bbox'][2] < 4), '')
+                    out.append({'r': pymupdf.Rect(sp['bbox']), 'ch': t.upper(), 'q': q})
     return out
 
 
@@ -261,18 +262,20 @@ def word_freq():
         _FREQ = collections.Counter()
         for f in ['bg', 'sb1', 'sb10', 'cc-madhya', 'brs', 'jd', 'hk2000', 'hk2005', 'lec67', 'nod']:
             p = ROOT / f'data/study/{f}.json'
-            if p.exists(): _FREQ.update(re.findall(r"[a-z']+", p.read_text(encoding='utf-8').lower()))
+            if p.exists(): _FREQ.update(re.findall(r"[a-zāīūṛṣṇṭḍśñṅṁḥ']+", p.read_text(encoding='utf-8').lower()))
     return _FREQ
 
 
 def cap_letter(pg, c, frag=''):
     """The letter a drop capital shows: by OCR (tesseract) when that makes a word with the rest of it, else the
     capital that makes the commonest word (the capitals are often ornamented past reading)."""
-    if 'ch' in c: return c['ch']
     w = re.match(r"[a-zāīūṛṣṇṭḍśñṅ']*", frag).group(0)
     F = word_freq()
-    best = max('ABCDEFGHIJKLMNOPQRSTUVWXYZ', key=lambda L: F[(L + w).lower()])
+    best = max('ABCDEFGHIJKLMNOPQRSTUVWXYZŚĀ', key=lambda L: F[(L + w).lower()])
     if not F[(best + w).lower()]: best = ''
+    if 'ch' in c:                                      # a letter set in type: kept unless it makes no word and another does
+        ch = c['ch'] if F[(c['ch'] + w).lower()] or not best else best
+        return c.get('q', '') + ch
     import subprocess, tempfile
     with tempfile.NamedTemporaryFile(suffix='.png') as f:
         pg.get_pixmap(clip=c['r'] + (-3, -3, 3, 3), dpi=300, colorspace=pymupdf.csGRAY).save(f.name)
@@ -360,6 +363,7 @@ def main(bid, pdf):
         lines = []
         pending = None
         caps = page_caps(pg, body)                        # drop capitals drawn as shapes (or set in a skipped font)
+        used = []
         # blocks top to bottom: some books store a page's titles after its body text
         for b in (in_columns(pg) if cfg.get('columns') else sorted(pg.get_text('dict')['blocks'], key=lambda b: (round(b['bbox'][1] / 3), b['bbox'][0]))):
             for l in b.get('lines', []):
@@ -370,6 +374,7 @@ def main(bid, pdf):
                 # a drop cap: a big first letter that starts a paragraph, not a title
                 drop = sp[0]['size'] > 1.6 * body and len(sp[0]['text'].strip()) <= 2 and sp[0]['text'].strip().isalpha()
                 if drop and len(sp) == 1:                         # the cap on a line of its own: it joins the next line
+                    if any(abs(sp[0]['bbox'][0] - u.x0) < 2 and abs(sp[0]['bbox'][1] - u.y0) < 2 for u in used): continue   # already given to the line beside it
                     pending = sp[0]; continue
                 if pending is not None and not drop:
                     sp = [pending] + sp; allsp = [pending] + allsp; drop = True
@@ -378,14 +383,14 @@ def main(bid, pdf):
                 text = ''.join(dec(s) for s in allsp).strip()
                 if caps and text[:1].islower() and not drop:
                     for c in caps:
-                        if 0 <= x - c['r'].x1 <= 22 and c['r'].y0 - 6 <= y <= c['r'].y0 + body * 1.3:
+                        if -3 <= x - c['r'].x1 <= 22 and c['r'].y0 - 6 <= y <= c['r'].y0 + body * 1.3:
                             letter = cap_letter(pg, c, text)
                             if letter:                    # into the first span too: the line is set again from its spans
                                 text = letter + text
                                 first = next(s for s in allsp if s['text'].strip())
                                 one = dict(first); one['text'] = letter + first['text'].lstrip()
                                 allsp = [one if s is first else s for s in allsp]; sp = [one if s is first else s for s in sp]
-                            caps.remove(c); break
+                            caps.remove(c); used.append(c['r']); break
                 if len(re.findall(r'[\u0900-\u09ff]', text)) > len(text) / 3: continue
                 if cfg.get('drop_re') and re.fullmatch(cfg['drop_re'], text.strip()): continue     # Bengali or Devanāgarī script, set in a Unicode font
                 if any(s['font'].startswith('Hoefler') for s in allsp):   # small capitals that build ś and ā from accents: ´Sr-imad-Bh-agavatam
@@ -530,7 +535,18 @@ def main(bid, pdf):
     for c in chapters:
         c['p'] = [p for p in c['p'] if not (isinstance(p, str) and leader.search(p)) and not (isinstance(p, dict) and any(isinstance(v, str) and leader.search(v) for v in p.values()))]
     chapters = [c for c in chapters if c['p'] or c.get('sub')]
+    for c in chapters:                                       # "Chapter One", then its title as the first line
+        p0 = c['p'][0] if c['p'] else None
+        if re.fullmatch(r'(Chapter|Part) [A-Z][a-z]+( [A-Z][a-z]+)?', c['h']) and isinstance(p0, str) and '<' not in p0 and len(p0) < 70 \
+                and not p0.startswith('Q.') and not re.search(r'[.,;:?]\s*$|\b(of|the|and|to|in)\s*$|[’\']s\s*$', p0):
+            ws = re.findall(r"[A-Za-zĀāŚśṢṣṬṭḌḍṆṇĪīŪūṚṛ][\w’'-]*", p0)
+            if ws and sum(w[0].isupper() for w in ws if w.lower() not in ('of', 'the', 'and', 'in', 'to', 'by', 'a', 'is')) >= 0.6 * len(ws):
+                c['h'] += ' · ' + p0.strip(); c['p'] = c['p'][1:]
     if cfg.get('skip'): chapters = chapters[cfg['skip']:]
+    if cfg.get('chars'):                                     # letters a font sets in other places: "Ê" for Ṭ
+        tr = str.maketrans(cfg['chars'])
+        def fix(v): return v.translate(tr) if isinstance(v, str) else {k: fix(w) for k, w in v.items()} if isinstance(v, dict) else v
+        for c in chapters: c['h'] = fix(c['h']); c['p'] = [fix(p) for p in c['p']]
     names = {re.sub(r'\W', '', k): v for k, v in cfg.get('names', {}).items()}
     for c in chapters: c['h'] = names.get(re.sub(r'\W', '', c['h']), c['h'])      # titles the PDF sets past reading    # front matter: title pages, the guru-varga
     if cfg.get('first'):                                     # front matter before the first real chapter

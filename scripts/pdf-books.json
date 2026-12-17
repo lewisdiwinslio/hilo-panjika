@@ -34,7 +34,11 @@
   "bookmarks": 1
  },
  "prab": {
-  "bookmarks": 1
+  "bookmarks": 1,
+  "chars": {
+   "Ê": "Ṭ",
+   "µ": "ṁ"
+  }
  },
  "slk": {
   "first": "Upadeśāvalī"

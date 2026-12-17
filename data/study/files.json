@@ -1,12 +1,12 @@
 {
  "index": {
   "id": "index",
-  "v": "82810fb7",
+  "v": "667f107b",
   "kb": 2858
  },
  "titles": {
   "id": "titles",
-  "v": "25e443e5",
+  "v": "39e91410",
   "kb": 129
  },
  "files": [
@@ -279,7 +279,7 @@
    "title": "Arcana-dīpikā",
    "count": 66,
    "chapters": 66,
-   "v": "7bdf5c34",
+   "v": "5932e45c",
    "kb": 73
   },
   {
@@ -299,7 +299,7 @@
    "title": "Bṛhad-bhāgavatāmṛta, Canto One",
    "count": 8,
    "chapters": 8,
-   "v": "7b8fda37",
+   "v": "f4fb0d99",
    "kb": 348
   },
   {
@@ -389,7 +389,7 @@
    "title": "Bhakti-tattva-viveka",
    "count": 6,
    "chapters": 6,
-   "v": "6cfd7a43",
+   "v": "0bbb4386",
    "kb": 46
   },
   {
@@ -677,9 +677,9 @@
    "book": "dtss",
    "kind": "prose",
    "title": "Discerning the True Sentiments of the Soul",
-   "count": 65,
-   "chapters": 65,
-   "v": "bcb9a9e2",
+   "count": 64,
+   "chapters": 64,
+   "v": "49cafe39",
    "kb": 94
   },
   {
@@ -749,7 +749,7 @@
    "title": "Śrī Caitanya-caritāmṛta, Ādi-līlā, Chapters 1–7",
    "count": 9,
    "chapters": 9,
-   "v": "c9a6d0a6",
+   "v": "05d6496c",
    "kb": 545
   },
   {
@@ -759,7 +759,7 @@
    "title": "Guru-devatātmā",
    "count": 7,
    "chapters": 7,
-   "v": "4acb3849",
+   "v": "c09be170",
    "kb": 29
   },
   {
@@ -779,7 +779,7 @@
    "title": "Gift of Śrī Caitanya Mahāprabhu",
    "count": 9,
    "chapters": 9,
-   "v": "5dbd2c9d",
+   "v": "26cca4a6",
    "kb": 16
   },
   {
@@ -819,7 +819,7 @@
    "title": "Śrīla Gurudeva: The Supreme Treasure, Volume 2",
    "count": 29,
    "chapters": 29,
-   "v": "b96cfc54",
+   "v": "c8e7adcc",
    "kb": 220
   },
   {
@@ -839,8 +839,8 @@
    "title": "Śrī Guru Vandanā",
    "count": 10,
    "chapters": 10,
-   "v": "d0bf3a4f",
-   "kb": 102
+   "v": "4fecd5e0",
+   "kb": 101
   },
   {
    "id": "gvolcano",
@@ -859,7 +859,7 @@
    "title": "Gaura-vāṇī Pracāriṇe",
    "count": 14,
    "chapters": 14,
-   "v": "d2e21116",
+   "v": "e347b0ab",
    "kb": 48
   },
   {
@@ -1049,7 +1049,7 @@
    "title": "Hidden Path of Devotion",
    "count": 7,
    "chapters": 7,
-   "v": "ccf41345",
+   "v": "db1936a5",
    "kb": 90
   },
   {
@@ -1089,7 +1089,7 @@
    "title": "Journey of the Soul",
    "count": 36,
    "chapters": 36,
-   "v": "ef5cf008",
+   "v": "1e2b2b9b",
    "kb": 139
   },
   {
@@ -1109,7 +1109,7 @@
    "title": "Kṛti-ratna",
    "count": 81,
    "chapters": 81,
-   "v": "51802266",
+   "v": "d2087510",
    "kb": 75
   },
   {
@@ -1607,9 +1607,9 @@
    "book": "oen",
    "kind": "prose",
    "title": "Our Eternal Nature",
-   "count": 11,
-   "chapters": 11,
-   "v": "02291399",
+   "count": 10,
+   "chapters": 10,
+   "v": "75cf489b",
    "kb": 14
   },
   {
@@ -1699,7 +1699,7 @@
    "title": "Prabandhāvalī",
    "count": 12,
    "chapters": 12,
-   "v": "2586395c",
+   "v": "fc8c91c3",
    "kb": 89
   },
   {
@@ -1847,9 +1847,9 @@
    "book": "sas",
    "kind": "prose",
    "title": "Sage & Seekers",
-   "count": 31,
-   "chapters": 31,
-   "v": "a8aa1d8f",
+   "count": 30,
+   "chapters": 30,
+   "v": "8e4a763a",
    "kb": 41
   },
   {
@@ -1929,7 +1929,7 @@
    "title": "Ślokāmṛtam-bindu",
    "count": 29,
    "chapters": 29,
-   "v": "1a922e5e",
+   "v": "f41228b6",
    "kb": 142
   },
   {
@@ -1949,7 +1949,7 @@
    "title": "Śrī Rādhā: Our Supreme Shelter",
    "count": 116,
    "chapters": 116,
-   "v": "4d28d5cf",
+   "v": "e1fe1b40",
    "kb": 169
   },
   {
@@ -1979,7 +1979,7 @@
    "title": "Svarūpa of the Jīva",
    "count": 30,
    "chapters": 30,
-   "v": "4b710513",
+   "v": "b0cb0cde",
    "kb": 162
   },
   {
@@ -2009,7 +2009,7 @@
    "title": "A True Servant, A True Master",
    "count": 11,
    "chapters": 11,
-   "v": "05baf763",
+   "v": "5d6040d1",
    "kb": 363
   },
   {
@@ -2049,7 +2049,7 @@
    "title": "Vraja-maṇḍala Parikramā",
    "count": 24,
    "chapters": 24,
-   "v": "6f24cdd0",
+   "v": "fc01439c",
    "kb": 232
   },
   {
@@ -2059,7 +2059,7 @@
    "title": "Vaiṣṇava-siddhānta-mālā",
    "count": 13,
    "chapters": 13,
-   "v": "910ef4bc",
+   "v": "6d5a5071",
    "kb": 26
   },
   {
@@ -2079,7 +2079,7 @@
    "title": "Way of Love",
    "count": 12,
    "chapters": 12,
-   "v": "1450481c",
+   "v": "273dbd32",
    "kb": 13
   },
   {
@@ -2119,8 +2119,8 @@
    "title": "Walking with a Saint, 2010",
    "count": 61,
    "chapters": 61,
-   "v": "7c2082ce",
-   "kb": 159
+   "v": "e855e4da",
+   "kb": 158
   }
  ],
  "glossary": {
