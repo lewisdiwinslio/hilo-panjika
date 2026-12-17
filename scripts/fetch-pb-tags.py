@@ -41,6 +41,20 @@ def main(cal, dest):
     days = json.load(open(cal, encoding='utf-8'))
     days = days['days'] if isinstance(days, dict) else days
     urls = sorted({x for d in days for x in [d.get('h')] + [e.get('u') for e in d.get('e', [])] if x and 'purebhakti' in x})
+    # every topic on the site, with its name, for searching by topic: the tag list, page after page
+    names, start = {}, 0
+    while start < 5000:
+        page = fetch(f'{BASE}/tags?limit=100&start={start}')
+        if start == 0:
+            with open(os.path.join(dest, 'tags-index-sample.html'), 'w', encoding='utf-8') as f: f.write(page)
+        found = {html.unescape(h).split('?')[0]: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', html.unescape(t))).strip()
+                 for h, t in re.findall(r'<a[^>]+href="(/tags/\d+[^"]*)"[^>]*>(.*?)</a>', page, re.S)}
+        new = {k: v for k, v in found.items() if k not in names and v}
+        if not new: break
+        names.update(new); start += 100
+    print(len(names), 'topics on the site', flush=True)
+    json.dump(names, open(os.path.join(dest, 'tag-names.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    urls = sorted(set(urls) | {BASE + k for k in names})
     have = set()
     try: have = {d['url'] for d in json.load(open(os.path.join(dest, 'discourses.json'), encoding='utf-8'))}
     except Exception as e: print('no discourses.json', e)
