@@ -1539,6 +1539,24 @@ setInterval(()=>{const t=ymd(new Date());if(t!==lastDay){lastDay=t;draw();docume
  const upd=()=>{const on=scrollY>innerHeight*1.5&&!document.documentElement.classList.contains('locked');if(on!==shown){shown=on;tt.classList.toggle('show',on)}};
  addEventListener('scroll',upd,{passive:true});addEventListener('hashchange',()=>setTimeout(upd,50));
  tt.addEventListener('click',()=>scrollTo({top:0,behavior:RM()?'auto':'smooth'}));}
+// fold-outs (<details>: word for word, in this chapter, saved, backup…) open and close at the same pace as the
+// songbook's sections: the contents fade in dropping slightly; on closing they fade first, then what follows glides up
+document.addEventListener('click',e=>{
+  const sm=e.target.closest('summary');if(!sm)return;const d=sm.parentElement;
+  if(!d||d.tagName!=='DETAILS'||RM()||d.dataset.anim)return;
+  const kids=()=>[...d.children].filter(x=>x!==sm);
+  const after=[];for(let n=d.nextElementSibling;n&&after.length<8;n=n.nextElementSibling)after.push(n);
+  const glideAfter=was=>{const H=innerHeight;for(const[x,y]of was){const r=x.getBoundingClientRect(),now=r.top;if(r.bottom<0||now>H)continue;let dy=y-now;if(y>H)dy=Math.min(dy,H-now+24);if(Math.abs(dy)>1)x.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.22,.61,.36,1)'})}};
+  if(d.open){
+    e.preventDefault();d.dataset.anim='1';
+    Promise.all(kids().map(k=>k.animate([{opacity:1,transform:'none'},{opacity:0,transform:'translateY(-8px)'}],{duration:200,easing:'ease-in',fill:'forwards'}).finished.catch(()=>{}))).then(()=>{
+      const was=new Map(after.map(x=>[x,x.getBoundingClientRect().top]));
+      d.open=false;kids().forEach(k=>k.getAnimations().forEach(a=>a.cancel()));glideAfter(was);delete d.dataset.anim});
+  }else{
+    const was=new Map(after.map(x=>[x,x.getBoundingClientRect().top]));
+    requestAnimationFrame(()=>{if(!d.open)return;kids().forEach(k=>k.animate([{opacity:0,transform:'translateY(-14px)'},{opacity:1,transform:'none'}],{duration:420,easing:'cubic-bezier(.22,.61,.36,1)'}));glideAfter(was)});
+  }
+},true);
 // links to other websites open in a new tab, so the app stays where it was
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="http"]');if(a&&new URL(a.href).origin!==location.origin){a.target='_blank';a.rel='noopener'}},true);
 if('serviceWorker' in navigator){

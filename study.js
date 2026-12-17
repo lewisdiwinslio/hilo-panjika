@@ -977,18 +977,22 @@ function textRows(t) {
 const MOVE = MOTION.fold, OPEN = MOTION.fold;
 const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
 function glide(list, change) {
-  const secs = [...list.querySelectorAll(':scope > .pt')].filter(onScreen);
-  const was = new Map(secs.map(x => [x, x.getBoundingClientRect().top]));
+  const secs = [...list.querySelectorAll(':scope > .pt')];
   // whatever follows the list on the page glides too
   const after = [];
-  for (let n = list.nextElementSibling; n && after.length < 6; n = n.nextElementSibling) if (onScreen(n)) after.push(n);
-  const wasAfter = new Map(after.map(x => [x, x.getBoundingClientRect().top]));
+  for (let n = list.nextElementSibling; n && after.length < 6; n = n.nextElementSibling) after.push(n);
+  const was = new Map([...secs, ...after].map(x => [x, x.getBoundingClientRect().top]));
   change();
   if (RM()) return [];
-  const out = [];
-  for (const [x, y] of [...was, ...wasAfter]) {
-    const dy = y - x.getBoundingClientRect().top;
-    if (Math.abs(dy) > 1 && Math.abs(dy) < innerHeight * 1.5) out.push(x.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: MOVE, easing: EASE }));
+  // as in the songbook: headings that come into view glide in from the edge instead of appearing at once
+  const out = [], H = innerHeight;
+  for (const [x, y] of was) {
+    const r = x.getBoundingClientRect(), now = r.top;
+    if (r.bottom < 0 || now > H) continue;
+    let dy = y - now;
+    if (y > H) dy = Math.min(dy, H - now + 24);
+    if (y + r.height < 0) dy = Math.max(dy, -now - r.height - 24);
+    if (Math.abs(dy) > 1) out.push(x.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: MOVE, easing: EASE }));
   }
   return out;
 }

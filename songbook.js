@@ -330,17 +330,24 @@ function fillPart(sec, k) {
   return body;
 }
 const onScreen = el => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
-// run change(), then slide every part heading that was on screen from its old place to its new one
+// run change(), then slide part headings from their old places to their new ones. Headings that were off screen and
+// come into view glide in from the edge rather than appearing at once, so the motion is the same speed everywhere.
 function glide(change) {
-  const secs = [...document.querySelectorAll('.pts > .pt')].filter(onScreen);
+  const secs = [...document.querySelectorAll('.pts > .pt')];
   const was = new Map(secs.map(s => [s, s.getBoundingClientRect().top]));
   change();
   if (RM()) return [];
-  const out = [];
+  return glideFrom(was);
+}
+function glideFrom(was) {
+  const out = [], H = innerHeight;
   for (const [s, y] of was) {
-    const dy = y - s.getBoundingClientRect().top;
-    if (Math.abs(dy) > 1 && Math.abs(dy) < innerHeight * 1.5)
-      out.push(s.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: MOVE, easing: EASE }));
+    const r = s.getBoundingClientRect(), now = r.top;
+    if (r.bottom < 0 || now > H) continue;            // ends off screen: nothing to see
+    let dy = y - now;
+    if (y > H) dy = Math.min(dy, H - now + 24);        // came up from below the screen
+    if (y + r.height < 0) dy = Math.max(dy, -now - r.height - 24);  // came down from above
+    if (Math.abs(dy) > 1) out.push(s.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: MOVE, easing: EASE }));
   }
   return out;
 }
