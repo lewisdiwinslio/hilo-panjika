@@ -874,43 +874,63 @@ async function offCount(l) {
   return { saved, total: l.files.length + 1 };
 }
 // ---------- #off: saving offline, and backup ----------
+// The files in the library's own groups (each main text, then the lectures, the hari-kathā and the magazine), each group
+// folding open to its files, with its size and a button to save it all.
+async function offGroups(l, cat) {
+  const done = new Set(), groups = [];
+  for (const t of cat.texts) {
+    const fs = l.files.filter(f => t.books.some(b => b.id === f.book || b.id === f.id) && !done.has(f.id));
+    if (!fs.length) continue;
+    fs.forEach(f => done.add(f.id));
+    // the three great texts, the talks and the magazine on their own; the smaller texts together
+    if (['bg', 'sb', 'cc', 'orig', 'hk', 'lec', 'rays'].includes(t.id)) groups.push({ id: t.id, title: t.title, files: fs });
+    else {
+      let more = groups.find(g => g.id === 'more');
+      if (!more) groups.push(more = { id: 'more', title: 'More texts', sub: [], files: [] });
+      more.files.push(...fs); more.sub.push(t.title.replace(/^Śrī (Śrī )?/, ''));
+    }
+  }
+  const more = groups.find(g => g.id === 'more');
+  if (more) more.title = `More texts: ${more.sub.slice(0, 3).join(', ')} and others`;
+  const keys = new Set();
+  try { for (const k of await (await caches.open(OFFLINE)).keys()) { const u = new URL(k.url); keys.add(u.pathname.split('/').pop() + u.search); } } catch (e) {}
+  const on = f => keys.has(urlOf(f).split('/').pop());
+  return { groups, on };
+}
+const kbOf = fs => fs.reduce((a, f) => a + (f.kb || 0), 0);
+const fileLabel = f => f.book === 'bg' ? 'Bhagavad-gītā As It Is' : f.book === 'gbg' ? 'With Sārārtha-varṣiṇī' : f.book === 'sb' || f.book === 'cc' ? f.title.replace(/^.*?, /, '') : f.title.replace(/^(Lectures on (the )?|Hari-kathā, |Rays of the Harmonist, )/, '');
 async function showOffline() {
   remember('#off');
-  const out = body();
+  const out = body(), y = location.hash === '#off' && $('st-offp-mark') ? scrollY : 0;
   let l = null;
   try { l = await getList(); } catch (e) {}
   const cat = await getCatalog().catch(() => null);
-  let rows = '';
+  let parts = '', head = '', savedN = 0, total = 0;
   if (l && cat) {
-    const idxSaved = await isSaved(l.index);
-    rows += `<div class="st-lib"><div><b>Search index</b><small>Every verse and translation · ${mb(l.index.kb)}</small></div>
-      <button type="button" class="st-dl" data-id="index" aria-pressed="${idxSaved}">${idxSaved ? 'Saved ✓' : 'Save offline'}</button></div>`;
-    const done = new Set();
-    for (const t of cat.texts) {
-      const fs = l.files.filter(f => t.books.some(b => b.id === f.book || b.id === f.id) && !done.has(f.id));
-      if (!fs.length) continue;
-      rows += `<h4 class="st-grp">${esc(t.title)}</h4>`;
-      for (const f of fs) {
-        done.add(f.id);
-        const on = await isSaved(f);
-        const label = f.book === 'bg' ? 'Bhagavad-gītā As It Is' : f.book === 'gbg' ? 'With Sārārtha-varṣiṇī' : f.book === 'sb' || f.book === 'cc' ? f.title.replace(/^.*?, /, '') : f.title;
-        rows += `<div class="st-lib"><div><b>${esc(label)}</b><small>${f.count} ${f.kind === 'prose' ? (isLec(f) ? 'lectures' : isHk(f) ? 'talks' : 'chapters') : 'verses'} · ${mb(f.kb)}</small></div>
-          <button type="button" class="st-dl" data-id="${f.id}" aria-pressed="${on}">${on ? 'Saved ✓' : 'Save offline'}</button></div>`;
-      }
-    }
+    const { groups, on } = await offGroups(l, cat);
+    const books = groups.filter(g => !['lec', 'hk'].includes(g.id)).flatMap(g => g.files);
+    const idxOn = on(l.index);
+    total = l.files.length + 1; savedN = idxOn + l.files.filter(on).length;
+    head = `<div class="st-lib"><div><b>Search index</b><small>Every verse and translation · ${mb(l.index.kb)}</small></div>
+      <button type="button" class="st-dl" data-id="index" aria-pressed="${idxOn}">${idxOn ? 'Saved ✓' : 'Save offline'}</button></div>
+      <button type="button" class="st-dl st-all" data-id="all">${books.every(on) && idxOn ? 'Every book saved ✓' : `Save every book · ${mb(kbOf(books) + l.index.kb)}`}</button>
+      <p class="st-note">Every book leaves out the lectures and the hari-kathā, which are larger: save them from their own groups below.</p>`;
+    parts = partsHTML('off', groups.map(g => {
+      const n = g.files.filter(on).length, kb = kbOf(g.files);
+      const rows = (g.files.length > 1 ? `<button type="button" class="st-dl st-all st-grp-all" data-id="grp:${esc(g.id)}">${n === g.files.length ? 'All saved ✓' : `Save all ${g.files.length} · ${mb(kb)}`}</button>` : '') +
+        g.files.map(f => `<div class="st-lib"><div><b>${esc(fileLabel(f))}</b><small>${f.count} ${f.kind === 'prose' ? (isLec(f) ? 'lectures' : isHk(f) ? 'talks' : 'chapters') : 'verses'} · ${mb(f.kb)}</small></div>
+          <button type="button" class="st-dl" data-id="${f.id}" aria-pressed="${on(f)}">${on(f) ? 'Saved ✓' : 'Save offline'}</button></div>`).join('');
+      return partHTML('off', g.id, g.title, `${n ? `${n} of ${g.files.length} saved` : g.files.length + (g.files.length > 1 ? ' files' : ' file')} · ${mb(kb)}`, n === g.files.length ? '✓' : '', rows);
+    }));
   }
-  const off = l ? await offCount(l) : null;
-  out.innerHTML = bar('#study', 'Study') + `<article class="sg st-offp">
+  out.innerHTML = bar('#study', 'Study') + `<article class="sg st-offp" id="st-offp-mark">
     <header class="sg-h"><h2>Saving and backup</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
     ${backupHTML(true)}
-    <h3 class="st-lbl">Offline${off ? ` · ${off.saved} of ${off.total} saved` : ''}</h3>
+    <h3 class="st-lbl">Offline${l ? ` · ${savedN} of ${total} saved` : ''}</h3>
     <p class="st-note">Books open online as you read. Save them here to read and search them with no connection; a saved book's purports and chapters are searched too.</p>
-    <button type="button" class="st-dl st-all" data-id="all">Save every book</button>
-    ${l && l.files.some(isHk) ? `<button type="button" class="st-dl st-all" data-id="hk">Save the hari-kathā too (${Math.round(l.files.filter(isHk).reduce((a, f) => a + (f.kb || 0), 0) / 1024)} MB)</button>` : ''}
-    ${l && l.files.some(isLec) ? `<button type="button" class="st-dl st-all" data-id="lec">Save Śrīla Prabhupāda's lectures too (${Math.round(l.files.filter(isLec).reduce((a, f) => a + (f.kb || 0), 0) / 1024)} MB)</button>` : ''}
-    ${l ? rows : '<p class="st-note">Connect to the internet to see the library.</p>'}
+    ${l ? head + parts : '<p class="st-note">Connect to the internet to see the library.</p>'}
   </article>`;
-  scrollTo(0, 0); enter(out.querySelector('.st-offp'));
+  if (y) scrollTo(0, y); else { scrollTo(0, 0); enter(out.querySelector('.st-offp')); }
 }
 // ---------- folding lists (the Books list, search results, a verse's citations): each part opens like the songbook's ----------
 // A list is <div class="pts st-pts" data-kind="…">, its parts <section class="pt" data-key="…">. One part of a list is
@@ -1013,8 +1033,10 @@ async function save(btn) {
 }
 const isLec = f => /^lec/.test(f.id), isHk = f => /^hk/.test(f.id);
 async function saveAll(btn) {
-  const l = await getList(), lec = btn.dataset.id === 'lec', hk = btn.dataset.id === 'hk',
-    all = lec ? l.files.filter(isLec) : hk ? l.files.filter(isHk) : [l.index, ...l.files.filter(f => !isLec(f) && !isHk(f))];
+  const l = await getList(), id = btn.dataset.id, lec = id === 'lec', hk = id === 'hk', grp = id.startsWith('grp:') ? id.slice(4) : null;
+  let all;
+  if (grp) { const cat = await getCatalog(); all = ((await offGroups(l, cat)).groups.find(g => g.id === grp) || { files: [] }).files; }
+  else all = lec ? l.files.filter(isLec) : hk ? l.files.filter(isHk) : [l.index, ...l.files.filter(f => !isLec(f) && !isHk(f))];
   btn.disabled = true;
   let n = 0;
   for (const f of all) {
@@ -1023,7 +1045,8 @@ async function saveAll(btn) {
     const b = body().querySelector(`.st-dl[data-id="${f.id}"]`);
     if (b) { b.setAttribute('aria-pressed', 'true'); b.textContent = 'Saved ✓'; }
   }
-  btn.textContent = lec ? 'Lectures saved ✓' : hk ? 'Hari-kathā saved ✓' : 'Every book saved ✓';
+  btn.textContent = lec ? 'Lectures saved ✓' : hk ? 'Hari-kathā saved ✓' : grp ? 'All saved ✓' : 'Every book saved ✓';
+  if (location.hash === '#off') showOffline();            // the groups' counts and sizes, fresh
 }
 
 // #v-bg, #v-sb, #v-cc: the book's parts
@@ -1380,7 +1403,7 @@ body().addEventListener('click', e => {
     return;
   }
   const dl = e.target.closest('.st-dl');
-  if (dl) /^(all|lec|hk)$/.test(dl.dataset.id) ? saveAll(dl) : save(dl);
+  if (dl) /^(all|lec|hk|grp:)/.test(dl.dataset.id) ? saveAll(dl) : save(dl).then(() => { if (location.hash === '#off') showOffline(); });
 });
 // on a verse, swipe sideways for the next or previous verse
 if (window.swipe) window.swipe($('view-study'), () => body().querySelector('.st-verse'), k => {
