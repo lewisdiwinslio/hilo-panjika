@@ -533,6 +533,8 @@ const stripTags = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').
 const askURL = q => 'https://claude.ai/new?q=' + encodeURIComponent(q.length > 3500 ? q.slice(0, 3500) + '…' : q);
 const askPassage = (title, text) => askURL(`I'm studying ${title}.\n\n"${String(text || '').trim().slice(0, 2400)}"\n\nHelp me understand this in the light of ${ASK_WHO}, citing verses and books where you can. My question: `);
 const askQuestion = q => askURL(`Help me research this question from the teachings of ${ASK_WHO}, citing verses and books where you can:\n\n${q}`);
+// a small, always-visible button under a page's heading (the fuller link stays at the bottom of the page)
+const askPill = (href, label) => `<a class="st-askpill" href="${esc(href)}" target="_blank" rel="noopener"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l1.9 6.1 6.1 1.9-6.1 1.9L12 18.5l-1.9-6.1L4 10.5l6.1-1.9z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z" opacity=".7"/></svg>${esc(label)}</a>`;
 const askLink = (href, label, sub) => `<a class="song st-ask" href="${esc(href)}" target="_blank" rel="noopener"><b>${esc(label)} ↗</b><span>${esc(sub)}</span></a>`;
 
 function sharePanel(info) {
@@ -702,7 +704,7 @@ async function showHome() {
   const out = body();
   if (!$('st-tools')) {
     out.innerHTML = `<div class="sb-tools" id="st-tools">
-      <input id="st-q" type="search" enterkeyhint="search" placeholder="Verse (SB 1.2.6) or words" aria-label="Look up a verse or search" autocomplete="off" autocapitalize="off" spellcheck="false">
+      <input id="st-q" type="search" enterkeyhint="search" placeholder="Verse (SB 1.2.6), words, or a question" aria-label="Look up a verse or search" autocomplete="off" autocapitalize="off" spellcheck="false">
       <div class="st-scope" id="st-scope"></div>
     </div><div id="st-res"></div>`;
     $('st-scope').addEventListener('click', e => { if (e.target.closest('button')) { setScope(null); drawScope(); results(false); $('st-q').focus(); } });
@@ -1133,12 +1135,19 @@ async function showProseChapter(id, n) {
       <header class="sg-h"><p class="sg-where">${esc(d.title)}</p>${(() => {                             // a talk or article: its title, then where and when, or who wrote it
         const talk = d.lectures || d.harikatha || /^rays/.test(id), [t0, ...rest] = c.h.split(' · '), t = talk && rest.length ? t0 : c.h;
         return `<h2${t.length > 60 ? ' class="st-long"' : ''}>${esc(t)}</h2>${talk && rest.length ? `<p class="sg-by">${esc(rest.join(' · '))}</p>` : ''}`;
-      })()}<div class="orn" aria-hidden="true">${LOTUS}</div></header>
+      })()}<div class="orn" aria-hidden="true">${LOTUS}</div>
+      ${askPill('https://claude.ai/new', 'Ask Claude about this')}</header>
       ${ref}${toc}
       <div class="st-pp">${c.p.map(para2).join('')}</div>
     </article>
     <nav class="sg-nav">${prev ? `<a href="#b-${id}-${n - 1}"><small>Previous</small>${esc(prev.h)}</a>` : '<span></span>'}${next ? `<a class="nx" href="#b-${id}-${n + 1}"><small>Next</small>${esc(next.h)}</a>` : '<span></span>'}</nav>
     <p class="sb-credit">${esc(d.credit)}</p>`;
+  // Ask Claude: about the passage you've selected, or else the chapter's opening
+  body().querySelector('.st-askpill').addEventListener('click', e => {
+    const sel = String(getSelection ? getSelection() : '').trim();
+    const all = c.p.map(x => plainText(typeof x === 'string' ? x : (x.q || x.qt || x.h || '').replace(/<br>/g, '\n'))).join('\n\n');
+    e.currentTarget.href = askPassage(`${d.title}, ${c.h}`, sel || all.slice(0, 2400));
+  });
   $('st-share').addEventListener('click', () => {
     const sel = String(getSelection ? getSelection() : '').trim();
     const all = c.p.map(x => plainText(typeof x === 'string' ? x : (x.q || x.qt || x.h || '').replace(/<br>/g, '\n'))).join('\n\n');
@@ -1273,7 +1282,8 @@ async function showVerse(d, v) {
     (v.o ? `<button type="button" id="st-dev" aria-pressed="${origOn}" aria-label="Show the ${v.os === 'bn' ? 'Bengali' : 'Devanāgarī'}">${v.os === 'bn' ? 'বাং' : 'देव'}</button>` : '') + markBtn(r.key) + sizeBtn() + shareBtn()) + `
     <article class="sg st-verse">
       <header class="sg-h"><p class="sg-where">${esc(where)}${d.names[ch] ? ' · ' + esc(d.names[ch]) : ''}</p>
-      <h2>${r.b === 'iso' ? 'Mantra' : 'Text'}${v.to ? `s ${last}–${v.to}` : ` ${last}`}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
+      <h2>${r.b === 'iso' ? 'Mantra' : 'Text'}${v.to ? `s ${last}–${v.to}` : ` ${last}`}</h2><div class="orn" aria-hidden="true">${LOTUS}</div>
+      ${askPill(askPassage(`${refName(r)}${d.title ? ' (' + d.title + ')' : ''}`, `${(v.r || []).join(' / ')}\n\n${stripTags(v.t || '')}`), 'Ask Claude about this verse')}</header>
       ${v.o ? `<div class="st-dev st-${font}" lang="${font === 'bn' ? 'bn' : 'sa'}"${origOn ? '' : ' hidden'}>${v.o.map(l => `<div>${esc(l)}</div>`).join('')}</div>` : ''}
       <div class="sg-v st-rom" lang="sa-Latn">${v.r.map(l => `<div>${esc(l)}</div>`).join('')}</div>
       ${v.s ? `<details class="st-syn"><summary>${r.b === 'gbg' || r.b === 'sgita' ? 'Word for word' : 'Synonyms'}</summary><p>${rich(v.s)}</p></details>` : ''}
