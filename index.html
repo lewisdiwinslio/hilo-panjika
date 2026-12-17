@@ -580,9 +580,11 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 .pt-h{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:12px;min-height:58px;padding:10px 4px;cursor:pointer;background:var(--bg)}
 .pt-h:focus-visible{outline:3px solid var(--acc);outline-offset:-3px;border-radius:8px}
 .pt.open>.pt-h{position:sticky;top:var(--tools-h,112px);z-index:1;border-bottom:2px solid var(--gold)}
+.sg-bar~article .pt.open>.pt-h{top:var(--sgbar-h,52px)}   /* under a page's own bar, not the search tools */
 .pt-txt{flex:1;min-width:0;display:flex;flex-direction:column}
 .pt-n{font:600 17px/1.25 var(--serif)}
 .pt-s{font-size:12.5px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.pt-go{flex:none;width:30px;text-align:right;font-size:22px;color:var(--soft)}
 .pt-c{flex:none;min-width:30px;font-size:12.5px;color:var(--soft);text-align:right}
 .pt.open .pt-c{color:var(--acc);font-weight:700}
 .pt-chev{flex:none;width:9px;height:9px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);margin:0 8px 4px 0;transition:transform .38s cubic-bezier(.22,.61,.36,1),margin .38s cubic-bezier(.22,.61,.36,1)}
@@ -865,6 +867,7 @@ html,body{overscroll-behavior-x:none}
 .st-seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:9px;font:inherit;font-size:.9em;color:inherit;opacity:.75}
 .st-seg button[aria-pressed=true]{background:var(--card,#fff);opacity:1;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .st-on{margin-top:26px}
+.st-ask b{color:var(--acc)}.st-askv,.st-askq{margin:18px 0 6px}
 .st-audio{margin:8px 0 14px}.st-audio audio{width:100%;margin:6px 0 2px}
 /* saved, with a note */
 .sg-bar .st-mark{display:inline-flex;align-items:center;justify-content:center;padding:0 10px}

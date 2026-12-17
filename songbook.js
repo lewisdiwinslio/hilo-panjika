@@ -101,8 +101,12 @@ const wake = async on => {
     if (!on && lock) { await lock.release(); lock = null; }
   } catch (e) { lock = null; }
 };
-const route = async () => {
+let lastRoute = '', lastRouteT = 0;
+const route = async ev => {
   const h = location.hash;
+  // Back fires both popstate and hashchange: one page, drawn once
+  if (ev && ev.type && h === lastRoute && performance.now() - lastRouteT < 150) return;
+  lastRoute = h; lastRouteT = performance.now();
   const fm = h.match(/^#find-(.+)$/);
   if (fm) { try { await load(); } catch (e) {} const id = findSong(decodeURIComponent(fm[1])); history.replaceState(history.state, '', id >= 0 ? '#song-' + id : '#songs'); return route(); }
   const m = h.match(/^#song-(\d+)$/), shared = h.match(/^#list-([\d-]+)$/), about = h.match(/^#about-(\d+)(?:-([a-z-]+))?$/);
@@ -136,12 +140,15 @@ const route = async () => {
 const isList = h => h === '#songs' || h === '#list' || h === '#study';
 const isPage = h => /^#(song-|about-|list-|find-|v-|b-|gl|off)/.test(h);
 const home = h => isStudy(h) ? '#study' : '#songs';      // the list a page sits on
+const sibling = (a, b) => a.replace(/\d+$/, '') === b.replace(/\d+$/, '') && /\d$/.test(a) && /\d$/.test(b);
 function go(h) {
   const cur = location.hash;
   if (cur === h) return route();
   if (isPage(h)) {
-    if (isPage(cur) && home(cur) === home(h)) history.replaceState(history.state, '', h);
-    else if (isPage(cur)) history.pushState({ under: cur }, '', h);      // a song's verse in Study: Back returns to the song
+    // Next and Previous turn the page in place; any other link from a page (a verse's lecture, a talk's verse) goes on
+    // top of it, so the phone's Back returns to the page it was opened from
+    if (isPage(cur) && sibling(cur, h)) history.replaceState(history.state, '', h);
+    else if (isPage(cur)) history.pushState({ under: cur }, '', h);
     else {
       const under = isList(cur) && home(cur) === home(h) ? cur : home(h);
       if (under !== cur) history.pushState(null, '', under);      // from another tab: its list goes underneath
@@ -160,6 +167,8 @@ document.addEventListener('click', e => {
   if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
   const a = e.target.closest('a[href^="#"]'); if (!a) return;
   const h = a.getAttribute('href');
+  // a page's own "‹ back" to the page it was opened from: step back, so the history doesn't grow
+  if (a.classList.contains('sg-back') && history.state && history.state.under === h) { e.preventDefault(); history.back(); return; }
   if (isPage(h)) { e.preventDefault(); go(h); }
   else if (isList(h) && isPage(location.hash)) { e.preventDefault(); back(h); }
   else if (isList(h)) { e.preventDefault(); go(h); }

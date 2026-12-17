@@ -9,11 +9,13 @@ This writes data/study/hk*.json, prose books of a few years each, every talk a c
 and scripts/harikatha.json, the list of them. build-books.py records which talks quote each verse (`hk` in
 index.json), so a verse page lists "Śrīla Nārāyaṇa Gosvāmī Mahārāja's hari-kathā" on it.
 """
+import sys as _s; _s.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent)); from balance import balanced
 import html, json, re, sys, pathlib, unicodedata, datetime
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DEST = ROOT / 'data/study'
 MAX = 2_300_000
+CUT_OK = lambda a, b: a['_y'] != b['_y']        # between years
 CREDIT = ('Hari-kathā of Śrī Śrīmad Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja, from purebhakti.com, '
           '© Gauḍīya Vedānta Publications, used with permission. Transcribed and edited by the Harikatha team.')
 MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -135,9 +137,10 @@ def main(src):
         where, drop = head(p[0], e['date'])
         if drop: p = p[1:]
         title = html.unescape(e['title']).strip()
-        sub = tidy_sub(where or nice_date(e['date']), title)
+        sub = html.unescape(tidy_sub(where or nice_date(e['date']), title))
         text = ' '.join(x if isinstance(x, str) else x.get('q') or x.get('h') or '' for x in p)
-        c = {'h': title + (f' · {sub}' if sub else ''), 'p': p, 'src': 'https://www.purebhakti.com' + e['url']}
+        c = {'h': title + (f' · {sub}' if sub else ''), 'p': p, 'src': 'https://www.purebhakti.com' + e['url'],
+             '_y': (re.search(r'\b(19[89]\d|20[01]\d)\b', sub or '') or re.search(r'^(\d{4})', e['date'] or '') or [None, ''])[1]}
         r = list(dict.fromkeys(refs(title + ' ' + re.sub(r'<[^>]+>', ' ', text))))
         if r: c['refs'] = r
         years.setdefault(e['year'], []).append((e['date'] or e['url'], c))
@@ -146,15 +149,13 @@ def main(src):
     for y, label in GROUPS:
         if y not in years: continue
         chs = [c for _, c in sorted(years[y], key=lambda x: x[0])]
-        parts, cur, size = [], [], 0
-        for c in chs:
-            s = len(json.dumps(c, ensure_ascii=False).encode())
-            if cur and size + s > MAX: parts.append(cur); cur, size = [], 0
-            cur.append(c); size += s
-        if cur: parts.append(cur)
+        parts = balanced(chs, MAX, CUT_OK)
         for i, part in enumerate(parts):
             fid = 'hk' + y.replace('s', 'x') + ('abcdefgh'[i] if len(parts) > 1 else '')
-            title = f'Hari-kathā, {label}' + (f' ({i + 1} of {len(parts)})' if len(parts) > 1 else '')
+            ys = sorted({c['_y'] for c in part if c['_y']})
+            span = (ys[0] if len(ys) == 1 else f'{ys[0]}–{ys[-1]}') if ys else ''
+            title = f'Hari-kathā, {span}' if len(parts) > 1 and span else f'Hari-kathā, {label}' + (f' ({i + 1} of {len(parts)})' if len(parts) > 1 else '')
+            for c in part: c.pop('_y', None)
             book = {'id': fid, 'book': fid, 'kind': 'prose', 'harikatha': True, 'title': title, 'credit': CREDIT, 'chapters': part}
             (DEST / f'{fid}.json').write_text(json.dumps(book, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
             made.append({'id': fid, 'title': title, 'count': len(part)})

@@ -527,6 +527,14 @@ async function cardCanvas(info) {
   x.fillStyle = gold; x.font = `700 18px ${SANS}`; x.letterSpacing = '3px'; x.fillText('HILO PAÑJIKĀ', W / 2, H - 66); x.letterSpacing = '0px';
   return c;
 }
+// ---------- Ask Claude: the passage or question, handed to Claude in a new chat (claude.ai/new?q=…) ----------
+const ASK_WHO = 'the Gauḍīya Vaiṣṇava ācāryas (Śrīla Prabhupāda\'s books and lectures, Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja\'s books and hari-kathā, and the śāstra they comment on)';
+const stripTags = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&[a-z]+;/g, ' ');
+const askURL = q => 'https://claude.ai/new?q=' + encodeURIComponent(q.length > 3500 ? q.slice(0, 3500) + '…' : q);
+const askPassage = (title, text) => askURL(`I'm studying ${title}.\n\n"${String(text || '').trim().slice(0, 2400)}"\n\nHelp me understand this in the light of ${ASK_WHO}, citing verses and books where you can. My question: `);
+const askQuestion = q => askURL(`Help me research this question from the teachings of ${ASK_WHO}, citing verses and books where you can:\n\n${q}`);
+const askLink = (href, label, sub) => `<a class="song st-ask" href="${esc(href)}" target="_blank" rel="noopener"><b>${esc(label)} ↗</b><span>${esc(sub)}</span></a>`;
+
 function sharePanel(info) {
   const old = $('st-share-p'); if (old) { old.remove(); return; }
   const ed = $('st-note-ed'); if (ed) ed.remove();
@@ -536,7 +544,8 @@ function sharePanel(info) {
     <div class="st-share-b">
       ${info.text ? `<button type="button" data-a="img">${canFiles ? 'Share image' : 'Save image'}</button>` : ''}
       <button type="button" data-a="link">Copy link</button><button type="button" data-a="text">Copy text</button>
-    </div>`;
+    </div>
+    <div class="rel">${askLink(askPassage(info.title, info.copy), 'Ask Claude about this', info.text ? 'Opens Claude with the passage; add your question' : 'Opens Claude with this page; add your question')}</div>`;
   body().querySelector('.sg-bar').after(pn);
   let canvas = null, blob = null;
   const ready = info.text ? cardCanvas(info).then(cv => new Promise(res => cv.toBlob(b => res([cv, b]), 'image/png'))).then(([cv, b]) => {
@@ -769,6 +778,8 @@ async function results(typing) {
   }
   if (found.offline) html = `<p class="st-note">The books' search index isn't on this phone yet, so only the songbook was searched. Connect once to search the books.</p>` + html;
   if (!html) html = `<p class="sb-msg">Nothing found for “${esc(q)}”. Sanskrit can be typed without diacritics (karmany evadhikaras te); English words search the translations and the songbook.</p>`;
+  // a question, or a few words: Claude can think it through with the passages in front of you
+  if (q.trim().split(/\s+/).length >= 3 || /\?\s*$/.test(q)) html += `<div class="rel st-askq">${askLink(askQuestion(q.trim()), 'Ask Claude this question', 'Opens Claude with your question, to research it from the ācāryas\' teachings')}</div>`;
   res.innerHTML = html;
   res.onclick = moreClick;
   if (!typing) enter(res);
@@ -862,6 +873,10 @@ function libHTML(cat, view) {
     const ls = lec.filter(b => LEC_TEXT(b.id) === t.id);
     const have = t.books.filter(b => b.have).length;
     const sub = [t.by, have === t.books.length ? `${have} ${have > 1 ? 'books' : 'book'}` : `${have} of ${t.books.length} ready`, ls.length ? 'lectures' : ''].filter(Boolean).join(' · ');
+    if (t.books.length === 1 && !ls.length) {         // one book: no folding to open, straight to it
+      const b = t.books[0];
+      return b.have ? `<div class="pt st-one"><a class="pt-h" href="${bookHref(b.id)}"><span class="pt-txt"><span class="pt-n">${esc(t.title)}</span><span class="pt-s">${esc([t.by, !sameTitle(b.title, t.title) ? b.title : '', b.by].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '))}</span></span><span class="pt-go" aria-hidden="true">›</span></a></div>` : '';
+    }
     return partHTML('texts', t.id, t.title, sub, t.books.length + ls.length, textRows(t) + (ls.length ? `<h4 class="st-grp">Śrīla Prabhupāda's lectures</h4>${lecRows(ls)}` : ''));
   }));
 }
@@ -1111,7 +1126,10 @@ async function showProseChapter(id, n) {
   const para2 = (x, i) => typeof x !== 'string' && x.h ? `<h4 class="st-sub" id="st-h${i}">${rich(x.h)}</h4>` : para(x);
   body().innerHTML = bar(`#b-${id}`, d.title.length > 26 ? 'Contents' : d.title, markBtn(`${id}-${n}`) + sizeBtn() + shareBtn()) + `
     <article class="sg st-verse st-prose">
-      <header class="sg-h"><p class="sg-where">${esc(d.title)}</p><h2${c.h.length > 60 ? ' class="st-long"' : ''}>${esc(c.h)}</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
+      <header class="sg-h"><p class="sg-where">${esc(d.title)}</p>${(() => {                             // a talk or article: its title, then where and when, or who wrote it
+        const talk = d.lectures || d.harikatha || /^rays/.test(id), [t0, ...rest] = c.h.split(' · '), t = talk && rest.length ? t0 : c.h;
+        return `<h2${t.length > 60 ? ' class="st-long"' : ''}>${esc(t)}</h2>${talk && rest.length ? `<p class="sg-by">${esc(rest.join(' · '))}</p>` : ''}`;
+      })()}<div class="orn" aria-hidden="true">${LOTUS}</div></header>
       ${ref}${toc}
       <div class="st-pp">${c.p.map(para2).join('')}</div>
     </article>
@@ -1241,7 +1259,8 @@ async function showVerse(d, v) {
   if (out.length) vp.push(partHTML('verse', 'out', 'Verses quoted here', 'Cited in its purport or commentary', out.length, `<div class="rel">${out.map(k => refRow(k)).join('')}</div>`));
   if (sc.length) vp.push(partHTML('verse', 'sc', 'In the songbook', 'Songs that quote it', sc.length, `<div class="rel">${sc.map(c => `<a class="song" href="#song-${c.id}"><b>${esc(book.songs[c.id].title)}</b><span>${SB().rich(c.src)}</span></a>`).join('')}</div>`));
   if (rel.length) vp.push(partHTML('verse', 'rel', 'Verses with the same words', 'Sharing its rarer words', rel.length, `<div class="rel">${rel.map(x => `<a class="song" href="${vhref(x.x.ref)}"><b>${esc(refShort(x.x.ref))}</b><span>${esc(x.x.r[0] || '')}</span></a>`).join('')}</div>`));
-  const verseParts = vp.length ? `<h3 class="st-lbl st-on">On this verse</h3>${partsHTML('verse', vp)}` : '';
+  const ask = `<div class="rel st-askv">${askLink(askPassage(`${refName(r)}${d.title ? ' (' + d.title + ')' : ''}`, `${(v.r || []).join(' / ')}\n\n${stripTags(v.t || '')}`), 'Ask Claude about this verse', 'Opens Claude with the verse and its translation; add your question')}</div>`;
+  const verseParts = (vp.length ? `<h3 class="st-lbl st-on">On this verse</h3>${partsHTML('verse', vp)}` : '') + ask;
   // the same verse in the other editions of the Gītā
   const others = GITAS.includes(r.b) ? GITAS.filter(g => g !== r.b && fileMeta(g)).map(g => mkRef(g, '', v.n)) : [];
   // this edition has no Devanāgarī of its own: borrow As It Is's when it's on the phone
@@ -1315,7 +1334,20 @@ async function showRef(r, inLib) {
 }
 
 let homeY = 0;
+// Going back up (a chapter's "‹ Contents", a verse's "‹ Chapter 2"): the page you came down from opens where you left it
+const pageY = {}, cameFrom = {};
+let curPage = '';
 async function route(h) {
+  const from = curPage;
+  if (from && from !== h) pageY[from] = scrollY;
+  const up = from && cameFrom[from] === h;
+  const sib = (a, b) => a.replace(/\d+$/, '') === b.replace(/\d+$/, '');     // Next and Previous: the same page underneath
+  if (from && from !== h && !up) cameFrom[h] = sib(from, h) && cameFrom[from] ? cameFrom[from] : from;
+  curPage = h;
+  await route1(h);
+  if (up && h !== '#study' && pageY[h] && location.hash === h) requestAnimationFrame(() => scrollTo(0, pageY[h]));
+}
+async function route1(h) {
   const out = body();
   const gp = $('st-gl'); if (gp) gp.hidden = true;     // a glossary entry closes with the page it was opened on
   if ($('st-tools') && h !== '#study') homeY = scrollY;  // the Study page keeps its place for the way back
@@ -1482,10 +1514,26 @@ async function readingsFor(day) {
     const own = /^(hk|rays)/.test(id) ? `${ts[i].split(' · ')[0]} · ${/^rays/.test(id) ? 'Rays of the Harmonist' : b.title}` : `${b.title} · ${ts[i].replace(/^\d+\.\s*/, '')}`;
     if (i > 0) add(`#b-${id}-${i}`, own, why);
   };
+  // talks and articles given for the day: Nārāyaṇa Mahārāja's hari-kathā, Śrīla Prabhupāda's lectures, Rays of the
+  // Harmonist — every word of the festival's or the devotee's name in the title ("Gaura Purnima", "Rathayatra")
+  const talkLabel = (id, h) => `${h.split(' · ')[0]} · ${/^rays/.test(id) ? 'Rays of the Harmonist' : /^hk/.test(id) ? 'Hari-kathā' : 'Lecture'}${h.split(' · ')[1] ? ', ' + h.split(' · ')[1] : ''}`;
+  const GENERIC = new Set(['begins', 'ends', 'appearance', 'disappearance', 'festival', 'day', 'tithi', 'fast', 'observed', 'celebration', 'mahotsava']);
+  const talksOn = (name, why) => {
+    const ws = fold(name).split(/[\s-]+/).filter(w => w.length > 2 && !HONOR.has(w) && !GENERIC.has(w));
+    if (!ws.length || (ws.length === 1 && ws[0].length < 6)) return;
+    const flat = s => fold(s).replace(/[^a-z0-9]+/g, '');
+    const has = h => { const f = ' ' + fold(h.split(' · ')[0]).replace(/[^a-z0-9 ]/g, ' ') + ' '; return ws.every(w => f.includes(' ' + w + ' ')) || flat(h.split(' · ')[0]).includes(ws.join('')); };
+    let n = 0;
+    for (const pre of ['hk', 'rays', 'lec']) for (const [id, ts] of Object.entries(t.prose)) {
+      if (!id.startsWith(pre)) continue;
+      ts.forEach((h, i) => { if (i && n < 6 && has(h) && !seen.has(`#b-${id}-${i}`)) { add(`#b-${id}-${i}`, talkLabel(id, h), why + name); n++; } });
+    }
+  };
   for (const e of day.e) {
     if (!['fest', 'vais', 'xfast'].includes(e.k)) continue;
     const ft = fold(e.t), name = e.t.replace(/\s*\((?!.*\)\s*$)[^)]*\)/g, '').split(/ ~ | — |\(|:|,|’s |'s /)[0].replace(/^Appearance of /i, '').replace(/^(Tridaṇḍisvāmī|Jagad-guru|Nāmācārya|Mahā-viṣṇu-avatāra|Maha-viṣṇu-avatāra)\s+/i, '').replace(/^Śrī Śrīmad /, 'Śrīla ').trim();
     for (const [re, specs] of READINGS) if (re.test(ft)) specs.forEach(x => pick(x, 'for ' + name));
+    talksOn(name, e.k === 'vais' ? 'about ' : 'for ');
     if (e.k !== 'vais') continue;
     // the books they wrote
     for (const [re, by] of AUTHORS) if (re.test(ft)) {
@@ -1504,11 +1552,16 @@ async function readingsFor(day) {
         add(`#v-${key}`, `${verseName(key)}`, 'about ' + name);
       }
     }
-    for (const [id, ts] of Object.entries(t.prose)) ts.forEach((h, i) => { if (i && has(h)) add(`#b-${id}-${i}`, `${ts[0]} · ${h.replace(/^\d+\.\s*/, '')}`, 'about ' + name); });
+    for (const [id, ts] of Object.entries(t.prose)) if (!/^(hk|lec|rays)/.test(id)) ts.forEach((h, i) => { if (i && has(h)) add(`#b-${id}-${i}`, `${ts[0]} · ${h.replace(/^\d+\.\s*/, '')}`, 'about ' + name); });
   }
   return out;
 }
 window.Study = { readingsFor,  route, refOf: src => { const r = parseRef(String(src).replace(/<[^>]+>/g, ''), false, true); return r ? r.key : null; }, parseRef };
+// the height of a page's bar, for the folding parts' headers that stick under it
+new MutationObserver(() => {
+  const b = document.querySelector('.sg-bar');
+  if (b && b.offsetHeight) document.documentElement.style.setProperty('--sgbar-h', b.offsetHeight + 'px');
+}).observe(body() || document.body, { childList: true, subtree: !body() });
 if (/^#(study|v-|b-|gl|off)/.test(location.hash)) route(location.hash);
 // a song opened before this file loaded: draw it again, now with its "Look up ›" links (songbook.js redraws on lookchange)
 else if (/^#song-/.test(location.hash)) document.dispatchEvent(new Event('lookchange'));

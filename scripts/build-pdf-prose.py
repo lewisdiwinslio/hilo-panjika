@@ -298,7 +298,7 @@ def main(bid, pdf):
         first_on_page = True
         for y, x, z, sp, text, allsp, right, drop in lines:
             if started and any(w in text.lower() for w in cfg.get('stop_text', [])): done = True; break
-            if toc and re.match(r'(continued (on|from) page \d+|rays of the harmonist|r ay s o f t h e)', text, re.I): continue
+            if toc and re.match(r'(continued (on|from) page \d+|(\d+\s*[•·]\s*)?rays of the harmonist|r ay s o f t h e|.{0,40}[•·]\s*\d+\s*$|\d+\s*[•·]\s*\S.{0,40}$)', text, re.I): continue
             if first_on_page and started and para and para[0] == 'p' and z <= body + 0.2 and x - margin <= 6 \
                     and not re.search(r'[.!?:”’"]\s*(</[ib]>)?$', para[1].rstrip()):
                 last_y = y - 1.2 * z                            # a paragraph running on from the page before

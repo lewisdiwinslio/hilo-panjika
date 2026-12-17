@@ -9,6 +9,7 @@ prose book (data/study/lec*.json): its title says what it's on, where and when (
 "audio" is its recording. The books are the lectures on the Gītā, on each canto of the Bhāgavatam, on the
 Caitanya-caritāmṛta, and the rest, split so that no file is too big for a phone to fetch for one lecture.
 """
+import sys as _s; _s.path.insert(0, str(__import__('pathlib').Path(__file__).resolve().parent)); from balance import balanced
 import gzip, html, json, pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -16,7 +17,10 @@ DEST = ROOT / 'data/study'
 CREDIT = ('Lectures of His Divine Grace A. C. Bhaktivedanta Swami Prabhupāda, © The Bhaktivedanta Book Trust International. '
           'Transcripts from Vanisource (vanisource.org, Vanipedia), used with permission.')
 MONTHS = 'January February March April May June July August September October November December'.split()
-MAX = 2_400_000          # bytes of JSON per file
+MAX = 2_400_000
+yr_of = lambda c: (__import__('re').search(r'(19\d\d)$', c['h']) or [None, None])[1]
+# cut between verses of different chapters, or between years of talks
+CUT_OK = lambda a, b: (a.get('ref') or '').rsplit('.', 1)[0] != (b.get('ref') or '').rsplit('.', 1)[0] if a.get('ref') else yr_of(a) != yr_of(b)          # bytes of JSON per file
 LILA = {'adi': 'Ādi', 'madhya': 'Madhya', 'antya': 'Antya'}
 
 
@@ -145,6 +149,9 @@ def main(src):
     for k, g in sb:
         run.append((k, g))
         if sum(len(groups[x]) for _, x in run) >= 20 or k == sb[-1][0]:
+            if k == sb[-1][0] and sum(len(groups[x]) for _, x in run) < 20 and merged:   # a few left at the end: with the last book
+                last = list(merged)[-1]; a0 = last.split('-')[1].split('x')[0]
+                merged[f'sb-{a0}x{run[-1][0]}'] = merged.pop(last) + [c for _, x in run for c in groups.pop(x)]; run = []; continue
             name = f'sb-{run[0][0]}' if len(run) == 1 else f'sb-{run[0][0]}x{run[-1][0]}'
             merged[name] = [c for _, x in run for c in groups.pop(x)]; run = []
     groups.update(merged)
@@ -155,12 +162,7 @@ def main(src):
         chs = [c for _, c in sorted(groups[g], key=lambda x: x[0])]
         title = GROUP_TITLE.get(g) or canto_title(g)
         # split so that each file stays small enough to fetch for one lecture
-        parts, cur, size = [], [], 0
-        for c in chs:
-            s = len(json.dumps(c, ensure_ascii=False).encode())
-            if cur and size + s > MAX: parts.append(cur); cur, size = [], 0
-            cur.append(c); size += s
-        if cur: parts.append(cur)
+        parts = balanced(chs, MAX, CUT_OK)
         for i, part in enumerate(parts):
             fid = 'lec' + g.replace('-', '') + ('abcdefghij'[i] if len(parts) > 1 else '')
             span = ''

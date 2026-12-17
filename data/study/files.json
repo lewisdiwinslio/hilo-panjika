@@ -1,12 +1,12 @@
 {
  "index": {
   "id": "index",
-  "v": "d52a0ae9",
+  "v": "d8dfed95",
   "kb": 2750
  },
  "titles": {
   "id": "titles",
-  "v": "39931191",
+  "v": "97dce8fa",
   "kb": 52
  },
  "files": [
@@ -476,21 +476,21 @@
    "id": "hk1990xa",
    "book": "hk1990xa",
    "kind": "prose",
-   "title": "Hari-kathā, Before 2000 (1 of 2)",
-   "count": 120,
-   "chapters": 120,
-   "v": "3abe6010",
-   "kb": 730
+   "title": "Hari-kathā, 1930–1996",
+   "count": 51,
+   "chapters": 51,
+   "v": "de2659ce",
+   "kb": 388
   },
   {
    "id": "hk1990xb",
    "book": "hk1990xb",
    "kind": "prose",
-   "title": "Hari-kathā, Before 2000 (2 of 2)",
-   "count": 4,
-   "chapters": 4,
-   "v": "fd6ca1b0",
-   "kb": 47
+   "title": "Hari-kathā, 1996–1999",
+   "count": 73,
+   "chapters": 73,
+   "v": "40b8098f",
+   "kb": 389
   },
   {
    "id": "hk2000",
@@ -509,7 +509,7 @@
    "title": "Hari-kathā, 2001",
    "count": 81,
    "chapters": 81,
-   "v": "958fd7ef",
+   "v": "ae0ee17f",
    "kb": 424
   },
   {
@@ -549,7 +549,7 @@
    "title": "Hari-kathā, 2005",
    "count": 62,
    "chapters": 62,
-   "v": "a12d7b50",
+   "v": "b03766ca",
    "kb": 273
   },
   {
@@ -579,7 +579,7 @@
    "title": "Hari-kathā, 2008",
    "count": 36,
    "chapters": 36,
-   "v": "e20b298e",
+   "v": "ccd53a15",
    "kb": 205
   },
   {
@@ -626,51 +626,51 @@
    "id": "lecbg1a",
    "book": "lecbg1a",
    "kind": "prose",
-   "title": "Lectures on the Bhagavad-gītā, chapters 1–6 (1.1 – 2.25)",
-   "count": 93,
-   "chapters": 93,
-   "v": "8d9c40e2",
-   "kb": 704
+   "title": "Lectures on the Bhagavad-gītā, chapters 1–6 (1.1 – 2.21)",
+   "count": 87,
+   "chapters": 87,
+   "v": "6f2e42f4",
+   "kb": 655
   },
   {
    "id": "lecbg1b",
    "book": "lecbg1b",
    "kind": "prose",
-   "title": "Lectures on the Bhagavad-gītā, chapters 1–6 (2.26 – 4.11)",
-   "count": 75,
-   "chapters": 75,
-   "v": "7629a697",
-   "kb": 699
+   "title": "Lectures on the Bhagavad-gītā, chapters 1–6 (2.22 – 4.8)",
+   "count": 71,
+   "chapters": 71,
+   "v": "fb4f2762",
+   "kb": 660
   },
   {
    "id": "lecbg1c",
    "book": "lecbg1c",
    "kind": "prose",
-   "title": "Lectures on the Bhagavad-gītā, chapters 1–6 (4.11 – 6.47)",
-   "count": 67,
-   "chapters": 67,
-   "v": "5dac0abf",
-   "kb": 553
+   "title": "Lectures on the Bhagavad-gītā, chapters 1–6 (4.8 – 6.47)",
+   "count": 77,
+   "chapters": 77,
+   "v": "11a4868b",
+   "kb": 641
   },
   {
    "id": "lecbg2a",
    "book": "lecbg2a",
    "kind": "prose",
-   "title": "Lectures on the Bhagavad-gītā, chapters 7–12 (7.1 – 7.10)",
-   "count": 76,
-   "chapters": 76,
-   "v": "e13f6f4c",
-   "kb": 663
+   "title": "Lectures on the Bhagavad-gītā, chapters 7–12 (7.1 – 7.4)",
+   "count": 60,
+   "chapters": 60,
+   "v": "dcb42f17",
+   "kb": 562
   },
   {
    "id": "lecbg2b",
    "book": "lecbg2b",
    "kind": "prose",
-   "title": "Lectures on the Bhagavad-gītā, chapters 7–12 (7.10 – 12.13)",
-   "count": 66,
-   "chapters": 66,
-   "v": "85eb00d7",
-   "kb": 477
+   "title": "Lectures on the Bhagavad-gītā, chapters 7–12 (7.4 – 12.13)",
+   "count": 82,
+   "chapters": 82,
+   "v": "8d57e3be",
+   "kb": 578
   },
   {
    "id": "lecbg3",
@@ -686,21 +686,21 @@
    "id": "leccca",
    "book": "leccca",
    "kind": "prose",
-   "title": "Lectures on the Caitanya-caritāmṛta (Ādi 1.1 – Madhya 22.6)",
-   "count": 118,
-   "chapters": 118,
-   "v": "41e40f2e",
-   "kb": 692
+   "title": "Lectures on the Caitanya-caritāmṛta (Ādi 1.1 – Madhya 19.53)",
+   "count": 52,
+   "chapters": 52,
+   "v": "e6cb8b9f",
+   "kb": 325
   },
   {
    "id": "lecccb",
    "book": "lecccb",
    "kind": "prose",
-   "title": "Lectures on the Caitanya-caritāmṛta (Madhya 22.11 – Madhya 25.40)",
-   "count": 10,
-   "chapters": 10,
-   "v": "6dc9580a",
-   "kb": 51
+   "title": "Lectures on the Caitanya-caritāmṛta (Madhya 20.1 – Madhya 25.40)",
+   "count": 76,
+   "chapters": 76,
+   "v": "a9177908",
+   "kb": 417
   },
   {
    "id": "lecisobs",
@@ -723,54 +723,54 @@
    "kb": 376
   },
   {
-   "id": "lecsb10x12",
-   "book": "lecsb10x12",
-   "kind": "prose",
-   "title": "Lectures on the Śrīmad-Bhāgavatam, Cantos 10–12",
-   "count": 5,
-   "chapters": 5,
-   "v": "aec32b87",
-   "kb": 34
-  },
-  {
    "id": "lecsb1a",
    "book": "lecsb1a",
    "kind": "prose",
-   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.1.1 – 1.2.10)",
-   "count": 76,
-   "chapters": 76,
-   "v": "238d0fde",
-   "kb": 669
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.1.1 – 1.2.6)",
+   "count": 59,
+   "chapters": 59,
+   "v": "7702da0e",
+   "kb": 487
   },
   {
    "id": "lecsb1b",
    "book": "lecsb1b",
    "kind": "prose",
-   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.2.10 – 1.7.5)",
-   "count": 109,
-   "chapters": 109,
-   "v": "66b0ca34",
-   "kb": 695
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.2.7 – 1.2.34)",
+   "count": 69,
+   "chapters": 69,
+   "v": "6b597981",
+   "kb": 510
   },
   {
    "id": "lecsb1c",
    "book": "lecsb1c",
    "kind": "prose",
-   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.7.5 – 1.13.10)",
-   "count": 124,
-   "chapters": 124,
-   "v": "b5c52bd7",
-   "kb": 715
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.3.1 – 1.7.25)",
+   "count": 80,
+   "chapters": 80,
+   "v": "35127242",
+   "kb": 484
   },
   {
    "id": "lecsb1d",
    "book": "lecsb1d",
    "kind": "prose",
-   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.13.11 – 1.16.36)",
-   "count": 66,
-   "chapters": 66,
-   "v": "54a76334",
-   "kb": 437
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.7.26 – 1.9.49)",
+   "count": 86,
+   "chapters": 86,
+   "v": "9cdeb975",
+   "kb": 504
+  },
+  {
+   "id": "lecsb1e",
+   "book": "lecsb1e",
+   "kind": "prose",
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 1 (1.10.1 – 1.16.36)",
+   "count": 81,
+   "chapters": 81,
+   "v": "7bdaff37",
+   "kb": 531
   },
   {
    "id": "lecsb2",
@@ -806,91 +806,91 @@
    "id": "lecsb6a",
    "book": "lecsb6a",
    "kind": "prose",
-   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 6 (6.1.1 – 6.1.44)",
-   "count": 111,
-   "chapters": 111,
-   "v": "453b7cf3",
-   "kb": 718
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 6 (6.1.1 – 6.1.34)",
+   "count": 88,
+   "chapters": 88,
+   "v": "e8e2d261",
+   "kb": 561
   },
   {
    "id": "lecsb6b",
    "book": "lecsb6b",
    "kind": "prose",
-   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 6 (6.1.45 – 6.3.32)",
-   "count": 61,
-   "chapters": 61,
-   "v": "544a5917",
-   "kb": 385
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 6 (6.1.34 – 6.3.32)",
+   "count": 84,
+   "chapters": 84,
+   "v": "fafd393d",
+   "kb": 543
   },
   {
-   "id": "lecsb7a",
-   "book": "lecsb7a",
+   "id": "lecsb7x12a",
+   "book": "lecsb7x12a",
    "kind": "prose",
-   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 7 (7.5.1 – 7.9.12)",
-   "count": 104,
-   "chapters": 104,
-   "v": "202ad4ea",
-   "kb": 712
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Cantos 7–12 (7.5.1 – 7.9.8)",
+   "count": 80,
+   "chapters": 80,
+   "v": "b9f40ca7",
+   "kb": 508
   },
   {
-   "id": "lecsb7b",
-   "book": "lecsb7b",
+   "id": "lecsb7x12b",
+   "book": "lecsb7x12b",
    "kind": "prose",
-   "title": "Lectures on the Śrīmad-Bhāgavatam, Canto 7 (7.9.12 – 7.12.6)",
-   "count": 52,
-   "chapters": 52,
-   "v": "b9cb914b",
-   "kb": 257
+   "title": "Lectures on the Śrīmad-Bhāgavatam, Cantos 7–12 (7.9.8 – 12.2.1)",
+   "count": 81,
+   "chapters": 81,
+   "v": "a9719ba6",
+   "kb": 493
   },
   {
    "id": "lectalksa",
    "book": "lectalksa",
    "kind": "prose",
    "title": "Festivals, initiations, arrivals and other talks (1966–1969)",
-   "count": 110,
-   "chapters": 110,
-   "v": "9464a044",
-   "kb": 703
+   "count": 98,
+   "chapters": 98,
+   "v": "1162a6b9",
+   "kb": 607
   },
   {
    "id": "lectalksb",
    "book": "lectalksb",
    "kind": "prose",
    "title": "Festivals, initiations, arrivals and other talks (1969–1971)",
-   "count": 117,
-   "chapters": 117,
-   "v": "1b7a3bf2",
-   "kb": 666
+   "count": 86,
+   "chapters": 86,
+   "v": "0e67d6e3",
+   "kb": 570
   },
   {
    "id": "lectalksc",
    "book": "lectalksc",
    "kind": "prose",
-   "title": "Festivals, initiations, arrivals and other talks (1971–1973)",
-   "count": 102,
-   "chapters": 102,
-   "v": "4790fd5c",
-   "kb": 681
+   "title": "Festivals, initiations, arrivals and other talks (1971–1972)",
+   "count": 100,
+   "chapters": 100,
+   "v": "afb86b2e",
+   "kb": 582
   },
   {
    "id": "lectalksd",
    "book": "lectalksd",
    "kind": "prose",
-   "title": "Festivals, initiations, arrivals and other talks (1973–1976)",
-   "count": 140,
-   "chapters": 140,
-   "v": "12d2380c",
-   "kb": 694
+   "title": "Festivals, initiations, arrivals and other talks (1972–1974)",
+   "count": 116,
+   "chapters": 116,
+   "v": "71dd946c",
+   "kb": 627
   },
   {
    "id": "lectalkse",
    "book": "lectalkse",
    "kind": "prose",
-   "title": "Festivals, initiations, arrivals and other talks (1976–1977)",
-   "count": 34,
-   "chapters": 34,
-   "v": "fd161627",
-   "kb": 196
+   "title": "Festivals, initiations, arrivals and other talks (1975–1977)",
+   "count": 103,
+   "chapters": 103,
+   "v": "93e66408",
+   "kb": 554
   },
   {
    "id": "mana",
@@ -969,8 +969,8 @@
    "title": "Rays of the Harmonist, No. 9, Winter 2001: Śrī Gadādhara-tattva",
    "count": 14,
    "chapters": 14,
-   "v": "57c01379",
-   "kb": 62
+   "v": "1dd99210",
+   "kb": 61
   },
   {
    "id": "rays11",
@@ -979,7 +979,7 @@
    "title": "Rays of the Harmonist, No. 10, Summer 2002: Śrī Gaura-janma-līlā",
    "count": 13,
    "chapters": 13,
-   "v": "21cd5536",
+   "v": "d8573598",
    "kb": 67
   },
   {
@@ -987,10 +987,10 @@
    "book": "rays12",
    "kind": "prose",
    "title": "Rays of the Harmonist, No. 11, Kārttika 2002: Vasatu Mano Mama Madana-gopāle",
-   "count": 14,
-   "chapters": 14,
-   "v": "b9895daf",
-   "kb": 75
+   "count": 13,
+   "chapters": 13,
+   "v": "751e7d24",
+   "kb": 74
   },
   {
    "id": "rays13",
@@ -1019,7 +1019,7 @@
    "title": "Rays of the Harmonist, No. 14, Kārttika 2004: Govinda Dāmodara Mādhaveti",
    "count": 15,
    "chapters": 15,
-   "v": "e1c98c28",
+   "v": "53fa4278",
    "kb": 65
   },
   {
