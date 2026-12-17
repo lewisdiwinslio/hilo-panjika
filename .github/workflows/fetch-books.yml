@@ -20,8 +20,9 @@ jobs:
           import json, subprocess, time
           for b in json.load(open('scripts/books.json')):
               print('fetching', b['id'], b['url'], flush=True)
-              subprocess.run(['curl', '-sSfL', '--retry', '3', '-A', 'hilo-panjika study app (github.com/lewisdiwinslio/hilo-panjika)',
-                              '-o', f"/tmp/books/{b['id']}.{b['ext']}", b['url']], check=True)
+              r = subprocess.run(['curl', '-sSfL', '--retry', '3', '-A', 'hilo-panjika study app (github.com/lewisdiwinslio/hilo-panjika)',
+                                  '-o', f"/tmp/books/{b['id']}.{b['ext']}", b['url']])
+              if r.returncode: print('::warning::could not fetch', b['id'], b['url'], flush=True)   # one missing book doesn't lose the rest
               time.sleep(2)
           EOF
           ls -la /tmp/books
