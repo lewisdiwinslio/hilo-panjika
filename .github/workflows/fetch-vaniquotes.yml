@@ -1,0 +1,33 @@
+name: Fetch Vaniquotes
+# Śrīla Prabhupāda's words by topic, from Vaniquotes (used with permission of Vanipedia), kept on the branch
+# "vq-src" (never published). For searching the app by topic.
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/fetch-vaniquotes.py, .github/workflows/fetch-vaniquotes.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the topics
+        run: |
+          mkdir -p /tmp/vq
+          timeout 20000 python3 scripts/fetch-vaniquotes.py /tmp/vq/vaniquotes.json || true
+          gzip -9 /tmp/vq/vaniquotes.json
+          ls -la /tmp/vq
+      - name: Keep them on the vq-src branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan vq-src
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/vq/* .
+          printf 'Vaniquotes topics (vaniquotes.org, Vanipedia), used with permission. Fetched by the "Fetch Vaniquotes" action. Not published.\n' > README.md
+          git add -A
+          git commit -qm "Vaniquotes topics, fetched $(date -u +%F)"
+          git push -f origin vq-src
