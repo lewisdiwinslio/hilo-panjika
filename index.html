@@ -625,11 +625,11 @@ footer .wrap{border-top:1px solid var(--line);padding-top:16px}
 .ab hr{border:0;border-top:1px solid var(--line);margin:20px 0}
 .ab .sg-where{font:700 10.5px var(--sans);letter-spacing:1.4px;line-height:1.5}
 .rel h3{font-size:18px;margin:18px 0 8px}
-.rel a.song{display:block;padding:9px 0 9px 14px;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
-.rel a.song::before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
-.rel a.song b{display:block;font-family:var(--serif);font-weight:600}
-.rel a.song span{font-size:12.5px;color:var(--soft)}
-.rel button{margin-top:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 14px}
+.rel a.song,.hk-list a.song{display:block;padding:9px 0 9px 14px;border-bottom:1px solid var(--line);text-decoration:none;position:relative}
+.rel a.song::before,.hk-list a.song::before{content:"";position:absolute;left:0;top:16px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+.rel a.song b,.hk-list a.song b{display:block;font-family:var(--serif);font-weight:600}
+.rel a.song span,.hk-list a.song span{font-size:12.5px;color:var(--soft)}
+.rel button,.hk-list button{margin-top:8px;border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 14px}
 .sb-part{font:600 19px var(--serif);margin:24px 0 4px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .sb-part span{font:600 12.5px var(--sans);color:var(--soft)}
 .sb-row{display:block;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -1436,12 +1436,25 @@ const openDay=(ds,push=true)=>{
     <div><button type="button" class="lk" data-guide>What to eat and avoid · how to break the fast</button></div></div>`:''}
   ${brk?`<div class="fastbox brkbox"><strong>Break fast ${esc(winNice(brk.t))} HST</strong>${prevFast?`<div>After ${esc(tx(fastTitle(prevFast)))} on ${esc(nice(prevFast.d))}</div>`:''}
     <div><button type="button" class="lk" data-guide>How to break the fast</button></div></div>`:''}
-  ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li class="${e.k==='xfast'?'fast':e.k}"><div>${evText(d,e)}</div>${(()=>{const v=ecl(d,e);return v?`<p class="eclv">${v.long}</p>${v.seen?`<p class="eclv">During an eclipse devotees don't sleep, eat, drink, bathe or use the bathroom; they stay indoors, don't look at the eclipse, and chant the holy name. <a href="${RULES}">More on purebhakti.com</a></p>`:''}`:''})()}${e.x?`<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)">${e.x.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${e.u?`<a href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
+  ${evs.filter(e=>e.k!=='fast').length?`<h3>Observances</h3><ul class="evs">${evs.filter(e=>e.k!=='fast').map(e=>`<li class="${e.k==='xfast'?'fast':e.k}"><div>${evText(d,e)}</div>${(()=>{const v=ecl(d,e);return v?`<p class="eclv">${v.long}</p>${v.seen?`<p class="eclv">During an eclipse devotees don't sleep, eat, drink, bathe or use the bathroom; they stay indoors, don't look at the eclipse, and chant the holy name. <a href="${RULES}">More on purebhakti.com</a></p>`:''}`:''})()}${e.x?`<ul style="margin:6px 0 0;padding-left:18px;font-size:14px;color:var(--soft)">${e.x.map(s=>`<li>${esc(s)}</li>`).join('')}</ul>`:''}${e.u?`<a class="hk-t" href="${esc(e.u)}">Read hari-kathā</a>`:''}</li>`).join('')}</ul>`:''}
   ${(()=>{const v=PER.filter(x=>inPer(x,d.d));return v.length?`<h3>Vows and periods</h3><div class="pers inl">${v.map(x=>`<button type="button" class="per" data-per="${x.p.key}" data-start="${x.start||''}"><b>${esc(x.p.title)}</b><span class="pl">${esc(perLine(x,d.d))}</span></button>`).join('')}</div>`:''})()}
-  ${d.h?`<h3>Readings for this tithi</h3><a class="lk" href="${esc(d.h)}">Tithi hari-kathā on purebhakti.com</a>`:''}
-  ${d.e.some(e=>e.u)||d.h?'<p class="more">Readings open on purebhakti.com and need internet.</p>':''}`;
+  ${d.h?`<h3>Readings for this tithi</h3><a class="lk hk-t" href="${esc(d.h)}">Tithi hari-kathā</a>`:''}`;
   document.getElementById('sheet-close').addEventListener('click',()=>closeDay());
   bindSheet();
+  // "Read hari-kathā": the talks that topic lists, opened here (those in the library work offline)
+  body.querySelectorAll('a.hk-t').forEach(a=>a.addEventListener('click',async e=>{
+    const m=a.href.match(/\/tags\/(\d+)/);if(!m||!window.Study||!Study.topicTalks)return;
+    e.preventDefault();
+    const r=await Study.topicTalks(m[1]);
+    if(!r||!r.length){window.open(a.href,'_blank','noopener');return}
+    const row=x=>x.h?`<a class="song" href="${esc(x.h)}"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></a>`:`<a class="song" href="${esc(x.u)}" target="_blank" rel="noopener"><b>${esc(x.t)}</b><span>${esc(x.s)}</span></a>`;
+    const box=document.createElement('div');box.className='hk-list';
+    box.innerHTML=r.slice(0,8).map(row).join('')+(r.length>8?`<div class="more-songs" hidden>${r.slice(8).map(row).join('')}</div><button type="button">Show all ${r.length} talks</button>`:'');
+    a.replaceWith(box);
+    const b=box.querySelector('button');if(b)b.addEventListener('click',()=>{box.querySelector('.more-songs').hidden=false;b.remove()});
+    box.querySelectorAll('a.song[href^="#"]').forEach(x=>x.addEventListener('click',ev=>{ev.preventDefault();toRead(x.getAttribute('href'))}));
+    if(!RM())box.animate([{opacity:0,transform:'translateY(-8px)'},{opacity:1,transform:'none'}],{duration:MOTION.fold,easing:MOTION.ease});
+  }));
   if(window.Study&&Study.readingsFor){
     const rb=document.createElement('div');rb.className='rel';body.appendChild(rb);
     Study.readingsFor(d).then(r=>{

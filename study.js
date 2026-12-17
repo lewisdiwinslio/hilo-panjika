@@ -1583,7 +1583,16 @@ async function readingsFor(day) {
   }
   return out;
 }
-window.Study = { readingsFor,  route, refOf: src => { const r = parseRef(String(src).replace(/<[^>]+>/g, ''), false, true); return r ? r.key : null; }, parseRef };
+// the hari-kathā a purebhakti.com topic page lists (data/study/topics.json): the talks in the library open here, the rest online
+let topics = null;
+async function topicTalks(n) {
+  if (!topics) {
+    try { const r = await fetch('data/study/topics.json'); if (!r.ok) throw new Error(r.status); topics = await r.json(); }
+    catch (e) { return null; }
+  }
+  return (topics[n] || []).map(([f, i, t]) => f ? { h: `#b-${f}-${i}`, t: t.replace(/ · .*$/, ''), s: (t.match(/ · (.*)$/) || [, ''])[1] } : { u: i, t, s: 'On purebhakti.com' });
+}
+window.Study = { readingsFor, topicTalks, route, refOf: src => { const r = parseRef(String(src).replace(/<[^>]+>/g, ''), false, true); return r ? r.key : null; }, parseRef };
 // the height of a page's bar, for the folding parts' headers that stick under it
 new MutationObserver(() => {
   const b = document.querySelector('.sg-bar');

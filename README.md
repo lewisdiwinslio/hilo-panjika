@@ -233,3 +233,11 @@ to drop), `title_size`, `drop_re` (running heads to drop) and `title_fix`. They 
 Works of the ācāryas, Talks of Śrīla Nārāyaṇa Gosvāmī Mahārāja, Lives, letters and remembrances, and Holy places and practice.
 Three books aren't built: True Conception of Śrī Guru-tattva (scanned pages, no text), Nāmācārya Śrīla Haridāsa Ṭhākura and
 The Daily Kīrtana Handbook (their text doesn't come out of the PDF).
+
+### Hari-kathā by topic
+
+A festival's "Read hari-kathā" (and a tithi's readings) on the calendar link to a purebhakti.com topic page. The
+"Fetch purebhakti topics" action saves what each topic lists to the pb-src branch (tags.json);
+`scripts/build-topics.py <pb-src>/tags.json` turns it into data/study/topics.json, and the day panel opens the list in
+place: the talks that are in the Study library open there and work offline, the others open on purebhakti.com.
+
