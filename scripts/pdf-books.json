@@ -65,10 +65,16 @@
   "first": "Authentic"
  },
  "jry": {
-  "first": "Introduction"
+  "first": "Introduction",
+  "names": {
+   "The Cleaning of Gu.nḍicā Temple": "The Cleaning of Guṇḍicā Temple"
+  }
  },
  "ory": {
-  "bookmarks": 2
+  "bookmarks": 2,
+  "names": {
+   "#1": "Preface"
+  }
  },
  "ngl": {
   "first": "Publisher"

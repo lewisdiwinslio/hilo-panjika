@@ -1,12 +1,12 @@
 {
  "index": {
   "id": "index",
-  "v": "667f107b",
+  "v": "9487f241",
   "kb": 2858
  },
  "titles": {
   "id": "titles",
-  "v": "39e91410",
+  "v": "b63e7f37",
   "kb": 129
  },
  "files": [
@@ -1099,7 +1099,7 @@
    "title": "Jagannātha Ratha-yātrā",
    "count": 14,
    "chapters": 14,
-   "v": "a460bdf1",
+   "v": "7407052a",
    "kb": 117
   },
   {
@@ -1619,8 +1619,8 @@
    "title": "Origin of Ratha-yātrā",
    "count": 16,
    "chapters": 16,
-   "v": "28ce6738",
-   "kb": 196
+   "v": "579ba5c9",
+   "kb": 195
   },
   {
    "id": "os",

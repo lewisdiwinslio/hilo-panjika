@@ -971,7 +971,7 @@ async function showOffline() {
     <header class="sg-h"><h2>Saving and backup</h2><div class="orn" aria-hidden="true">${LOTUS}</div></header>
     ${backupHTML(true)}
     <h3 class="st-lbl">Offline${l ? ` · ${savedN} of ${total} saved` : ''}</h3>
-    <p class="st-note">Books open online as you read. Save them here to read and search them with no connection; a saved book's purports and chapters are searched too.</p>
+    <p class="st-note">Books open online as you read. Save them here to read and search them with no connection; a saved book's purports and chapters are searched too. Tap <b>Saved ✓</b> to take a book off the phone again.</p>
     ${l ? head + parts : '<p class="st-note">Connect to the internet to see the library.</p>'}
   </article>`;
   if (y) scrollTo(0, y); else { scrollTo(0, 0); enter(out.querySelector('.st-offp')); }
@@ -1085,6 +1085,14 @@ async function saveAll(btn) {
   let all;
   if (grp) { const cat = await getCatalog(); all = ((await offGroups(l, cat)).groups.find(g => g.id === grp) || { files: [] }).files; }
   else all = lec ? l.files.filter(isLec) : hk ? l.files.filter(isHk) : [l.index, ...l.files.filter(f => !isLec(f) && !isHk(f) && !isTalk(f))];
+  // all of them saved already: the button takes them off the phone again, after asking
+  if (/saved ✓/.test(btn.textContent)) {
+    if (!confirm(`Remove ${all.length === 1 ? 'this book' : `these ${all.length} books`} from this phone? They still open online, and you can save them again.`)) return;
+    btn.disabled = true;
+    try { const c = await caches.open(OFFLINE); for (const f of all) if (f !== l.index) await c.delete(urlOf(f)); } catch (e) {}
+    btn.disabled = false;
+    showOffline(); return;
+  }
   btn.disabled = true;
   let n = 0;
   for (const f of all) {
@@ -1521,10 +1529,12 @@ const READINGS = [
   [/beginning of urja ?vrata|damodara masa begins/, ['b:dam', 'v:sb-10.9', 'b:butter']],
   [/bahulastami|appearance of sri radha kunda/, ['b:gupa:the glories of sri radha-kunda', 'v:noi-9', 'v:noi-11']],
   [/vyasa purnima/, ['v:sb-1.7', 'v:sb-1.4', 'b:sgg']],
-  [/ratha ?yatra chariot/, ['v:cc-madhya-13', 'v:cc-madhya-14']],
-  [/return journey/, ['v:cc-madhya-14']],
-  [/gundica ?marjana/, ['v:cc-madhya-12']],
-  [/hera pancami/, ['v:cc-madhya-14']],
+  [/snana ?yatra.*jagannatha/, ['b:jry:well known history', 'b:ory:the appearance of lord jagannatha', 'b:jry:the first secret']],
+  [/ratha ?yatra chariot/, ['v:cc-madhya-13', 'v:cc-madhya-14', 'b:jry:the narration of ratha', 'b:jry:mood at ratha', 'b:ory:mood at ratha']],
+  [/return journey/, ['v:cc-madhya-14', 'b:jry:lament in separation', 'b:ory:sending the deity back']],
+  [/gundica ?marjana/, ['v:cc-madhya-12', 'b:jry:cleaning of gundica']],
+  [/hera pancami/, ['v:cc-madhya-14', 'b:jry:hera pancami']],
+  [/candana ?yatra/, ['b:jry:invocation prayers']],
   [/cida ?dahi/, ['v:cc-antya-6']],
   [/gopastami|gostastami/, ['b:kb:killing of dhenukasura']],
   [/katyayani ?vrata begins/, ['b:kb:stealing the garments']],

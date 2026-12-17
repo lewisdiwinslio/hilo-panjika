@@ -525,6 +525,14 @@ def main(bid, pdf):
         if re.fullmatch(r'[\d\s.]+', c['h']) and out_ch: out_ch[-1]['p'] += c['p']
         else: out_ch.append(c)
     chapters = out_ch
+    for c in chapters:                                       # "Chapter One · C H A P T E R O N E": the spaced copy goes
+        parts = c['h'].split(' · ')
+        if len(parts) > 1:
+            keep = [p for p in parts if not (sum(len(w) == 1 for w in p.split()) > 0.6 * len(p.split()) and
+                                             any(re.sub(r'\W', '', p).lower() == re.sub(r'\W', '', q).lower() for q in parts if q is not p))]
+            c['h'] = ' · '.join(keep or parts)
+    for c in chapters:                                       # "K.r.sṇa": a dot set before its letter
+        c['h'] = re.sub(r'\.([nrsdthml])', lambda m: {'n': 'ṇ', 'r': 'ṛ', 's': 'ṣ', 'd': 'ḍ', 't': 'ṭ', 'h': 'ḥ', 'm': 'ṁ', 'l': 'ḷ'}[m.group(1)], c['h']) if re.search(r'[a-zA-Z]\.[nrsdthml]', c['h']) else c['h']
     for c in chapters:                                       # letters spaced apart: "F i r s t R a y"
         ws = c['h'].split(' ')
         if len(ws) > 4 and sum(len(w) == 1 for w in ws) > 0.6 * len(ws):
@@ -535,6 +543,12 @@ def main(bid, pdf):
     for c in chapters:
         c['p'] = [p for p in c['p'] if not (isinstance(p, str) and leader.search(p)) and not (isinstance(p, dict) and any(isinstance(v, str) and leader.search(v) for v in p.values()))]
     chapters = [c for c in chapters if c['p'] or c.get('sub')]
+    spaced = lambda t: len(t.split()) > 3 and sum(len(w) == 1 for w in t.split()) > 0.6 * len(t.split())
+    for c in chapters:                                       # "Chapter One", then "C H A P T E R O N E" and its title as headings
+        if re.fullmatch(r'(Chapter|Part) [A-Z][a-z]+( [A-Z][a-z]+)?', c['h']):
+            while c['p'] and isinstance(c['p'][0], dict) and spaced(c['p'][0].get('h', '')): c['p'] = c['p'][1:]
+            if c['p'] and isinstance(c['p'][0], dict) and set(c['p'][0]) == {'h'} and len(c['p'][0]['h']) < 90:
+                c['h'] += ' · ' + c['p'][0]['h']; c['p'] = c['p'][1:]
     for c in chapters:                                       # "Chapter One", then its title as the first line
         p0 = c['p'][0] if c['p'] else None
         if re.fullmatch(r'(Chapter|Part) [A-Z][a-z]+( [A-Z][a-z]+)?', c['h']) and isinstance(p0, str) and '<' not in p0 and len(p0) < 70 \
@@ -548,7 +562,7 @@ def main(bid, pdf):
         def fix(v): return v.translate(tr) if isinstance(v, str) else {k: fix(w) for k, w in v.items()} if isinstance(v, dict) else v
         for c in chapters: c['h'] = fix(c['h']); c['p'] = [fix(p) for p in c['p']]
     names = {re.sub(r'\W', '', k): v for k, v in cfg.get('names', {}).items()}
-    for c in chapters: c['h'] = names.get(re.sub(r'\W', '', c['h']), c['h'])      # titles the PDF sets past reading    # front matter: title pages, the guru-varga
+    for i, c in enumerate(chapters): c['h'] = cfg.get('names', {}).get(f'#{i + 1}') or names.get(re.sub(r'\W', '', c['h']), c['h'])      # titles the PDF sets past reading (or by number, '#1')    # front matter: title pages, the guru-varga
     if cfg.get('first'):                                     # front matter before the first real chapter
         i = next((i for i, c in enumerate(chapters) if c['h'].startswith(cfg['first'])), 0)
         chapters = chapters[i:]
