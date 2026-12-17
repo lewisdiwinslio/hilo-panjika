@@ -111,13 +111,14 @@ def parse(epub, book):
 
 
 # ---------- citations: where a purport names another verse ----------
-ABBR = [(r'Bg\.?|Bhagavad-gītā|<i>Bhagavad-gītā</i>', 'bg'), (r'SB|<i>SB</i>|Bhāg\.?|<i>Bhāg\.</i>|Śrīmad-Bhāgavatam|<i>Śrīmad-Bhāgavatam</i>', 'sb'),
-        (r'Cc\.?|<i>Cc\.</i>|Caitanya-caritāmṛta|<i>Caitanya-caritāmṛta</i>', 'cc'), (r'Bs\.?|<i>Bs\.</i>|Brahma-saṁhitā,?|<i>Brahma-saṁhitā</i>,?', 'bs'),
-        (r'Īśo\.?|Śrī Īśopaniṣad|<i>Śrī Īśopaniṣad</i>|<i>Īśopaniṣad</i>', 'iso')]
+# Vanisource writes BG, SB, CC, BS and ISO in capitals, and Adi without its accent
+ABBR = [(r'Bg\.?|BG|Bhagavad-gītā|<i>Bhagavad-gītā</i>', 'bg'), (r'SB|<i>SB</i>|Bhāg\.?|<i>Bhāg\.</i>|Śrīmad-Bhāgavatam|<i>Śrīmad-Bhāgavatam</i>', 'sb'),
+        (r'Cc\.?|CC|<i>Cc\.</i>|Caitanya-caritāmṛta|<i>Caitanya-caritāmṛta</i>', 'cc'), (r'Bs\.?|BS|<i>Bs\.</i>|Brahma-saṁhitā,?|<i>Brahma-saṁhitā</i>,?', 'bs'),
+        (r'Īśo\.?|ISO|Śrī Īśopaniṣad|<i>Śrī Īśopaniṣad</i>|<i>Īśopaniṣad</i>', 'iso')]
 PARTS = {'bg': 2, 'sb': 3, 'cc': 2, 'bs': 2, 'iso': 1, 'noi': 1}
-LILA = {'ādi': 'adi', 'madhya': 'madhya', 'antya': 'antya'}
+LILA = {'ādi': 'adi', 'adi': 'adi', 'madhya': 'madhya', 'antya': 'antya'}
 NUMS = r'\d+(?:\.\d+)*(?:-\d+)?(?:\s*(?:,|and|;)\s*\d+(?:\.\d+)*(?:-\d+)?)*'
-CITE = re.compile(r'[(\[]\s*(?:(' + '|'.join(a for a, _ in ABBR) + r')\s*)?(?:(Ādi|Madhya|Antya)(?:-līlā)?,?\s*)?(' + NUMS + r')\s*[)\]]')
+CITE = re.compile(r'[(\[]\s*(?:(' + '|'.join(a for a, _ in ABBR) + r')\s*)?(?:(Ādi|Adi|Madhya|Antya)(?:-līlā)?,?\s*)?(' + NUMS + r')\s*[)\]]')
 
 
 # "Śrīmad-Bhāgavatam (11.3.43)", "<i>Bhagavad-gītā</i> (9.34)": the book's name, then the numbers in brackets
@@ -364,6 +365,14 @@ def main(src):
         at = next((i for i, t in enumerate(cat['texts']) if t['id'] == 'orig'), len(cat['texts']))
         cat['texts'].insert(at, {'id': 'lec', 'title': 'Lectures of Śrīla Prabhupāda', 'by': 'Transcripts from Vanisource',
                                  'books': [{'id': x['id'], 'title': x['title'], 'by': f"{x['count']} lectures", 'kind': 'lectures'} for x in ls]})
+    tk = ROOT / 'scripts/talks.json'                      # conversations and letters (build-talks.py), by year
+    if tk.exists():
+        ts = json.loads(tk.read_text(encoding='utf-8'))
+        at = next((i for i, t in enumerate(cat['texts']) if t['id'] == 'orig'), len(cat['texts']))
+        for kid, title, unit in [('lt', 'Letters of Śrīla Prabhupāda', 'letters'), ('cv', 'Conversations of Śrīla Prabhupāda', 'conversations')]:
+            xs = [x for x in ts if x['kind'] == kid]
+            if xs: cat['texts'].insert(at, {'id': 'conv' if kid == 'cv' else 'letters', 'title': title, 'by': 'From Vanisource',
+                                            'books': [{'id': x['id'], 'title': x['title'], 'by': f"{x['count']} {unit}", 'kind': unit} for x in xs]})
     for t in cat['texts']:
         for b in t['books']:
             b['have'] = b['id'] in have

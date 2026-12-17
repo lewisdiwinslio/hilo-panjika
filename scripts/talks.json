@@ -1,0 +1,233 @@
+[
+ {
+  "id": "cv66x70",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1966–1970",
+  "count": 80,
+  "kb": 1704
+ },
+ {
+  "id": "cv71x72a",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1971–1972 (January 1971 – March 1972)",
+  "count": 70,
+  "kb": 1827
+ },
+ {
+  "id": "cv71x72b",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1971–1972 (April 1972 – December 1972)",
+  "count": 114,
+  "kb": 2041
+ },
+ {
+  "id": "cv73a",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1973 (February – July)",
+  "count": 61,
+  "kb": 1955
+ },
+ {
+  "id": "cv73b",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1973 (August – December)",
+  "count": 79,
+  "kb": 2452
+ },
+ {
+  "id": "cv74a",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1974 (January – April)",
+  "count": 88,
+  "kb": 1924
+ },
+ {
+  "id": "cv74b",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1974 (May – September)",
+  "count": 79,
+  "kb": 1959
+ },
+ {
+  "id": "cv75a",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1975 (January – May)",
+  "count": 105,
+  "kb": 2443
+ },
+ {
+  "id": "cv75b",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1975 (June – July)",
+  "count": 90,
+  "kb": 1890
+ },
+ {
+  "id": "cv75c",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1975 (August – December)",
+  "count": 114,
+  "kb": 2362
+ },
+ {
+  "id": "cv76a",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1976 (January – April)",
+  "count": 101,
+  "kb": 1867
+ },
+ {
+  "id": "cv76b",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1976 (May – June)",
+  "count": 82,
+  "kb": 1991
+ },
+ {
+  "id": "cv76c",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1976 (June – July)",
+  "count": 62,
+  "kb": 1896
+ },
+ {
+  "id": "cv76d",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1976 (July – August)",
+  "count": 75,
+  "kb": 2038
+ },
+ {
+  "id": "cv76e",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1976 (September – December)",
+  "count": 83,
+  "kb": 1733
+ },
+ {
+  "id": "cv77a",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1977 (January)",
+  "count": 79,
+  "kb": 1877
+ },
+ {
+  "id": "cv77b",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1977 (February – April)",
+  "count": 92,
+  "kb": 2183
+ },
+ {
+  "id": "cv77c",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1977 (May – August)",
+  "count": 87,
+  "kb": 1891
+ },
+ {
+  "id": "cv77d",
+  "kind": "cv",
+  "title": "Conversations and morning walks, 1977 (October – November)",
+  "count": 98,
+  "kb": 2367
+ },
+ {
+  "id": "cvundated",
+  "kind": "cv",
+  "title": "Conversations and morning walks, undated",
+  "count": 2,
+  "kb": 19
+ },
+ {
+  "id": "lt47x64",
+  "kind": "lt",
+  "title": "Letters, 1947–1964",
+  "count": 64,
+  "kb": 246
+ },
+ {
+  "id": "lt65x67",
+  "kind": "lt",
+  "title": "Letters, 1965–1967",
+  "count": 310,
+  "kb": 725
+ },
+ {
+  "id": "lt68",
+  "kind": "lt",
+  "title": "Letters, 1968",
+  "count": 527,
+  "kb": 1368
+ },
+ {
+  "id": "lt69",
+  "kind": "lt",
+  "title": "Letters, 1969",
+  "count": 755,
+  "kb": 1702
+ },
+ {
+  "id": "lt70",
+  "kind": "lt",
+  "title": "Letters, 1970",
+  "count": 685,
+  "kb": 1615
+ },
+ {
+  "id": "lt71",
+  "kind": "lt",
+  "title": "Letters, 1971",
+  "count": 638,
+  "kb": 1231
+ },
+ {
+  "id": "lt72",
+  "kind": "lt",
+  "title": "Letters, 1972",
+  "count": 678,
+  "kb": 1483
+ },
+ {
+  "id": "lt73",
+  "kind": "lt",
+  "title": "Letters, 1973",
+  "count": 452,
+  "kb": 811
+ },
+ {
+  "id": "lt74",
+  "kind": "lt",
+  "title": "Letters, 1974",
+  "count": 752,
+  "kb": 1169
+ },
+ {
+  "id": "lt75",
+  "kind": "lt",
+  "title": "Letters, 1975",
+  "count": 816,
+  "kb": 1092
+ },
+ {
+  "id": "lt76",
+  "kind": "lt",
+  "title": "Letters, 1976",
+  "count": 772,
+  "kb": 1020
+ },
+ {
+  "id": "lt77",
+  "kind": "lt",
+  "title": "Letters, 1977",
+  "count": 219,
+  "kb": 285
+ },
+ {
+  "id": "ltundated",
+  "kind": "lt",
+  "title": "Letters, undated",
+  "count": 15,
+  "kb": 45
+ }
+]

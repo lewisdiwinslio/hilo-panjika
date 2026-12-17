@@ -1,13 +1,13 @@
 {
  "index": {
   "id": "index",
-  "v": "d8dfed95",
-  "kb": 2750
+  "v": "7fc9b8cb",
+  "kb": 2831
  },
  "titles": {
   "id": "titles",
-  "v": "97dce8fa",
-  "kb": 52
+  "v": "91617a13",
+  "kb": 106
  },
  "files": [
   {
@@ -351,6 +351,206 @@
    "chapters": 4,
    "v": "63c80cda",
    "kb": 26
+  },
+  {
+   "id": "cv66x70",
+   "book": "cv66x70",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1966–1970",
+   "count": 80,
+   "chapters": 80,
+   "v": "2ae9b993",
+   "kb": 515
+  },
+  {
+   "id": "cv71x72a",
+   "book": "cv71x72a",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1971–1972 (January 1971 – March 1972)",
+   "count": 70,
+   "chapters": 70,
+   "v": "847ab14a",
+   "kb": 551
+  },
+  {
+   "id": "cv71x72b",
+   "book": "cv71x72b",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1971–1972 (April 1972 – December 1972)",
+   "count": 114,
+   "chapters": 114,
+   "v": "04cabdfd",
+   "kb": 609
+  },
+  {
+   "id": "cv73a",
+   "book": "cv73a",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1973 (February – July)",
+   "count": 61,
+   "chapters": 61,
+   "v": "dc19a158",
+   "kb": 591
+  },
+  {
+   "id": "cv73b",
+   "book": "cv73b",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1973 (August – December)",
+   "count": 79,
+   "chapters": 79,
+   "v": "b1449c21",
+   "kb": 737
+  },
+  {
+   "id": "cv74a",
+   "book": "cv74a",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1974 (January – April)",
+   "count": 88,
+   "chapters": 88,
+   "v": "23ac175a",
+   "kb": 570
+  },
+  {
+   "id": "cv74b",
+   "book": "cv74b",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1974 (May – September)",
+   "count": 79,
+   "chapters": 79,
+   "v": "34f1c2b7",
+   "kb": 598
+  },
+  {
+   "id": "cv75a",
+   "book": "cv75a",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1975 (January – May)",
+   "count": 105,
+   "chapters": 105,
+   "v": "6cf29372",
+   "kb": 735
+  },
+  {
+   "id": "cv75b",
+   "book": "cv75b",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1975 (June – July)",
+   "count": 90,
+   "chapters": 90,
+   "v": "dd608de2",
+   "kb": 579
+  },
+  {
+   "id": "cv75c",
+   "book": "cv75c",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1975 (August – December)",
+   "count": 114,
+   "chapters": 114,
+   "v": "5f67231e",
+   "kb": 723
+  },
+  {
+   "id": "cv76a",
+   "book": "cv76a",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1976 (January – April)",
+   "count": 101,
+   "chapters": 101,
+   "v": "0fae12b2",
+   "kb": 567
+  },
+  {
+   "id": "cv76b",
+   "book": "cv76b",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1976 (May – June)",
+   "count": 82,
+   "chapters": 82,
+   "v": "ec4513e0",
+   "kb": 618
+  },
+  {
+   "id": "cv76c",
+   "book": "cv76c",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1976 (June – July)",
+   "count": 62,
+   "chapters": 62,
+   "v": "55282312",
+   "kb": 575
+  },
+  {
+   "id": "cv76d",
+   "book": "cv76d",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1976 (July – August)",
+   "count": 75,
+   "chapters": 75,
+   "v": "7a4fdb99",
+   "kb": 629
+  },
+  {
+   "id": "cv76e",
+   "book": "cv76e",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1976 (September – December)",
+   "count": 83,
+   "chapters": 83,
+   "v": "6327beb1",
+   "kb": 541
+  },
+  {
+   "id": "cv77a",
+   "book": "cv77a",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1977 (January)",
+   "count": 79,
+   "chapters": 79,
+   "v": "35f81588",
+   "kb": 591
+  },
+  {
+   "id": "cv77b",
+   "book": "cv77b",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1977 (February – April)",
+   "count": 92,
+   "chapters": 92,
+   "v": "bfac25aa",
+   "kb": 676
+  },
+  {
+   "id": "cv77c",
+   "book": "cv77c",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1977 (May – August)",
+   "count": 87,
+   "chapters": 87,
+   "v": "77efcf42",
+   "kb": 598
+  },
+  {
+   "id": "cv77d",
+   "book": "cv77d",
+   "kind": "prose",
+   "title": "Conversations and morning walks, 1977 (October – November)",
+   "count": 98,
+   "chapters": 98,
+   "v": "306c5be8",
+   "kb": 736
+  },
+  {
+   "id": "cvundated",
+   "book": "cvundated",
+   "kind": "prose",
+   "title": "Conversations and morning walks, undated",
+   "count": 2,
+   "chapters": 2,
+   "v": "720a51d1",
+   "kb": 7
   },
   {
    "id": "dam",
@@ -891,6 +1091,136 @@
    "chapters": 103,
    "v": "93e66408",
    "kb": 554
+  },
+  {
+   "id": "lt47x64",
+   "book": "lt47x64",
+   "kind": "prose",
+   "title": "Letters, 1947–1964",
+   "count": 64,
+   "chapters": 64,
+   "v": "82efffee",
+   "kb": 83
+  },
+  {
+   "id": "lt65x67",
+   "book": "lt65x67",
+   "kind": "prose",
+   "title": "Letters, 1965–1967",
+   "count": 310,
+   "chapters": 310,
+   "v": "394fc105",
+   "kb": 216
+  },
+  {
+   "id": "lt68",
+   "book": "lt68",
+   "kind": "prose",
+   "title": "Letters, 1968",
+   "count": 527,
+   "chapters": 527,
+   "v": "8c7f068d",
+   "kb": 411
+  },
+  {
+   "id": "lt69",
+   "book": "lt69",
+   "kind": "prose",
+   "title": "Letters, 1969",
+   "count": 755,
+   "chapters": 755,
+   "v": "b3d94b2d",
+   "kb": 493
+  },
+  {
+   "id": "lt70",
+   "book": "lt70",
+   "kind": "prose",
+   "title": "Letters, 1970",
+   "count": 685,
+   "chapters": 685,
+   "v": "8ded80d7",
+   "kb": 461
+  },
+  {
+   "id": "lt71",
+   "book": "lt71",
+   "kind": "prose",
+   "title": "Letters, 1971",
+   "count": 637,
+   "chapters": 637,
+   "v": "926f70a7",
+   "kb": 347
+  },
+  {
+   "id": "lt72",
+   "book": "lt72",
+   "kind": "prose",
+   "title": "Letters, 1972",
+   "count": 678,
+   "chapters": 678,
+   "v": "33658805",
+   "kb": 435
+  },
+  {
+   "id": "lt73",
+   "book": "lt73",
+   "kind": "prose",
+   "title": "Letters, 1973",
+   "count": 452,
+   "chapters": 452,
+   "v": "0790fe66",
+   "kb": 233
+  },
+  {
+   "id": "lt74",
+   "book": "lt74",
+   "kind": "prose",
+   "title": "Letters, 1974",
+   "count": 752,
+   "chapters": 752,
+   "v": "2fcae30c",
+   "kb": 333
+  },
+  {
+   "id": "lt75",
+   "book": "lt75",
+   "kind": "prose",
+   "title": "Letters, 1975",
+   "count": 816,
+   "chapters": 816,
+   "v": "365b3979",
+   "kb": 304
+  },
+  {
+   "id": "lt76",
+   "book": "lt76",
+   "kind": "prose",
+   "title": "Letters, 1976",
+   "count": 772,
+   "chapters": 772,
+   "v": "137b8d41",
+   "kb": 285
+  },
+  {
+   "id": "lt77",
+   "book": "lt77",
+   "kind": "prose",
+   "title": "Letters, 1977",
+   "count": 219,
+   "chapters": 219,
+   "v": "c68b5339",
+   "kb": 80
+  },
+  {
+   "id": "ltundated",
+   "book": "ltundated",
+   "kind": "prose",
+   "title": "Letters, undated",
+   "count": 15,
+   "chapters": 15,
+   "v": "394c9f24",
+   "kb": 17
   },
   {
    "id": "mana",

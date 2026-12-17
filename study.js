@@ -815,7 +815,11 @@ const libView = () => { const v = store.get('st-view', 'text'); return LIB_VIEWS
 const LEC_TEXT = id => /^lecbg/.test(id) ? 'bg' : /^lecsb/.test(id) ? 'sb' : /^leccc/.test(id) ? 'cc' : /^lecnod/.test(id) ? 'brs' : /^lecisobs/.test(id) ? 'iso' : null;
 const lecBooks = cat => ((cat.texts.find(t => t.id === 'lec') || {}).books || []);
 const hkBooks = cat => ((cat.texts.find(t => t.id === 'hk') || {}).books || []);
-const SEP_TEXTS = ['lec', 'hk', 'rays'];                       // talks: listed by teacher and by kind, not as a text
+// Śrīla Prabhupāda's conversations and letters (build-talks.py), each in books by year
+const cvBooks = cat => ((cat.texts.find(t => t.id === 'conv') || {}).books || []);
+const ltBooks = cat => ((cat.texts.find(t => t.id === 'letters') || {}).books || []);
+const yearRows = bs => bs.map(b => `<a class="sb-row st-bk" href="${bookHref(b.id)}"><span class="sb-t">${esc(b.title.replace(/^(Conversations and morning walks|Letters), /, ''))}</span><span class="sb-m">${esc(b.by)}</span></a>`).join('');
+const SEP_TEXTS = ['lec', 'hk', 'rays', 'conv', 'letters'];                       // talks: listed by teacher and by kind, not as a text
 const TEACHERS = [
   ['Śrīla A. C. Bhaktivedānta Swami Prabhupāda', /Prabhupāda/],
   ['Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja', /Nārāyaṇa Gosvāmī/],
@@ -842,8 +846,8 @@ const lecRows = bs => bs.map(b => `<a class="sb-row st-bk" href="${bookHref(b.id
 const hkBookRows = bs => bs.map(b => `<a class="sb-row st-bk" href="${bookHref(b.id)}"><span class="sb-t">${esc(b.title.replace(/^Hari-kathā, /, ''))}</span><span class="sb-m">${esc(b.by)}</span></a>`).join('');
 const lecCount = bs => bs.reduce((a, b) => a + (parseInt(b.by) || 0), 0);
 function libHTML(cat, view) {
-  const all = cat.texts.filter(t => !['lec', 'hk'].includes(t.id)).flatMap(t => t.books.map(b => ({ b, t })));
-  const lec = lecBooks(cat), hk = hkBooks(cat);
+  const all = cat.texts.filter(t => !['lec', 'hk', 'conv', 'letters'].includes(t.id)).flatMap(t => t.books.map(b => ({ b, t })));
+  const lec = lecBooks(cat), hk = hkBooks(cat), cv = cvBooks(cat), lt = ltBooks(cat);
   if (view === 'teacher') {
     const used = new Set();
     const parts = TEACHERS.map(([name, re]) => {
@@ -851,11 +855,14 @@ function libHTML(cat, view) {
       mine.forEach(x => used.add(x.b.id));
       const groups = KINDS.map(([, n, f]) => [n, mine.filter(x => f(x.b))]).filter(g => g[1].length);
       const ls = /Prabhupāda/.test(name) ? lec : [], hs = /Nārāyaṇa/.test(name) ? hk : [];
+      const cs = /Prabhupāda/.test(name) ? cv : [], ws = /Prabhupāda/.test(name) ? lt : [];
       if (!mine.length && !ls.length && !hs.length) return '';
       const rows = groups.map(([n, xs]) => `<h4 class="st-grp">${esc(n)}</h4>` + xs.map(x => bookRow(x.b, x.t.title, !/·/.test(x.b.by || ''))).join('')).join('') +
         (ls.length ? `<h4 class="st-grp">Lectures · ${lecCount(ls)} transcripts, with recordings</h4>${lecRows(ls)}` : '') +
-        (hs.length ? `<h4 class="st-grp">Hari-kathā · ${lecCount(hs)} talks</h4>${hkBookRows(hs)}` : '');
-      return partHTML('lib', 'who-' + name, name, groups.map(g => g[0]).concat(ls.length ? ['Lectures'] : [], hs.length ? ['Hari-kathā'] : []).join(' · '), mine.length + ls.length + hs.length, rows);
+        (hs.length ? `<h4 class="st-grp">Hari-kathā · ${lecCount(hs)} talks</h4>${hkBookRows(hs)}` : '') +
+        (cs.length ? `<h4 class="st-grp">Conversations and morning walks · ${lecCount(cs)}, by year</h4>${yearRows(cs)}` : '') +
+        (ws.length ? `<h4 class="st-grp">Letters · ${lecCount(ws)}, by year</h4>${yearRows(ws)}` : '');
+      return partHTML('lib', 'who-' + name, name, groups.map(g => g[0]).concat(ls.length ? ['Lectures'] : [], hs.length ? ['Hari-kathā'] : [], cs.length ? ['Conversations'] : [], ws.length ? ['Letters'] : []).join(' · '), mine.length + ls.length + hs.length + cs.length + ws.length, rows);
     });
     const rest = all.filter(x => !used.has(x.b.id));
     if (rest.length) parts.push(partHTML('lib', 'who-other', 'The Gosvāmīs and other ācāryas', 'In the translations of Gauḍīya Vedānta Publications', rest.length, rest.map(x => bookRow(x.b, x.t.title)).join('')));
@@ -868,6 +875,8 @@ function libHTML(cat, view) {
     });
     if (hk.length) parts.push(partHTML('lib', 'kind-hk', 'Hari-kathā', `${lecCount(hk)} talks of Śrīla Nārāyaṇa Gosvāmī Mahārāja`, hk.length, hkBookRows(hk)));
     if (lec.length) parts.push(partHTML('lib', 'kind-lec', 'Śrīla Prabhupāda\'s lectures', `${lecCount(lec)} transcripts, with recordings`, lec.length, lecRows(lec)));
+    if (cv.length) parts.push(partHTML('lib', 'kind-cv', 'Śrīla Prabhupāda\'s conversations', `${lecCount(cv)} conversations, morning walks and interviews`, cv.length, yearRows(cv)));
+    if (lt.length) parts.push(partHTML('lib', 'kind-lt', 'Śrīla Prabhupāda\'s letters', `${lecCount(lt)} letters, by year`, lt.length, yearRows(lt)));
     return partsHTML('lib', parts.filter(Boolean));
   }
   // by text: each main text with its editions, commentaries and studies, and Śrīla Prabhupāda's lectures on it
@@ -898,7 +907,7 @@ async function offGroups(l, cat) {
     if (!fs.length) continue;
     fs.forEach(f => done.add(f.id));
     // the three great texts, the talks and the magazine on their own; the smaller texts together
-    if (['bg', 'sb', 'cc', 'orig', 'hk', 'lec', 'rays'].includes(t.id)) groups.push({ id: t.id, title: t.title, files: fs });
+    if (['bg', 'sb', 'cc', 'orig', 'hk', 'lec', 'rays', 'conv', 'letters'].includes(t.id)) groups.push({ id: t.id, title: t.title, files: fs });
     else {
       let more = groups.find(g => g.id === 'more');
       if (!more) groups.push(more = { id: 'more', title: 'More texts', sub: [], files: [] });
@@ -913,7 +922,7 @@ async function offGroups(l, cat) {
   return { groups, on };
 }
 const kbOf = fs => fs.reduce((a, f) => a + (f.kb || 0), 0);
-const fileLabel = f => f.book === 'bg' ? 'Bhagavad-gītā As It Is' : f.book === 'gbg' ? 'With Sārārtha-varṣiṇī' : f.book === 'sb' || f.book === 'cc' ? f.title.replace(/^.*?, /, '') : f.title.replace(/^(Lectures on (the )?|Hari-kathā, |Rays of the Harmonist, )/, '');
+const fileLabel = f => f.book === 'bg' ? 'Bhagavad-gītā As It Is' : f.book === 'gbg' ? 'With Sārārtha-varṣiṇī' : f.book === 'sb' || f.book === 'cc' ? f.title.replace(/^.*?, /, '') : f.title.replace(/^(Lectures on (the )?|Hari-kathā, |Rays of the Harmonist, |Conversations and morning walks, |Letters, )/, '');
 async function showOffline() {
   remember('#off');
   const out = body(), y = location.hash === '#off' && $('st-offp-mark') ? scrollY : 0;
@@ -923,17 +932,17 @@ async function showOffline() {
   let parts = '', head = '', savedN = 0, total = 0;
   if (l && cat) {
     const { groups, on } = await offGroups(l, cat);
-    const books = groups.filter(g => !['lec', 'hk'].includes(g.id)).flatMap(g => g.files);
+    const books = groups.filter(g => !['lec', 'hk', 'conv', 'letters'].includes(g.id)).flatMap(g => g.files);
     const idxOn = on(l.index);
     total = l.files.length + 1; savedN = idxOn + l.files.filter(on).length;
     head = `<div class="st-lib"><div><b>Search index</b><small>Every verse and translation · ${mb(l.index.kb)}${idxOn ? ' · kept automatically once you search' : ''}</small></div>
       <button type="button" class="st-dl" data-id="index" aria-pressed="${idxOn}">${idxOn ? 'Saved ✓' : 'Save offline'}</button></div>
       <button type="button" class="st-dl st-all" data-id="all">${books.every(on) && idxOn ? 'Every book saved ✓' : `Save every book · ${mb(kbOf(books) + l.index.kb)}`}</button>
-      <p class="st-note">Every book leaves out the lectures and the hari-kathā, which are larger: save them from their own groups below.</p>`;
+      <p class="st-note">Every book leaves out the lectures, hari-kathā, conversations and letters, which are larger: save them from their own groups below.</p>`;
     parts = partsHTML('off', groups.map(g => {
       const n = g.files.filter(on).length, kb = kbOf(g.files);
       const rows = (g.files.length > 1 ? `<button type="button" class="st-dl st-all st-grp-all" data-id="grp:${esc(g.id)}">${n === g.files.length ? 'All saved ✓' : `Save all ${g.files.length} · ${mb(kb)}`}</button>` : '') +
-        g.files.map(f => `<div class="st-lib"><div><b>${esc(fileLabel(f))}</b><small>${f.count} ${f.kind === 'prose' ? (isLec(f) ? 'lectures' : isHk(f) ? 'talks' : 'chapters') : 'verses'} · ${mb(f.kb)}</small></div>
+        g.files.map(f => `<div class="st-lib"><div><b>${esc(fileLabel(f))}</b><small>${f.count} ${f.kind === 'prose' ? (isLec(f) ? 'lectures' : isHk(f) ? 'talks' : /^cv/.test(f.id) ? 'conversations' : /^lt/.test(f.id) ? 'letters' : 'chapters') : 'verses'} · ${mb(f.kb)}</small></div>
           <button type="button" class="st-dl" data-id="${f.id}" aria-pressed="${on(f)}">${on(f) ? 'Saved ✓' : 'Save offline'}</button></div>`).join('');
       return partHTML('off', g.id, g.title, `${n ? `${n} of ${g.files.length} saved` : g.files.length + (g.files.length > 1 ? ' files' : ' file')} · ${mb(kb)}`, n === g.files.length ? '✓' : '', rows);
     }));
@@ -1050,12 +1059,12 @@ async function save(btn) {
   } catch (e) { btn.textContent = 'Couldn\'t save, try again'; }
   btn.disabled = false;
 }
-const isLec = f => /^lec/.test(f.id), isHk = f => /^hk/.test(f.id);
+const isLec = f => /^lec/.test(f.id), isHk = f => /^hk/.test(f.id), isTalk = f => /^(cv|lt)\d|^(cv|lt)undated/.test(f.id);
 async function saveAll(btn) {
   const l = await getList(), id = btn.dataset.id, lec = id === 'lec', hk = id === 'hk', grp = id.startsWith('grp:') ? id.slice(4) : null;
   let all;
   if (grp) { const cat = await getCatalog(); all = ((await offGroups(l, cat)).groups.find(g => g.id === grp) || { files: [] }).files; }
-  else all = lec ? l.files.filter(isLec) : hk ? l.files.filter(isHk) : [l.index, ...l.files.filter(f => !isLec(f) && !isHk(f))];
+  else all = lec ? l.files.filter(isLec) : hk ? l.files.filter(isHk) : [l.index, ...l.files.filter(f => !isLec(f) && !isHk(f) && !isTalk(f))];
   btn.disabled = true;
   let n = 0;
   for (const f of all) {
@@ -1124,7 +1133,7 @@ async function showProseChapter(id, n) {
   if (c.ref) { const r = keyRef(c.ref); if (r) ref = `<section class="rel st-read"><a class="song" href="${vhref(r)}"><b>${esc(refName(r))}${c.to ? '–' + c.to : ''} ›</b><span>${d.lectures ? 'The verse this lecture is on' : 'The verse this chapter takes up'}</span></a></section>`; }
   if (c.audio) ref += `<section class="st-audio"><p class="st-gl-l">Listen</p><audio controls preload="none" src="${esc(c.audio)}"></audio><p class="st-note">The recording plays online.</p></section>`;
   if (c.refs) { const rs = c.refs.map(keyRef).filter(Boolean); if (rs.length) ref += `<details class="st-syn st-hkrefs"><summary>Verses in this talk · ${rs.length}</summary><div class="rel">${rs.map(x => `<a class="song" href="${vhref(x)}"><b>${esc(refName(x))}</b></a>`).join('')}</div></details>`; }
-  if (c.src) ref += `<section class="rel st-read"><a class="song" href="${esc(c.src)}"><b>${/purebhakti/.test(c.src) ? 'On purebhakti.com' : 'On Vanisource'} ↗</b><span>${/purebhakti/.test(c.src) ? 'This talk online' : 'This lecture online'}</span></a></section>`;
+  if (c.src) ref += `<section class="rel st-read"><a class="song" href="${esc(c.src)}"><b>${/purebhakti/.test(c.src) ? 'On purebhakti.com' : 'On Vanisource'} ↗</b><span>${/purebhakti/.test(c.src) ? 'This talk online' : /vanisource.org\/wiki\/\d+[-\w]*_-_(Letter|Telegram)/.test(c.src) ? 'This letter online' : /Lecture/.test(c.src) ? 'This lecture online' : 'This conversation online'}</span></a></section>`;
   // a long chapter's sections, to jump to
   let hi = 0;
   const heads = c.p.map((x, i) => typeof x !== 'string' && x.h && plainText(x.h).length < 80 && !/^[“"‘']/.test(plainText(x.h)) ? { i, h: x.h } : null).filter(Boolean);
@@ -1133,7 +1142,7 @@ async function showProseChapter(id, n) {
   body().innerHTML = bar(`#b-${id}`, d.title.length > 26 ? 'Contents' : d.title, markBtn(`${id}-${n}`) + sizeBtn() + shareBtn()) + `
     <article class="sg st-verse st-prose">
       <header class="sg-h"><p class="sg-where">${esc(d.title)}</p>${(() => {                             // a talk or article: its title, then where and when, or who wrote it
-        const talk = d.lectures || d.harikatha || /^rays/.test(id), [t0, ...rest] = c.h.split(' · '), t = talk && rest.length ? t0 : c.h;
+        const talk = d.lectures || d.harikatha || d.talks || /^rays/.test(id), [t0, ...rest] = c.h.split(' · '), t = talk && rest.length ? t0 : c.h;
         return `<h2${t.length > 60 ? ' class="st-long"' : ''}>${esc(t)}</h2>${talk && rest.length ? `<p class="sg-by">${esc(rest.join(' · '))}</p>` : ''}`;
       })()}<div class="orn" aria-hidden="true">${LOTUS}</div>
       ${askPill('https://claude.ai/new', 'Ask Claude about this')}</header>
@@ -1229,9 +1238,11 @@ const lecRow = k => {
   return `<a class="song" href="#b-${m ? m[1] + '-' + m[2] : ''}"><b>${esc(where || what)}</b><span>${esc(where ? what : '')}</span></a>`;
 };
 const refRow = (key, extra) => {
-  const pm = key.match(/^@([a-z]+)-(\d+)$/);
+  const pm = key.match(/^@([a-z][a-z0-9]*)-(\d+)$/);
   if (pm) {
     const t = index && index.prose && index.prose[pm[1]];
+    // a conversation or a letter is known by its own heading ("Morning Walk · Los Angeles, 3 December 1973")
+    if (t && /^(cv|lt)/.test(pm[1])) return `<a class="song" href="#b-${pm[1]}-${pm[2]}"><b>${esc(t[+pm[2]] || '')}</b><span>${/^lt/.test(pm[1]) ? 'Letter' : ''}</span></a>`;
     return `<a class="song" href="#b-${pm[1]}-${pm[2]}"><b>${esc(t ? t[0] : pm[1])}</b><span>${esc(t ? t[+pm[2]] : 'Chapter ' + pm[2])}</span></a>`;
   }
   const iv = index && index.byKey[key], r = iv ? iv.ref : keyRef(key);
@@ -1257,13 +1268,15 @@ async function showVerse(d, v) {
   const book = await SB().load();
   try { await loadIndex(); } catch (e) {}
   const on = onVerse[r.key] || [];                       // whole chapters on this verse (Śikṣāṣṭaka, Gopī-gīta …)
-  const by = ((citedBy && citedBy[r.key]) || []).filter(k => !on.includes(k)), out = (cites && cites[r.key]) || [];
+  const isTk = k => /^@(cv|lt)/.test(k);              // conversations and letters get their own list
+  const all = ((citedBy && citedBy[r.key]) || []).filter(k => !on.includes(k)), by = all.filter(k => !isTk(k)), tk = all.filter(isTk), out = (cites && cites[r.key]) || [];
   const rel = related(d, v);
   const font = v.os === 'bn' ? 'bn' : 'sa';
   // everything on this verse, in one list of folding parts, closed until opened
   const vp = [];
   const lecs = lecOn[r.key] || [];
   if (lecs.length) vp.push(partHTML('verse', 'lec', 'Śrīla Prabhupāda\'s lectures', `Transcripts and recordings`, lecs.length, `<div class="rel">${lecs.map(lecRow).join('')}</div>`));
+  if (tk.length) vp.push(partHTML('verse', 'tk', 'In Śrīla Prabhupāda\'s conversations and letters', 'Where he quotes it', tk.length, `<div class="rel">${tk.map(k => refRow(k)).join('')}</div>`));
   const hks = hkOn[r.key] || [];
   if (hks.length) vp.push(partHTML('verse', 'hk', 'Śrīla Nārāyaṇa Gosvāmī Mahārāja\'s hari-kathā', 'Talks that quote it', hks.length, `<div class="rel">${hks.map(hkRow).join('')}</div>`));
   if (on.length) vp.push(partHTML('verse', 'on', 'Chapters on this verse', 'Whole chapters written on it', on.length, `<div class="rel">${on.map(k => refRow(k)).join('')}</div>`));

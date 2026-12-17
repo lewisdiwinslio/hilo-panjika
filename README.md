@@ -216,3 +216,10 @@ parts, the Bhāgavatam by canto (small cantos share a book), the Caitanya-carit�
   ask Śrī Chaitanya Sāraswat Maṭh for the typeset files.
 - **Ideas not yet started:** lighter offline saving (one main text at a time, sizes shown);
   chosen readings for festivals still without them (Jhūlana-yātrā, Snāna-yātrā).
+
+### Śrīla Prabhupāda's conversations and letters
+The "Fetch Vanisource conversations and letters" action keeps them on the branch `vm-src`;
+`python3 scripts/build-talks.py vm-src/conversations.json.gz vm-src/letters.json.gz` makes the `cv*` books
+(conversations, morning walks and interviews) and `lt*` books (letters), by year, and `scripts/talks.json`. Then
+`build-books.py` adds them to the catalogue and finds the verses they quote (it reads Vanisource's "BG 9.10",
+"CC Adi 1.7" style too), so each verse page lists "In Śrīla Prabhupāda's conversations and letters".
