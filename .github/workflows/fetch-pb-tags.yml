@@ -25,8 +25,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
-          git switch -q -c pbs origin/pb-src
-          cp /tmp/pb/* .
+          # a separate worktree, so files the fetch left in the main checkout can't block the switch
+          git worktree add -q -b pbs /tmp/pbw origin/pb-src
+          cp /tmp/pb/* /tmp/pbw/
+          cd /tmp/pbw
           git add -A
           git commit -qm "purebhakti topics and their articles, fetched $(date -u +%F)"
           git push origin pbs:pb-src
