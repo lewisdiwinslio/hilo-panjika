@@ -1,12 +1,12 @@
 {
  "index": {
   "id": "index",
-  "v": "1d943167",
+  "v": "82810fb7",
   "kb": 2858
  },
  "titles": {
   "id": "titles",
-  "v": "e8e4eeec",
+  "v": "25e443e5",
   "kb": 129
  },
  "files": [
@@ -749,8 +749,8 @@
    "title": "Śrī Caitanya-caritāmṛta, Ādi-līlā, Chapters 1–7",
    "count": 9,
    "chapters": 9,
-   "v": "515f02e3",
-   "kb": 547
+   "v": "c9a6d0a6",
+   "kb": 545
   },
   {
    "id": "gdev",
@@ -1097,10 +1097,10 @@
    "book": "jry",
    "kind": "prose",
    "title": "Jagannātha Ratha-yātrā",
-   "count": 26,
-   "chapters": 26,
-   "v": "74e9245f",
-   "kb": 118
+   "count": 14,
+   "chapters": 14,
+   "v": "a460bdf1",
+   "kb": 117
   },
   {
    "id": "kr",
@@ -1399,8 +1399,8 @@
    "title": "Life of Humble Service",
    "count": 29,
    "chapters": 29,
-   "v": "4f846bb3",
-   "kb": 20
+   "v": "2595e513",
+   "kb": 19
   },
   {
    "id": "lt47x64",
@@ -1799,8 +1799,8 @@
    "title": "Rāsa-pañcādhyāyī",
    "count": 15,
    "chapters": 15,
-   "v": "e0381317",
-   "kb": 381
+   "v": "61e6548b",
+   "kb": 380
   },
   {
    "id": "rrs",
@@ -1857,10 +1857,10 @@
    "book": "sbd",
    "kind": "prose",
    "title": "Soul of Book Distribution",
-   "count": 29,
-   "chapters": 29,
-   "v": "ddddb8e9",
-   "kb": 83
+   "count": 26,
+   "chapters": 26,
+   "v": "118de5d4",
+   "kb": 81
   },
   {
    "id": "search",
@@ -2069,7 +2069,7 @@
    "title": "When Kindness and Compassion Take Form",
    "count": 3,
    "chapters": 3,
-   "v": "645c018f",
+   "v": "7c2079e0",
    "kb": 20
   },
   {

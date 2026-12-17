@@ -526,6 +526,10 @@ def main(bid, pdf):
             c['h'] = re.sub(r'(?<=[a-zāīūṛṣṇṭḍśñṅ’])(?=[A-ZŚĀ])', ' ', c['h'].replace(' ', '')).replace('·', ' · ')
     for c in chapters: c['h'] = re.sub(r'^(\d+\s+)+(?=[A-Z])', '', c['h'])      # page numbers set before a title
     chapters = [c for c in chapters if not re.match(r'(for more information|our websites|websites|english titles published|your comments and feedback)', c['h'], re.I)]
+    leader = re.compile(r'\.{8,}\s*(<[^>]+>\s*)*[\dxivlc]+\s*(<[^>]+>\s*)*$')    # a contents line: "Preface ........ 3"
+    for c in chapters:
+        c['p'] = [p for p in c['p'] if not (isinstance(p, str) and leader.search(p)) and not (isinstance(p, dict) and any(isinstance(v, str) and leader.search(v) for v in p.values()))]
+    chapters = [c for c in chapters if c['p'] or c.get('sub')]
     if cfg.get('skip'): chapters = chapters[cfg['skip']:]
     names = {re.sub(r'\W', '', k): v for k, v in cfg.get('names', {}).items()}
     for c in chapters: c['h'] = names.get(re.sub(r'\W', '', c['h']), c['h'])      # titles the PDF sets past reading    # front matter: title pages, the guru-varga
