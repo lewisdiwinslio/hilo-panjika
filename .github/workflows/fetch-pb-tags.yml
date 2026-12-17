@@ -1,0 +1,32 @@
+name: Fetch purebhakti topics
+# The purebhakti.com topic pages the calendar links to, and the articles they list (with permission of GVP), added
+# to the branch "pb-src" (never published). scripts/build-harikatha.py opens them in the app.
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/fetch-pb-tags.py, .github/workflows/fetch-pb-tags.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the topics and their articles
+        run: |
+          mkdir -p /tmp/pb
+          git fetch -q --depth 1 origin pb-src
+          git show origin/pb-src:discourses.json > /tmp/pb/discourses.json
+          python3 scripts/fetch-pb-tags.py data/hilo.json /tmp/pb
+          rm /tmp/pb/discourses.json
+          ls -la /tmp/pb
+      - name: Add them to the pb-src branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git switch -q -c pbs origin/pb-src
+          cp /tmp/pb/* .
+          git add -A
+          git commit -qm "purebhakti topics and their articles, fetched $(date -u +%F)"
+          git push origin pbs:pb-src
