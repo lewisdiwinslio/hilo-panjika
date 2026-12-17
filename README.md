@@ -223,3 +223,13 @@ The "Fetch Vanisource conversations and letters" action keeps them on the branch
 (conversations, morning walks and interviews) and `lt*` books (letters), by year, and `scripts/talks.json`. Then
 `build-books.py` adds them to the catalogue and finds the verses they quote (it reads Vanisource's "BG 9.10",
 "CC Adi 1.7" style too), so each verse page lists "In Śrīla Prabhupāda's conversations and letters".
+
+### More books from purebhakti.com
+
+The rest of Gauḍīya Vedānta Publications' English books on purebhakti.com (scripts/books.json, ids `gvp-…`) are built by
+`scripts/build-pdf-prose.py <id> books-src/gvp-<id>.pdf`, each with its settings in scripts/pdf-books.json: `bookmarks`
+(chapters from the PDF's own bookmarks, to that depth, titled from the page's large text), `first` or `skip` (front matter
+to drop), `title_size`, `drop_re` (running heads to drop) and `title_fix`. They are catalogued in scripts/catalog.json under
+Works of the ācāryas, Talks of Śrīla Nārāyaṇa Gosvāmī Mahārāja, Lives, letters and remembrances, and Holy places and practice.
+Three books aren't built: True Conception of Śrī Guru-tattva (scanned pages, no text), Nāmācārya Śrīla Haridāsa Ṭhākura and
+The Daily Kīrtana Handbook (their text doesn't come out of the PDF).

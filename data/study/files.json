@@ -1,13 +1,13 @@
 {
  "index": {
   "id": "index",
-  "v": "7fc9b8cb",
-  "kb": 2831
+  "v": "d5d674b2",
+  "kb": 2858
  },
  "titles": {
   "id": "titles",
-  "v": "91617a13",
-  "kb": 106
+  "v": "a6d3bdf8",
+  "kb": 129
  },
  "files": [
   {
@@ -273,6 +273,36 @@
    "kb": 230
   },
   {
+   "id": "ad",
+   "book": "ad",
+   "kind": "prose",
+   "title": "Arcana-dīpikā",
+   "count": 66,
+   "chapters": 66,
+   "v": "7bdf5c34",
+   "kb": 73
+  },
+  {
+   "id": "ak",
+   "book": "ak",
+   "kind": "prose",
+   "title": "Ācārya Kesarī: His Life and Teachings",
+   "count": 136,
+   "chapters": 136,
+   "v": "df04c289",
+   "kb": 364
+  },
+  {
+   "id": "bb1",
+   "book": "bb1",
+   "kind": "prose",
+   "title": "Bṛhad-bhāgavatāmṛta, Canto One",
+   "count": 8,
+   "chapters": 8,
+   "v": "7b8fda37",
+   "kb": 348
+  },
+  {
    "id": "bb21",
    "book": "bb21",
    "kind": "prose",
@@ -323,6 +353,26 @@
    "kb": 120
   },
   {
+   "id": "blib",
+   "book": "blib",
+   "kind": "prose",
+   "title": "Beyond Liberation",
+   "count": 4,
+   "chapters": 4,
+   "v": "0650818d",
+   "kb": 6
+  },
+  {
+   "id": "bnir",
+   "book": "bnir",
+   "kind": "prose",
+   "title": "Beyond Nirvāṇa",
+   "count": 55,
+   "chapters": 55,
+   "v": "01adb741",
+   "kb": 116
+  },
+  {
    "id": "brsb",
    "book": "brsb",
    "kind": "prose",
@@ -331,6 +381,16 @@
    "chapters": 33,
    "v": "87938768",
    "kb": 165
+  },
+  {
+   "id": "btv",
+   "book": "btv",
+   "kind": "prose",
+   "title": "Bhakti-tattva-viveka",
+   "count": 6,
+   "chapters": 6,
+   "v": "6cfd7a43",
+   "kb": 46
   },
   {
    "id": "butter",
@@ -343,6 +403,16 @@
    "kb": 29
   },
   {
+   "id": "camat",
+   "book": "camat",
+   "kind": "prose",
+   "title": "Camatkāra-candrikā",
+   "count": 7,
+   "chapters": 7,
+   "v": "9c777fba",
+   "kb": 58
+  },
+  {
    "id": "cmlp",
    "book": "cmlp",
    "kind": "prose",
@@ -351,6 +421,26 @@
    "chapters": 4,
    "v": "63c80cda",
    "kb": 26
+  },
+  {
+   "id": "cmof",
+   "book": "cmof",
+   "kind": "prose",
+   "title": "Caitanya Mahāprabhu: The Original Form of Godhead",
+   "count": 4,
+   "chapters": 4,
+   "v": "b73a9f5a",
+   "kb": 49
+  },
+  {
+   "id": "csb",
+   "book": "csb",
+   "kind": "prose",
+   "title": "Confidential Secrets of Bhajana",
+   "count": 41,
+   "chapters": 41,
+   "v": "4194b603",
+   "kb": 43
   },
   {
    "id": "cv66x70",
@@ -563,6 +653,16 @@
    "kb": 132
   },
   {
+   "id": "dcr",
+   "book": "dcr",
+   "kind": "prose",
+   "title": "The Distinctive Contribution of Śrī Rūpa Gosvāmī",
+   "count": 5,
+   "chapters": 5,
+   "v": "d710fb01",
+   "kb": 33
+  },
+  {
    "id": "ds",
    "book": "ds",
    "kind": "prose",
@@ -571,6 +671,26 @@
    "chapters": 11,
    "v": "a0707076",
    "kb": 48
+  },
+  {
+   "id": "dtss",
+   "book": "dtss",
+   "kind": "prose",
+   "title": "Discerning the True Sentiments of the Soul",
+   "count": 65,
+   "chapters": 65,
+   "v": "bcb9a9e2",
+   "kb": 94
+  },
+  {
+   "id": "durv",
+   "book": "durv",
+   "kind": "prose",
+   "title": "Maharṣi Durvāsā and Śrī Durvāsā Āśrama",
+   "count": 16,
+   "chapters": 16,
+   "v": "084945b0",
+   "kb": 22
   },
   {
    "id": "eaa",
@@ -593,6 +713,16 @@
    "kb": 25
   },
   {
+   "id": "fee",
+   "book": "fee",
+   "kind": "prose",
+   "title": "Five Essential Essays",
+   "count": 9,
+   "chapters": 9,
+   "v": "0006e8f8",
+   "kb": 88
+  },
+  {
    "id": "gbs",
    "book": "gbs",
    "kind": "prose",
@@ -603,6 +733,36 @@
    "kb": 202
   },
   {
+   "id": "gbv",
+   "book": "gbv",
+   "kind": "prose",
+   "title": "Going Beyond Vaikuṇṭha",
+   "count": 15,
+   "chapters": 15,
+   "v": "c4354556",
+   "kb": 108
+  },
+  {
+   "id": "gcc1",
+   "book": "gcc1",
+   "kind": "prose",
+   "title": "Śrī Caitanya-caritāmṛta, Ādi-līlā, Chapters 1–7",
+   "count": 9,
+   "chapters": 9,
+   "v": "515f02e3",
+   "kb": 547
+  },
+  {
+   "id": "gdev",
+   "book": "gdev",
+   "kind": "prose",
+   "title": "Guru-devatātmā",
+   "count": 7,
+   "chapters": 7,
+   "v": "4acb3849",
+   "kb": 29
+  },
+  {
    "id": "gg",
    "book": "gg",
    "kind": "prose",
@@ -611,6 +771,16 @@
    "chapters": 40,
    "v": "43809015",
    "kb": 183
+  },
+  {
+   "id": "gift",
+   "book": "gift",
+   "kind": "prose",
+   "title": "Gift of Śrī Caitanya Mahāprabhu",
+   "count": 9,
+   "chapters": 9,
+   "v": "5dbd2c9d",
+   "kb": 16
   },
   {
    "id": "gopi",
@@ -633,6 +803,26 @@
    "kb": 34
   },
   {
+   "id": "gst1",
+   "book": "gst1",
+   "kind": "prose",
+   "title": "Śrīla Gurudeva: The Supreme Treasure, Volume 1",
+   "count": 13,
+   "chapters": 13,
+   "v": "7e5f6bc9",
+   "kb": 182
+  },
+  {
+   "id": "gst2",
+   "book": "gst2",
+   "kind": "prose",
+   "title": "Śrīla Gurudeva: The Supreme Treasure, Volume 2",
+   "count": 29,
+   "chapters": 29,
+   "v": "b96cfc54",
+   "kb": 220
+  },
+  {
    "id": "gupa",
    "book": "gupa",
    "kind": "prose",
@@ -641,6 +831,16 @@
    "chapters": 25,
    "v": "893937cc",
    "kb": 149
+  },
+  {
+   "id": "gvan",
+   "book": "gvan",
+   "kind": "prose",
+   "title": "Śrī Guru Vandanā",
+   "count": 10,
+   "chapters": 10,
+   "v": "cad7dad9",
+   "kb": 102
   },
   {
    "id": "gvolcano",
@@ -653,6 +853,26 @@
    "kb": 88
   },
   {
+   "id": "gvpr",
+   "book": "gvpr",
+   "kind": "prose",
+   "title": "Gaura-vāṇī Pracāriṇe",
+   "count": 14,
+   "chapters": 14,
+   "v": "d2e21116",
+   "kb": 48
+  },
+  {
+   "id": "harm",
+   "book": "harm",
+   "kind": "prose",
+   "title": "Harmony",
+   "count": 99,
+   "chapters": 99,
+   "v": "e70bf7c8",
+   "kb": 53
+  },
+  {
    "id": "hc",
    "book": "hc",
    "kind": "prose",
@@ -661,6 +881,16 @@
    "chapters": 7,
    "v": "d407ff89",
    "kb": 21
+  },
+  {
+   "id": "hfp",
+   "book": "hfp",
+   "kind": "prose",
+   "title": "Happiness in a Fool's Paradise",
+   "count": 20,
+   "chapters": 20,
+   "v": "d9d4bbd9",
+   "kb": 14
   },
   {
    "id": "hh",
@@ -803,6 +1033,26 @@
    "kb": 233
   },
   {
+   "id": "hmm",
+   "book": "hmm",
+   "kind": "prose",
+   "title": "Harināma Mahā-mantra",
+   "count": 30,
+   "chapters": 30,
+   "v": "fc809d3b",
+   "kb": 40
+  },
+  {
+   "id": "hpd",
+   "book": "hpd",
+   "kind": "prose",
+   "title": "Hidden Path of Devotion",
+   "count": 7,
+   "chapters": 7,
+   "v": "ccf41345",
+   "kb": 90
+  },
+  {
    "id": "if",
    "book": "if",
    "kind": "prose",
@@ -813,6 +1063,16 @@
    "kb": 17
   },
   {
+   "id": "iob",
+   "book": "iob",
+   "kind": "prose",
+   "title": "Impressions of Bhakti",
+   "count": 4,
+   "chapters": 4,
+   "v": "01064f50",
+   "kb": 14
+  },
+  {
    "id": "jd",
    "book": "jd",
    "kind": "prose",
@@ -821,6 +1081,36 @@
    "chapters": 43,
    "v": "c894b5b3",
    "kb": 516
+  },
+  {
+   "id": "jos",
+   "book": "jos",
+   "kind": "prose",
+   "title": "Journey of the Soul",
+   "count": 36,
+   "chapters": 36,
+   "v": "ef5cf008",
+   "kb": 139
+  },
+  {
+   "id": "jry",
+   "book": "jry",
+   "kind": "prose",
+   "title": "Jagannātha Ratha-yātrā",
+   "count": 26,
+   "chapters": 26,
+   "v": "74e9245f",
+   "kb": 118
+  },
+  {
+   "id": "kr",
+   "book": "kr",
+   "kind": "prose",
+   "title": "Kṛti-ratna",
+   "count": 81,
+   "chapters": 81,
+   "v": "51802266",
+   "kb": 75
   },
   {
    "id": "lecbg1a",
@@ -1093,6 +1383,26 @@
    "kb": 554
   },
   {
+   "id": "lfa",
+   "book": "lfa",
+   "kind": "prose",
+   "title": "Letters from America",
+   "count": 8,
+   "chapters": 8,
+   "v": "22d385be",
+   "kb": 27
+  },
+  {
+   "id": "lhs",
+   "book": "lhs",
+   "kind": "prose",
+   "title": "Life of Humble Service",
+   "count": 29,
+   "chapters": 29,
+   "v": "4f846bb3",
+   "kb": 20
+  },
+  {
    "id": "lt47x64",
    "book": "lt47x64",
    "kind": "prose",
@@ -1243,6 +1553,26 @@
    "kb": 300
   },
   {
+   "id": "msg",
+   "book": "msg",
+   "kind": "prose",
+   "title": "My Śikṣā-guru and Priya-bandhu",
+   "count": 4,
+   "chapters": 4,
+   "v": "5573bd3a",
+   "kb": 31
+  },
+  {
+   "id": "ndg",
+   "book": "ndg",
+   "kind": "prose",
+   "title": "Navadvīpa-dhāma",
+   "count": 14,
+   "chapters": 14,
+   "v": "fa1b75ad",
+   "kb": 113
+  },
+  {
    "id": "ndm",
    "book": "ndm",
    "kind": "prose",
@@ -1251,6 +1581,16 @@
    "chapters": 49,
    "v": "d57292df",
    "kb": 237
+  },
+  {
+   "id": "ngl",
+   "book": "ngl",
+   "kind": "prose",
+   "title": "Nectar of Govinda-līlā",
+   "count": 9,
+   "chapters": 9,
+   "v": "da6cc7e1",
+   "kb": 67
   },
   {
    "id": "nmm",
@@ -1263,6 +1603,26 @@
    "kb": 38
   },
   {
+   "id": "oen",
+   "book": "oen",
+   "kind": "prose",
+   "title": "Our Eternal Nature",
+   "count": 11,
+   "chapters": 11,
+   "v": "02291399",
+   "kb": 14
+  },
+  {
+   "id": "ory",
+   "book": "ory",
+   "kind": "prose",
+   "title": "Origin of Ratha-yātrā",
+   "count": 16,
+   "chapters": 16,
+   "v": "28ce6738",
+   "kb": 196
+  },
+  {
    "id": "os",
    "book": "os",
    "kind": "prose",
@@ -1271,6 +1631,26 @@
    "chapters": 3,
    "v": "2d1785e1",
    "kb": 9
+  },
+  {
+   "id": "oug",
+   "book": "oug",
+   "kind": "prose",
+   "title": "Our Gurus: One in Siddhānta, One in Heart",
+   "count": 2,
+   "chapters": 2,
+   "v": "d1389303",
+   "kb": 37
+  },
+  {
+   "id": "pady",
+   "book": "pady",
+   "kind": "prose",
+   "title": "Padyāvalī",
+   "count": 2,
+   "chapters": 2,
+   "v": "31664e84",
+   "kb": 125
   },
   {
    "id": "pds",
@@ -1291,6 +1671,56 @@
    "chapters": 17,
    "v": "b2854458",
    "kb": 105
+  },
+  {
+   "id": "pod",
+   "book": "pod",
+   "kind": "prose",
+   "title": "Pinnacle of Devotion",
+   "count": 21,
+   "chapters": 21,
+   "v": "0fcdab6e",
+   "kb": 140
+  },
+  {
+   "id": "pp",
+   "book": "pp",
+   "kind": "prose",
+   "title": "Prema-pradīpa",
+   "count": 14,
+   "chapters": 14,
+   "v": "87082c75",
+   "kb": 81
+  },
+  {
+   "id": "prab",
+   "book": "prab",
+   "kind": "prose",
+   "title": "Prabandhāvalī",
+   "count": 12,
+   "chapters": 12,
+   "v": "2586395c",
+   "kb": 89
+  },
+  {
+   "id": "ps",
+   "book": "ps",
+   "kind": "prose",
+   "title": "Prema-sampuṭa",
+   "count": 8,
+   "chapters": 8,
+   "v": "dbdc874f",
+   "kb": 54
+  },
+  {
+   "id": "psg",
+   "book": "psg",
+   "kind": "prose",
+   "title": "Principle of Śrī Guru and Service to Śrī Guru",
+   "count": 10,
+   "chapters": 10,
+   "v": "0158c7a5",
+   "kb": 77
   },
   {
    "id": "rays10",
@@ -1363,6 +1793,16 @@
    "kb": 67
   },
   {
+   "id": "rp",
+   "book": "rp",
+   "kind": "prose",
+   "title": "Rāsa-pañcādhyāyī",
+   "count": 15,
+   "chapters": 15,
+   "v": "e0381317",
+   "kb": 381
+  },
+  {
    "id": "rrs",
    "book": "rrs",
    "kind": "prose",
@@ -1371,6 +1811,16 @@
    "chapters": 16,
    "v": "43835919",
    "kb": 167
+  },
+  {
+   "id": "rsp",
+   "book": "rsp",
+   "kind": "prose",
+   "title": "Remembering Śrīla Prabhupāda",
+   "count": 7,
+   "chapters": 7,
+   "v": "b5d5837c",
+   "kb": 28
   },
   {
    "id": "rt",
@@ -1390,6 +1840,26 @@
    "count": 9,
    "chapters": 9,
    "v": "f65f7546",
+   "kb": 83
+  },
+  {
+   "id": "sas",
+   "book": "sas",
+   "kind": "prose",
+   "title": "Sage & Seekers",
+   "count": 31,
+   "chapters": 31,
+   "v": "a8aa1d8f",
+   "kb": 41
+  },
+  {
+   "id": "sbd",
+   "book": "sbd",
+   "kind": "prose",
+   "title": "Soul of Book Distribution",
+   "count": 29,
+   "chapters": 29,
+   "v": "ddddb8e9",
    "kb": 83
   },
   {
@@ -1433,6 +1903,56 @@
    "kb": 94
   },
   {
+   "id": "siva",
+   "book": "siva",
+   "kind": "prose",
+   "title": "Śiva-tattva",
+   "count": 9,
+   "chapters": 9,
+   "v": "af3714a3",
+   "kb": 31
+  },
+  {
+   "id": "skd",
+   "book": "skd",
+   "kind": "prose",
+   "title": "Saṅkalpa-kalpadrumaḥ",
+   "count": 3,
+   "chapters": 3,
+   "v": "d72691fb",
+   "kb": 29
+  },
+  {
+   "id": "slb",
+   "book": "slb",
+   "kind": "prose",
+   "title": "Ślokāmṛtam-bindu",
+   "count": 29,
+   "chapters": 29,
+   "v": "1a922e5e",
+   "kb": 142
+  },
+  {
+   "id": "slk",
+   "book": "slk",
+   "kind": "prose",
+   "title": "Ślokāmṛtam",
+   "count": 63,
+   "chapters": 63,
+   "v": "3d76054a",
+   "kb": 260
+  },
+  {
+   "id": "srad",
+   "book": "srad",
+   "kind": "prose",
+   "title": "Śrī Rādhā: Our Supreme Shelter",
+   "count": 116,
+   "chapters": 116,
+   "v": "4d28d5cf",
+   "kb": 169
+  },
+  {
    "id": "stb",
    "book": "stb",
    "kind": "prose",
@@ -1441,6 +1961,56 @@
    "chapters": 71,
    "v": "53cc23ac",
    "kb": 133
+  },
+  {
+   "id": "sus",
+   "book": "sus",
+   "kind": "prose",
+   "title": "Secrets of the Undiscovered Self",
+   "count": 8,
+   "chapters": 8,
+   "v": "5f7a8fbe",
+   "kb": 17
+  },
+  {
+   "id": "svj",
+   "book": "svj",
+   "kind": "prose",
+   "title": "Svarūpa of the Jīva",
+   "count": 30,
+   "chapters": 30,
+   "v": "b574e952",
+   "kb": 163
+  },
+  {
+   "id": "tbcl",
+   "book": "tbcl",
+   "kind": "prose",
+   "title": "To Be Controlled by Love",
+   "count": 1,
+   "chapters": 1,
+   "v": "2e3904df",
+   "kb": 12
+  },
+  {
+   "id": "tlr",
+   "book": "tlr",
+   "kind": "prose",
+   "title": "Their Lasting Relation",
+   "count": 8,
+   "chapters": 8,
+   "v": "6853a9db",
+   "kb": 25
+  },
+  {
+   "id": "tstm",
+   "book": "tstm",
+   "kind": "prose",
+   "title": "A True Servant, A True Master",
+   "count": 11,
+   "chapters": 11,
+   "v": "05baf763",
+   "kb": 363
   },
   {
    "id": "ukv",
@@ -1471,6 +2041,86 @@
    "chapters": 23,
    "v": "a760a64d",
    "kb": 121
+  },
+  {
+   "id": "vmp",
+   "book": "vmp",
+   "kind": "prose",
+   "title": "Vraja-maṇḍala Parikramā",
+   "count": 24,
+   "chapters": 24,
+   "v": "d19f4e19",
+   "kb": 232
+  },
+  {
+   "id": "vsm",
+   "book": "vsm",
+   "kind": "prose",
+   "title": "Vaiṣṇava-siddhānta-mālā",
+   "count": 13,
+   "chapters": 13,
+   "v": "910ef4bc",
+   "kb": 26
+  },
+  {
+   "id": "wkc",
+   "book": "wkc",
+   "kind": "prose",
+   "title": "When Kindness and Compassion Take Form",
+   "count": 3,
+   "chapters": 3,
+   "v": "645c018f",
+   "kb": 20
+  },
+  {
+   "id": "wol",
+   "book": "wol",
+   "kind": "prose",
+   "title": "Way of Love",
+   "count": 12,
+   "chapters": 12,
+   "v": "1450481c",
+   "kb": 13
+  },
+  {
+   "id": "ws07",
+   "book": "ws07",
+   "kind": "prose",
+   "title": "Walking with a Saint, 2007",
+   "count": 44,
+   "chapters": 44,
+   "v": "2a758e7f",
+   "kb": 214
+  },
+  {
+   "id": "ws08",
+   "book": "ws08",
+   "kind": "prose",
+   "title": "Walking with a Saint, 2008",
+   "count": 99,
+   "chapters": 99,
+   "v": "c7f1e005",
+   "kb": 277
+  },
+  {
+   "id": "ws09",
+   "book": "ws09",
+   "kind": "prose",
+   "title": "Walking with a Saint, 2009",
+   "count": 17,
+   "chapters": 17,
+   "v": "19b8d240",
+   "kb": 226
+  },
+  {
+   "id": "ws10",
+   "book": "ws10",
+   "kind": "prose",
+   "title": "Walking with a Saint, 2010",
+   "count": 61,
+   "chapters": 61,
+   "v": "7c2082ce",
+   "kb": 159
   }
  ],
  "glossary": {

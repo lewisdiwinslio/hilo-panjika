@@ -10,7 +10,7 @@ those spans are converted to Unicode. The book's own layout decides the rest: th
 larger lines are chapter titles, running heads and page numbers at the page's edges are dropped. Per-book settings
 (title, credit, where the chapters start and end) are in BOOKS below.
 """
-import collections, json, pathlib, re, sys
+import collections, json, pathlib, re, sys, unicodedata
 import pymupdf
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -135,6 +135,9 @@ for _id, _src, _cfg in [
         ('sec', 'scs-sec', {'start': 'Preface', 'pub': SCS, 'title_fix': {'(': 'ī', 'Ofmisconception': 'of Misconception', ' · ': ' '}}),
         ]:
     BOOKS[_id] = {'title': CAT[_id]['title'], 'by': CAT[_id]['by'], 'pub': GVP, 'stop': STOP, 'src': _src, **_cfg}
+# the rest of purebhakti.com's books: settings in scripts/pdf-books.json (id: {start, first, stop …}), source gvp-<id>.pdf
+for _id, _cfg in json.loads((ROOT / 'scripts/pdf-books.json').read_text(encoding='utf-8')).items():
+    BOOKS[_id] = {'title': CAT[_id]['title'], 'by': CAT[_id]['by'], 'pub': GVP, 'stop': STOP, 'src': 'gvp-' + _id, **_cfg}
 
 
 def is_it(f):
@@ -186,6 +189,49 @@ def joined(t, title=False):
 def tidy(h):
     h = re.sub(r'\s+', ' ', h).strip()
     return re.sub(r'</([ib])>(\s*)<\1>', r'\2', h)
+
+
+FRONT = re.compile(r'(front cover|title( page)?|copyright( page)?|dedication( page)?|(table of )?contents|blank page|parampara pictures|sri guru-parampara|guru-varga)$', re.I)
+
+
+def fold(t):
+    t = unicodedata.normalize('NFKD', t)
+    return re.sub(r'[^a-z0-9]', '', ''.join(c for c in t if not unicodedata.combining(c)).lower())
+
+
+def bookmark_chapters(d, cfg, body):
+    """{page: [chapter titles]} from the PDF's bookmarks, and the page where the back matter begins. A bookmark's own
+    text has no diacritics ("mangalacarana"), so the title is the page's large text where that matches it."""
+    deep = cfg['bookmarks'] if isinstance(cfg['bookmarks'], int) else 1
+    toc, end, last = {}, None, None
+    stops = cfg.get('stop', [])
+    for lvl, t, p in d.get_toc():
+        if lvl > deep or p < 1: continue
+        t = re.sub(r'\s+', ' ', t).strip()
+        if FRONT.match(t): continue
+        if (any(w in t.lower() for w in stops) or re.match(r'(back cover|websites|english titles|about (the author|srila)|verse index)', t, re.I)) and toc: end = p - 1; break
+        pg = d[p - 1]
+        big = []
+        for b in pg.get_text('dict')['blocks']:
+            for l in b.get('lines', []):
+                sp = [s for s in l['spans'] if s['text'].strip() and not s['font'].startswith(SKIP_FONTS)]
+                if sp and max(s['size'] for s in sp) >= body + 2: big.append(''.join(dec(s) for s in sp).strip())
+        key = fold(re.split(r' -- | - ', t)[-1])[:14]
+        title = None
+        for i in range(len(big)):                     # the shortest run of large lines that holds the bookmark's words
+            for j in range(i + 1, min(i + 4, len(big)) + 1):
+                cand = ' '.join(big[i:j])
+                if key and key in fold(cand) and len(cand) < 140: title = cand; break
+            if title: break
+        if not title:
+            title = re.sub(r"\b([a-z])", lambda m: m.group(1).upper(), re.sub(r' -- ', ': ', t.lower()))
+            title = re.sub(r'\b(Of|The|And|In|To|A|On|For|By|With)\b(?!$)', lambda m: m.group(1).lower(), title)
+            title = re.sub(r'_.*$', '', title)
+            title = title[:1].upper() + title[1:]
+        if (p - 1) == last and toc.get(p - 1): toc[p - 1][-1] += ' · ' + title    # a part and its first chapter on one page
+        else: toc.setdefault(p - 1, []).append(title)
+        last = p - 1
+    return toc, end
 
 
 def unbreak(chapters):
@@ -252,8 +298,11 @@ def main(bid, pdf):
     if cfg.get('contents'):
         for n, t, by in json.loads((ROOT / 'scripts/rays.json').read_text(encoding='utf-8'))[bid]:
             toc.setdefault(n + cfg.get('page_offset', 1), []).append(t + (f' · {by}' if by else ''))
+    toc_end = None
+    if cfg.get('bookmarks'):                           # chapters from the PDF's own bookmarks (levels up to 'bookmarks')
+        toc, toc_end = bookmark_chapters(d, cfg, body)
     for pno, pg in enumerate(d):
-        if done: break
+        if done or (toc_end is not None and pno >= toc_end): break
         H = pg.rect.height
         if toc:
             if pno < min(toc): continue
@@ -277,6 +326,8 @@ def main(bid, pdf):
                 pending = None
                 z = max(round(s['size'], 1) for s in (sp[1:] if drop else sp))
                 text = ''.join(dec(s) for s in allsp).strip()
+                if len(re.findall(r'[\u0900-\u09ff]', text)) > len(text) / 3: continue
+                if cfg.get('drop_re') and re.fullmatch(cfg['drop_re'], text.strip()): continue     # Bengali or Devanāgarī script, set in a Unicode font
                 if any(s['font'].startswith('Hoefler') for s in allsp):   # small capitals that build ś and ā from accents: ´Sr-imad-Bh-agavatam
                     text = re.sub(r'\s*\.{4,}.*$', '', text.replace('´S', 'Ś').replace('´s', 'ś'))
                     text = re.sub(r'([A-Za-zśŚ])\s?-([aiu])', lambda m: m.group(1) + {'a': 'ā', 'i': 'ī', 'u': 'ū'}[m.group(2)], text)
@@ -404,6 +455,18 @@ def main(bid, pdf):
             c['h'] = c['h'][:1].upper() + c['h'][1:]
             c['h'] = re.sub(r' · (\w)', lambda m: ' · ' + m.group(1).upper(), c['h'])
         for a, b in cfg.get('title_fix', {}).items(): c['h'] = c['h'].replace(a, b)
+    out_ch = []
+    for c in chapters:                                       # a page number taken for a title ("12", "20 21"): its text runs on
+        if re.fullmatch(r'[\d\s.]+', c['h']) and out_ch: out_ch[-1]['p'] += c['p']
+        else: out_ch.append(c)
+    chapters = out_ch
+    for c in chapters:                                       # letters spaced apart: "F i r s t R a y"
+        ws = c['h'].split(' ')
+        if len(ws) > 4 and sum(len(w) == 1 for w in ws) > 0.6 * len(ws):
+            c['h'] = re.sub(r'(?<=[a-zāīūṛṣṇṭḍśñṅ’])(?=[A-ZŚĀ])', ' ', c['h'].replace(' ', '')).replace('·', ' · ')
+    for c in chapters: c['h'] = re.sub(r'^(\d+\s+)+(?=[A-Z])', '', c['h'])      # page numbers set before a title
+    chapters = [c for c in chapters if not re.match(r'(for more information|our websites|websites|english titles published|your comments and feedback)', c['h'], re.I)]
+    if cfg.get('skip'): chapters = chapters[cfg['skip']:]    # front matter: title pages, the guru-varga
     if cfg.get('first'):                                     # front matter before the first real chapter
         i = next((i for i, c in enumerate(chapters) if c['h'].startswith(cfg['first'])), 0)
         chapters = chapters[i:]

@@ -907,7 +907,7 @@ async function offGroups(l, cat) {
     if (!fs.length) continue;
     fs.forEach(f => done.add(f.id));
     // the three great texts, the talks and the magazine on their own; the smaller texts together
-    if (['bg', 'sb', 'cc', 'orig', 'hk', 'lec', 'rays', 'conv', 'letters'].includes(t.id)) groups.push({ id: t.id, title: t.title, files: fs });
+    if (['bg', 'sb', 'cc', 'orig', 'acarya', 'nmt', 'lives', 'dhama', 'hk', 'lec', 'rays', 'conv', 'letters'].includes(t.id)) groups.push({ id: t.id, title: t.title, files: fs });
     else {
       let more = groups.find(g => g.id === 'more');
       if (!more) groups.push(more = { id: 'more', title: 'More texts', sub: [], files: [] });

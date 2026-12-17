@@ -1,0 +1,224 @@
+{
+ "pady": {
+  "first": "Preface",
+  "title_size": 10.5
+ },
+ "btv": {
+  "bookmarks": 1
+ },
+ "pp": {
+  "skip": 3
+ },
+ "vsm": {
+  "bookmarks": 1
+ },
+ "camat": {
+  "bookmarks": 1,
+  "title_fix": {
+   "Themeetingofśrī Kṛṣṇ A": "The Meeting of Śrī Kṛṣṇa",
+   "The Meetingofśrī Kṛṣṇ A": "The Meeting of Śrī Kṛṣṇa",
+   "Maṅ galācaraṇam": "Maṅgalācaraṇam"
+  }
+ },
+ "ps": {
+  "bookmarks": 3
+ },
+ "skd": {
+  "skip": 2
+ },
+ "fee": {
+  "bookmarks": 1
+ },
+ "prab": {
+  "bookmarks": 1
+ },
+ "slk": {
+  "first": "Upadeśāvalī"
+ },
+ "slb": {
+  "first": "Guru-tattva"
+ },
+ "ad": {
+  "first": "Editor"
+ },
+ "gbv": {
+  "bookmarks": 1
+ },
+ "hpd": {
+  "bookmarks": 1
+ },
+ "csb": {
+  "bookmarks": 1
+ },
+ "pod": {
+  "bookmarks": 2
+ },
+ "srad": {
+  "first": "Authentic"
+ },
+ "jry": {
+  "first": "Introduction"
+ },
+ "ory": {
+  "bookmarks": 2
+ },
+ "ngl": {
+  "first": "Publisher"
+ },
+ "hmm": {
+  "drop_re": "(\\.\\s*[ivxlcdm]+\\s*\\.\\s*)?(Śrī Harināma )?(Mahā-mantra)?",
+  "first": "Introduction"
+ },
+ "gdev": {
+  "first": "Preface"
+ },
+ "oug": {
+  "skip": 2,
+  "title_size": 12
+ },
+ "dcr": {
+  "skip": 2
+ },
+ "svj": {
+  "skip": 6
+ },
+ "tlr": {
+  "skip": 1
+ },
+ "tbcl": {
+  "title_size": 12.5
+ },
+ "wol": {},
+ "cmof": {
+  "bookmarks": 1
+ },
+ "gift": {
+  "bookmarks": 2
+ },
+ "dtss": {
+  "skip": 6
+ },
+ "sus": {
+  "bookmarks": 1
+ },
+ "jos": {
+  "first": "Foreword"
+ },
+ "bnir": {
+  "bookmarks": 2
+ },
+ "blib": {
+  "skip": 1,
+  "title_fix": {
+   "TPreface": "Preface",
+   "TIntroduction": "Introduction"
+  }
+ },
+ "oen": {
+  "skip": 3,
+  "title_fix": {
+   "Reface": "Preface",
+   "D ivisions": "Divisions",
+   "T rue": "True"
+  }
+ },
+ "hfp": {
+  "bookmarks": 1
+ },
+ "sbd": {
+  "skip": 2
+ },
+ "sas": {
+  "first": "Proem"
+ },
+ "iob": {
+  "skip": 1
+ },
+ "harm": {
+  "first": "Learning Harmony"
+ },
+ "siva": {
+  "title_size": 11.5
+ },
+ "ws07": {
+  "first": "Foreword"
+ },
+ "ws08": {
+  "bookmarks": 2
+ },
+ "ws09": {
+  "bookmarks": 2
+ },
+ "ws10": {},
+ "ak": {
+  "bookmarks": 2,
+  "skip": 7
+ },
+ "kr": {
+  "first": "Editors"
+ },
+ "msg": {
+  "first": "Introduction"
+ },
+ "lfa": {
+  "first": "Introduction"
+ },
+ "durv": {
+  "bookmarks": 2
+ },
+ "tstm": {
+  "first": "Editors",
+  "title_size": 12.5
+ },
+ "lhs": {
+  "skip": 2
+ },
+ "wkc": {
+  "skip": 2,
+  "title_size": 12
+ },
+ "gvan": {
+  "skip": 2
+ },
+ "gst1": {
+  "title_size": 12
+ },
+ "gst2": {
+  "first": "Foreword"
+ },
+ "rsp": {
+  "first": "Preface"
+ },
+ "psg": {
+  "bookmarks": 1
+ },
+ "vmp": {
+  "bookmarks": 2
+ },
+ "ndg": {
+  "bookmarks": 2
+ },
+ "gvpr": {
+  "bookmarks": 1
+ },
+ "bb1": {
+  "first": "Introduction"
+ },
+ "gcc1": {
+  "bookmarks": 1,
+  "title_fix": {
+   "Cc Adi Ch1": "Chapter One",
+   "Cc Adi Ch2": "Chapter Two",
+   "Cc Adi Ch3": "Chapter Three",
+   "Cc Adi Ch4": "Chapter Four",
+   "Cc Adi Ch5": "Chapter Five",
+   "Cc Adi Ch6": "Chapter Six",
+   "Cc Adi Ch7": "Chapter Seven",
+   "Cc Adi Front Matter": "Front matter",
+   "Cc Adi Appendix_final": "Appendix"
+  }
+ },
+ "rp": {
+  "skip": 3
+ }
+}

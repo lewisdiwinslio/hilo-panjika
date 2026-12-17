@@ -185,6 +185,20 @@
       "sb-10.31",
       "sb-10.32"
      ]
+    },
+    {
+     "id": "rp",
+     "file": "gvp-rp",
+     "title": "Rāsa-pañcādhyāyī",
+     "by": "Śrīla Vyāsadeva · Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "focus",
+     "covers": [
+      "sb-10.29",
+      "sb-10.30",
+      "sb-10.31",
+      "sb-10.32",
+      "sb-10.33"
+     ]
     }
    ]
   },
@@ -261,6 +275,22 @@
      "kind": "focus",
      "covers": [
       "cc-antya-20"
+     ]
+    },
+    {
+     "id": "gcc1",
+     "file": "gvp-gcc1",
+     "title": "Śrī Caitanya-caritāmṛta, Ādi-līlā, Chapters 1–7",
+     "by": "Śrīla Kṛṣṇadāsa Kavirāja Gosvāmī · Śrīla Bhaktivinoda Ṭhākura",
+     "kind": "commentary",
+     "covers": [
+      "cc-adi-1",
+      "cc-adi-2",
+      "cc-adi-3",
+      "cc-adi-4",
+      "cc-adi-5",
+      "cc-adi-6",
+      "cc-adi-7"
      ]
     }
    ]
@@ -391,6 +421,13 @@
      "title": "Bṛhad-bhāgavatāmṛta, Canto 2, Volume 1",
      "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
      "kind": "commentary"
+    },
+    {
+     "id": "bb1",
+     "file": "gvp-bb1",
+     "title": "Bṛhad-bhāgavatāmṛta, Canto One",
+     "by": "Śrīla Sanātana Gosvāmī · Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "commentary"
     }
    ]
   },
@@ -510,6 +547,20 @@
    ]
   },
   {
+   "id": "pady",
+   "title": "Padyāvalī",
+   "by": "Śrīla Rūpa Gosvāmī",
+   "books": [
+    {
+     "id": "pady",
+     "file": "gvp-pady",
+     "title": "Padyāvalī",
+     "by": "Śrīla Rūpa Gosvāmī",
+     "kind": "translation"
+    }
+   ]
+  },
+  {
    "id": "orig",
    "title": "Original works",
    "by": "",
@@ -610,6 +661,461 @@
      "file": "scs-nmm",
      "title": "The Nectarean Glories of Śrī Nityānanda Prabhu",
      "by": "Śrīla B. S. Govinda Mahārāja",
+     "kind": "original"
+    }
+   ]
+  },
+  {
+   "id": "acarya",
+   "title": "Works of the ācāryas",
+   "by": "In the translations of Gauḍīya Vedānta Publications",
+   "books": [
+    {
+     "id": "btv",
+     "file": "gvp-btv",
+     "title": "Bhakti-tattva-viveka",
+     "by": "Śrīla Bhaktivinoda Ṭhākura",
+     "kind": "original"
+    },
+    {
+     "id": "pp",
+     "file": "gvp-pp",
+     "title": "Prema-pradīpa",
+     "by": "Śrīla Bhaktivinoda Ṭhākura",
+     "kind": "original"
+    },
+    {
+     "id": "vsm",
+     "file": "gvp-vsm",
+     "title": "Vaiṣṇava-siddhānta-mālā",
+     "by": "Śrīla Bhaktivinoda Ṭhākura",
+     "kind": "original"
+    },
+    {
+     "id": "camat",
+     "file": "gvp-camat",
+     "title": "Camatkāra-candrikā",
+     "by": "Śrīla Viśvanātha Cakravartī Ṭhākura",
+     "kind": "original"
+    },
+    {
+     "id": "ps",
+     "file": "gvp-ps",
+     "title": "Prema-sampuṭa",
+     "by": "Śrīla Viśvanātha Cakravartī Ṭhākura",
+     "kind": "original"
+    },
+    {
+     "id": "skd",
+     "file": "gvp-skd",
+     "title": "Saṅkalpa-kalpadrumaḥ",
+     "by": "Śrīla Viśvanātha Cakravartī Ṭhākura",
+     "kind": "original"
+    },
+    {
+     "id": "fee",
+     "file": "gvp-fee",
+     "title": "Five Essential Essays",
+     "by": "Śrīla Bhaktisiddhānta Sarasvatī Ṭhākura",
+     "kind": "original"
+    },
+    {
+     "id": "prab",
+     "file": "gvp-prab",
+     "title": "Prabandhāvalī",
+     "by": "Śrīla Bhakti Prajñāna Keśava Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "slk",
+     "file": "gvp-slk",
+     "title": "Ślokāmṛtam",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "slb",
+     "file": "gvp-slb",
+     "title": "Ślokāmṛtam-bindu",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "ad",
+     "file": "gvp-ad",
+     "title": "Arcana-dīpikā",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    }
+   ]
+  },
+  {
+   "id": "nmt",
+   "title": "Talks of Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+   "by": "In book form, from Gauḍīya Vedānta Publications",
+   "books": [
+    {
+     "id": "gbv",
+     "file": "gvp-gbv",
+     "title": "Going Beyond Vaikuṇṭha",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "hpd",
+     "file": "gvp-hpd",
+     "title": "Hidden Path of Devotion",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "csb",
+     "file": "gvp-csb",
+     "title": "Confidential Secrets of Bhajana",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "pod",
+     "file": "gvp-pod",
+     "title": "Pinnacle of Devotion",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "srad",
+     "file": "gvp-srad",
+     "title": "Śrī Rādhā: Our Supreme Shelter",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "jry",
+     "file": "gvp-jry",
+     "title": "Jagannātha Ratha-yātrā",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "ory",
+     "file": "gvp-ory",
+     "title": "Origin of Ratha-yātrā",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "ngl",
+     "file": "gvp-ngl",
+     "title": "Nectar of Govinda-līlā",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "hmm",
+     "file": "gvp-hmm",
+     "title": "Harināma Mahā-mantra",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "gdev",
+     "file": "gvp-gdev",
+     "title": "Guru-devatātmā",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "oug",
+     "file": "gvp-oug",
+     "title": "Our Gurus: One in Siddhānta, One in Heart",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "dcr",
+     "file": "gvp-dcr",
+     "title": "The Distinctive Contribution of Śrī Rūpa Gosvāmī",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "svj",
+     "file": "gvp-svj",
+     "title": "Svarūpa of the Jīva",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "tlr",
+     "file": "gvp-tlr",
+     "title": "Their Lasting Relation",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "tbcl",
+     "file": "gvp-tbcl",
+     "title": "To Be Controlled by Love",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "wol",
+     "file": "gvp-wol",
+     "title": "Way of Love",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "cmof",
+     "file": "gvp-cmof",
+     "title": "Caitanya Mahāprabhu: The Original Form of Godhead",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "gift",
+     "file": "gvp-gift",
+     "title": "Gift of Śrī Caitanya Mahāprabhu",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "dtss",
+     "file": "gvp-dtss",
+     "title": "Discerning the True Sentiments of the Soul",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "sus",
+     "file": "gvp-sus",
+     "title": "Secrets of the Undiscovered Self",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "jos",
+     "file": "gvp-jos",
+     "title": "Journey of the Soul",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "bnir",
+     "file": "gvp-bnir",
+     "title": "Beyond Nirvāṇa",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "blib",
+     "file": "gvp-blib",
+     "title": "Beyond Liberation",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "oen",
+     "file": "gvp-oen",
+     "title": "Our Eternal Nature",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "hfp",
+     "file": "gvp-hfp",
+     "title": "Happiness in a Fool's Paradise",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "sbd",
+     "file": "gvp-sbd",
+     "title": "Soul of Book Distribution",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "sas",
+     "file": "gvp-sas",
+     "title": "Sage & Seekers",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "iob",
+     "file": "gvp-iob",
+     "title": "Impressions of Bhakti",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "harm",
+     "file": "gvp-harm",
+     "title": "Harmony",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "siva",
+     "file": "gvp-siva",
+     "title": "Śiva-tattva",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "ws07",
+     "file": "gvp-ws07",
+     "title": "Walking with a Saint, 2007",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "ws08",
+     "file": "gvp-ws08",
+     "title": "Walking with a Saint, 2008",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "ws09",
+     "file": "gvp-ws09",
+     "title": "Walking with a Saint, 2009",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    },
+    {
+     "id": "ws10",
+     "file": "gvp-ws10",
+     "title": "Walking with a Saint, 2010",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "lectures"
+    }
+   ]
+  },
+  {
+   "id": "lives",
+   "title": "Lives, letters and remembrances",
+   "by": "Of the guru-varga",
+   "books": [
+    {
+     "id": "ak",
+     "file": "gvp-ak",
+     "title": "Ācārya Kesarī: His Life and Teachings",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "kr",
+     "file": "gvp-kr",
+     "title": "Kṛti-ratna",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "msg",
+     "file": "gvp-msg",
+     "title": "My Śikṣā-guru and Priya-bandhu",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "lfa",
+     "file": "gvp-lfa",
+     "title": "Letters from America",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "durv",
+     "file": "gvp-durv",
+     "title": "Maharṣi Durvāsā and Śrī Durvāsā Āśrama",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "tstm",
+     "file": "gvp-tstm",
+     "title": "A True Servant, A True Master",
+     "by": "Gauḍīya Vedānta Publications",
+     "kind": "original"
+    },
+    {
+     "id": "lhs",
+     "file": "gvp-lhs",
+     "title": "Life of Humble Service",
+     "by": "Gauḍīya Vedānta Publications",
+     "kind": "original"
+    },
+    {
+     "id": "wkc",
+     "file": "gvp-wkc",
+     "title": "When Kindness and Compassion Take Form",
+     "by": "Gauḍīya Vedānta Publications",
+     "kind": "original"
+    },
+    {
+     "id": "gvan",
+     "file": "gvp-gvan",
+     "title": "Śrī Guru Vandanā",
+     "by": "Gauḍīya Vedānta Publications",
+     "kind": "original"
+    },
+    {
+     "id": "gst1",
+     "file": "gvp-gst1",
+     "title": "Śrīla Gurudeva: The Supreme Treasure, Volume 1",
+     "by": "Gauḍīya Vedānta Publications",
+     "kind": "original"
+    },
+    {
+     "id": "gst2",
+     "file": "gvp-gst2",
+     "title": "Śrīla Gurudeva: The Supreme Treasure, Volume 2",
+     "by": "Gauḍīya Vedānta Publications",
+     "kind": "original"
+    },
+    {
+     "id": "rsp",
+     "file": "gvp-rsp",
+     "title": "Remembering Śrīla Prabhupāda",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "psg",
+     "file": "gvp-psg",
+     "title": "Principle of Śrī Guru and Service to Śrī Guru",
+     "by": "Śrīla Bhakti Vedānta Mādhava Mahārāja",
+     "kind": "original"
+    }
+   ]
+  },
+  {
+   "id": "dhama",
+   "title": "Holy places and practice",
+   "by": "Parikramā guides and kīrtana",
+   "books": [
+    {
+     "id": "vmp",
+     "file": "gvp-vmp",
+     "title": "Vraja-maṇḍala Parikramā",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "ndg",
+     "file": "gvp-ndg",
+     "title": "Navadvīpa-dhāma",
+     "by": "Śrīla Nārāyaṇa Gosvāmī Mahārāja",
+     "kind": "original"
+    },
+    {
+     "id": "gvpr",
+     "file": "gvp-gvpr",
+     "title": "Gaura-vāṇī Pracāriṇe",
+     "by": "Gauḍīya Vedānta Publications",
      "kind": "original"
     }
    ]
