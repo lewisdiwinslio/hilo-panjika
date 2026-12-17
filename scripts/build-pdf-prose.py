@@ -527,7 +527,8 @@ def main(bid, pdf):
     for c in chapters: c['h'] = re.sub(r'^(\d+\s+)+(?=[A-Z])', '', c['h'])      # page numbers set before a title
     chapters = [c for c in chapters if not re.match(r'(for more information|our websites|websites|english titles published|your comments and feedback)', c['h'], re.I)]
     if cfg.get('skip'): chapters = chapters[cfg['skip']:]
-    for c in chapters: c['h'] = cfg.get('names', {}).get(c['h'], c['h'])      # titles the PDF sets past reading    # front matter: title pages, the guru-varga
+    names = {re.sub(r'\W', '', k): v for k, v in cfg.get('names', {}).items()}
+    for c in chapters: c['h'] = names.get(re.sub(r'\W', '', c['h']), c['h'])      # titles the PDF sets past reading    # front matter: title pages, the guru-varga
     if cfg.get('first'):                                     # front matter before the first real chapter
         i = next((i for i, c in enumerate(chapters) if c['h'].startswith(cfg['first'])), 0)
         chapters = chapters[i:]
