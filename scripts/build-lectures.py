@@ -90,6 +90,7 @@ def body(w):
     w = re.sub(r'<div[^>]*>.*?</div>', lambda m: '' if re.search(r'Category:|Nectar Drop|Go-previous|Lectures by Date', m.group(0)) else m.group(0), w, flags=re.S)
     w = strip_templates(w)
     w = re.sub(r'^\s*\[\[Category:[^\]]*\]\]\s*$', '', w, flags=re.M)
+    w = re.sub(r'^\s*\[*\s*category:.*$', '', w, flags=re.M | re.I)              # a category line left open, or split over two lines
     out, verse = [], []
 
     def flush():

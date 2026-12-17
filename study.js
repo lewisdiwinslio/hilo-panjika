@@ -246,7 +246,9 @@ async function songPassages() {
   });
   return passages;
 }
-const words = q => fold(q).split(' ').filter(w => w.length > 1 || /\d/.test(w));
+const QSTOP = new Set('what is the of a an to in on for and or how why who whom which does do did can i my me we our you your about tell explain should would could was were are be been it its this that these those there with from by as at if so'.split(' '));
+// a question ("what is the position of the jīva?") searches its content words; a short phrase keeps every word
+const words = q => { const ws = fold(q).split(' ').filter(w => w.length > 1 || /\d/.test(w)); const c = ws.filter(w => !QSTOP.has(w)); return ws.length >= 3 && c.length ? c : ws; };
 const hasAll = (tf, ws) => ws.every(w => tf.includes(' ' + w));
 // a sentence that holds the words, for showing under a result
 function snippet(t, ws, max = 180) {

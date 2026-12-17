@@ -64,7 +64,7 @@ export function parseRow(dateText, paras, masa) {
   const P = paras.map(x => typeof x === "string" ? { text: x } : x);
   const head = clean(P[0].text);
   const hm = head.match(/^(\S+)\s+(\*?[\d-]{1,2}:[\d-]{2}),\s*([GK]),\s*Sunrise-Set\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2}),\s*(.+?)\s+(\*?[\d-]{1,2}:[\d-]{2})/);
-  const tithi = hm ? hm[1] : head.split(/[\s,]+/)[0];
+  const tithi = (hm ? hm[1] : head.split(/[\s,]+/)[0]).replace(/^Astamī$/, "Aṣṭamī");   // the site spells it without its dots
   const pk = hm ? hm[3] : (head.match(/,\s*([GK])\s*,/) || [])[1] || "";
   const rs = hm ? [, hm[4], hm[5]] : head.match(/Sunrise-Set\s+(\d{1,2}:\d{2})-(\d{1,2}:\d{2})/) || [];
   const e = [];

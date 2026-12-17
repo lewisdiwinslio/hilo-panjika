@@ -234,6 +234,55 @@ def bookmark_chapters(d, cfg, body):
     return toc, end
 
 
+def page_caps(pg, body):
+    """Large first letters that aren't text: outlined shapes, or a letter in a decorative font the builder skips."""
+    out = []
+    for dr in pg.get_drawings():
+        r = dr['rect']
+        if 2.2 * body <= r.height <= 12 * body and 0.4 * body <= r.width <= r.height * 1.6:
+            if not any(abs(r.x0 - o['r'].x0) < 4 and abs(r.y0 - o['r'].y0) < 4 for o in out): out.append({'r': r})
+    for b in pg.get_text('dict')['blocks']:
+        for l in b.get('lines', []):
+            for sp in l['spans']:
+                t = sp['text'].strip()
+                if sp['font'].startswith(SKIP_FONTS) and sp['size'] > 1.6 * body and len(t) == 1 and t.isalpha():
+                    out.append({'r': pymupdf.Rect(sp['bbox']), 'ch': t.upper()})
+    return out
+
+
+_FREQ = None
+
+
+def word_freq():
+    """How often each English word appears in the library's translations: to tell which capital a drawn drop
+    capital is ("efore" can only be "Before")."""
+    global _FREQ
+    if _FREQ is None:
+        _FREQ = collections.Counter()
+        for f in ['bg', 'sb1', 'sb10', 'cc-madhya', 'brs', 'jd', 'hk2000', 'hk2005', 'lec67', 'nod']:
+            p = ROOT / f'data/study/{f}.json'
+            if p.exists(): _FREQ.update(re.findall(r"[a-z']+", p.read_text(encoding='utf-8').lower()))
+    return _FREQ
+
+
+def cap_letter(pg, c, frag=''):
+    """The letter a drop capital shows: by OCR (tesseract) when that makes a word with the rest of it, else the
+    capital that makes the commonest word (the capitals are often ornamented past reading)."""
+    if 'ch' in c: return c['ch']
+    w = re.match(r"[a-zāīūṛṣṇṭḍśñṅ']*", frag).group(0)
+    F = word_freq()
+    best = max('ABCDEFGHIJKLMNOPQRSTUVWXYZ', key=lambda L: F[(L + w).lower()])
+    if not F[(best + w).lower()]: best = ''
+    import subprocess, tempfile
+    with tempfile.NamedTemporaryFile(suffix='.png') as f:
+        pg.get_pixmap(clip=c['r'] + (-3, -3, 3, 3), dpi=300, colorspace=pymupdf.csGRAY).save(f.name)
+        r = subprocess.run(['tesseract', f.name, '-', '--psm', '10', '-c', 'tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZ'],
+                           capture_output=True, text=True)
+    t = r.stdout.strip()
+    if len(t) == 1 and F[(t + w).lower()]: return t
+    return best
+
+
 def unbreak(chapters):
     """A magazine set in narrow columns breaks words at line ends with an ordinary hyphen ("discus-sion"): a pair is
     joined again where the library's other books use the joined word more often than the hyphenated one."""
@@ -310,6 +359,7 @@ def main(bid, pdf):
                 end_para(); chapters.append({'h': t, 'p': [], 'sub': 1}); started = True; last_y = 0
         lines = []
         pending = None
+        caps = page_caps(pg, body)                        # drop capitals drawn as shapes (or set in a skipped font)
         # blocks top to bottom: some books store a page's titles after its body text
         for b in (in_columns(pg) if cfg.get('columns') else sorted(pg.get_text('dict')['blocks'], key=lambda b: (round(b['bbox'][1] / 3), b['bbox'][0]))):
             for l in b.get('lines', []):
@@ -326,6 +376,16 @@ def main(bid, pdf):
                 pending = None
                 z = max(round(s['size'], 1) for s in (sp[1:] if drop else sp))
                 text = ''.join(dec(s) for s in allsp).strip()
+                if caps and text[:1].islower() and not drop:
+                    for c in caps:
+                        if 0 <= x - c['r'].x1 <= 22 and c['r'].y0 - 6 <= y <= c['r'].y0 + body * 1.3:
+                            letter = cap_letter(pg, c, text)
+                            if letter:                    # into the first span too: the line is set again from its spans
+                                text = letter + text
+                                first = next(s for s in allsp if s['text'].strip())
+                                one = dict(first); one['text'] = letter + first['text'].lstrip()
+                                allsp = [one if s is first else s for s in allsp]; sp = [one if s is first else s for s in sp]
+                            caps.remove(c); break
                 if len(re.findall(r'[\u0900-\u09ff]', text)) > len(text) / 3: continue
                 if cfg.get('drop_re') and re.fullmatch(cfg['drop_re'], text.strip()): continue     # Bengali or Devanāgarī script, set in a Unicode font
                 if any(s['font'].startswith('Hoefler') for s in allsp):   # small capitals that build ś and ā from accents: ´Sr-imad-Bh-agavatam
@@ -466,7 +526,8 @@ def main(bid, pdf):
             c['h'] = re.sub(r'(?<=[a-zāīūṛṣṇṭḍśñṅ’])(?=[A-ZŚĀ])', ' ', c['h'].replace(' ', '')).replace('·', ' · ')
     for c in chapters: c['h'] = re.sub(r'^(\d+\s+)+(?=[A-Z])', '', c['h'])      # page numbers set before a title
     chapters = [c for c in chapters if not re.match(r'(for more information|our websites|websites|english titles published|your comments and feedback)', c['h'], re.I)]
-    if cfg.get('skip'): chapters = chapters[cfg['skip']:]    # front matter: title pages, the guru-varga
+    if cfg.get('skip'): chapters = chapters[cfg['skip']:]
+    for c in chapters: c['h'] = cfg.get('names', {}).get(c['h'], c['h'])      # titles the PDF sets past reading    # front matter: title pages, the guru-varga
     if cfg.get('first'):                                     # front matter before the first real chapter
         i = next((i for i, c in enumerate(chapters) if c['h'].startswith(cfg['first'])), 0)
         chapters = chapters[i:]

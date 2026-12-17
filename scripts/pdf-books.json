@@ -7,7 +7,11 @@
   "bookmarks": 1
  },
  "pp": {
-  "skip": 3
+  "skip": 3,
+  "names": {
+   "Editors’ Preface tothefirst Englishedition": "Editors’ Preface to the First English Edition",
+   "P ra d-i pa - ˊs i kh -a · The Lamp’s Flame": "Pradīpa-śikhā · The Lamp’s Flame"
+  }
  },
  "vsm": {
   "bookmarks": 1

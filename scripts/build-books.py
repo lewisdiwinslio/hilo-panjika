@@ -198,6 +198,10 @@ NUMS = 'One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen 
 CTRL = re.compile(r'[\x00-\x08\x0b-\x1f\x7f\xad]')
 
 
+def unhyphen(t):
+    return CTRL.sub('', re.sub(r'(?<=\w)\xad\s+(?=[a-zāīūṛṣṇṭḍśñṅṁḥ])', '', t))      # a word hyphenated at a line's end: "trans­ gressed"
+
+
 def tidy_title(h):
     h = CTRL.sub('', h)
     h = re.sub(r'[ऀ-ॿঀ-৿]+[^\w]*', '', h).strip(' ·')            # Devanāgarī or Bengali letters
@@ -231,7 +235,7 @@ def tidy_book(d):
             for j, x in enumerate(c['p'][:2]):
                 if isinstance(x, dict) and 'h' in x and len(x['h']) < 70:
                     c['h'] += ' · ' + x['h']; del c['p'][j]; break
-        c['p'] = [CTRL.sub('', x) if isinstance(x, str) else {k: CTRL.sub('', v) if k != 'h' else tidy_title(v) for k, v in x.items()}
+        c['p'] = [unhyphen(x) if isinstance(x, str) else {k: unhyphen(v) if k != 'h' else tidy_title(v) for k, v in x.items()}
                   for x in c['p']]
         text = sum(len(re.sub(r'<[^>]+>', '', x if isinstance(x, str) else ' '.join(x.values()))) for x in c['p'])
         if text < 80 and not c.get('ref') and len(d['chapters']) > 3: continue
