@@ -865,13 +865,11 @@ function libHTML(cat, view) {
     return partHTML('texts', t.id, t.title, sub, t.books.length + ls.length, textRows(t) + (ls.length ? `<h4 class="st-grp">Śrīla Prabhupāda's lectures</h4>${lecRows(ls)}` : ''));
   }));
 }
-async function offCount(l) {
-  let saved = 0;
-  try {
-    const keys = new Set((await (await caches.open(OFFLINE)).keys()).map(k => new URL(k.url).pathname.split('/').pop()));
-    saved = [l.index, ...l.files].filter(f => keys.has(f.id + '.json')).length;
-  } catch (e) {}
-  return { saved, total: l.files.length + 1 };
+async function offCount(l) {                           // the same reckoning as the saving page: this version of each file
+  const cat = await getCatalog().catch(() => null);
+  if (!cat) return null;
+  const { on } = await offGroups(l, cat);
+  return { saved: [l.index, ...l.files].filter(on).length, total: l.files.length + 1 };
 }
 // ---------- #off: saving offline, and backup ----------
 // The files in the library's own groups (each main text, then the lectures, the hari-kathā and the magazine), each group
@@ -911,7 +909,7 @@ async function showOffline() {
     const books = groups.filter(g => !['lec', 'hk'].includes(g.id)).flatMap(g => g.files);
     const idxOn = on(l.index);
     total = l.files.length + 1; savedN = idxOn + l.files.filter(on).length;
-    head = `<div class="st-lib"><div><b>Search index</b><small>Every verse and translation · ${mb(l.index.kb)}</small></div>
+    head = `<div class="st-lib"><div><b>Search index</b><small>Every verse and translation · ${mb(l.index.kb)}${idxOn ? ' · kept automatically once you search' : ''}</small></div>
       <button type="button" class="st-dl" data-id="index" aria-pressed="${idxOn}">${idxOn ? 'Saved ✓' : 'Save offline'}</button></div>
       <button type="button" class="st-dl st-all" data-id="all">${books.every(on) && idxOn ? 'Every book saved ✓' : `Save every book · ${mb(kbOf(books) + l.index.kb)}`}</button>
       <p class="st-note">Every book leaves out the lectures and the hari-kathā, which are larger: save them from their own groups below.</p>`;
