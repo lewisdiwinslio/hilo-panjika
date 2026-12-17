@@ -18,7 +18,7 @@ def get(params):
     url = API + '?' + urllib.parse.urlencode(params)
     for attempt in range(6):
         try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': UA}), timeout=90) as r: d = json.load(r)
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': globals()['UA']}), timeout=90) as r: d = json.load(r)
             if 'error' in d and d['error'].get('code') == 'maxlag': time.sleep(5); continue
             time.sleep(1)
             return d
@@ -30,7 +30,24 @@ def get(params):
 SRC = re.compile(r'\[\[\s*Vanisource:([^\]|#]+)')
 
 
+def probe():
+    """Which address answers: the API has lived at /w/api.php and /api.php on the Vanipedia wikis."""
+    global API
+    for base in ('https://vaniquotes.org/w/api.php', 'https://vaniquotes.org/api.php', 'https://www.vaniquotes.org/w/api.php'):
+        for ua in (UA, 'Mozilla/5.0 (compatible; hilo-panjika/1.0; +https://github.com/lewisdiwinslio/hilo-panjika)'):
+            try:
+                req = urllib.request.Request(base + '?action=query&meta=siteinfo&format=json', headers={'User-Agent': ua})
+                with urllib.request.urlopen(req, timeout=60) as r: body = r.read()[:200]
+                print('OK', base, ua[:20], body, flush=True)
+                API = base; globals()['UA'] = ua; return True
+            except Exception as e:
+                print('no', base, ua[:20], e, flush=True)
+            time.sleep(2)
+    return False
+
+
 def main(dest):
+    if not probe(): json.dump([], open(dest, 'w')); return
     out, cont, n = [], {}, 0
     while True:
         d = get({'action': 'query', 'generator': 'allpages', 'gapnamespace': '0', 'gaplimit': '50', 'gapfilterredir': 'nonredirects',
