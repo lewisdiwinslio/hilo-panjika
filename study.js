@@ -819,7 +819,8 @@ const hkBooks = cat => ((cat.texts.find(t => t.id === 'hk') || {}).books || []);
 const cvBooks = cat => ((cat.texts.find(t => t.id === 'conv') || {}).books || []);
 const ltBooks = cat => ((cat.texts.find(t => t.id === 'letters') || {}).books || []);
 const yearRows = bs => bs.map(b => `<a class="sb-row st-bk" href="${bookHref(b.id)}"><span class="sb-t">${esc(b.title.replace(/^(Conversations and morning walks|Letters), /, ''))}</span><span class="sb-m">${esc(b.by)}</span></a>`).join('');
-const SEP_TEXTS = ['lec', 'hk', 'rays', 'conv', 'letters'];                       // talks: listed by teacher and by kind, not as a text
+const SEP_TEXTS = ['lec', 'hk', 'rays', 'conv', 'letters'];
+const OTHER_BOOKS = ['orig', 'acarya', 'nmt', 'lives', 'dhama'];       // books not on one text: 'Other books' in By text, 'More books' when saving                       // talks: listed by teacher and by kind, not as a text
 const TEACHERS = [
   ['Śrīla A. C. Bhaktivedānta Swami Prabhupāda', /Prabhupāda/],
   ['Śrīla Bhaktivedānta Nārāyaṇa Gosvāmī Mahārāja', /Nārāyaṇa Gosvāmī/],
@@ -880,7 +881,11 @@ function libHTML(cat, view) {
     return partsHTML('lib', parts.filter(Boolean));
   }
   // by text: each main text with its editions, commentaries and studies, and Śrīla Prabhupāda's lectures on it
-  return partsHTML('texts', cat.texts.filter(t => !SEP_TEXTS.includes(t.id)).map(t => {
+  // books that aren't on one text (original works, lives, holy places …) come last, together, by their group
+  const others = cat.texts.filter(t => OTHER_BOOKS.includes(t.id) && t.books.length);
+  const otherPart = others.length ? partHTML('texts', 'other', 'Other books', others.map(t => t.title).join(' · '), others.reduce((a, t) => a + t.books.length, 0),
+    others.map(t => `<h4 class="st-grp">${esc(t.title)}</h4>` + t.books.map(b => bookRow(b)).join('')).join('')) : '';
+  return partsHTML('texts', cat.texts.filter(t => !SEP_TEXTS.includes(t.id) && !OTHER_BOOKS.includes(t.id)).map(t => {
     const ls = lec.filter(b => LEC_TEXT(b.id) === t.id);
     const have = t.books.filter(b => b.have).length;
     const sub = [t.by, have === t.books.length ? `${have} ${have > 1 ? 'books' : 'book'}` : `${have} of ${t.books.length} ready`, ls.length ? 'lectures' : ''].filter(Boolean).join(' · ');
@@ -889,7 +894,7 @@ function libHTML(cat, view) {
       return b.have ? `<div class="pt st-one"><a class="pt-h" href="${bookHref(b.id)}"><span class="pt-txt"><span class="pt-n">${esc(t.title)}</span><span class="pt-s">${esc([t.by, !sameTitle(b.title, t.title) ? b.title : '', b.by].filter((x, i, a) => x && a.indexOf(x) === i).join(' · '))}</span></span><span class="pt-go" aria-hidden="true">›</span></a></div>` : '';
     }
     return partHTML('texts', t.id, t.title, sub, t.books.length + ls.length, textRows(t) + (ls.length ? `<h4 class="st-grp">Śrīla Prabhupāda's lectures</h4>${lecRows(ls)}` : ''));
-  }));
+  }).concat(otherPart ? [otherPart] : []));
 }
 async function offCount(l) {                           // the same reckoning as the saving page: this version of each file
   const cat = await getCatalog().catch(() => null);
@@ -900,6 +905,7 @@ async function offCount(l) {                           // the same reckoning as 
 // ---------- #off: saving offline, and backup ----------
 // The files in the library's own groups (each main text, then the lectures, the hari-kathā and the magazine), each group
 // folding open to its files, with its size and a button to save it all.
+const headOf = new Map();                              // a file in a mixed group: the heading it goes under
 async function offGroups(l, cat) {
   const done = new Set(), groups = [];
   for (const t of cat.texts) {
@@ -907,15 +913,23 @@ async function offGroups(l, cat) {
     if (!fs.length) continue;
     fs.forEach(f => done.add(f.id));
     // the three great texts, the talks and the magazine on their own; the smaller texts together
-    if (['bg', 'sb', 'cc', 'orig', 'acarya', 'nmt', 'lives', 'dhama', 'hk', 'lec', 'rays', 'conv', 'letters'].includes(t.id)) groups.push({ id: t.id, title: t.title, files: fs });
-    else {
+    if (['bg', 'sb', 'cc', 'hk', 'lec', 'conv', 'letters'].includes(t.id)) groups.push({ id: t.id, title: t.title, files: fs });
+    else if (OTHER_BOOKS.includes(t.id) || t.id === 'rays') {     // original works, lives, the magazine …: one group
+      let bk = groups.find(g => g.id === 'books');
+      if (!bk) groups.push(bk = { id: 'books', title: 'More books', sub: [], files: [] });
+      bk.files.push(...fs); bk.sub.push(t.title); fs.forEach(f => headOf.set(f.id, t.title));
+    } else {
       let more = groups.find(g => g.id === 'more');
       if (!more) groups.push(more = { id: 'more', title: 'More texts', sub: [], files: [] });
-      more.files.push(...fs); more.sub.push(t.title.replace(/^Śrī (Śrī )?/, ''));
+      more.files.push(...fs); more.sub.push(t.title.replace(/^Śrī (Śrī )?/, '')); fs.forEach(f => headOf.set(f.id, t.title));
     }
   }
   const more = groups.find(g => g.id === 'more');
   if (more) more.title = `More texts: ${more.sub.slice(0, 3).join(', ')} and others`;
+  const bk = groups.find(g => g.id === 'books');
+  if (bk) bk.title = `More books: ${bk.sub.slice(0, 2).join(', ')} and others`;
+  // the talks last, after the books
+  groups.sort((a, b) => ['hk', 'lec', 'conv', 'letters'].includes(a.id) - ['hk', 'lec', 'conv', 'letters'].includes(b.id));
   const keys = new Set();
   try { for (const k of await (await caches.open(OFFLINE)).keys()) { const u = new URL(k.url); keys.add(u.pathname.split('/').pop() + u.search); } } catch (e) {}
   const on = f => keys.has(urlOf(f).split('/').pop());
@@ -942,7 +956,7 @@ async function showOffline() {
     parts = partsHTML('off', groups.map(g => {
       const n = g.files.filter(on).length, kb = kbOf(g.files);
       const rows = (g.files.length > 1 ? `<button type="button" class="st-dl st-all st-grp-all" data-id="grp:${esc(g.id)}">${n === g.files.length ? 'All saved ✓' : `Save all ${g.files.length} · ${mb(kb)}`}</button>` : '') +
-        g.files.map(f => `<div class="st-lib"><div><b>${esc(fileLabel(f))}</b><small>${f.count} ${f.kind === 'prose' ? (isLec(f) ? 'lectures' : isHk(f) ? 'talks' : /^cv/.test(f.id) ? 'conversations' : /^lt/.test(f.id) ? 'letters' : 'chapters') : 'verses'} · ${mb(f.kb)}</small></div>
+        g.files.map((f, i) => (headOf.has(f.id) && headOf.get(f.id) !== headOf.get((g.files[i - 1] || {}).id) ? `<h4 class="st-grp">${esc(headOf.get(f.id))}</h4>` : '') + `<div class="st-lib"><div><b>${esc(fileLabel(f))}</b><small>${f.count} ${f.kind === 'prose' ? (isLec(f) ? 'lectures' : isHk(f) ? 'talks' : /^cv/.test(f.id) ? 'conversations' : /^lt/.test(f.id) ? 'letters' : 'chapters') : 'verses'} · ${mb(f.kb)}</small></div>
           <button type="button" class="st-dl" data-id="${f.id}" aria-pressed="${on(f)}">${on(f) ? 'Saved ✓' : 'Save offline'}</button></div>`).join('');
       return partHTML('off', g.id, g.title, `${n ? `${n} of ${g.files.length} saved` : g.files.length + (g.files.length > 1 ? ' files' : ' file')} · ${mb(kb)}`, n === g.files.length ? '✓' : '', rows);
     }));
@@ -1252,9 +1266,12 @@ const refRow = (key, extra) => {
 
 let lastVerse = null, origOn = store.get('st-dev', true);
 // one verse
+// the group left open on each verse ("lectures on this verse"), so coming back from a talk finds it still open
+const verseOpen = {};
+const openFor = key => { openPart.verse = verseOpen[key] || null; remembered.verse = x => { verseOpen[key] = x; }; };
 async function showVerse(d, v) {
   const r = v.ref;
-  openPart.verse = null;
+  openFor(r.key);
   remember(vhref(r));
   const prev = d.verses[v.i - 1], next = d.verses[v.i + 1];
   const flat = v.n.length === 1;
@@ -1339,7 +1356,7 @@ function refParts(r, by, sc) {
 }
 // a reference to a verse that isn't in the library (or doesn't exist)
 async function showRef(r, inLib) {
-  openPart.verse = null;
+  openFor(r.key);
   remember(vhref(r));
   const sc = (await songCitations())[r.key] || [];
   try { await loadIndex(); } catch (e) {}
