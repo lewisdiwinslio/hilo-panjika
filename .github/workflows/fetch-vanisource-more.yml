@@ -1,0 +1,33 @@
+name: Fetch Vanisource conversations and letters
+# Śrīla Prabhupāda's conversations and letters from Vanisource (transcripts, used with permission of Vanipedia),
+# kept on the branch "vm-src" (never published).
+on:
+  workflow_dispatch:
+  push:
+    paths: [scripts/fetch-vanisource-more.py, .github/workflows/fetch-vanisource-more.yml]
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch the conversations and letters
+        run: |
+          mkdir -p /tmp/vq
+          python3 scripts/fetch-vanisource-more.py /tmp/vq
+          gzip -9 /tmp/vq/*.json
+          ls -la /tmp/vq
+      - name: Keep them on the vm-src branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898733+github-actions[bot]@users.noreply.github.com"
+          git switch --orphan vm-src
+          git rm -rq --cached . || true
+          find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp /tmp/vq/* .
+          printf 'Conversations and letters of Śrīla Prabhupāda from Vanisource (Vanipedia), used with permission. Fetched by the "Fetch Vaniquotes" action. Not published.\n' > README.md
+          git add -A
+          git commit -qm "Vanisource conversations and letters, fetched $(date -u +%F)"
+          git push -f origin vm-src
