@@ -261,6 +261,14 @@ dialog.sheet.closing::backdrop{animation:fade-out var(--t-out) var(--ease-out) f
 #msg:empty{display:none}
 #refresh{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;font-size:13.5px;font-weight:600;min-height:40px}
 #refresh:disabled{opacity:.6}
+#notif-btn{border:1.5px solid var(--line);background:transparent;color:var(--ink);padding:0 14px;font-size:13.5px;font-weight:600;min-height:40px;border-radius:999px;font-family:inherit;cursor:pointer}
+.pushopt .po-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.pushopt .po-row input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.pushopt .po-row b{display:block;font-weight:600}.pushopt .po-row small{display:block;opacity:.75;margin-top:2px;font-size:13px;line-height:1.4}
+.pushopt .po-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.pushopt .po-btns button{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:0 16px;min-height:42px;font:inherit;font-weight:600;cursor:pointer}
+.pushopt .po-btns .po-main{background:var(--ink);color:var(--bg,#fff);border-color:var(--ink)}
+.pushopt .po-msg,.pushopt .po-note{font-size:13.5px;opacity:.8;margin:12px 0 0;line-height:1.45}
 :root[data-look=mount] .status .wrap{padding-inline:16px}
 </style>
 <div id="view-cal">
@@ -279,7 +287,7 @@ dialog.sheet.closing::backdrop{animation:fade-out var(--t-out) var(--ease-out) f
 <section class="wrap herobox"><div class="hero" id="hero" aria-live="polite"><span class="cap lbl">Next fast</span><h2>Loading…</h2></div></section>
 <section class="wrap" id="soon" aria-label="Next two weeks"></section>
 <section class="wrap" id="periods" aria-label="Vows and festival periods"></section>
-<section class="status"><div class="wrap"><span id="status">Loading the calendar…</span><button id="refresh" type="button">Refresh dates</button><span id="msg" role="status"></span></div></section>
+<section class="status"><div class="wrap"><span id="status">Loading the calendar…</span><button id="refresh" type="button">Refresh dates</button><button id="notif-btn" type="button">Notifications</button><span id="msg" role="status"></span></div></section>
 
 <style>
 /* ---------- the list of days ---------- */
@@ -909,9 +917,9 @@ html,body{overscroll-behavior-x:none}
 @media(min-width:900px){:root[data-look=mount] body{padding-inline:calc(50vw - 440px)}:root[data-look=mount] .tabbar{left:calc(50vw - 440px);right:calc(50vw - 440px)}}
 :root[data-look=mount] .chips button[aria-pressed=true],:root[data-look=mount] .sb-chips button[aria-pressed=true],:root[data-look=mount] .sg-bar button[aria-pressed=true]{background:var(--ind);border-color:var(--ind);color:#FFE9B0}
 /* ---------- choose the look ---------- */
-#lookdlg .in{padding:18px 20px 26px}
-#lookdlg h2{font:600 24px var(--display);flex:1}
-#lookdlg p{color:var(--soft);font-size:14px;margin:6px 0 14px}
+#lookdlg .in,#notifdlg .in{padding:18px 20px 26px}
+#lookdlg h2,#notifdlg h2{font:600 24px var(--display);flex:1}
+#lookdlg p,#notifdlg>.in>p{color:var(--soft);font-size:14px;margin:6px 0 14px}
 .lk-o{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 12px;border:1.5px solid var(--line);border-radius:14px;margin-top:8px;cursor:pointer;background:var(--paper)}
 .lk-o[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .lk-o:focus-visible{outline:3px solid var(--acc)}
@@ -932,6 +940,12 @@ html,body{overscroll-behavior-x:none}
   <p>Each look has its own paintings. Festival days show their own painting in any look.</p>
   <div id="look-opts"></div>
 </div></dialog>
+<dialog id="notifdlg" class="sheet" aria-labelledby="notif-title"><div class="in">
+  <header><h2 id="notif-title">Notifications</h2><button class="x" type="button" id="notif-close" aria-label="Close">×</button></header>
+  <p>Reminders for fasts, in Hilo time. Nothing is sent unless you turn them on here.</p>
+  <div id="notif-opts"></div>
+</div></dialog>
+<script src="push-client.js"></script>
 
 <script src="moon.js"></script>
 <script>
@@ -1532,6 +1546,16 @@ document.querySelectorAll('.look-btn').forEach(b=>b.addEventListener('click',()=
 document.getElementById('look-close').addEventListener('click',()=>shut(dlg));
 dlg.addEventListener('click',e=>{if(e.target===dlg)shut(dlg)});
 dlg.addEventListener('close',()=>document.documentElement.classList.remove('locked'));
+// ---- notifications (opt-in) ----
+const ndlg=document.getElementById('notifdlg');
+const NCFG={app:'pj',api:'https://ohana-reminders.lewisdiwinslio.workers.dev',prefs:[
+  {id:'eve',label:'Ekādaśī tomorrow',hint:'The evening before a fast, at 6 PM, with the break-fast window'},
+  {id:'morn',label:'Morning of Ekādaśī',hint:'At sunrise on the fasting day'},
+  {id:'brk',label:'Time to break the fast',hint:'When the pāraṇa window opens, with the time it closes'}]};
+document.getElementById('notif-btn').addEventListener('click',()=>{window.PushOpt&&PushOpt.render(document.getElementById('notif-opts'),NCFG);ndlg.classList.remove('closing');if(!ndlg.open)ndlg.showModal();document.documentElement.classList.add('locked')});
+document.getElementById('notif-close').addEventListener('click',()=>shut(ndlg));
+ndlg.addEventListener('click',e=>{if(e.target===ndlg)shut(ndlg)});
+ndlg.addEventListener('close',()=>document.documentElement.classList.remove('locked'));
 
 // ---- calendar feeds ----
 const FEED={fasts:new URL('data/hilo-fasts.ics',location.href).href,all:new URL('data/hilo-all.ics',location.href).href};
