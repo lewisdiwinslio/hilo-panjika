@@ -10,6 +10,23 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="stylesheet" href="fonts/fonts.css">
 <script>
+// ---- going back ----
+// Every place in the app's history knows how far it is above the first one (the calendar), so the tab bar can
+// always go back down to it: Back from any tab's page then lands on the calendar, and Back there leaves the app.
+{const P=history.pushState.bind(history),R=history.replaceState.bind(history),dep=()=>(history.state&&history.state._d)||0;
+ history.pushState=(s,t,u)=>P({...(s||{}),_d:dep()+1},t,u);
+ history.replaceState=(s,t,u)=>R({...(s||{}),_d:dep()},t,u);
+ window.navDepth=dep;
+ // down to the calendar's own place; the pages in between are skipped, not drawn
+ window.toBase=()=>new Promise(res=>{const d=dep();if(!d)return res();window.navSkip=true;
+   addEventListener('popstate',()=>setTimeout(()=>{window.navSkip=false;res()},60),{once:true,capture:true});history.go(-d)});
+ // a small panel on a page (a glossary entry, the share options): the phone's Back closes it, and stays on the page
+ window.closeOnBack=(el,close)=>{if(!window.CloseWatcher||el._cw)return;const w=el._cw=new CloseWatcher();
+   const done=()=>{if(el._cw!==w)return;el._cw=null;mo.disconnect();w.destroy()};
+   w.onclose=()=>{el._cw=null;mo.disconnect();close()};
+   const mo=new MutationObserver(()=>{if(el.hidden||!el.isConnected)done()});
+   mo.observe(el,{attributes:true,attributeFilter:['hidden']});mo.observe(document.body,{childList:true,subtree:true})};
+}
 // One motion scale for the whole app: leaving 240 ms, a page arriving 360, a group opening 380, a sheet rising 420,
 // small controls 300; one easing in (settling), one out (leaving).
 window.MOTION={out:240,page:360,fold:380,sheet:420,ui:300,ease:'cubic-bezier(.22,.61,.36,1)',easeOut:'cubic-bezier(.55,0,.75,.2)'};
@@ -284,8 +301,8 @@ dialog.sheet.closing::backdrop{animation:fade-out var(--t-out) var(--ease-out) f
 <section class="wrap" id="tsongs" aria-label="Songs for today"></section>
 <section class="wrap" id="treads" aria-label="Readings for today"></section>
 <div class="wrap" id="cu-h"><h2 class="orn"><span>Coming up</span></h2></div>
-<section class="wrap herobox"><div class="hero" id="hero" aria-live="polite"><span class="cap lbl">Next fast</span><h2>Loading…</h2></div></section>
 <section class="wrap" id="soon" aria-label="Next two weeks"></section>
+<section class="wrap herobox"><div class="hero" id="hero" aria-live="polite"><span class="cap lbl">Next fast</span><h2>Loading…</h2></div></section>
 <section class="wrap" id="periods" aria-label="Vows and festival periods"></section>
 <section class="status"><div class="wrap"><span id="status">Loading the calendar…</span><button id="refresh" type="button">Refresh dates</button><button id="notif-btn" type="button">Notifications</button><span id="msg" role="status"></span></div></section>
 
@@ -436,14 +453,15 @@ dialog.sheet{overflow-x:hidden}
 .soon{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:12px 16px 6px;margin-top:12px}
 .soon h2{display:flex;justify-content:space-between;align-items:baseline;gap:8px;color:var(--label);margin:2px 0 4px}
 .soon h2 span{font-weight:600;letter-spacing:.5px;text-transform:none;font-size:12px;color:var(--soft)}
-.sn{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14.5px;line-height:1.4;overflow-wrap:break-word}
+.sn{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);cursor:pointer;font-size:14.5px;line-height:1.4;overflow-wrap:break-word}
 .sn:first-of-type{border-top:0}
-.sn .sd{font-weight:700;font-size:12.5px;letter-spacing:.4px;color:var(--soft);padding-top:1px}
+.sn .sd{font-weight:700;font-size:12.5px;letter-spacing:.4px;color:var(--soft);padding-top:1px;white-space:nowrap;overflow-wrap:normal}
 .sn.f .sd{color:var(--fastlbl)}
 .sn ul{margin:0;padding:0;list-style:none}
 .sn li{padding-left:14px;position:relative}
 .sn li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:var(--c)}
 .sn li.fast{font-weight:600}
+.sn li.brk{color:var(--brk-ink);font-weight:600}
 @media(hover:hover){.sn:hover{background:var(--hl)}}
 :root[data-look=mount] .soon{border-color:var(--gold)}
 /* ---------- vows and periods ---------- */
@@ -1310,7 +1328,9 @@ const drawSoon=()=>{
     const it=[];
     if(isFast(d)){const u=fastUntil(d);it.push(`<li class="fast">${esc(tx(fastTitle(d)))}${d.e.some(e=>e.k==='fast')?' · fast':''}${u?` <span class="nw">· ${esc(u.short)}</span>`:''}</li>`)}
     d.e.forEach(e=>{
+      if(e.k==='brk')it.push(`<li class="brk">Break fast <span class="nw">${esc(winNice(e.t))}</span></li>`);
       if(e.k==='fest'&&!SKIP.test(L.fold(e.t)))it.push(`<li class="fest">${esc(tx(e.t.split(/ ~ | — /)[0]))}</li>`);
+      if(e.k==='vais')it.push(`<li class="vais">${esc(tx(e.t))}</li>`);
       if(e.k==='note'&&(ecl(d,e)||{}).seen)it.push(`<li class="fest"><span class="ecl-on">${esc(e.t.split(',')[0])} · ${esc(ecl(d,e).short)}</span></li>`);
     });
     if(!it.length)return;
@@ -1422,7 +1442,7 @@ const load=async quiet=>{
 };
 let saved=null;try{saved=JSON.parse(localStorage.getItem('hvc-data')||'null')}catch(e){}
 if(!use(saved))paint();
-load(true).then(()=>{if(/^#(day-|guide-|period-)/.test(location.hash)&&!sheet.open){const h=location.hash;history.replaceState(null,'',location.pathname);route(true,h)}});
+load(true).then(()=>{if(/^#(day-|guide-|period-)/.test(location.hash)&&!sheet.open){const h=location.hash;if(navDepth())return route(false,h);history.replaceState(null,'',location.pathname);route(true,h)}});
 
 // ---- day details panel ----
 const endText=t=>!t?'':t.startsWith('--')?'runs past the next sunrise':t.startsWith('*')?`ends ${ampm(t.slice(1))} (after midnight)`:`ends ${ampm(t)}`;
@@ -1499,11 +1519,10 @@ const openDay=(ds,push=true)=>{
   body.scrollTop=0;sheet.scrollTop=0;
   if(push)history.pushState({day:d.d},'','#day-'+d.d);
 };
-// from a day's panel to a song: the panel's place in history becomes the song list, so Back from the song
-// goes to the list, then to the calendar
-const toSong=h=>{sheet.close();history.replaceState(null,'',(history.state&&(history.state.day||history.state.sheet))?'#songs':location.pathname+location.search);if(window.SBGo)SBGo(h);else location.hash=h.slice(1)};
-// the same, to a reading in the Study library (Back goes to the Study page, then the calendar)
-const toRead=h=>{if(sheet.open)sheet.close();history.replaceState(null,'',(history.state&&(history.state.day||history.state.sheet))?'#study':location.pathname+location.search);if(window.SBGo)SBGo(h);else location.hash=h.slice(1)};
+// from a day's panel to a song or a reading: it opens on top of the panel, so Back comes back to the same day
+const quiet=()=>{if(sheet.open){sheet.dataset.quiet='1';sheet.close()}};
+const toSong=h=>{quiet();if(window.SBGo)SBGo(h,true);else location.hash=h.slice(1)};
+const toRead=h=>{quiet();if(window.SBGo)SBGo(h,true);else location.hash=h.slice(1)};
 // in a day's details, swipe sideways for the next or previous day (Back still closes the panel)
 swipe(sheet,()=>sheet.open&&history.state&&history.state.day?body:null,k=>{
   if(!(history.state&&history.state.day))return false;
@@ -1513,11 +1532,15 @@ swipe(sheet,()=>sheet.open&&history.state&&history.state.day?body:null,k=>{
 });
 const closeDay=()=>{if(history.state&&(history.state.day||history.state.sheet))history.back();else shut(sheet)};
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeDay()});
-sheet.addEventListener('close',()=>{document.documentElement.classList.remove('locked');if(/^#(day-|guide-|period-)/.test(location.hash))history.replaceState(null,'',location.pathname+location.search)});
+// closed by the phone itself (Back while the panel is up): step back past the panel's place too, so the next Back
+// doesn't land on the same calendar again. Closed on the way to a song or reading: the panel's place stays, for Back.
+sheet.addEventListener('close',()=>{document.documentElement.classList.remove('locked');
+  if(sheet.dataset.quiet){delete sheet.dataset.quiet;return}
+  if(/^#(day-|guide-|period-)/.test(location.hash)){if(history.state&&(history.state.day||history.state.sheet))history.back();else history.replaceState(null,'',location.pathname+location.search)}});
 sheet.addEventListener('cancel',e=>{e.preventDefault();closeDay()});
 const route=(push,h=location.hash)=>{const m=h.match(/^#day-(\d{4}-\d{2}-\d{2})$/),p=h.match(/^#period-([a-z]+)(?:-(\d{4}-\d{2}-\d{2}))?$/);
   if(m)openDay(m[1],push);else if(h==='#guide-ekadasi')openGuide(push);else if(p)openPeriod(p[1],p[2]||'',push);else{shut(sheet);return false}return true};
-addEventListener('popstate',()=>route(false));
+addEventListener('popstate',()=>{if(!window.navSkip)route(false)});
 const opener=e=>{
   if(e.target.closest('a,button'))return;
   const el=e.target.closest('[data-d]');if(!el)return;

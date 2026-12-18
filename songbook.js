@@ -103,6 +103,7 @@ const wake = async on => {
 };
 let lastRoute = '', lastRouteT = 0;
 const route = async ev => {
+  if (ev && ev.type && window.navSkip) return;      // the tab bar is going back down to the calendar: nothing to draw
   const h = location.hash;
   // Back fires both popstate and hashchange: one page, drawn once
   if (ev && ev.type && h === lastRoute && performance.now() - lastRouteT < 150) return;
@@ -141,9 +142,12 @@ const isList = h => h === '#songs' || h === '#list' || h === '#study';
 const isPage = h => /^#(song-|about-|list-|find-|v-|b-|gl|off|vq-)/.test(h);
 const home = h => isStudy(h) ? '#study' : '#songs';      // the list a page sits on
 const sibling = (a, b) => a.replace(/\d+$/, '') === b.replace(/\d+$/, '') && /\d$/.test(a) && /\d$/.test(b);
-function go(h) {
+const tabOf = h => isStudy(h) ? 'study' : (isList(h) || isPage(h)) ? 'songs' : 'cal';
+// over: open on top of wherever this is (from the calendar or a day's panel, or another tab), so Back returns there
+function go(h, over) {
   const cur = location.hash;
   if (cur === h) return route();
+  if (over || tabOf(cur) !== tabOf(h)) { history.pushState({ under: cur }, '', h); return route(); }
   if (isPage(h)) {
     // Next and Previous turn the page in place; any other link from a page (a verse's lecture, a talk's verse) goes on
     // top of it, so the phone's Back returns to the page it was opened from
@@ -151,7 +155,7 @@ function go(h) {
     else if (isPage(cur)) history.pushState({ under: cur }, '', h);
     else {
       const under = isList(cur) && home(cur) === home(h) ? cur : home(h);
-      if (under !== cur) history.pushState(null, '', under);      // from another tab: its list goes underneath
+      if (under !== cur) history.pushState(null, '', under);
       history.pushState({ under }, '', h);
     }
   } else history.pushState(null, '', h);
@@ -174,18 +178,27 @@ document.addEventListener('click', e => {
   else if (isList(h)) { e.preventDefault(); go(h); }
 });
 // opened straight at a song (a shared link, or reopening the app there): put the list underneath
-if (isPage(location.hash) && !(history.state && history.state.under)) {
-  const h = location.hash; history.replaceState(null, '', home(h)); history.pushState({ under: home(h) }, '', h);
+if (!navDepth() && (isPage(location.hash) || isList(location.hash))) {
+  const h = location.hash;
+  history.replaceState(null, '', location.pathname + location.search);
+  if (isPage(h)) { history.pushState(null, '', home(h)); history.pushState({ under: home(h) }, '', h); }
+  else history.pushState(null, '', h);
 }
 addEventListener('hashchange', route);
 document.addEventListener('lookchange', () => { if (!views.songs.hidden && book) route(); });
 addEventListener('popstate', route);
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && /^#song-/.test(location.hash)) wake(true); });
-tabs.forEach(a => a.addEventListener('click', e => {
+// The tab bar never stacks up history: each tab sits straight on the calendar, so Back from any tab goes to the
+// calendar, and Back there leaves the app. Tapping the tab you're on goes to its first page.
+tabs.forEach(a => a.addEventListener('click', async e => {
   e.preventDefault();
-  const target = a.dataset.v === 'songs' ? store.get('lastView', '#songs') : a.dataset.v === 'study' ? store.get('studyView', '#study') : '';
-  if (target) go(target);
-  else { history.pushState(null, '', location.pathname); route(); }
+  const v = a.dataset.v, here = tabOf(location.hash);
+  const target = v === here ? (v === 'songs' ? '#songs' : v === 'study' ? '#study' : '')
+    : v === 'songs' ? store.get('lastView', '#songs') : v === 'study' ? store.get('studyView', '#study') : '';
+  if (v === here && v === 'cal' && navDepth() === 0) { window.scrollTo({ top: 0, behavior: RM() ? 'auto' : 'smooth' }); return; }
+  await toBase();
+  if (target) { if (isPage(target)) { history.pushState(null, '', home(target)); history.pushState({ under: home(target) }, '', target); } else history.pushState(null, '', target); }
+  route();
   scrollTo(0, 0);
 }));
 

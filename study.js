@@ -457,6 +457,7 @@ async function showGloss(k) {
     ${chs.length ? `<p class="st-gl-l">Chapters on it</p>${chs.slice(0, 6).map(c => `<a class="st-gl-ch" href="${esc(c.h)}"><b>${esc(c.t)}</b><span>${esc(c.s)}</span></a>`).join('')}` : ''}
     <button type="button" class="st-gl-find" data-q="${esc(e[0])}">Find “${esc(e[0])}” in the books ›</button>`;
   pn.hidden = false; pn.scrollTop = 0;
+  if (window.closeOnBack) closeOnBack(pn, () => { pn.hidden = true; });     // the phone's Back closes it, and stays on the page
 }
 document.addEventListener('click', ev => { const g = ev.target.closest('.gl'); if (g) { ev.preventDefault(); showGloss(g.dataset.g); } });
 for (const ev of ['hashchange', 'popstate']) addEventListener(ev, () => { const gp = $('st-gl'); if (gp) gp.hidden = true; });   // other tabs too
@@ -551,6 +552,7 @@ function sharePanel(info) {
     </div>
     <div class="rel">${askLink(askPassage(info.title, info.copy), 'Ask Claude about this', info.text ? 'Opens Claude with the passage; add your question' : 'Opens Claude with this page; add your question')}</div>`;
   body().querySelector('.sg-bar').after(pn);
+  if (window.closeOnBack) closeOnBack(pn, () => pn.remove());
   let canvas = null, blob = null;
   const ready = info.text ? cardCanvas(info).then(cv => new Promise(res => cv.toBlob(b => res([cv, b]), 'image/png'))).then(([cv, b]) => {
     canvas = cv; blob = b;
@@ -645,6 +647,7 @@ function noteEditor(k) {
     <textarea rows="3" placeholder="A note (optional)" aria-label="Note">${esc(m.note || '')}</textarea>
     <div class="st-note-b"><button type="button" data-a="del">Remove</button><span></span><button type="button" data-a="done">Done</button></div>`;
   const bar = body().querySelector('.sg-bar'); bar.after(ed);
+  if (window.closeOnBack) closeOnBack(ed, () => { keep(); ed.remove(); });
   const ta = ed.querySelector('textarea');
   const keep = () => { const ms = marks(), x = ms.find(y => y.k === k); if (x) { x.note = ta.value.trim(); store.set('st-marks', ms); } };
   ta.addEventListener('input', keep);
@@ -1027,7 +1030,7 @@ function glide(list, change) {
   }
   return out;
 }
-const fadeRows = el => RM() || !onScreen(el) || !el.children.length ? Promise.resolve()
+const fadeRows = el => !el || RM() || !onScreen(el) || !el.children.length ? Promise.resolve()
   : el.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-8px)' }], { duration: MOTION.out, easing: MOTION.easeOut }).finished.catch(() => {});
 let partBusy = false;
 async function togglePart(sec) {
@@ -1044,7 +1047,7 @@ async function togglePart(sec) {
     openPart[kind] = wasOpen ? null : key;
     if (remembered[kind]) remembered[kind](openPart[kind]);
     const btn = sec.querySelector('.pt-h'), b = sec.querySelector('.pt-b');
-    const empty = el => { el.innerHTML = ''; el.getAnimations().forEach(a => a.cancel()); };
+    const empty = el => { if (!el) return; el.innerHTML = ''; el.getAnimations().forEach(a => a.cancel()); };
     if (wasOpen) {
       sec.classList.remove('open'); btn.setAttribute('aria-expanded', 'false');
       if (pinned) { empty(b); keep(); return; }
@@ -1055,8 +1058,8 @@ async function togglePart(sec) {
     if (other) { other.classList.remove('open'); other.querySelector('.pt-h').setAttribute('aria-expanded', 'false'); }
     sec.classList.add('open'); btn.setAttribute('aria-expanded', 'true');
     if (other) await fadeRows(other.querySelector('.pt-b'));
-    const moves = glide(list, () => { if (other) empty(other.querySelector('.pt-b')); b.innerHTML = partRows.get(kind + '|' + key) || ''; keep(); });
-    if (!RM()) moves.push(b.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: OPEN, easing: EASE }));
+    const moves = glide(list, () => { if (other) empty(other.querySelector('.pt-b')); if (b) b.innerHTML = partRows.get(kind + '|' + key) || ''; keep(); });
+    if (!RM() && b) moves.push(b.animate([{ opacity: 0, transform: 'translateY(-14px)' }, { opacity: 1, transform: 'none' }], { duration: OPEN, easing: EASE }));
     await Promise.all(moves.map(a => a.finished.catch(() => {})));
   } finally { partBusy = false; }
 }
